@@ -9,10 +9,10 @@ param(
 )
 $ErrorActionPreference='Stop'
 $fpsRepo=Split-Path $PSScriptRoot -Parent
-$fpsArpg=Join-Path (Split-Path $fpsRepo -Parent) 'SuperUI-ARPG'
-if (!(Test-Path -LiteralPath (Join-Path $fpsArpg 'src/Arpg.PackBuilder/Arpg.PackBuilder.csproj'))) { throw 'A sibling SuperUI-ARPG source checkout is required.' }
 $ClientData=(Resolve-Path -LiteralPath $ClientData).Path
 $Godot=(Resolve-Path -LiteralPath $Godot).Path
+if (!(Get-ChildItem -LiteralPath $ClientData -File -Filter '*.MPQ')) { throw 'Point -ClientData at the 1.12.1 Data directory containing the MPQs.' }
+if (!(Test-Path -LiteralPath $Godot -PathType Leaf)) { throw 'Point -Godot at the Godot .NET console executable.' }
 if (!$OutputRoot) { $OutputRoot=Join-Path $fpsRepo '_work' }
 $OutputRoot=[IO.Path]::GetFullPath($OutputRoot)
 New-Item -ItemType Directory -Path $OutputRoot -Force | Out-Null
@@ -33,7 +33,6 @@ try {
     Invoke-FpsStage 'core tests' 'dotnet' @('test','tests/Fps.Core.Tests')
     Invoke-FpsStage 'Godot client' 'dotnet' @('build','godot/Fps.Client.csproj')
     $fpsCompiler=Join-Path $fpsRepo 'src/Fps.PackBuilder/bin/Release/net9.0/Fps.PackBuilder.dll'
-    $fpsArpgCompiler=Join-Path $fpsArpg 'src/Arpg.PackBuilder/bin/Release/net9.0/Arpg.PackBuilder.dll'
     $fpsPacks=Join-Path $OutputRoot 'packs'
     $fpsWorld=Join-Path $OutputRoot 'world/brd'
     $fpsForceArgs=@(); if ($Force) { $fpsForceArgs=@('--force') }
@@ -41,9 +40,9 @@ try {
     foreach($fpsKind in @('ui','items','gameobjects')) {
         Invoke-FpsStage $fpsKind 'dotnet' (@($fpsCompiler,$fpsKind,'--client-data',$ClientData,'--output',(Join-Path $fpsPacks "fps-$fpsKind"))+$fpsForceArgs)
     }
-    Invoke-FpsStage 'spell visuals' 'dotnet' (@($fpsArpgCompiler,'vanilla-presentation','--kind','spells','--client-data',$ClientData,'--recipes','data/build','--output',(Join-Path $fpsPacks 'fps-spell-visuals'))+$fpsForceArgs)
+    Invoke-FpsStage 'spell visuals' 'dotnet' (@($fpsCompiler,'spells','--client-data',$ClientData,'--recipes','data/build','--output',(Join-Path $fpsPacks 'fps-spell-visuals'))+$fpsForceArgs)
     $fpsDisplays=((Get-Content -LiteralPath 'data/build/creatures.json' -Raw | ConvertFrom-Json).displayIds -join ',')
-    Invoke-FpsStage 'creatures' 'dotnet' (@($fpsArpgCompiler,'vanilla-creatures','--client-data',$ClientData,'--output',(Join-Path $fpsPacks 'brd-creatures'),'--pack-id','brd-creatures','--displays',$fpsDisplays)+$fpsForceArgs)
+    Invoke-FpsStage 'creatures' 'dotnet' (@($fpsCompiler,'creatures','--client-data',$ClientData,'--output',(Join-Path $fpsPacks 'brd-creatures'),'--displays',$fpsDisplays)+$fpsForceArgs)
     $env:FPS_WORLD=Join-Path $fpsWorld 'world.json'
     # Native Godot must run hidden when a helper is launched with Start-Process.
     $fpsNavLog=Join-Path $OutputRoot 'navmesh-build.log'
@@ -51,6 +50,10 @@ try {
     $fpsNav=Start-Process -FilePath $Godot -ArgumentList '--headless --path godot -- --bake-navmesh' -WindowStyle Hidden -RedirectStandardOutput $fpsNavLog -RedirectStandardError $fpsNavErr -PassThru -Wait
     $fpsReceipt.stages+=@{name='navigation';exitCode=$fpsNav.ExitCode;log='navmesh-build.log'}
     if ($fpsNav.ExitCode -ne 0 -or !(Test-Path -LiteralPath (Join-Path $fpsWorld 'navmesh.res'))) { throw 'Navigation bake failed; inspect its local logs.' }
+    # DEC-092: remember the selected editor locally for subsequent play.cmd launches.
+    $fpsLocal=Join-Path $fpsRepo '_work'
+    New-Item -ItemType Directory -Path $fpsLocal -Force | Out-Null
+    [IO.File]::WriteAllText((Join-Path $fpsLocal 'godot-path.txt'),$Godot)
     $fpsReceipt.completed=$true
     $fpsReceipt.finishedUtc=[DateTime]::UtcNow.ToString('O')
     Write-Host "Build complete: $fpsReceiptPath"

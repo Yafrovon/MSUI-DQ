@@ -26,13 +26,13 @@ Where Unity would have won: a console or mobile shipping target with a content t
 
 ## 3. What is borrowed, and the repo shape
 
-### 3.1 From SuperUI-ARPG (project references; never modified as a side effect)
+### 3.1 SuperUI-ARPG source subset (PIPE-02, DEC-092)
 
 | Area | Files (verified) | How the FPS uses it |
 |---|---|---|
-| Format readers and writers | `src/Arpg.Formats/` — `Mpq/MpqArchive.cs`, `Blp/BlpDecoder.cs`, `Dbc/*`, `Adt/WdtReader.cs` (parses `UsesGlobalWmo`, `GlobalWmoPath`, the single MODF), `M2/M2Reader.cs`, `M2/SkinnedGlbWriter.cs`, `Wmo/WmoReader.cs`, `Wmo/WmoMeshBuilder.cs`, `Terrain/CollisionMeshBuilder.cs`, `Glb/*` | Referenced as-is. |
-| Pack compilers | `src/Arpg.PackBuilder/` — `Packaging/PackSchema.cs`, `ContentAddressedStore.cs`, `PackVerifier.cs`, `Vanilla/VanillaSpellVisualPackCompiler.cs` (exports `cast`/`travel`/`impact`/`area`/`channel`/`aura` phases, missile models, sounds), `Vanilla/VanillaUiPackCompiler.cs`, `Vanilla/VanillaRegionPackCompiler.cs` | Referenced; the FPS adds one global-WMO bake command beside them. |
-| Orchestration | `tools/compile-data.ps1`, `tools/DataCompiler/Program.cs` (stage receipts, cache reuse, verification), `tools/MenuAssets/`, `tools/LootifierAssets/`, `tools/check-source.py` + `tools/source_policy.py` | Wrapped by the FPS's own `tools/compile-data.ps1`; the source-policy checker is copied and pointed at this repo. |
+| Format readers and writers | `vendor/SuperUI-ARPG/src/Arpg.Formats/` — `Mpq/MpqArchive.cs`, `Blp/BlpDecoder.cs`, `Dbc/*`, `Adt/WdtReader.cs` (parses `UsesGlobalWmo`, `GlobalWmoPath`, the single MODF), `M2/M2Reader.cs`, `M2/SkinnedGlbWriter.cs`, `Wmo/WmoReader.cs`, `Wmo/WmoMeshBuilder.cs`, `Terrain/CollisionMeshBuilder.cs`, `Glb/*` | Referenced as-is. |
+| Pack compilers | `vendor/SuperUI-ARPG/src/Arpg.PackBuilder/` | Packaging, creature and spell compilers, texture extraction and region ID normalization. The FPS CLI supplies world, UI, item and game object bakes. |
+| Orchestration | `tools/compile-data.ps1` | Build the local FPS compiler, tests, game, packs and navigation. No private source, server or ARPG data build. |
 | Godot runtime | `godot/scripts/World/RegionPack.cs`, `PackManifest.cs`, `AssetCache.cs`, `PackGltfCache.cs`, `RegionScene.cs` (collision → `ConcavePolygonShape3D`), `PackCharacter.cs` (M2 clip playback), `PackSpellVisuals.cs`, `SpellSourceMotion.cs`, `SpellSocketFollower.cs`, `LiquidWorld.cs` + `shaders/liquid.gdshader`, `FrameXmlUi.cs` (nine-slice `FrameXmlPanel`), `ClassicGlueScene.cs`, `ClassicLoadingCurtain.cs`, `AlphaGame.Audio.cs`, the M2 material shaders under `godot/shaders/` | Copied into `godot/scripts/Borrowed/` with the source path in a header comment; diverging edits are allowed there and only there. |
 | Data shapes | `data/vmangos/world/spawns.json` (fields: `guid, entry, map_id, name, model, level, rank, kind, health_multiplier, x, y, z, facing, hostile…`), `data/vmangos/provenance.json`, `data/build/{worlds,spells,creatures,gear,spell-icons}.json` | The FPS's `data/` uses the same shapes so the same compilers read them. |
 | Contracts | `docs/GAMEPLAY-CONTRACT.md` (rule-ID form), `docs/REFERENCE-PARITY.md` + template, `docs/ABILITY-PRESENTATION.md` (kit-binding table form), `docs/VERIFICATION.md` (evidence form), `AGENTS.md` | Form inherited; content replaced by FPS-LAW.md. |
@@ -59,7 +59,7 @@ Where Unity would have won: a console or mobile shipping target with a content t
 ### 3.3 Repo shape
 
 ```
-MSUI-DQ/      (DEC-016; sibling of SuperUI-ARPG)
+MSUI-DQ/      (DEC-092; standalone public checkout)
   AGENTS.md  FPS-LAW.md  SPEC.md  DECISIONS.md
   docs/            VERIFICATION.md, reference-parity/quake-feel.md
   data/build/      worlds.json (a globalWmo entry), spells.json, creatures.json, spell-icons.json

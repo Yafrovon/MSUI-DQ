@@ -1,3 +1,7 @@
+## DEC-092 - Standalone build
+
+Use the [single-checkout quickstart](../README.md) and [compiler provenance](../vendor/SuperUI-ARPG/README.md). Historical commands referring to sibling compilers are obsolete. DEC-091 bundles the four project tracks.
+
 ## DEC-088 · Spell Workshop fidelity
 
 Start with [the campaign guide](CAMPAIGN.md). For spell art see [verification](VERIFICATION.md) and [capture commands](BUILD.md). Keep all Godot captures and reference reels local. Neither MSUIClient nor FFmpeg is a game dependency.

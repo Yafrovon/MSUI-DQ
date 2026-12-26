@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0" || exit /b 1
 rem ENG-01, PIPE-01/02: use the local Godot .NET runtime and compiled game data.
-if not defined GODOT_MONO set "GODOT_MONO=%CD%\..\SuperUI-ARPG\_work\tools\godot-4.6.3\Godot_v4.6.3-stable_mono_win64\Godot_v4.6.3-stable_mono_win64.exe"
+if not defined GODOT_MONO if exist "_work\godot-path.txt" set /p "GODOT_MONO="<"_work\godot-path.txt"
 if not exist "%GODOT_MONO%" (
     echo Set GODOT_MONO to the full path of your Godot 4.6.3 .NET executable.
     goto failed

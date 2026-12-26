@@ -657,3 +657,9 @@ Repeat leg costs including deaths/collection: entrance+Gerstahn163.7s; Roccor149
 
 
 Normal play relaunched after the audit (DEC-075): wrapper PID 83876, plain --path godot with no bot flags; `_work/normal-play-dec075.log` confirms Quadro RTX 4000, vsync Enabled, shared speed +25%, seed 639245301788854764, Fire Staff > Frost Staff > Bow > Blunderbuss, 23 rooms / 166 staged enemies, unlimited starter blunderbuss. Startup completed in 2309 ms; stderr empty. Player controls are available. This is a fresh normal-play seed, separate from the measured seed-7 fixtures.
+
+## DEC-092 · Standalone archive verification
+
+On 2026-12-26 a source archive with no sibling checkout and no generated packs built from 17 local player MPQs with Godot 4.6.3 .NET on Windows. The compiler passed 156 core tests and baked a 28,153-polygon navigation mesh. The five presentation pack manifests matched the prior sibling build byte for byte. A second clean extraction built the solution in Release and Godot client in Debug under SDK 9.0.316 with zero warnings and errors.
+
+Godot build `83abc366-48ea-4903-b00e-260e5c364be9`, seed 7, no player profile. Opening-room source placement passed with the injected inspection camera. Music QA passed using campaign waypoints and simulated 60 Hz frames. Local receipts live under `_work/standalone/MSUI-DQ/_work/` in `compile-receipt.json`, `chamber-qa/20261226-053836/` and `music-qa/20261226-053840/`. This checks source independence on one configured PC. Different client archives and a fresh Windows installation remain untested.

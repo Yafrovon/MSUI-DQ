@@ -1,6 +1,6 @@
 # Build from the player's MPQs
 
-Start with the [quickstart and private dependency requirements](../README.md). The FPS build compiles the sibling projects directly. The source repository includes the read-only BRD snapshot; players need no database, SSH access or prebuilt asset cache.
+Start with the [single-repository quickstart](../README.md). The [vendored libraries](../vendor/SuperUI-ARPG/README.md) and read-only BRD snapshot are included. The player supplies the 1.12.1 client Data directory and the build tools. No private checkout, database, SSH access or prebuilt asset cache is required.
 
 ```powershell
 .\tools\compile-data.ps1 -ClientData '<client>\Data' -Godot '<Godot .NET console executable>'

@@ -251,3 +251,8 @@ Nico requested fast, heavy instrumental metal across BRD with changes by section
 ## DEC-091 - Bundled project soundtrack (PIPE-01, Nico)
 
 Supersedes the local-only distribution of the DEC-078 and DEC-090 tracks. Ship Frag Pulse, Cellblock Overdrive, Piston Choir and Crown of Cinders directly in `data/audio`. Verify the four approved MP3s by path and SHA-256. Client audio stays in locally compiled packs and optional third-party music stays under `_work`.
+
+
+## DEC-092 - Standalone public build (Nico, PIPE-01/02)
+
+The public repository includes the required SuperUI-ARPG compiler sources and notices under `vendor/SuperUI-ARPG`. This supersedes the prototype sibling requirement. Keep the upstream checkout private and unchanged. The FPS CLI calls the spell and creature libraries directly. Players supply their own complete 1.12.1 MPQs. The launcher remembers the Godot path only in ignored local output.

@@ -1,3 +1,4 @@
+using Arpg.PackBuilder.Vanilla;
 using System.Globalization;
 using System.Numerics;
 using Fps.PackBuilder;
@@ -13,12 +14,31 @@ static string? Value(string[] args, string name)
 
 if (args.Length == 0 || args[0] is "-h" or "--help")
 {
-    Console.WriteLine("usage: Fps.PackBuilder global-wmo|ui|items|gameobjects --client-data <Data> --output <dir> [--map <MapDirectory>] [--recipe <json>] [--force] [--spawn x,y,z,o] [--spawn-source text]");
+    Console.WriteLine("usage: Fps.PackBuilder global-wmo|ui|items|gameobjects|spells|creatures --client-data <Data> --output <dir> [--map <MapDirectory>] [--recipe <json>] [--force] [--spawn x,y,z,o] [--spawn-source text]");
     return 2;
 }
 
 switch (args[0].ToLowerInvariant())
 {
+    // PIPE-02, DEC-092. Only the two presentation stages used by BRD.
+    case "spells":
+    case "creatures":
+    {
+        string Require(string key) => Value(args, key) ?? throw new ArgumentException($"{key} is required");
+        string client = Require("--client-data");
+        string output = Require("--output");
+        bool force = args.Contains("--force", StringComparer.OrdinalIgnoreCase);
+        if (args[0].Equals("spells", StringComparison.OrdinalIgnoreCase))
+            await new VanillaSpellVisualPackCompiler().BuildAsync(client, Require("--recipes"), output, force);
+        else
+        {
+            var requests = Require("--displays").Split(',').Select(id =>
+                uint.TryParse(id, out uint display) && display > 0 ? new CreatureRequest(display)
+                    : throw new ArgumentException($"Invalid creature display ID: {id}")).ToArray();
+            await new VanillaCreaturePackCompiler().BuildAsync(client, output, "brd-creatures", requests, force, Console.Out);
+        }
+        return 0;
+    }
     case "list-client":
     {
         using var mount=new Arpg.Formats.MpqMount(Value(args,"--client-data")!);

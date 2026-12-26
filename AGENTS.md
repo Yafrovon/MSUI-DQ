@@ -1,4 +1,4 @@
-For installation and first launch, follow [README.md](README.md). Stop if the player lacks the private sibling checkout or their own 1.12.1 MPQs.
+For installation and first launch, follow [README.md](README.md). Stop if the player lacks their own 1.12.1 MPQs.
 
 # Azeroth FPS — agent guide (any agent: Claude, Codex, Cursor, a human)
 
@@ -15,20 +15,20 @@ A Quake/Doom-style first-person shooter inside the real vanilla 1.12.1 Blackrock
 3. **Numbers are targets until measured** (DEF-03). 1.12 health and damage are never used as-is. Time-to-kill bands are the acceptance condition.
 4. **Nothing generic ships** (P4): real WMO, real creatures with real spells, real spell kits, real sounds, real UI art, real fonts. No Godot default particles or theme anywhere.
 5. **The simulation is engine-free** in `src/Fps.Core`, fixed-tick, unit-tested; Godot collides and renders (ENG-02). Look is per frame from raw mouse deltas (MOVE-05).
-6. **Borrow, don't rebuild** (PIPE-02). `Arpg.Formats` and `Arpg.PackBuilder` are project references to the sibling `SuperUI-ARPG` checkout; runtime scripts copied from it live only under `godot/scripts/Borrowed/` with their source path in a header. Reader fixes go upstream as an ARPG PR. MSUIClient is read-only law and never a build dependency.
+6. **Borrow, don't rebuild** (PIPE-02). `Arpg.Formats` and `Arpg.PackBuilder` are project references under `vendor/SuperUI-ARPG/src` (DEC-092); runtime scripts copied from it live only under `godot/scripts/Borrowed/` with their source path in a header. Reader fixes go upstream as an ARPG PR. MSUIClient is read-only law and never a build dependency.
 7. **Scope is closed** (§11): no classes, levels, XP, gear, inventory, loot, quests, vendors, mounts, multiplayer, controller, other maps. A stub for an out-of-scope feature is deleted, not kept.
 8. **Evidence, not claims.** Tag changes with rule IDs; QA entry points are `--<feature>-qa` flags writing to `_work/<feature>-qa/<run>/`; record build/seed/profile/input source; "implemented", "verified for fixtures" and "player accepted" are different states and only Nico grants the last. Performance is measured under the full arena workload with ordinary scheduling.
 
 ## Distribution boundary (inherited from SuperUI-ARPG)
 
 - DEC-091 permits the four owner-supplied soundtrack MP3s pinned by SHA-256 in the source gate. Ship gameplay definitions under `data/` and all compiler source. Never commit MPQs, extracted models/textures/audio, generated packs, builds, saves, credentials or machine paths. `_work/` is ignored. `python tools/check-source.py --staged` gates every commit; do not bypass it to add assets.
-- Player setup is the player's own complete 1.12.1 MPQs plus this repo and a sibling `SuperUI-ARPG` checkout (prototype phase); no SQL, no SSH, no database dump, no prebuilt cache. Vendoring the ARPG projects is a later distribution task, not a setup shortcut.
+- Player setup uses this public checkout and the player’s own complete 1.12.1 MPQs. Never require a sibling checkout, SQL, SSH, a database dump or a prebuilt cache.
 - The map-230 vmangos snapshot under `data/vmangos/brd/` is produced **by an agent** as a read-only export (DEC-019): `SELECT` only, through MangosSuperUI's `/Database/Export/mangos/<table>` endpoint or `ssh` + `mysql -B` on the box, with `provenance.json` recording the query, row counts and hashes. Agents never deploy, restart, or write to a server or its database, and never run the export against anything but the world database.
 
 ## Setup and local development
 
-- Windows, .NET 9 SDK, Godot 4.6.3 .NET/Mono (the C# edition), a `SuperUI-ARPG` checkout beside this repo (private, source only), and the 1.12.1 MPQ path.
-- `.\tools\compile-data.ps1 -ClientData '<path>\Data' -Godot '<Godot .NET console executable>'` wraps the ARPG compiler, adds the global-WMO bake for BlackrockDepths, validates `data/` ids against the DBCs, builds `Fps.Core` tests and the Godot client. Rerun after interruption; valid stages are reused.
+- Windows, .NET 9 SDK, Godot 4.6.3 .NET/Mono (the C# edition), and the 1.12.1 MPQ path.
+- `.\tools\compile-data.ps1 -ClientData '<path>\Data' -Godot '<Godot .NET console executable>'` builds the in-tree compiler, adds the global-WMO bake for BlackrockDepths, validates `data/` ids against the DBCs, builds `Fps.Core` tests and the Godot client. Rerun after interruption; valid stages are reused.
 - Run: `& '<godot-mono>' --path .\godot`. QA flags per milestone (each writes evidence under `_work/<name>/<utc>/` and quits): `--m0-qa`, `--m1-qa`, `--m1-shoot-qa`, `--m2-qa`, `--viewmodel-qa`, `--death-qa`, `--m3-qa`, `--nav-qa`, `--infight-qa`, `--m4-qa`; builds: `--bake-navmesh`; authoring: `--route-probe`; previews: `--creature-qa=<displayId>`, `--item-qa=<gearId>`. The full list with arguments is in docs/HANDOFF.md.
 - BRD snapshot: `python tools/brd-snapshot/export.py --host <world-host>` re-exports `data/vmangos/brd/` over ssh with read-only `mysql -B` (DEC-019; contract in `data/vmangos/brd/README.md`). Query dependent tables with literal id lists; nested `IN (SELECT ...)` subqueries were measured at minutes on this MariaDB.
 - Local game QA is allowed: boot, play, create isolated QA profiles, close your own instance. Preserve `_work/profiles`. Do not modify `SuperUI-ARPG` or `MSUIClient` as a side effect; if a reader fix is needed there, say so and stop.
