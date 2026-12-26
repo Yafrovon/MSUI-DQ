@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "key": "flamelash",
+  "name": "Ambassador Flamelash",
+  "primaryEntry": 9156,
+  "displayIds": [
+    8329
+  ],
+  "health": 1850,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9156",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "spirits",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 14744,
+        "range": 46,
+        "projectileSpeed": 9,
+        "damage": 9,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff532a",
+        "tellSeconds": 0.75,
+        "sweepDegrees": 33,
+        "burstCount": 4,
+        "burstInterval": 0.4,
+        "fanCount": 8,
+        "fanDegrees": 360,
+        "signature": "Pinion"
+      },
+      "cadenceSeconds": 3,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 8,
+      "fanDegrees": 360
+    },
+    {
+      "id": "consumption",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 14744,
+        "range": 45,
+        "projectileSpeed": 19,
+        "damage": 22,
+        "splashRadius": 5,
+        "splashDamage": 15.399999999999999,
+        "accent": "orb",
+        "accentRank": 2,
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff532a",
+        "tellSeconds": 0.9,
+        "signature": "Eclipse"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "wildfire",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 14744,
+        "range": 46,
+        "projectileSpeed": 15,
+        "damage": 10,
+        "accent": "bolt",
+        "burstCount": 7,
+        "burstInterval": 0.21,
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff532a",
+        "tellSeconds": 1.05,
+        "signature": "Serpent"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 0,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "spirits",
+        "consumption"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "spirits",
+        "consumption",
+        "wildfire"
+      ],
+      "healthBelow": 0.57,
+      "say": "Escape the burning spirits",
+      "saySpellKit": 14744,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

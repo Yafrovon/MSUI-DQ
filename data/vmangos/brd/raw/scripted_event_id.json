@@ -1,0 +1,38 @@
+[
+ {
+  "id": 747,
+  "script_name": "event_test_of_endurance"
+ },
+ {
+  "id": 2228,
+  "script_name": "event_awaken_stone_keeper"
+ },
+ {
+  "id": 2268,
+  "script_name": "event_awaken_archaedas"
+ },
+ {
+  "id": 4777,
+  "script_name": "event_banner_destroyed"
+ },
+ {
+  "id": 5246,
+  "script_name": "event_the_principle_source"
+ },
+ {
+  "id": 6721,
+  "script_name": "event_king_of_the_foulweald"
+ },
+ {
+  "id": 8420,
+  "script_name": "event_dreadsteed_ritual_start"
+ },
+ {
+  "id": 8428,
+  "script_name": "event_dreadsteed_ritual_second_part"
+ },
+ {
+  "id": 9104,
+  "script_name": "event_summon_gahzranka"
+ }
+]

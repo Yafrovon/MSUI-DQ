@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "key": "gerstahn",
+  "name": "High Interrogator Gerstahn",
+  "primaryEntry": 9018,
+  "displayIds": [
+    8761
+  ],
+  "health": 400,
+  "speedFactor": 0.45,
+  "detectionRange": 0,
+  "capsuleRadius": 0.5,
+  "capsuleHeight": 1.8,
+  "eyeHeight": 1.4,
+  "_law": "FPS-LAW ENC-01/02/03/08/09, SPEC §7.1. Transcribed from vmangos boss_high_interrogator_gerstahn.cpp (read-only over ssh, 2026-09-08), then re-timed and re-attacked with §4 archetypes through her four real spells. SPEC §7.1's 'Shadow Bolt volley' is not on her template: Mana Burn 14033 is the fanned bolt.",
+  "source": {
+    "script": "boss_high_interrogator_gerstahn",
+    "path": "vmangos/src/scripts/eastern_kingdoms/burning_steppes/blackrock_depths/boss_high_interrogator_gerstahn.cpp",
+    "timers": [
+      "Shadow Word: Pain 14032 on a random target: first 4000 ms, then every 7000 ms",
+      "Mana Burn 14033 on a random target: first 14000 ms, then every 10000 ms",
+      "Psychic Scream 13704 on the victim: first 32000 ms, then every 30000 ms",
+      "Shadow Shield 12040 on herself: first 8000 ms, then every 25000 ms",
+      "melee when ready; no phases"
+    ],
+    "note": "ScriptedAI with four independent timers and no health phases; the FPS keeps the four spells and adds the phases ENC-02 asks for."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.8,
+    "damage": 8,
+    "range": 2.0,
+    "arcDegrees": 120,
+    "cadenceSeconds": 3,
+    "holdMin": 8,
+    "holdMax": 13
+  },
+  "patterns": [
+    {
+      "id": "mana-burn-fan",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 14033,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.8,
+        "damage": 10,
+        "range": 35,
+        "projectileSpeed": 14,
+        "accent": "bolt",
+        "accentColor": "#759bff",
+        "accentRank": 0,
+        "signature": "Shackles"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.5,
+      "fanCount": 5,
+      "fanDegrees": 65
+    },
+    {
+      "id": "shadow-word-pain-orb",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 14032,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 1,
+        "damage": 14,
+        "range": 35,
+        "projectileSpeed": 8,
+        "splashRadius": 4,
+        "splashDamage": 12,
+        "fieldRadius": 2.6,
+        "fieldSeconds": 2.5,
+        "fieldDamagePerSecond": 6,
+        "accent": "orb",
+        "accentColor": "#b757ed",
+        "accentRank": 2,
+        "signature": "Eclipse"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 2.5
+    },
+    {
+      "id": "psychic-scream",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 13704,
+        "clip": "SpellCastOmni",
+        "tellSeconds": 1.1,
+        "damage": 8,
+        "range": 20,
+        "arcDegrees": 360,
+        "playerEffect": "None",
+        "pushSpeed": 14,
+        "groundOnly": true,
+        "waveSpeed": 10,
+        "accentColor": "#ce66ff",
+        "signature": "Mirror"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "patterns": [
+        "mana-burn-fan",
+        "shadow-word-pain-orb"
+      ],
+      "tellSeconds": 1.0
+    },
+    {
+      "id": "p2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "mana-burn-fan",
+        "shadow-word-pain-orb",
+        "psychic-scream"
+      ],
+      "say": "Psychic Scream — jump the wave",
+      "saySpellKit": 13704,
+      "tellSeconds": 1.0
+    },
+    {
+      "id": "p3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "mana-burn-fan",
+        "shadow-word-pain-orb",
+        "psychic-scream"
+      ],
+      "cadenceMultiplier": 1.25,
+      "invulnerableSeconds": 0,
+      "say": "Shadow Shield flares",
+      "saySpellKit": 12040,
+      "tellSeconds": 1.0
+    }
+  ],
+  "arenaDoors": [],
+  "deathDrops": [
+    "key-prison-cell",
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large",
+    "armor-light"
+  ],
+  "_detection": "12 yd first-boss wake radius in her open source chamber; no invented gate (DEC-061).",
+  "note": "DEC-058: 40 landed wand hits, source kits with distinct ARPG delivery, 8–13 yd casting band. Shadow Shield is a cosmetic phase cue; no forced invulnerability. No invented spoken yell.",
+  "_tuning": "Nico tech-demo correction: 400 HP; first-boss shot budget supersedes the old duration target. Verify attack variety and a real route clear."
+}

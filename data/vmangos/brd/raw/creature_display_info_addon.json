@@ -1,0 +1,1712 @@
+[
+ {
+  "display_id": 520,
+  "build": 0,
+  "bounding_radius": 0.462,
+  "combat_reach": 0.875,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 523,
+  "build": 0,
+  "bounding_radius": 1.41225,
+  "combat_reach": 2.625,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 821,
+  "build": 0,
+  "bounding_radius": 0.561,
+  "combat_reach": 1.0625,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 909,
+  "build": 0,
+  "bounding_radius": 0.378102,
+  "combat_reach": 0.716102,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 1070,
+  "build": 0,
+  "bounding_radius": 1,
+  "combat_reach": 2,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 1204,
+  "build": 0,
+  "bounding_radius": 1.5,
+  "combat_reach": 3,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 1954,
+  "build": 0,
+  "bounding_radius": 0.21,
+  "combat_reach": 0.9,
+  "speed_walk": 1,
+  "speed_run": 1.42857,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 1955,
+  "build": 0,
+  "bounding_radius": 0.180932,
+  "combat_reach": 0.775424,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 2172,
+  "build": 0,
+  "bounding_radius": 0.75,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 2194,
+  "build": 0,
+  "bounding_radius": 0.6,
+  "combat_reach": 0.875,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 2489,
+  "build": 0,
+  "bounding_radius": 0.6,
+  "combat_reach": 1.2,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 2834,
+  "build": 0,
+  "bounding_radius": 0.403,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 3004,
+  "build": 0,
+  "bounding_radius": 1,
+  "combat_reach": 1.25,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 3005,
+  "build": 0,
+  "bounding_radius": 0.48,
+  "combat_reach": 0.7,
+  "speed_walk": 1,
+  "speed_run": 1.28571,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 3247,
+  "build": 0,
+  "bounding_radius": 0.5,
+  "combat_reach": 1,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 5488,
+  "build": 0,
+  "bounding_radius": 1.25,
+  "combat_reach": 2.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 5781,
+  "build": 0,
+  "bounding_radius": 1.59735,
+  "combat_reach": 1.725,
+  "speed_walk": 1.55556,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 7347,
+  "build": 0,
+  "bounding_radius": 0.7,
+  "combat_reach": 1.4,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 7470,
+  "build": 0,
+  "bounding_radius": 0.15,
+  "combat_reach": 0.45,
+  "speed_walk": 0.8,
+  "speed_run": 1,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 7550,
+  "build": 0,
+  "bounding_radius": 1,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 7873,
+  "build": 0,
+  "bounding_radius": 3,
+  "combat_reach": 3,
+  "speed_walk": 0.666668,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8014,
+  "build": 0,
+  "bounding_radius": 0.66,
+  "combat_reach": 1.25,
+  "speed_walk": 1,
+  "speed_run": 1.42857,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8177,
+  "build": 0,
+  "bounding_radius": 2.25,
+  "combat_reach": 2.25,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8178,
+  "build": 0,
+  "bounding_radius": 2.7,
+  "combat_reach": 2.7,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8179,
+  "build": 0,
+  "bounding_radius": 1.854,
+  "combat_reach": 2.7,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8180,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 2,
+  "speed_walk": 1,
+  "speed_run": 1.42857,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8181,
+  "build": 0,
+  "bounding_radius": 0.3519,
+  "combat_reach": 2.3,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8182,
+  "build": 0,
+  "bounding_radius": 1.5,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8184,
+  "build": 0,
+  "bounding_radius": 0.6,
+  "combat_reach": 0.875,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8270,
+  "build": 0,
+  "bounding_radius": 2.7,
+  "combat_reach": 2.7,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8271,
+  "build": 0,
+  "bounding_radius": 2.805,
+  "combat_reach": 2.25,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8289,
+  "build": 0,
+  "bounding_radius": 2.163,
+  "combat_reach": 3.15,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8329,
+  "build": 0,
+  "bounding_radius": 1,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8652,
+  "build": 0,
+  "bounding_radius": 0.3519,
+  "combat_reach": 1.725,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8654,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 0.8,
+  "speed_run": 0.714286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8667,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8673,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8674,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8675,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8676,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8678,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8679,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8680,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8681,
+  "build": 0,
+  "bounding_radius": 0.4164,
+  "combat_reach": 1.8,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8682,
+  "build": 0,
+  "bounding_radius": 0.4164,
+  "combat_reach": 1.8,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8683,
+  "build": 0,
+  "bounding_radius": 0.4164,
+  "combat_reach": 1.8,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8684,
+  "build": 0,
+  "bounding_radius": 0.4164,
+  "combat_reach": 1.8,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8686,
+  "build": 0,
+  "bounding_radius": 0.694,
+  "combat_reach": 3,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8687,
+  "build": 0,
+  "bounding_radius": 0.694,
+  "combat_reach": 3,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8688,
+  "build": 0,
+  "bounding_radius": 0.694,
+  "combat_reach": 3,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8689,
+  "build": 0,
+  "bounding_radius": 0.694,
+  "combat_reach": 3,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8690,
+  "build": 0,
+  "bounding_radius": 0.694,
+  "combat_reach": 3,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8691,
+  "build": 0,
+  "bounding_radius": 0.694,
+  "combat_reach": 3,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8692,
+  "build": 0,
+  "bounding_radius": 0.694,
+  "combat_reach": 3,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8703,
+  "build": 0,
+  "bounding_radius": 0.4464,
+  "combat_reach": 1.8,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8704,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8705,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8707,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 0.857143,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8708,
+  "build": 0,
+  "bounding_radius": 0.3817,
+  "combat_reach": 1.65,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8709,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8718,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8749,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8750,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8751,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8752,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8753,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8754,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8755,
+  "build": 0,
+  "bounding_radius": 0.3123,
+  "combat_reach": 1.35,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8756,
+  "build": 0,
+  "bounding_radius": 0.43375,
+  "combat_reach": 1.875,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8757,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8758,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8759,
+  "build": 0,
+  "bounding_radius": 0.3817,
+  "combat_reach": 1.65,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8760,
+  "build": 0,
+  "bounding_radius": 0.372,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8761,
+  "build": 0,
+  "bounding_radius": 0.2496,
+  "combat_reach": 1.8,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8762,
+  "build": 0,
+  "bounding_radius": 0.9747,
+  "combat_reach": 4.05,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8772,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8773,
+  "build": 0,
+  "bounding_radius": 0.9747,
+  "combat_reach": 4.05,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8774,
+  "build": 0,
+  "bounding_radius": 0.208,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8776,
+  "build": 0,
+  "bounding_radius": 0.3519,
+  "combat_reach": 1.725,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8777,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8778,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8779,
+  "build": 0,
+  "bounding_radius": 0.208,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8780,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8790,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8792,
+  "build": 0,
+  "bounding_radius": 0.9747,
+  "combat_reach": 4.05,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8793,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8794,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8795,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8796,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8798,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8799,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8800,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8801,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8803,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8804,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8805,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8806,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8807,
+  "build": 0,
+  "bounding_radius": 0.4164,
+  "combat_reach": 1.8,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8812,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8813,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8814,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8815,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8820,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8821,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8822,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8823,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8825,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8826,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8827,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8828,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8894,
+  "build": 0,
+  "bounding_radius": 0.3519,
+  "combat_reach": 1.725,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8895,
+  "build": 0,
+  "bounding_radius": 0.3519,
+  "combat_reach": 1.725,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8896,
+  "build": 0,
+  "bounding_radius": 0.3519,
+  "combat_reach": 1.725,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 8897,
+  "build": 0,
+  "bounding_radius": 0.3519,
+  "combat_reach": 1.725,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9019,
+  "build": 0,
+  "bounding_radius": 0.3978,
+  "combat_reach": 2.6,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9025,
+  "build": 0,
+  "bounding_radius": 0.8725,
+  "combat_reach": 3.75,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9028,
+  "build": 0,
+  "bounding_radius": 0.2,
+  "combat_reach": 0.6,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9029,
+  "build": 0,
+  "bounding_radius": 0.15,
+  "combat_reach": 0.45,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9030,
+  "build": 0,
+  "bounding_radius": 1.125,
+  "combat_reach": 1.125,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9031,
+  "build": 0,
+  "bounding_radius": 1.5,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9032,
+  "build": 0,
+  "bounding_radius": 1.125,
+  "combat_reach": 1.125,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9033,
+  "build": 0,
+  "bounding_radius": 0.6,
+  "combat_reach": 0.875,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9049,
+  "build": 0,
+  "bounding_radius": 0.4092,
+  "combat_reach": 1.65,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9051,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9053,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9054,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9069,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9070,
+  "build": 0,
+  "bounding_radius": 0.208,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9071,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9072,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9089,
+  "build": 0,
+  "bounding_radius": 0.4164,
+  "combat_reach": 1.8,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9189,
+  "build": 0,
+  "bounding_radius": 4.5,
+  "combat_reach": 4.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9212,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9233,
+  "build": 0,
+  "bounding_radius": 0.9747,
+  "combat_reach": 4.05,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9234,
+  "build": 0,
+  "bounding_radius": 0.9747,
+  "combat_reach": 4.05,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9235,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9236,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1.2,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9288,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9289,
+  "build": 0,
+  "bounding_radius": 0.3123,
+  "combat_reach": 1.35,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9290,
+  "build": 0,
+  "bounding_radius": 0.3123,
+  "combat_reach": 1.35,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9309,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9329,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9330,
+  "build": 0,
+  "bounding_radius": 0.208,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9331,
+  "build": 0,
+  "bounding_radius": 0.3519,
+  "combat_reach": 1.725,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9332,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9333,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9334,
+  "build": 0,
+  "bounding_radius": 0.383,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9335,
+  "build": 0,
+  "bounding_radius": 0.383,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9346,
+  "build": 0,
+  "bounding_radius": 0.208,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9347,
+  "build": 0,
+  "bounding_radius": 0.8725,
+  "combat_reach": 3.75,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9349,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9350,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9351,
+  "build": 0,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9354,
+  "build": 0,
+  "bounding_radius": 0.2,
+  "combat_reach": 0.6,
+  "speed_walk": 1,
+  "speed_run": 1.42857,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 9969,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 11538,
+  "build": 0,
+  "bounding_radius": 2.5,
+  "combat_reach": 3.75,
+  "speed_walk": 1.6,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 11553,
+  "build": 0,
+  "bounding_radius": 2.2325,
+  "combat_reach": 3.75,
+  "speed_walk": 1.6,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 11686,
+  "build": 0,
+  "bounding_radius": 0.5,
+  "combat_reach": 1,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 12162,
+  "build": 0,
+  "bounding_radius": 1.75,
+  "combat_reach": 3.5,
+  "speed_walk": 0.777776,
+  "speed_run": 1.71429,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 12966,
+  "build": 0,
+  "bounding_radius": 0.65,
+  "combat_reach": 1.95,
+  "speed_walk": 1,
+  "speed_run": 1.42857,
+  "gender": 2,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 14666,
+  "build": 0,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 15622,
+  "build": 5086,
+  "bounding_radius": 0.4164,
+  "combat_reach": 1.8,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 15972,
+  "build": 5302,
+  "bounding_radius": 2,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 15974,
+  "build": 5302,
+  "bounding_radius": 0.455,
+  "combat_reach": 1.95,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 15975,
+  "build": 5302,
+  "bounding_radius": 0.923,
+  "combat_reach": 1.625,
+  "speed_walk": 0.666668,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 15976,
+  "build": 5302,
+  "bounding_radius": 1.07217,
+  "combat_reach": 4.455,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 15977,
+  "build": 5302,
+  "bounding_radius": 0.306,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 15979,
+  "build": 5302,
+  "bounding_radius": 2,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 15980,
+  "build": 5302,
+  "bounding_radius": 2,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 1,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 15981,
+  "build": 5302,
+  "bounding_radius": 0.347,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 0,
+  "display_id_other_gender": 0
+ },
+ {
+  "display_id": 16017,
+  "build": 5302,
+  "bounding_radius": 2,
+  "combat_reach": 1.5,
+  "speed_walk": 1,
+  "speed_run": 1.14286,
+  "gender": 2,
+  "display_id_other_gender": 0
+ }
+]

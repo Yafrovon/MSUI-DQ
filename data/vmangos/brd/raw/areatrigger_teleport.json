@@ -1,0 +1,15 @@
+[
+ {
+  "id": 1466,
+  "patch": 0,
+  "name": "Blackrock Depths - Entrance",
+  "message": "You must be at least level 40 to enter.",
+  "required_level": 40,
+  "required_condition": 0,
+  "target_map": 230,
+  "target_position_x": 456.929,
+  "target_position_y": 34.0923,
+  "target_position_z": -68.0896,
+  "target_orientation": 4.71239
+ }
+]

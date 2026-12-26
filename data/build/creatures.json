@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "_law": "FPS-LAW ENEMY-01. Episode 1 creature displays from the map-230 snapshot; compiled by the ARPG vanilla-creatures command into the brd-creatures pack.",
+  "displayIds": [
+    523,
+    1070,
+    1204,
+    1955,
+    2172,
+    3004,
+    5488,
+    5781,
+    7347,
+    7470,
+    7873,
+    8014,
+    8177,
+    8178,
+    8179,
+    8180,
+    8181,
+    8182,
+    8184,
+    8270,
+    8271,
+    8289,
+    8329,
+    8652,
+    8655,
+    8658,
+    8667,
+    8673,
+    8678,
+    8681,
+    8686,
+    8687,
+    8688,
+    8689,
+    8690,
+    8691,
+    8692,
+    8704,
+    8705,
+    8718,
+    8749,
+    8750,
+    8751,
+    8752,
+    8753,
+    8754,
+    8755,
+    8756,
+    8757,
+    8758,
+    8759,
+    8760,
+    8761,
+    8762,
+    8772,
+    8774,
+    8776,
+    8777,
+    8778,
+    8779,
+    8780,
+    8790,
+    8792,
+    8793,
+    8798,
+    8803,
+    8807,
+    8812,
+    8820,
+    8825,
+    8894,
+    9019,
+    9025,
+    9069,
+    9089,
+    9189,
+    9212,
+    9233,
+    9288,
+    9289,
+    9290,
+    9309,
+    9329,
+    9346,
+    9350,
+    9351,
+    11538,
+    12162
+  ],
+  "creatures": [
+    {
+      "name": "Anvilrage Reservist",
+      "entry": 8901,
+      "displays": [
+        8755,
+        9288,
+        9289,
+        9290
+      ],
+      "scale": 1,
+      "level": 54,
+      "rank": 0,
+      "spells": [],
+      "spellList": 89010,
+      "script": null
+    },
+    {
+      "name": "Anvilrage Overseer",
+      "entry": 8889,
+      "displays": [
+        8754
+      ],
+      "scale": 0,
+      "level": 48,
+      "rank": 1,
+      "spells": [
+        15580
+      ],
+      "spellList": 88890,
+      "script": null
+    },
+    {
+      "name": "Anvilrage Guardsman",
+      "entry": 8891,
+      "displays": [
+        8750
+      ],
+      "scale": 0,
+      "level": 50,
+      "rank": 1,
+      "spells": [
+        6713,
+        12169,
+        11971
+      ],
+      "spellList": 88910,
+      "script": null
+    },
+    {
+      "name": "Anvilrage Footman",
+      "entry": 8892,
+      "displays": [
+        8718
+      ],
+      "scale": 0,
+      "level": 51,
+      "rank": 1,
+      "spells": [
+        15614,
+        15580
+      ],
+      "spellList": 88920,
+      "script": null
+    },
+    {
+      "name": "Anvilrage Soldier",
+      "entry": 8893,
+      "displays": [
+        8757
+      ],
+      "scale": 0,
+      "level": 52,
+      "rank": 1,
+      "spells": [
+        14030,
+        16145
+      ],
+      "spellList": 88930,
+      "script": null
+    },
+    {
+      "name": "Anvilrage Officer",
+      "entry": 8895,
+      "displays": [
+        8753
+      ],
+      "scale": 0,
+      "level": 53,
+      "rank": 1,
+      "spells": [
+        13952,
+        13874
+      ],
+      "spellList": 88950,
+      "script": null
+    },
+    {
+      "name": "Anvilrage Warden",
+      "entry": 8890,
+      "displays": [
+        8758
+      ],
+      "scale": 0,
+      "level": 49,
+      "rank": 1,
+      "spells": [
+        14030,
+        11972
+      ],
+      "spellList": 88900,
+      "script": null
+    },
+    {
+      "name": "Anvilrage Medic",
+      "entry": 8894,
+      "displays": [
+        8752
+      ],
+      "scale": 0,
+      "level": 52,
+      "rank": 1,
+      "spells": [
+        15586,
+        15585,
+        15587
+      ],
+      "spellList": 88940,
+      "script": null
+    },
+    {
+      "name": "Anvilrage Marshal",
+      "entry": 8898,
+      "displays": [
+        8751
+      ],
+      "scale": 0,
+      "level": 54,
+      "rank": 1,
+      "spells": [
+        13953,
+        8258,
+        15493
+      ],
+      "spellList": 88980,
+      "script": null
+    },
+    {
+      "name": "Twilight's Hammer Ambassador",
+      "entry": 8915,
+      "displays": [
+        8778,
+        8779,
+        8780,
+        9025
+      ],
+      "scale": 0,
+      "level": 54,
+      "rank": 0,
+      "spells": [
+        15096,
+        15499,
+        15500,
+        15501
+      ],
+      "spellList": 89130,
+      "script": null
+    },
+    {
+      "name": "Twilight Emissary",
+      "entry": 8913,
+      "displays": [
+        8772,
+        8774,
+        8776,
+        8777
+      ],
+      "scale": 0,
+      "level": 52,
+      "rank": 1,
+      "spells": [
+        15288,
+        15043,
+        13748,
+        12466
+      ],
+      "spellList": 89130,
+      "script": null
+    },
+    {
+      "name": "Twilight's Hammer Torturer",
+      "entry": 8912,
+      "displays": [
+        8790,
+        9350,
+        9351,
+        8792
+      ],
+      "scale": 0,
+      "level": 50,
+      "rank": 1,
+      "spells": [
+        14032
+      ],
+      "spellList": 89120,
+      "script": null
+    },
+    {
+      "name": "Bloodhound",
+      "entry": 8921,
+      "displays": [
+        8180
+      ],
+      "scale": 0,
+      "level": 49,
+      "rank": 0,
+      "spells": [
+        13692,
+        13445
+      ],
+      "spellList": 89210,
+      "script": null
+    },
+    {
+      "name": "Bloodhound Mastiff",
+      "entry": 8922,
+      "displays": [
+        8181
+      ],
+      "scale": 0,
+      "level": 54,
+      "rank": 0,
+      "spells": [
+        7140,
+        15608
+      ],
+      "spellList": 89220,
+      "script": null
+    },
+    {
+      "name": "Fireguard",
+      "entry": 8909,
+      "displays": [
+        2172
+      ],
+      "scale": 1,
+      "level": 50,
+      "rank": 1,
+      "spells": [
+        15242
+      ],
+      "spellList": 89090,
+      "script": null
+    },
+    {
+      "name": "Molten War Golem",
+      "entry": 8908,
+      "displays": [
+        8179
+      ],
+      "scale": 0,
+      "level": 55,
+      "rank": 1,
+      "spells": [],
+      "spellList": 0,
+      "script": null
+    },
+    {
+      "name": "Warbringer Construct",
+      "entry": 8905,
+      "displays": [
+        8289
+      ],
+      "scale": 0,
+      "level": 53,
+      "rank": 1,
+      "spells": [],
+      "spellList": 89050,
+      "script": null
+    },
+    {
+      "name": "Ragereaver Golem",
+      "entry": 8906,
+      "displays": [
+        8177
+      ],
+      "scale": 0,
+      "level": 54,
+      "rank": 1,
+      "spells": [],
+      "spellList": 0,
+      "script": null
+    },
+    {
+      "name": "High Interrogator Gerstahn",
+      "entry": 9018,
+      "displays": [
+        8761
+      ],
+      "scale": 0,
+      "level": 52,
+      "rank": 1,
+      "spells": [
+        14033,
+        13704,
+        14032,
+        12040
+      ],
+      "spellList": 0,
+      "script": "boss_high_interrogator_gerstahn"
+    },
+    {
+      "name": "Lord Roccor",
+      "entry": 9025,
+      "displays": [
+        5781
+      ],
+      "scale": 0,
+      "level": 51,
+      "rank": 2,
+      "spells": [],
+      "spellList": 90250,
+      "script": null
+    },
+    {
+      "name": "Houndmaster Grebmar",
+      "entry": 9319,
+      "displays": [
+        9212
+      ],
+      "scale": 0,
+      "level": 52,
+      "rank": 1,
+      "spells": [
+        21049,
+        13730,
+        15615
+      ],
+      "spellList": 89130,
+      "script": null
+    },
+    {
+      "name": "High Justice Grimstone",
+      "entry": 10096,
+      "displays": [
+        9329
+      ],
+      "scale": 0,
+      "level": 52,
+      "rank": 1,
+      "spells": [],
+      "spellList": 0,
+      "script": "npc_grimstone"
+    },
+    {
+      "name": "Anub'shiah",
+      "entry": 9031,
+      "displays": [
+        3004
+      ],
+      "scale": 0,
+      "level": 54,
+      "rank": 1,
+      "spells": [],
+      "spellList": 0,
+      "script": "boss_anubshiah"
+    },
+    {
+      "name": "Eviscerator",
+      "entry": 9029,
+      "displays": [
+        523
+      ],
+      "scale": 0,
+      "level": 54,
+      "rank": 1,
+      "spells": [],
+      "spellList": 90290,
+      "script": null
+    },
+    {
+      "name": "Gorosh the Dervish",
+      "entry": 9027,
+      "displays": [
+        8760
+      ],
+      "scale": 0,
+      "level": 56,
+      "rank": 1,
+      "spells": [],
+      "spellList": 0,
+      "script": "boss_gorosh_the_dervish"
+    },
+    {
+      "name": "Grizzle",
+      "entry": 9028,
+      "displays": [
+        7873
+      ],
+      "scale": 0,
+      "level": 54,
+      "rank": 1,
+      "spells": [],
+      "spellList": 0,
+      "script": "boss_grizzle"
+    },
+    {
+      "name": "Hedrum the Creeper",
+      "entry": 9032,
+      "displays": [
+        8271
+      ],
+      "scale": 0,
+      "level": 53,
+      "rank": 1,
+      "spells": [
+        745,
+        6751
+      ],
+      "spellList": 90320,
+      "script": null
+    },
+    {
+      "name": "Ok'thor the Breaker",
+      "entry": 9030,
+      "displays": [
+        11538
+      ],
+      "scale": 0,
+      "level": 53,
+      "rank": 1,
+      "spells": [],
+      "spellList": 90300,
+      "script": null
+    },
+    {
+      "name": "Fireguard Destroyer",
+      "entry": 8911,
+      "displays": [
+        5488
+      ],
+      "scale": 0,
+      "level": 54,
+      "rank": 1,
+      "spells": [],
+      "spellList": 89110,
+      "script": null
+    }
+  ]
+}

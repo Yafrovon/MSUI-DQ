@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "key": "plugger",
+  "name": "Plugger Spazzring",
+  "primaryEntry": 9499,
+  "displayIds": [
+    8652
+  ],
+  "health": 1400,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "hurley",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "boss_plugger_spazzring",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "hex",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 12739,
+        "range": 45,
+        "projectileSpeed": 11,
+        "damage": 22,
+        "splashRadius": 3.5,
+        "splashDamage": 15.399999999999999,
+        "accent": "orb",
+        "accentRank": 2,
+        "clip": "SpellCastDirected",
+        "accentColor": "#b579ff",
+        "tellSeconds": 0.75,
+        "fieldRadius": 3.5,
+        "fieldSeconds": 3,
+        "fieldDamagePerSecond": 7,
+        "signature": "Eclipse"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "bar-fire",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 12742,
+        "range": 46,
+        "projectileSpeed": 20,
+        "damage": 10,
+        "accent": "bolt",
+        "burstCount": 3,
+        "burstInterval": 0.4,
+        "clip": "SpellCastDirected",
+        "accentColor": "#b579ff",
+        "tellSeconds": 0.9,
+        "signature": "Serpent"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "last-call",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 13338,
+        "range": 46,
+        "projectileSpeed": 14,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#b579ff",
+        "tellSeconds": 1.05,
+        "signature": "Shackles"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 0,
+      "fanCount": 7,
+      "fanDegrees": 110
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "hex",
+        "bar-fire"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "hex",
+        "bar-fire",
+        "last-call"
+      ],
+      "healthBelow": 0.57,
+      "say": "Strafe the bar fire",
+      "saySpellKit": 13338,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

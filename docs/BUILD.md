@@ -1,0 +1,48 @@
+# Build from the player's MPQs
+
+Start with the [quickstart and private dependency requirements](../README.md). The FPS build compiles the sibling projects directly. The source repository includes the read-only BRD snapshot; players need no database, SSH access or prebuilt asset cache.
+
+```powershell
+.\tools\compile-data.ps1 -ClientData '<client>\Data' -Godot '<Godot .NET console executable>'
+& '<Godot .NET console executable>' --path .\godot
+```
+
+The script builds the compiler, runs core tests, builds the client, bakes world/UI/items/gameobjects/spells/creatures, then navigation. It stops at the first failed stage and writes `_work/compile-receipt.json`. Valid compiler stages may be reused; `-Force` asks every compiler to rebuild. Generated files stay under ignored `_work`.
+
+For a cache-isolation check, provide a new empty `-OutputRoot '<repo>\_work\fresh-build'`. Set `FPS_WORLD` to that output's `world\brd\world.json` when running the game; the game resolves all presentation packs from that world root. This exercises a new local output tree. It is not evidence of a different physical PC or a clean SDK installation.
+
+```powershell
+$env:FPS_WORLD='<fresh output>\world\brd\world.json'
+& '<Godot .NET console executable>' --path .\godot -- --chamber-qa --seed=7
+```
+
+Before a commit, run `python tools/check-source.py --staged`. `--all` is a separate tree audit and cannot replace inspecting a git index. MPQs, baked models/textures/audio, packs, builds, profiles and credentials must not enter source control.
+
+Optional CC0 action music: run `python tools/fetch-action-music.py`. Files go to ignored `_work/action-music`; source manifest pins hashes and licences. BRD music works without this optional download. See [ACTION-MUSIC.md](ACTION-MUSIC.md).
+
+## Full dungeon checks
+
+The campaign uses new item, gameobject, creature, UI and spell recipes. When upgrading a four-boss install, use the compile command above with `-Force` if old local packs were reused. [Campaign controls and route](CAMPAIGN.md).
+
+```powershell
+dotnet test tests/Fps.Core.Tests
+dotnet build godot/Fps.Client.csproj
+& '<Godot .NET console executable>' --path godot -- --campaign-qa --seed=53
+& '<Godot .NET console executable>' --path godot -- --encounter-qa --seed=7
+& '<Godot .NET console executable>' --path godot -- --interactions-qa --seed=7
+& '<Godot .NET console executable>' --path godot -- --death-qa --seed=7
+& '<Godot .NET console executable>' --path godot --headless --fixed-fps 60 -- --episode-qa --qa-speed=25 --seed=7
+```
+
+`--campaign-qa` checks staged progression with scripted kills and retries. `--interactions-qa` places the player at switches and secret locations, removes guards and grants the torch after testing the lock. `--encounter-qa` captures the first attack of each boss variant in isolation. `--episode-qa` walks and fights through Dagran. Its `--from-room=<id>` option injects previous victories and a loadout for a diagnostic leg. Use the complete run without that option for route evidence. Inspect the timestamped results under `_work`. Fixed-rate headless runs provide no GPU timing or sound evidence.
+
+## Reviewing spell motion
+
+Use the .NET edition of Godot with the normal local packs. For a chaptered review, record every frame at the supplied 30 Hz rate. Optional FFmpeg with libx264 is used by the last command only. Keep generated media under `_work`.
+
+```powershell
+& '<Godot .NET console executable>' --path godot --resolution 1280x720 --fixed-fps 30 -- --signature-qa --reel --seed=7
+python tools/spell-review.py _work/signature-qa/<timestamp>
+```
+
+Omit `--reel` for sampled pictures. Add `--forms=Eclipse,Kiln,Glacier` for a subset. The fixtures stage the attacks at the entrance and report to `results.json`. `--encounter-qa` takes the first attack of every variant, while `--signature-qa` selects a pattern to show each distinct form. For player weapons use `--staff-qa --seed=7` at normal wall-clock speed. These are isolated tests.

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "key": "phalanx",
+  "name": "Phalanx",
+  "primaryEntry": 9502,
+  "displayIds": [
+    8177
+  ],
+  "health": 1800,
+  "speedFactor": 0.32,
+  "detectionRange": 0,
+  "activateAfterEncounter": "plugger",
+  "requiresAll": false,
+  "capsuleRadius": 0.95,
+  "capsuleHeight": 3,
+  "eyeHeight": 2.25,
+  "source": {
+    "script": "mob_phalanx",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.6,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 0,
+    "holdMax": 0
+  },
+  "patterns": [
+    {
+      "id": "bouncer",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 14099,
+        "range": 29,
+        "dashSpeedFactor": 2.1,
+        "dashSeconds": 0.75,
+        "damage": 12,
+        "clip": "Attack1H",
+        "afterDash": {
+          "archetype": "Burst",
+          "spellId": 14099,
+          "clip": "AttackUnarmed",
+          "range": 5,
+          "arcDegrees": 360,
+          "damage": 30,
+          "tellSeconds": 1.1,
+          "particleRing": true,
+          "accentColor": "#f89945",
+          "signature": "Rift"
+        },
+        "accentColor": "#f89945",
+        "tellSeconds": 0.75,
+        "signature": "Hammer"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "stomp",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15588,
+        "range": 14,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 15,
+        "particleRing": true,
+        "damage": 18,
+        "clip": "SpellCastOmni",
+        "accentColor": "#f89945",
+        "tellSeconds": 0.9,
+        "signature": "Vortex"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "volley",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15285,
+        "range": 46,
+        "projectileSpeed": 18,
+        "damage": 18,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#f89945",
+        "tellSeconds": 1.05,
+        "signature": "Mirror"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0,
+      "fanCount": 3,
+      "fanDegrees": 25
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "bouncer",
+        "stomp"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "bouncer",
+        "stomp",
+        "volley"
+      ],
+      "healthBelow": 0.57,
+      "say": "Jump the stomp",
+      "saySpellKit": 15285,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large",
+    "armor-light"
+  ]
+}

@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "source": "data/vmangos/brd/raw/creature_equip_template.json + items.json",
+  "equipment": {
+    "151": [
+      {
+        "item": 2197,
+        "name": "Monster - Item, Bread",
+        "assetId": "models/vanilla/item/npc-2197",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 7
+      }
+    ],
+    "8889": [
+      {
+        "item": 2184,
+        "name": "Monster - Dagger Basic",
+        "assetId": "models/vanilla/item/npc-2184",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "8890": [
+      {
+        "item": 1895,
+        "name": "Monster - Sword, Short Rusty",
+        "assetId": "models/vanilla/item/npc-1895",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 1961,
+        "name": "Monster - Shield, Buckler Wooden",
+        "assetId": "models/vanilla/item/npc-1961",
+        "slot": "OffHand",
+        "socket": 0,
+        "weaponClass": "Shield",
+        "inventoryType": 14,
+        "sheath": 4
+      }
+    ],
+    "8891": [
+      {
+        "item": 2809,
+        "name": "Monster - Mace, Spiked Basic",
+        "assetId": "models/vanilla/item/npc-2809",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 1984,
+        "name": "Monster - Shield, Kite Metal",
+        "assetId": "models/vanilla/item/npc-1984",
+        "slot": "OffHand",
+        "socket": 0,
+        "weaponClass": "Shield",
+        "inventoryType": 14,
+        "sheath": 4
+      }
+    ],
+    "8892": [
+      {
+        "item": 1896,
+        "name": "Monster - Sword, Short Basic",
+        "assetId": "models/vanilla/item/npc-1896",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 1896,
+        "name": "Monster - Sword, Short Basic",
+        "assetId": "models/vanilla/item/npc-1896",
+        "slot": "OffHand",
+        "socket": 2,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "8893": [
+      {
+        "item": 5289,
+        "name": "Monster - Axe, 2H Single Bladed /w Pick",
+        "assetId": "models/vanilla/item/npc-5289",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 1
+      }
+    ],
+    "8894": [
+      {
+        "item": 2176,
+        "name": "Monster - Staff, Ornate Priest Staff",
+        "assetId": "models/vanilla/item/npc-2176",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "8895": [
+      {
+        "item": 4991,
+        "name": "Monster - Sword2H, Broadsword",
+        "assetId": "models/vanilla/item/npc-4991",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 1
+      },
+      {
+        "item": 2552,
+        "name": "Monster - Gun",
+        "assetId": "models/vanilla/item/npc-2552",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "Gun",
+        "inventoryType": 26,
+        "sheath": 0
+      }
+    ],
+    "8896": [
+      {
+        "item": 2552,
+        "name": "Monster - Gun",
+        "assetId": "models/vanilla/item/npc-2552",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "Gun",
+        "inventoryType": 26,
+        "sheath": 0
+      }
+    ],
+    "8897": [
+      {
+        "item": 1903,
+        "name": "Monster - Mace, Basic Metal Hammer",
+        "assetId": "models/vanilla/item/npc-1903",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 6886,
+        "name": "Monster - Throwing Knife",
+        "assetId": "models/vanilla/item/npc-6886",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 25,
+        "sheath": 0
+      }
+    ],
+    "8898": [
+      {
+        "item": 3326,
+        "name": "Monster - Mace2H, Basic Stone Hammer",
+        "assetId": "models/vanilla/item/npc-3326",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 1
+      }
+    ],
+    "8899": [
+      {
+        "item": 5287,
+        "name": "Monster - Axe, 2H Large Double Bladed",
+        "assetId": "models/vanilla/item/npc-5287",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 1
+      },
+      {
+        "item": 2552,
+        "name": "Monster - Gun",
+        "assetId": "models/vanilla/item/npc-2552",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "Gun",
+        "inventoryType": 26,
+        "sheath": 0
+      }
+    ],
+    "8900": [
+      {
+        "item": 2177,
+        "name": "Monster - Staff, Ornate Mage Staff",
+        "assetId": "models/vanilla/item/npc-2177",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "8901": [
+      {
+        "item": 1896,
+        "name": "Monster - Sword, Short Basic",
+        "assetId": "models/vanilla/item/npc-1896",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 2052,
+        "name": "Monster - Shield, Small Metal Damaged",
+        "assetId": "models/vanilla/item/npc-2052",
+        "slot": "OffHand",
+        "socket": 0,
+        "weaponClass": "Shield",
+        "inventoryType": 14,
+        "sheath": 4
+      },
+      {
+        "item": 2552,
+        "name": "Monster - Gun",
+        "assetId": "models/vanilla/item/npc-2552",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "Gun",
+        "inventoryType": 26,
+        "sheath": 0
+      }
+    ],
+    "8902": [
+      {
+        "item": 2552,
+        "name": "Monster - Gun",
+        "assetId": "models/vanilla/item/npc-2552",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "Gun",
+        "inventoryType": 26,
+        "sheath": 0
+      }
+    ],
+    "8903": [
+      {
+        "item": 2178,
+        "name": "Monster - Sword, Long Ornate",
+        "assetId": "models/vanilla/item/npc-2178",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 1984,
+        "name": "Monster - Shield, Kite Metal",
+        "assetId": "models/vanilla/item/npc-1984",
+        "slot": "OffHand",
+        "socket": 0,
+        "weaponClass": "Shield",
+        "inventoryType": 14,
+        "sheath": 4
+      }
+    ],
+    "8904": [
+      {
+        "item": 11383,
+        "name": "Monster - Mace, Green Scepter",
+        "assetId": "models/vanilla/item/npc-11383",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 15460,
+        "name": "Monster - Gun, Shotgun",
+        "assetId": "models/vanilla/item/npc-15460",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "Gun",
+        "inventoryType": 26,
+        "sheath": 0
+      }
+    ],
+    "8912": [
+      {
+        "item": 5532,
+        "name": "Monster - Hot Iron Poker",
+        "assetId": "models/vanilla/item/npc-5532",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "8913": [
+      {
+        "item": 2177,
+        "name": "Monster - Staff, Ornate Mage Staff",
+        "assetId": "models/vanilla/item/npc-2177",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "8914": [
+      {
+        "item": 5293,
+        "name": "Monster - Mace2H, Wood Handle Spiked Head",
+        "assetId": "models/vanilla/item/npc-5293",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 1
+      }
+    ],
+    "8915": [
+      {
+        "item": 5285,
+        "name": "Monster - Dagger, Curvey Blue Hilt",
+        "assetId": "models/vanilla/item/npc-5285",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "8916": [
+      {
+        "item": 2552,
+        "name": "Monster - Gun",
+        "assetId": "models/vanilla/item/npc-2552",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "Gun",
+        "inventoryType": 26,
+        "sheath": 0
+      }
+    ],
+    "8920": [
+      {
+        "item": 1911,
+        "name": "Monster - Tool, Wrench Small",
+        "assetId": "models/vanilla/item/npc-1911",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 7
+      },
+      {
+        "item": 2552,
+        "name": "Monster - Gun",
+        "assetId": "models/vanilla/item/npc-2552",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "Gun",
+        "inventoryType": 26,
+        "sheath": 0
+      }
+    ],
+    "8983": [
+      {
+        "item": 5284,
+        "name": "Monster - Dagger, Jeweled Hilt",
+        "assetId": "models/vanilla/item/npc-5284",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "9018": [
+      {
+        "item": 10617,
+        "name": "Monster - Dagger, Curved Bone Bloody",
+        "assetId": "models/vanilla/item/npc-10617",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "9019": [
+      {
+        "item": 11369,
+        "name": "Monster - Mace, Thaurissan Hammer",
+        "assetId": "models/vanilla/item/npc-11369",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "9024": [
+      {
+        "item": 11343,
+        "name": "Monster - Staff, Jeweled Red Staff",
+        "assetId": "models/vanilla/item/npc-11343",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "9027": [
+      {
+        "item": 10611,
+        "name": "Monster - Axe, Horde Badass 01",
+        "assetId": "models/vanilla/item/npc-10611",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 10611,
+        "name": "Monster - Axe, Horde Badass 01",
+        "assetId": "models/vanilla/item/npc-10611",
+        "slot": "OffHand",
+        "socket": 2,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "9030": [
+      {
+        "item": 5277,
+        "name": "Monster - Staff, Metal /w Spike Crystal",
+        "assetId": "models/vanilla/item/npc-5277",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "9033": [
+      {
+        "item": 11342,
+        "name": "Monster - Axe, 2H Pendulum of Doom",
+        "assetId": "models/vanilla/item/npc-11342",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 1
+      }
+    ],
+    "9034": [
+      {
+        "item": 11342,
+        "name": "Monster - Axe, 2H Pendulum of Doom",
+        "assetId": "models/vanilla/item/npc-11342",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 1
+      }
+    ],
+    "9035": [
+      {
+        "item": 2182,
+        "name": "Monster - Mace, Ornate Metal Hammer",
+        "assetId": "models/vanilla/item/npc-2182",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 11589,
+        "name": "Monster - Shield, Orange Skull",
+        "assetId": "models/vanilla/item/npc-11589",
+        "slot": "OffHand",
+        "socket": 0,
+        "weaponClass": "Shield",
+        "inventoryType": 14,
+        "sheath": 4
+      }
+    ],
+    "9036": [
+      {
+        "item": 4993,
+        "name": "Monster - Item, Skull",
+        "assetId": "models/vanilla/item/npc-4993",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 7
+      }
+    ],
+    "9037": [
+      {
+        "item": 11591,
+        "name": "Monster - Sword2H, Battlefield Destroyer",
+        "assetId": "models/vanilla/item/npc-11591",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 1
+      }
+    ],
+    "9038": [
+      {
+        "item": 11588,
+        "name": "Monster - Staff, Jeweled D01 Green",
+        "assetId": "models/vanilla/item/npc-11588",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "9039": [
+      {
+        "item": 2559,
+        "name": "Monster - Staff, Ornate Warlock Staff",
+        "assetId": "models/vanilla/item/npc-2559",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "9040": [
+      {
+        "item": 10616,
+        "name": "Monster - Dagger, Curvey Silver",
+        "assetId": "models/vanilla/item/npc-10616",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 5285,
+        "name": "Monster - Dagger, Curvey Blue Hilt",
+        "assetId": "models/vanilla/item/npc-5285",
+        "slot": "OffHand",
+        "socket": 2,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "9041": [
+      {
+        "item": 2177,
+        "name": "Monster - Staff, Ornate Mage Staff",
+        "assetId": "models/vanilla/item/npc-2177",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "9056": [
+      {
+        "item": 12901,
+        "name": "Monster - Mace2H, Golden Stone Hammer",
+        "assetId": "models/vanilla/item/npc-12901",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 1
+      }
+    ],
+    "9156": [
+      {
+        "item": 12063,
+        "name": "Monster - Trident, Wicked",
+        "assetId": "models/vanilla/item/npc-12063",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "9319": [
+      {
+        "item": 11763,
+        "name": "Monster - Axe, Hatchet Red",
+        "assetId": "models/vanilla/item/npc-11763",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 11762,
+        "name": "Monster - Axe, Hatchet Gold",
+        "assetId": "models/vanilla/item/npc-11762",
+        "slot": "OffHand",
+        "socket": 2,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "9499": [
+      {
+        "item": 2705,
+        "name": "Monster - Item, Tankard Metal",
+        "assetId": "models/vanilla/item/npc-2705",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 0
+      }
+    ],
+    "9503": [
+      {
+        "item": 2703,
+        "name": "Monster - Item, Tankard Wooden",
+        "assetId": "models/vanilla/item/npc-2703",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 0
+      },
+      {
+        "item": 6886,
+        "name": "Monster - Throwing Knife",
+        "assetId": "models/vanilla/item/npc-6886",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 25,
+        "sheath": 0
+      }
+    ],
+    "9543": [
+      {
+        "item": 5280,
+        "name": "Monster - Dagger, Gold Blade",
+        "assetId": "models/vanilla/item/npc-5280",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "9545": [
+      {
+        "item": 2704,
+        "name": "Monster - Item, Tankard Dirty",
+        "assetId": "models/vanilla/item/npc-2704",
+        "slot": "OffHand",
+        "socket": 2,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 7
+      }
+    ],
+    "9547": [
+      {
+        "item": 2559,
+        "name": "Monster - Staff, Ornate Warlock Staff",
+        "assetId": "models/vanilla/item/npc-2559",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "9554": [
+      {
+        "item": 5289,
+        "name": "Monster - Axe, 2H Single Bladed /w Pick",
+        "assetId": "models/vanilla/item/npc-5289",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 1
+      }
+    ],
+    "9681": [
+      {
+        "item": 10617,
+        "name": "Monster - Dagger, Curved Bone Bloody",
+        "assetId": "models/vanilla/item/npc-10617",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 10617,
+        "name": "Monster - Dagger, Curved Bone Bloody",
+        "assetId": "models/vanilla/item/npc-10617",
+        "slot": "OffHand",
+        "socket": 2,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "9956": [
+      {
+        "item": 2179,
+        "name": "Monster - Sword, Scimitar Badass",
+        "assetId": "models/vanilla/item/npc-2179",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 1957,
+        "name": "Monster - Shield, Small Wooden",
+        "assetId": "models/vanilla/item/npc-1957",
+        "slot": "OffHand",
+        "socket": 0,
+        "weaponClass": "Shield",
+        "inventoryType": 14,
+        "sheath": 4
+      },
+      {
+        "item": 2552,
+        "name": "Monster - Gun",
+        "assetId": "models/vanilla/item/npc-2552",
+        "slot": "Ranged",
+        "socket": 1,
+        "weaponClass": "Gun",
+        "inventoryType": 26,
+        "sheath": 0
+      }
+    ],
+    "10043": [
+      {
+        "item": 11019,
+        "name": "Monster - Sword, Horde Jagged Bloody",
+        "assetId": "models/vanilla/item/npc-11019",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "12944": [
+      {
+        "item": 13894,
+        "name": "Monster - Mace, Standard B01 White",
+        "assetId": "models/vanilla/item/npc-13894",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 2081,
+        "name": "Monster - Torch, Offhand",
+        "assetId": "models/vanilla/item/npc-2081",
+        "slot": "OffHand",
+        "socket": 2,
+        "weaponClass": "OneHand",
+        "inventoryType": 23,
+        "sheath": 7
+      }
+    ],
+    "16049": [
+      {
+        "item": 22210,
+        "name": "Monster - Knuckle, B01 Red",
+        "assetId": "models/vanilla/item/npc-22210",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 7
+      },
+      {
+        "item": 22211,
+        "name": "Monster - Knuckle, B01 Red Offhand",
+        "assetId": "models/vanilla/item/npc-22211",
+        "slot": "OffHand",
+        "socket": 2,
+        "weaponClass": "OneHand",
+        "inventoryType": 22,
+        "sheath": 7
+      }
+    ],
+    "16050": [
+      {
+        "item": 22215,
+        "name": "Monster - Dagger, Bonescraper",
+        "assetId": "models/vanilla/item/npc-22215",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 5284,
+        "name": "Monster - Dagger, Jeweled Hilt",
+        "assetId": "models/vanilla/item/npc-5284",
+        "slot": "OffHand",
+        "socket": 2,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      }
+    ],
+    "16051": [
+      {
+        "item": 14618,
+        "name": "Monster - Staff, Jeweled Red Staff Low Red Flame",
+        "assetId": "models/vanilla/item/npc-14618",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "16052": [
+      {
+        "item": 3433,
+        "name": "Monster - Spear, Badass",
+        "assetId": "models/vanilla/item/npc-3433",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 2
+      },
+      {
+        "item": 5259,
+        "name": "Monster - Bow, Red",
+        "assetId": "models/vanilla/item/npc-5259",
+        "slot": "Ranged",
+        "socket": 2,
+        "weaponClass": "Bow",
+        "inventoryType": 15,
+        "sheath": 0
+      }
+    ],
+    "16053": [
+      {
+        "item": 22213,
+        "name": "Monster - Mace, Hand of Edward the Odd",
+        "assetId": "models/vanilla/item/npc-22213",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 12456,
+        "name": "Monster - Shield, Horde B02 Brown",
+        "assetId": "models/vanilla/item/npc-12456",
+        "slot": "OffHand",
+        "socket": 0,
+        "weaponClass": "Shield",
+        "inventoryType": 14,
+        "sheath": 4
+      }
+    ],
+    "16054": [
+      {
+        "item": 22341,
+        "name": "Monster - Mace, Horde A04 Pale - Bone Wrench",
+        "assetId": "models/vanilla/item/npc-22341",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "OneHand",
+        "inventoryType": 13,
+        "sheath": 3
+      },
+      {
+        "item": 11587,
+        "name": "Monster - Shield, Engineer C01",
+        "assetId": "models/vanilla/item/npc-11587",
+        "slot": "OffHand",
+        "socket": 0,
+        "weaponClass": "Shield",
+        "inventoryType": 14,
+        "sheath": 4
+      }
+    ],
+    "16055": [
+      {
+        "item": 2176,
+        "name": "Monster - Staff, Ornate Priest Staff",
+        "assetId": "models/vanilla/item/npc-2176",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "16058": [
+      {
+        "item": 18122,
+        "name": "Monster - Staff, Ornate Jeweled Staff - Blue High Blue Glow",
+        "assetId": "models/vanilla/item/npc-18122",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ],
+    "16059": [
+      {
+        "item": 22199,
+        "name": "Monster - Axe, 2H Arcanite Reaper",
+        "assetId": "models/vanilla/item/npc-22199",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17,
+        "sheath": 1
+      }
+    ]
+  },
+  "creatures": {
+    "8889": 8889,
+    "8890": 8890,
+    "8891": 8891,
+    "8892": 8892,
+    "8893": 8893,
+    "8894": 8894,
+    "8895": 8895,
+    "8896": 8896,
+    "8897": 8897,
+    "8898": 8898,
+    "8899": 8899,
+    "8900": 8900,
+    "8901": 8901,
+    "8902": 8902,
+    "8903": 8903,
+    "8904": 8904,
+    "8905": 0,
+    "8906": 0,
+    "8907": 0,
+    "8908": 0,
+    "8909": 0,
+    "8910": 0,
+    "8911": 0,
+    "8912": 8912,
+    "8913": 8913,
+    "8914": 8914,
+    "8915": 8915,
+    "8916": 8916,
+    "8920": 8920,
+    "8921": 0,
+    "8922": 0,
+    "8923": 0,
+    "8925": 0,
+    "8926": 0,
+    "8927": 0,
+    "8928": 0,
+    "8929": 0,
+    "8932": 0,
+    "8933": 0,
+    "8982": 0,
+    "8983": 8983,
+    "9016": 0,
+    "9017": 0,
+    "9018": 9018,
+    "9019": 9019,
+    "9020": 0,
+    "9021": 0,
+    "9022": 0,
+    "9023": 0,
+    "9024": 9024,
+    "9025": 0,
+    "9027": 9027,
+    "9028": 0,
+    "9029": 0,
+    "9030": 9030,
+    "9031": 0,
+    "9032": 0,
+    "9033": 9033,
+    "9034": 9034,
+    "9035": 9035,
+    "9036": 9036,
+    "9037": 9037,
+    "9038": 9038,
+    "9039": 9039,
+    "9040": 9040,
+    "9041": 9041,
+    "9042": 0,
+    "9056": 9056,
+    "9156": 9156,
+    "9319": 9319,
+    "9499": 9499,
+    "9500": 0,
+    "9502": 0,
+    "9503": 9503,
+    "9543": 9543,
+    "9545": 9545,
+    "9547": 9547,
+    "9554": 9554,
+    "9677": 0,
+    "9678": 0,
+    "9679": 0,
+    "9680": 0,
+    "9681": 9681,
+    "9938": 0,
+    "9956": 9956,
+    "10043": 10043,
+    "10096": 0,
+    "10116": 0,
+    "10117": 0,
+    "12944": 12944,
+    "15549": 0,
+    "16049": 16049,
+    "16050": 16050,
+    "16051": 16051,
+    "16052": 16052,
+    "16053": 16053,
+    "16054": 16054,
+    "16055": 16055,
+    "16058": 16058,
+    "16059": 16059,
+    "16079": 0,
+    "16095": 0
+  },
+  "overrides": {
+    "9018": [
+      {
+        "item": 11932,
+        "name": "Guiding Stave of Wisdom",
+        "assetId": "models/vanilla/item/npc-11932",
+        "slot": "MainHand",
+        "socket": 1,
+        "weaponClass": "Staff",
+        "inventoryType": 17,
+        "sheath": 2
+      }
+    ]
+  },
+  "note": "DEC-059: Gerstahn alone uses the owner-requested Guiding Stave of Wisdom 11932 instead of source dagger 10617. Cosmetic equipment never changes seeded player drops."
+}

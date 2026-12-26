@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "key": "hate",
+  "name": "Hate'rel",
+  "primaryEntry": 9034,
+  "displayIds": [
+    8690
+  ],
+  "health": 880,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9034",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "malice",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15232,
+        "range": 46,
+        "projectileSpeed": 21,
+        "damage": 10,
+        "accent": "bolt",
+        "burstCount": 3,
+        "burstInterval": 0.24,
+        "clip": "SpellCastDirected",
+        "accentColor": "#b579ff",
+        "tellSeconds": 0.75,
+        "signature": "Eclipse"
+      },
+      "cadenceSeconds": 3,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "hatred",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 14033,
+        "range": 46,
+        "projectileSpeed": 12,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#b579ff",
+        "tellSeconds": 0.9,
+        "signature": "Shackles"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.2,
+      "fanCount": 4,
+      "fanDegrees": 58
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "malice"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "malice",
+        "hatred"
+      ],
+      "healthBelow": 0.57,
+      "say": "Split the pairs",
+      "saySpellKit": 14033,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

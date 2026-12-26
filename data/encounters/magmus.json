@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "key": "magmus",
+  "name": "Magmus",
+  "primaryEntry": 9938,
+  "displayIds": [
+    12162
+  ],
+  "health": 2200,
+  "speedFactor": 0.32,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.95,
+  "capsuleHeight": 3,
+  "eyeHeight": 2.25,
+  "source": {
+    "script": "boss_magmus",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.6,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 0,
+    "holdMax": 0
+  },
+  "patterns": [
+    {
+      "id": "lava-stride",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 15593,
+        "range": 29,
+        "dashSpeedFactor": 2.1,
+        "dashSeconds": 0.75,
+        "damage": 12,
+        "clip": "Attack1H",
+        "afterDash": {
+          "archetype": "Burst",
+          "spellId": 15593,
+          "clip": "AttackUnarmed",
+          "range": 6,
+          "arcDegrees": 360,
+          "damage": 30,
+          "tellSeconds": 1.1,
+          "particleRing": true,
+          "accentColor": "#ff4520",
+          "signature": "Hammer"
+        },
+        "accentColor": "#ff4520",
+        "tellSeconds": 0.75,
+        "signature": "Rift"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "eruption",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15668,
+        "range": 46,
+        "projectileSpeed": 16,
+        "damage": 10,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff4520",
+        "tellSeconds": 0.9,
+        "sweepDegrees": 33,
+        "burstCount": 2,
+        "burstInterval": 0.56,
+        "fanCount": 15,
+        "fanDegrees": 185,
+        "signature": "Kiln"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 15,
+      "fanDegrees": 185
+    },
+    {
+      "id": "titan-stomp",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15593,
+        "range": 29,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 18,
+        "particleRing": true,
+        "damage": 28,
+        "clip": "SpellCastOmni",
+        "accentColor": "#ff4520",
+        "tellSeconds": 1.05,
+        "signature": "Rift"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 0,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "lava-stride",
+        "eruption"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "lava-stride",
+        "eruption",
+        "titan-stomp"
+      ],
+      "healthBelow": 0.57,
+      "say": "Break through the eruption",
+      "saySpellKit": 15593,
+      "cadenceMultiplier": 1.12
+    },
+    {
+      "id": "last-stand",
+      "patterns": [
+        "lava-stride",
+        "titan-stomp"
+      ],
+      "healthBelow": 0.24,
+      "cadenceMultiplier": 1.4,
+      "say": "Final assault",
+      "saySpellKit": 15593
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large",
+    "armor-light"
+  ]
+}

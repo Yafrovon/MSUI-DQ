@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "key": "argelmach",
+  "name": "Golem Lord Argelmach",
+  "primaryEntry": 8983,
+  "displayIds": [
+    8759
+  ],
+  "health": 1900,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "npc_golem_lord_argelmach",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "induction",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15305,
+        "range": 46,
+        "projectileSpeed": 23,
+        "damage": 10,
+        "accent": "bolt",
+        "burstCount": 6,
+        "burstInterval": 0.2,
+        "clip": "SpellCastDirected",
+        "accentColor": "#7bafff",
+        "tellSeconds": 0.75,
+        "sweepDegrees": -67,
+        "fanCount": 1,
+        "fanDegrees": 0,
+        "signature": "Storm"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "conductors",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15605,
+        "range": 46,
+        "projectileSpeed": 18,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#7bafff",
+        "tellSeconds": 0.9,
+        "signature": "Orrery"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 5,
+      "fanDegrees": 48
+    },
+    {
+      "id": "overload",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15507,
+        "range": 23,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 19,
+        "particleRing": true,
+        "damage": 18,
+        "clip": "SpellCastOmni",
+        "accentColor": "#7bafff",
+        "tellSeconds": 1.05,
+        "signature": "Mirror"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 0,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "induction",
+        "conductors"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "induction",
+        "conductors",
+        "overload"
+      ],
+      "healthBelow": 0.57,
+      "say": "Break the circuit",
+      "saySpellKit": 15507,
+      "cadenceMultiplier": 1.12,
+      "releasesCloset": "constructs"
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

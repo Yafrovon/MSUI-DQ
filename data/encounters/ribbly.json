@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "key": "ribbly",
+  "name": "Ribbly Screwspigot",
+  "primaryEntry": 9543,
+  "displayIds": [
+    8667
+  ],
+  "health": 1000,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9543",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 0,
+    "holdMax": 0
+  },
+  "patterns": [
+    {
+      "id": "dirty-trick",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 12540,
+        "range": 3.5,
+        "arcDegrees": 360,
+        "spinSpeedFactor": 0.95,
+        "burstCount": 4,
+        "burstInterval": 0.32,
+        "damage": 9,
+        "clip": "Attack2H",
+        "accentColor": "#efbf70",
+        "tellSeconds": 0.75,
+        "signature": "Knives"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "low-blow",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 9080,
+        "range": 14,
+        "arcDegrees": 60,
+        "groundOnly": true,
+        "waveSpeed": 19,
+        "particleRing": true,
+        "damage": 18,
+        "clip": "SpellCastOmni",
+        "accentColor": "#efbf70",
+        "tellSeconds": 0.9,
+        "signature": "Fangs"
+      },
+      "cadenceSeconds": 3,
+      "initialDelaySeconds": 0.4,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "dirty-trick"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "dirty-trick",
+        "low-blow"
+      ],
+      "healthBelow": 0.57,
+      "say": "Sidestep the low blow",
+      "saySpellKit": 9080,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

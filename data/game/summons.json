@@ -1,0 +1,26 @@
+[
+  {
+    "guid": -23000101,
+    "name": "Watchman Doomgrip",
+    "entry": 9476,
+    "model": 8655,
+    "x": 814,
+    "y": -351,
+    "z": -49,
+    "facing": 0,
+    "movement_type": 0,
+    "source": "SuperUI-ARPG/data/vmangos/world/spawns.json map 230 scripted actor"
+  },
+  {
+    "guid": -23000301,
+    "name": "Hurley Blackbreath",
+    "entry": 9537,
+    "model": 8658,
+    "x": 852,
+    "y": -198,
+    "z": -44,
+    "facing": 0,
+    "movement_type": 0,
+    "source": "SuperUI-ARPG/data/vmangos/world/spawns.json map 230 scripted actor"
+  }
+]

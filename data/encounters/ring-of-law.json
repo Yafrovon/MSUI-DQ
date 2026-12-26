@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 1,
+  "key": "ring-of-law",
+  "name": "Ring of Law",
+  "primaryEntry": 9027,
+  "displayIds": [
+    8760
+  ],
+  "health": 2100,
+  "speedFactor": 0.55,
+  "detectionRange": 100,
+  "capsuleRadius": 0.65,
+  "capsuleHeight": 2.5,
+  "eyeHeight": 1.8,
+  "source": {
+    "script": "npc_grimstone",
+    "path": "vmangos/src/scripts/eastern_kingdoms/burning_steppes/blackrock_depths/blackrock_depths.cpp",
+    "timers": [
+      "8 mobs: 1,2,1 then 1,2,1; source waits 3/4/12/3/4 seconds; 10 s after all mobs die before boss stage"
+    ],
+    "scriptSha256": "cba7cf0c99b07fd39702d228214c9d1fab1d693c306a3fbe1d632afecbd14bfe",
+    "note": "MAX_MOB_AMOUNT=8; exact six RingMob and six RingBoss entries; DEC-055."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.8,
+    "damage": 14,
+    "range": 2.5,
+    "arcDegrees": 120,
+    "cadenceSeconds": 2
+  },
+  "patterns": [
+    {
+      "id": "whirlwind",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15589,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 1,
+        "damage": 16,
+        "range": 12,
+        "arcDegrees": 360,
+        "signature": "Cleaver"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 2
+    },
+    {
+      "id": "mortal-strike",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15708,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 1,
+        "damage": 16,
+        "range": 12,
+        "arcDegrees": 360,
+        "signature": "Hammer"
+      },
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 2
+    }
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "patterns": [
+        "whirlwind"
+      ],
+      "tellSeconds": 1
+    },
+    {
+      "id": "p2",
+      "healthBelow": 0.6,
+      "patterns": [
+        "whirlwind",
+        "mortal-strike"
+      ],
+      "cadenceMultiplier": 1,
+      "say": "The champion changes tactics",
+      "saySpellKit": 15708,
+      "tellSeconds": 1
+    },
+    {
+      "id": "p3",
+      "healthBelow": 0.3,
+      "patterns": [
+        "whirlwind",
+        "mortal-strike"
+      ],
+      "cadenceMultiplier": 1.35,
+      "say": "The champion presses the attack",
+      "saySpellKit": 21049,
+      "tellSeconds": 1
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large",
+    "armor-light"
+  ],
+  "champions": [
+    {
+      "schemaVersion": 1,
+      "key": "ring-of-law",
+      "name": "Gorosh the Dervish",
+      "primaryEntry": 9027,
+      "displayIds": [
+        8760
+      ],
+      "health": 2100,
+      "speedFactor": 0.55,
+      "detectionRange": 100,
+      "capsuleRadius": 0.65,
+      "capsuleHeight": 2.5,
+      "eyeHeight": 1.8,
+      "source": {
+        "script": "boss_gorosh_the_dervish",
+        "path": "data/vmangos/brd/creatures.json; vmangos Blackrock Depths C++ scripts",
+        "timers": [
+          "Source ability ids retained; FPS cadences and health are measured targets"
+        ],
+        "note": "Phase text describes the action, not invented spoken dialogue; sound is the source kit."
+      },
+      "melee": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 14,
+        "range": 2.5,
+        "arcDegrees": 120,
+        "cadenceSeconds": 2
+      },
+      "patterns": [
+        {
+          "id": "whirlwind",
+          "attack": {
+            "archetype": "Burst",
+            "spellId": 15589,
+            "clip": "AttackUnarmed",
+            "tellSeconds": 1,
+            "damage": 16,
+            "range": 12,
+            "arcDegrees": 360,
+            "signature": "Vortex"
+          },
+          "cadenceSeconds": 7,
+          "initialDelaySeconds": 2
+        },
+        {
+          "id": "mortal-strike",
+          "attack": {
+            "archetype": "Burst",
+            "spellId": 15708,
+            "clip": "AttackUnarmed",
+            "tellSeconds": 1,
+            "damage": 16,
+            "range": 12,
+            "arcDegrees": 360,
+            "signature": "Cleaver"
+          },
+          "cadenceSeconds": 8,
+          "initialDelaySeconds": 2
+        },
+        {
+          "id": "committed-slam",
+          "attack": {
+            "archetype": "Charge",
+            "spellId": 15589,
+            "clip": "AttackUnarmed",
+            "tellSeconds": 0.75,
+            "damage": 0,
+            "range": 2,
+            "dashSpeedFactor": 2.2,
+            "dashSeconds": 2,
+            "afterDash": {
+              "archetype": "Burst",
+              "spellId": 15589,
+              "clip": "AttackUnarmed",
+              "tellSeconds": 1.25,
+              "damage": 36,
+              "range": 6,
+              "arcDegrees": 360,
+              "accent": "detonation",
+              "accentColor": "#f4ba6c",
+              "signature": "Cleaver"
+            },
+            "signature": "Cleaver"
+          },
+          "cadenceSeconds": 12,
+          "initialDelaySeconds": 4
+        }
+      ],
+      "phases": [
+        {
+          "id": "p1",
+          "patterns": [
+            "whirlwind",
+            "committed-slam"
+          ],
+          "tellSeconds": 1
+        },
+        {
+          "id": "p2",
+          "healthBelow": 0.6,
+          "patterns": [
+            "whirlwind",
+            "mortal-strike",
+            "committed-slam"
+          ],
+          "cadenceMultiplier": 1,
+          "say": "The champion changes tactics",
+          "saySpellKit": 15708,
+          "tellSeconds": 1
+        },
+        {
+          "id": "p3",
+          "healthBelow": 0.3,
+          "patterns": [
+            "whirlwind",
+            "mortal-strike",
+            "committed-slam"
+          ],
+          "cadenceMultiplier": 1.35,
+          "say": "The champion presses the attack",
+          "saySpellKit": 21049,
+          "tellSeconds": 1
+        }
+      ],
+      "deathDrops": [
+        "health-large",
+        "mana-large",
+        "arrows-large",
+        "shot-large",
+        "armor-light"
+      ],
+      "note": "DEC-073: opening has two dodge responses; source spell identity retained; committed slam or distinct floor wave, not melee plus one bolt."
+    },
+    {
+      "schemaVersion": 1,
+      "key": "ring-of-law",
+      "name": "Grizzle",
+      "primaryEntry": 9028,
+      "displayIds": [
+        7873
+      ],
+      "health": 2100,
+      "speedFactor": 0.55,
+      "detectionRange": 100,
+      "capsuleRadius": 0.65,
+      "capsuleHeight": 2.5,
+      "eyeHeight": 1.8,
+      "source": {
+        "script": "boss_grizzle",
+        "path": "data/vmangos/brd/creatures.json; vmangos Blackrock Depths C++ scripts",
+        "timers": [
+          "Source ability ids retained; FPS cadences and health are measured targets"
+        ],
+        "note": "Phase text describes the action, not invented spoken dialogue; sound is the source kit."
+      },
+      "melee": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 14,
+        "range": 2.5,
+        "arcDegrees": 120,
+        "cadenceSeconds": 2
+      },
+      "patterns": [
+        {
+          "id": "ground-tremor",
+          "attack": {
+            "archetype": "Burst",
+            "spellId": 6524,
+            "clip": "AttackUnarmed",
+            "tellSeconds": 1,
+            "damage": 16,
+            "range": 22,
+            "arcDegrees": 360,
+            "groundOnly": true,
+            "waveSpeed": 11,
+            "accentColor": "#e8bd75",
+            "signature": "Hammer"
+          },
+          "cadenceSeconds": 8,
+          "initialDelaySeconds": 2
+        },
+        {
+          "id": "committed-slam",
+          "attack": {
+            "archetype": "Charge",
+            "spellId": 6524,
+            "clip": "AttackUnarmed",
+            "tellSeconds": 0.75,
+            "damage": 0,
+            "range": 2,
+            "dashSpeedFactor": 2.2,
+            "dashSeconds": 2,
+            "afterDash": {
+              "archetype": "Burst",
+              "spellId": 6524,
+              "clip": "AttackUnarmed",
+              "tellSeconds": 1.25,
+              "damage": 36,
+              "range": 6,
+              "arcDegrees": 360,
+              "accent": "detonation",
+              "accentColor": "#f4ba6c",
+              "signature": "Fangs"
+            },
+            "signature": "Fangs"
+          },
+          "cadenceSeconds": 12,
+          "initialDelaySeconds": 4
+        }
+      ],
+      "phases": [
+        {
+          "id": "p1",
+          "patterns": [
+            "ground-tremor",
+            "committed-slam"
+          ],
+          "tellSeconds": 1
+        },
+        {
+          "id": "p2",
+          "healthBelow": 0.6,
+          "patterns": [
+            "ground-tremor",
+            "committed-slam"
+          ],
+          "cadenceMultiplier": 1.15,
+          "say": "The champion changes tactics",
+          "saySpellKit": 6524,
+          "tellSeconds": 1
+        },
+        {
+          "id": "p3",
+          "healthBelow": 0.3,
+          "patterns": [
+            "ground-tremor",
+            "committed-slam"
+          ],
+          "cadenceMultiplier": 1.35,
+          "say": "The champion presses the attack",
+          "saySpellKit": 8269,
+          "tellSeconds": 1
+        }
+      ],
+      "deathDrops": [
+        "health-large",
+        "mana-large",
+        "arrows-large",
+        "shot-large",
+        "armor-light"
+      ],
+      "note": "DEC-073: opening has two dodge responses; source spell identity retained; committed slam or distinct floor wave, not melee plus one bolt."
+    },
+    {
+      "schemaVersion": 1,
+      "key": "ring-of-law",
+      "name": "Eviscerator",
+      "primaryEntry": 9029,
+      "displayIds": [
+        523
+      ],
+      "health": 2100,
+      "speedFactor": 0.55,
+      "detectionRange": 100,
+      "capsuleRadius": 0.65,
+      "capsuleHeight": 2.5,
+      "eyeHeight": 1.8,
+      "source": {
+        "script": "creature_spell_list 90290",
+        "path": "data/vmangos/brd/creatures.json; vmangos Blackrock Depths C++ scripts",
+        "timers": [
+          "Source ability ids retained; FPS cadences and health are measured targets"
+        ],
+        "note": "Phase text describes the action, not invented spoken dialogue; sound is the source kit."
+      },
+      "melee": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 14,
+        "range": 2.5,
+        "arcDegrees": 120,
+        "cadenceSeconds": 2
+      },
+      "patterns": [
+        {
+          "id": "cleave",
+          "attack": {
+            "archetype": "Burst",
+            "spellId": 15245,
+            "clip": "AttackUnarmed",
+            "tellSeconds": 1,
+            "damage": 16,
+            "range": 12,
+            "arcDegrees": 360,
+            "signature": "Fangs"
+          },
+          "cadenceSeconds": 7,
+          "initialDelaySeconds": 2
+        },
+        {
+          "id": "acid-spit",
+          "attack": {
+            "archetype": "Bolt",
+            "spellId": 14331,
+            "clip": "SpellCastDirected",
+            "tellSeconds": 1,
+            "damage": 16,
+            "range": 35,
+            "arcDegrees": 360,
+            "projectileSpeed": 18,
+            "signature": "Knives"
+          },
+          "cadenceSeconds": 6,
+          "initialDelaySeconds": 2
+        },
+        {
+          "id": "committed-slam",
+          "attack": {
+            "archetype": "Charge",
+            "spellId": 15245,
+            "clip": "AttackUnarmed",
+            "tellSeconds": 0.75,
+            "damage": 0,
+            "range": 2,
+            "dashSpeedFactor": 2.2,
+            "dashSeconds": 2,
+            "afterDash": {
+              "archetype": "Burst",
+              "spellId": 15245,
+              "clip": "AttackUnarmed",
+              "tellSeconds": 1.25,
+              "damage": 36,
+              "range": 6,
+              "arcDegrees": 360,
+              "accent": "detonation",
+              "accentColor": "#f4ba6c",
+              "signature": "Vortex"
+            },
+            "signature": "Vortex"
+          },
+          "cadenceSeconds": 12,
+          "initialDelaySeconds": 4
+        }
+      ],
+      "phases": [
+        {
+          "id": "p1",
+          "patterns": [
+            "cleave",
+            "committed-slam"
+          ],
+          "tellSeconds": 1
+        },
+        {
+          "id": "p2",
+          "healthBelow": 0.6,
+          "patterns": [
+            "cleave",
+            "acid-spit",
+            "committed-slam"
+          ],
+          "cadenceMultiplier": 1,
+          "say": "The champion changes tactics",
+          "saySpellKit": 14331,
+          "tellSeconds": 1
+        },
+        {
+          "id": "p3",
+          "healthBelow": 0.3,
+          "patterns": [
+            "cleave",
+            "acid-spit",
+            "committed-slam"
+          ],
+          "cadenceMultiplier": 1.35,
+          "say": "The champion presses the attack",
+          "saySpellKit": 7121,
+          "tellSeconds": 1
+        }
+      ],
+      "deathDrops": [
+        "health-large",
+        "mana-large",
+        "arrows-large",
+        "shot-large",
+        "armor-light"
+      ],
+      "note": "DEC-073: opening has two dodge responses; source spell identity retained; committed slam or distinct floor wave, not melee plus one bolt."
+    },
+    {
+      "schemaVersion": 1,
+      "key": "ring-of-law",
+      "name": "Ok'thor the Breaker",
+      "primaryEntry": 9030,
+      "displayIds": [
+        11538
+      ],
+      "health": 2100,
+      "speedFactor": 0.55,
+      "detectionRange": 100,
+      "capsuleRadius": 0.65,
+      "capsuleHeight": 2.5,
+      "eyeHeight": 1.8,
+      "source": {
+        "script": "creature_spell_list 90300",
+        "path": "data/vmangos/brd/creatures.json; vmangos Blackrock Depths C++ scripts",
+        "timers": [
+          "Source ability ids retained; FPS cadences and health are measured targets"
+        ],
+        "note": "Phase text describes the action, not invented spoken dialogue; sound is the source kit."
+      },
+      "melee": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 14,
+        "range": 2.5,
+        "arcDegrees": 120,
+        "cadenceSeconds": 2
+      },
+      "patterns": [
+        {
+          "id": "arcane-bolt",
+          "attack": {
+            "archetype": "Rocket",
+            "spellId": 15254,
+            "clip": "SpellCastDirected",
+            "tellSeconds": 1,
+            "damage": 16,
+            "range": 70,
+            "arcDegrees": 360,
+            "projectileSpeed": 16,
+            "splashRadius": 3,
+            "splashDamage": 16,
+            "accent": "orb",
+            "accentColor": "#927dff",
+            "accentRank": 2,
+            "signature": "Orrery"
+          },
+          "cadenceSeconds": 5,
+          "initialDelaySeconds": 2
+        },
+        {
+          "id": "arcane-explosion",
+          "attack": {
+            "archetype": "Burst",
+            "spellId": 15453,
+            "clip": "AttackUnarmed",
+            "tellSeconds": 1,
+            "damage": 24,
+            "range": 22,
+            "arcDegrees": 360,
+            "groundOnly": true,
+            "waveSpeed": 10,
+            "accentColor": "#bb7ce8",
+            "signature": "Mirror"
+          },
+          "cadenceSeconds": 8,
+          "initialDelaySeconds": 2
+        }
+      ],
+      "phases": [
+        {
+          "id": "p1",
+          "patterns": [
+            "arcane-bolt",
+            "arcane-explosion"
+          ],
+          "tellSeconds": 1
+        },
+        {
+          "id": "p2",
+          "healthBelow": 0.6,
+          "patterns": [
+            "arcane-bolt",
+            "arcane-explosion"
+          ],
+          "cadenceMultiplier": 1.15,
+          "say": "The champion changes tactics",
+          "saySpellKit": 15453,
+          "tellSeconds": 1
+        },
+        {
+          "id": "p3",
+          "healthBelow": 0.3,
+          "patterns": [
+            "arcane-bolt",
+            "arcane-explosion"
+          ],
+          "cadenceMultiplier": 1.35,
+          "say": "The champion presses the attack",
+          "saySpellKit": 13747,
+          "tellSeconds": 1
+        }
+      ],
+      "deathDrops": [
+        "health-large",
+        "mana-large",
+        "arrows-large",
+        "shot-large",
+        "armor-light"
+      ],
+      "note": "DEC-073: opening has two dodge responses; source spell identity retained; committed slam or distinct floor wave, not melee plus one bolt."
+    },
+    {
+      "schemaVersion": 1,
+      "key": "ring-of-law",
+      "name": "Anub'shiah",
+      "primaryEntry": 9031,
+      "displayIds": [
+        3004
+      ],
+      "health": 2100,
+      "speedFactor": 0.55,
+      "detectionRange": 100,
+      "capsuleRadius": 0.65,
+      "capsuleHeight": 2.5,
+      "eyeHeight": 1.8,
+      "source": {
+        "script": "boss_anubshiah",
+        "path": "data/vmangos/brd/creatures.json; vmangos Blackrock Depths C++ scripts",
+        "timers": [
+          "Source ability ids retained; FPS cadences and health are measured targets"
+        ],
+        "note": "Phase text describes the action, not invented spoken dialogue; sound is the source kit."
+      },
+      "melee": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 14,
+        "range": 2.5,
+        "arcDegrees": 120,
+        "cadenceSeconds": 2
+      },
+      "patterns": [
+        {
+          "id": "shadow-bolt",
+          "attack": {
+            "archetype": "Bolt",
+            "spellId": 15472,
+            "clip": "SpellCastDirected",
+            "tellSeconds": 1,
+            "damage": 16,
+            "range": 70,
+            "arcDegrees": 360,
+            "projectileSpeed": 16,
+            "accent": "bolt",
+            "fanCount": 3,
+            "fanDegrees": 24,
+            "signature": "Eclipse"
+          },
+          "cadenceSeconds": 5,
+          "initialDelaySeconds": 2
+        },
+        {
+          "id": "enveloping-web",
+          "attack": {
+            "archetype": "Burst",
+            "spellId": 15471,
+            "clip": "SpellCastDirected",
+            "tellSeconds": 1,
+            "damage": 24,
+            "range": 22,
+            "arcDegrees": 360,
+            "projectileSpeed": 14,
+            "groundOnly": true,
+            "waveSpeed": 10,
+            "accentColor": "#bb7ce8",
+            "signature": "Shackles"
+          },
+          "cadenceSeconds": 8,
+          "initialDelaySeconds": 2
+        }
+      ],
+      "phases": [
+        {
+          "id": "p1",
+          "patterns": [
+            "shadow-bolt",
+            "enveloping-web"
+          ],
+          "tellSeconds": 1
+        },
+        {
+          "id": "p2",
+          "healthBelow": 0.6,
+          "patterns": [
+            "shadow-bolt",
+            "enveloping-web"
+          ],
+          "cadenceMultiplier": 1.15,
+          "say": "The champion changes tactics",
+          "saySpellKit": 15471,
+          "tellSeconds": 1
+        },
+        {
+          "id": "p3",
+          "healthBelow": 0.3,
+          "patterns": [
+            "shadow-bolt",
+            "enveloping-web"
+          ],
+          "cadenceMultiplier": 1.35,
+          "say": "The champion presses the attack",
+          "saySpellKit": 13787,
+          "tellSeconds": 1
+        }
+      ],
+      "deathDrops": [
+        "health-large",
+        "mana-large",
+        "arrows-large",
+        "shot-large",
+        "armor-light"
+      ],
+      "note": "DEC-073: opening has two dodge responses; source spell identity retained; committed slam or distinct floor wave, not melee plus one bolt."
+    },
+    {
+      "schemaVersion": 1,
+      "key": "ring-of-law",
+      "name": "Hedrum the Creeper",
+      "primaryEntry": 9032,
+      "displayIds": [
+        8271
+      ],
+      "health": 2100,
+      "speedFactor": 0.55,
+      "detectionRange": 100,
+      "capsuleRadius": 0.65,
+      "capsuleHeight": 2.5,
+      "eyeHeight": 1.8,
+      "source": {
+        "script": "creature_spell_list 90320",
+        "path": "data/vmangos/brd/creatures.json; vmangos Blackrock Depths C++ scripts",
+        "timers": [
+          "Source ability ids retained; FPS cadences and health are measured targets"
+        ],
+        "note": "Phase text describes the action, not invented spoken dialogue; sound is the source kit."
+      },
+      "melee": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 14,
+        "range": 2.5,
+        "arcDegrees": 120,
+        "cadenceSeconds": 2
+      },
+      "patterns": [
+        {
+          "id": "poison",
+          "attack": {
+            "archetype": "Bolt",
+            "spellId": 15475,
+            "clip": "SpellCastDirected",
+            "tellSeconds": 1,
+            "damage": 16,
+            "range": 70,
+            "arcDegrees": 360,
+            "projectileSpeed": 16,
+            "signature": "Serpent"
+          },
+          "cadenceSeconds": 5,
+          "initialDelaySeconds": 2
+        },
+        {
+          "id": "web",
+          "attack": {
+            "archetype": "Burst",
+            "spellId": 15474,
+            "clip": "SpellCastDirected",
+            "tellSeconds": 1,
+            "damage": 24,
+            "range": 22,
+            "arcDegrees": 360,
+            "projectileSpeed": 14,
+            "groundOnly": true,
+            "waveSpeed": 10,
+            "accentColor": "#bb7ce8",
+            "signature": "Fangs"
+          },
+          "cadenceSeconds": 8,
+          "initialDelaySeconds": 2
+        }
+      ],
+      "phases": [
+        {
+          "id": "p1",
+          "patterns": [
+            "poison",
+            "web"
+          ],
+          "tellSeconds": 1
+        },
+        {
+          "id": "p2",
+          "healthBelow": 0.6,
+          "patterns": [
+            "poison",
+            "web"
+          ],
+          "cadenceMultiplier": 1.15,
+          "say": "The champion changes tactics",
+          "saySpellKit": 15474,
+          "tellSeconds": 1
+        },
+        {
+          "id": "p3",
+          "healthBelow": 0.3,
+          "patterns": [
+            "poison",
+            "web"
+          ],
+          "cadenceMultiplier": 1.35,
+          "say": "The champion presses the attack",
+          "saySpellKit": 3609,
+          "tellSeconds": 1
+        }
+      ],
+      "deathDrops": [
+        "health-large",
+        "mana-large",
+        "arrows-large",
+        "shot-large",
+        "armor-light"
+      ],
+      "note": "DEC-073: opening has two dodge responses; source spell identity retained; committed slam or distinct floor wave, not melee plus one bolt."
+    }
+  ],
+  "summonEntries": [
+    8925,
+    8926,
+    8927,
+    8928,
+    8933,
+    8932
+  ]
+}

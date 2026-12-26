@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "key": "seeth",
+  "name": "Seeth'rel",
+  "primaryEntry": 9038,
+  "displayIds": [
+    8691
+  ],
+  "health": 885,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "gloom",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9038",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "shards",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 12675,
+        "range": 46,
+        "projectileSpeed": 13,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#5ee9ff",
+        "tellSeconds": 0.75,
+        "sweepDegrees": 38,
+        "burstCount": 2,
+        "burstInterval": 0.6,
+        "fanCount": 7,
+        "fanDegrees": 75,
+        "signature": "Glacier"
+      },
+      "cadenceSeconds": 3.5,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 7,
+      "fanDegrees": 75
+    },
+    {
+      "id": "whiteout",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 8364,
+        "range": 19,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 17,
+        "particleRing": true,
+        "damage": 18,
+        "clip": "SpellCastOmni",
+        "accentColor": "#5ee9ff",
+        "tellSeconds": 0.9,
+        "signature": "Orrery"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 0.4,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "shards"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "shards",
+        "whiteout"
+      ],
+      "healthBelow": 0.57,
+      "say": "Jump the ice",
+      "saySpellKit": 8364,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

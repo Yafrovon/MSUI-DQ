@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "key": "incendius",
+  "name": "Lord Incendius",
+  "primaryEntry": 9017,
+  "displayIds": [
+    1204
+  ],
+  "health": 2050,
+  "speedFactor": 0.32,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.95,
+  "capsuleHeight": 3,
+  "eyeHeight": 2.25,
+  "source": {
+    "script": "map-230-9017",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.6,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "magma-fountain",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 13900,
+        "range": 46,
+        "projectileSpeed": 11,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff4615",
+        "tellSeconds": 0.75,
+        "signature": "Kiln"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 13,
+      "fanDegrees": 150
+    },
+    {
+      "id": "anvil-surge",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 14099,
+        "range": 24,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 10,
+        "particleRing": true,
+        "damage": 18,
+        "clip": "SpellCastOmni",
+        "accentColor": "#ff4615",
+        "tellSeconds": 0.9,
+        "signature": "Rift"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "anvil-bomb",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 13899,
+        "range": 45,
+        "projectileSpeed": 14,
+        "damage": 22,
+        "splashRadius": 6,
+        "splashDamage": 15.399999999999999,
+        "accent": "orb",
+        "accentRank": 2,
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff4615",
+        "tellSeconds": 1.05,
+        "fieldRadius": 4.5,
+        "fieldSeconds": 4.5,
+        "fieldDamagePerSecond": 12,
+        "signature": "Hammer"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 0,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "magma-fountain",
+        "anvil-surge"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "magma-fountain",
+        "anvil-surge",
+        "anvil-bomb"
+      ],
+      "healthBelow": 0.57,
+      "say": "Jump the rising heat",
+      "saySpellKit": 13899,
+      "cadenceMultiplier": 1.12
+    },
+    {
+      "id": "last-stand",
+      "patterns": [
+        "magma-fountain",
+        "anvil-bomb"
+      ],
+      "healthBelow": 0.24,
+      "cadenceMultiplier": 1.4,
+      "say": "Final assault",
+      "saySpellKit": 13900
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large",
+    "armor-light"
+  ]
+}

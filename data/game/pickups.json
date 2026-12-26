@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "_law": "FPS-LAW ENC-07 / SPEC §8.2 / DEC-029. Quake/Doom pickup shapes with real 1.12 identities from data/vmangos/brd/items.json (entry drives the icon and, for weapons, the model). Ammo amounts come from weapons.json; keys open doors named in the episode file.",
+  "pickups": [
+    {
+      "id": "health-small",
+      "kind": "Health",
+      "amount": 10,
+      "overheal": false,
+      "itemEntry": 1710,
+      "label": "Greater Healing Potion"
+    },
+    {
+      "id": "health-large",
+      "kind": "Health",
+      "amount": 25,
+      "overheal": false,
+      "itemEntry": 3928,
+      "label": "Superior Healing Potion"
+    },
+    {
+      "id": "health-mega",
+      "kind": "Health",
+      "amount": 100,
+      "overheal": true,
+      "itemEntry": 13446,
+      "label": "Major Healing Potion"
+    },
+    {
+      "id": "armor-bonus",
+      "kind": "ArmorBonus",
+      "amount": 1,
+      "itemEntry": 10305,
+      "label": "Scroll of Protection"
+    },
+    {
+      "id": "armor-light",
+      "kind": "Armor",
+      "tier": "Light",
+      "amount": 100,
+      "itemEntry": 8173,
+      "label": "Thick Armor Kit"
+    },
+    {
+      "id": "armor-heavy",
+      "kind": "Armor",
+      "tier": "Heavy",
+      "amount": 200,
+      "itemEntry": 22528,
+      "label": "Dark Iron Scraps"
+    },
+    {
+      "id": "shot-small",
+      "kind": "Ammo",
+      "ammo": "Shot",
+      "size": "small",
+      "itemEntry": 3033,
+      "label": "Solid Shot"
+    },
+    {
+      "id": "shot-large",
+      "kind": "Ammo",
+      "ammo": "Shot",
+      "size": "large",
+      "itemEntry": 15997,
+      "label": "Thorium Shells"
+    },
+    {
+      "id": "arrows-small",
+      "kind": "Ammo",
+      "ammo": "Arrows",
+      "size": "small",
+      "itemEntry": 11285,
+      "label": "Jagged Arrow"
+    },
+    {
+      "id": "arrows-large",
+      "kind": "Ammo",
+      "ammo": "Arrows",
+      "size": "large",
+      "itemEntry": 18042,
+      "label": "Thorium Headed Arrow"
+    },
+    {
+      "id": "mana-small",
+      "kind": "Ammo",
+      "ammo": "Mana",
+      "size": "small",
+      "itemEntry": 6149,
+      "label": "Greater Mana Potion"
+    },
+    {
+      "id": "mana-large",
+      "kind": "Ammo",
+      "ammo": "Mana",
+      "size": "large",
+      "itemEntry": 13444,
+      "label": "Major Mana Potion"
+    },
+    {
+      "id": "key-prison-cell",
+      "kind": "Key",
+      "keyId": "prison-cell-key",
+      "itemEntry": 11140,
+      "label": "Prison Cell Key"
+    },
+    {
+      "id": "key-shadowforge",
+      "kind": "Key",
+      "keyId": "shadowforge-key",
+      "itemEntry": 11000,
+      "label": "Shadowforge Key"
+    },
+    {
+      "id": "key-torch",
+      "kind": "Key",
+      "keyId": "shadowforge-torch",
+      "itemEntry": 11885,
+      "label": "Shadowforge Torch"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "key": "roccor",
+  "name": "Lord Roccor",
+  "primaryEntry": 9025,
+  "displayIds": [
+    5781
+  ],
+  "health": 1450,
+  "speedFactor": 0.42,
+  "detectionRange": 0,
+  "capsuleRadius": 1.6,
+  "capsuleHeight": 3,
+  "eyeHeight": 2.2,
+  "patrolGuid": 47899,
+  "source": {
+    "script": "EventAI 902503 + creature_spell_list 90250",
+    "path": "data/vmangos/brd/scripts.json + creatures.json + movement.json",
+    "timers": [
+      "Ground Tremor 6524: event type 9, range 0–15 yd, repeat 9000–14000 ms; event_param1/2 are range, not an initial timer",
+      "Flame Shock 13729: initial 5–8 s, repeat 13–18 s",
+      "Earth Shock 13728: initial 7–11 s, repeat 9–14 s"
+    ],
+    "note": "Snapshot inspected 2026-09-08. 48-point patrol by guid 47899. No source voice yell. FPS numbers are targets, not source damage."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.9,
+    "damage": 16,
+    "range": 2.5,
+    "arcDegrees": 120,
+    "cadenceSeconds": 2
+  },
+  "patterns": [
+    {
+      "id": "flame-shock",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 13729,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.65,
+        "damage": 32,
+        "range": 80,
+        "projectileSpeed": 15,
+        "splashRadius": 4,
+        "splashDamage": 22,
+        "accent": "orb",
+        "accentColor": "#ff6b16",
+        "accentRank": 3,
+        "signature": "Kiln"
+      },
+      "cadenceSeconds": 3,
+      "initialDelaySeconds": 1.5
+    },
+    {
+      "id": "charge-detonation",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 13728,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.75,
+        "damage": 0,
+        "range": 2,
+        "dashSpeedFactor": 2.2,
+        "dashSeconds": 2,
+        "afterDash": {
+          "archetype": "Burst",
+          "spellId": 13728,
+          "clip": "AttackUnarmed",
+          "tellSeconds": 1.25,
+          "damage": 45,
+          "range": 7,
+          "arcDegrees": 360,
+          "accent": "detonation",
+          "accentColor": "#ff7b24",
+          "particleRing": true,
+          "signature": "Rift"
+        },
+        "accentColor": "#ff7b24",
+        "signature": "Hammer"
+      },
+      "cadenceSeconds": 12,
+      "initialDelaySeconds": 5
+    },
+    {
+      "id": "ground-tremor",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6524,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 1,
+        "damage": 26,
+        "range": 22,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 12,
+        "accentColor": "#f69e37",
+        "particleRing": true,
+        "signature": "Rift"
+      },
+      "cadenceSeconds": 10,
+      "initialDelaySeconds": 3
+    },
+    {
+      "id": "boulder-burst",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 13728,
+        "travelSpellId": 9483,
+        "travelScale": 0.38,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 1.1,
+        "damage": 12,
+        "range": 60,
+        "projectileSpeed": 12,
+        "splashRadius": 1.2,
+        "splashDamage": 8,
+        "accent": "boulder",
+        "accentColor": "#edb875",
+        "signature": "Orrery"
+      },
+      "fanCount": 24,
+      "fanDegrees": 360,
+      "cadenceSeconds": 15,
+      "initialDelaySeconds": 15,
+      "fixedCadence": true
+    }
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "patterns": [
+        "flame-shock",
+        "charge-detonation",
+        "ground-tremor",
+        "boulder-burst"
+      ],
+      "tellSeconds": 1
+    },
+    {
+      "id": "p2",
+      "healthBelow": 0.6,
+      "patterns": [
+        "flame-shock",
+        "charge-detonation",
+        "ground-tremor",
+        "boulder-burst"
+      ],
+      "say": "Ground Tremor",
+      "saySpellKit": 6524,
+      "tellSeconds": 1,
+      "cadenceMultiplier": 1.1
+    },
+    {
+      "id": "p3",
+      "healthBelow": 0.3,
+      "patterns": [
+        "flame-shock",
+        "charge-detonation",
+        "ground-tremor",
+        "boulder-burst"
+      ],
+      "say": "Earth Shock",
+      "saySpellKit": 13728,
+      "tellSeconds": 1,
+      "cadenceMultiplier": 1.2
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large",
+    "armor-light"
+  ],
+  "note": "DEC-085: source spawn/patrol held until Gerstahn engagement; original three attacks plus24 radial small source Boulder missiles every15s, independent of phase cadence. Direct player damage still engages. No health change.",
+  "activateAfterEncounter": "gerstahn",
+  "requiresStaff": true
+}

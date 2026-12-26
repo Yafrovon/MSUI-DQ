@@ -1,0 +1,1299 @@
+{
+  "schemaVersion": 1,
+  "_law": "FPS-LAW §5 (ENEMY-01..08), SPEC §6, DEC-034/035. Every row is a real map-230 creature (entry, displays and the attack spell come from data/vmangos/brd/creatures.json); the archetype, the one attack and the numbers are the FPS grammar (DEF-03: targets until measured). Melee is a Burst with a reach and an arc; Heal is the Priority's ally action. Drops per ENEMY-05 (\"lowest-small\" per DEC-033). Health, damage and speed are never 1.12 values.",
+  "rows": [
+    {
+      "id": "anvilrage-reservist",
+      "name": "Anvilrage Reservist",
+      "entry": 8901,
+      "displayIds": [
+        8755,
+        9288,
+        9289,
+        9290
+      ],
+      "archetype": "Fodder",
+      "health": 20,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 11976,
+        "clip": "Attack1H",
+        "tellSeconds": 0.7,
+        "damage": 6,
+        "range": 1.8,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "anvilrage-overseer",
+      "name": "Anvilrage Overseer",
+      "entry": 8889,
+      "displayIds": [
+        8754
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15580,
+        "clip": "Attack1H",
+        "tellSeconds": 0.5,
+        "damage": 25,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "The whip hand over the entrance hall's Slaves; Strike 15580 from its template. Added when the rooms became the MMO's own spawns (DEC-042): legs 1-2 hold Overseers, Wardens, Guardsmen, Torturers and Bloodhounds, no Fodder or Gunner. DEC-077:60HP; two full starter blasts, one full headshot blast.",
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 15580,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 18,
+        "range": 22,
+        "arcDegrees": 40,
+        "waveSpeed": 14,
+        "groundOnly": true,
+        "cadenceSeconds": 7,
+        "accentColor": "#dc8bff"
+      }
+    },
+    {
+      "id": "anvilrage-guardsman",
+      "name": "Anvilrage Guardsman",
+      "entry": 8891,
+      "displayIds": [
+        8750
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 11971,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 18,
+        "range": 12,
+        "arcDegrees": 55,
+        "cadenceSeconds": 3,
+        "groundOnly": true,
+        "waveSpeed": 12,
+        "holdMin": 7,
+        "holdMax": 11,
+        "accentColor": "#deab62"
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "DEC-058: own Sunder Armor 11971 projected as a narrow ground arc. Holds 7–11 yd; strafe outside the arc or jump its moving front. No player armor debuff. DEC-077:60HP; two full starter blasts, one full headshot blast.",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "anvilrage-footman",
+      "name": "Anvilrage Footman",
+      "entry": 8892,
+      "displayIds": [
+        8718
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15580,
+        "clip": "Attack1H",
+        "tellSeconds": 0.5,
+        "damage": 18,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.3
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "SPEC §6's frontal shield block is not implemented; a second attack would need a second creature (P3). DEC-077:60HP; two full starter blasts, one full headshot blast.",
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 15580,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 18,
+        "range": 22,
+        "arcDegrees": 40,
+        "waveSpeed": 14,
+        "groundOnly": true,
+        "cadenceSeconds": 7,
+        "accentColor": "#dc8bff"
+      }
+    },
+    {
+      "id": "anvilrage-soldier",
+      "name": "Anvilrage Soldier",
+      "entry": 8893,
+      "displayIds": [
+        8757
+      ],
+      "archetype": "Grunt",
+      "health": 30,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15754,
+        "clip": "Attack1H",
+        "tellSeconds": 0.5,
+        "damage": 25,
+        "range": 2.2,
+        "arcDegrees": 180,
+        "cadenceSeconds": 1.4
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 15754,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 18,
+        "range": 22,
+        "arcDegrees": 40,
+        "waveSpeed": 14,
+        "groundOnly": true,
+        "cadenceSeconds": 7,
+        "accentColor": "#dc8bff"
+      }
+    },
+    {
+      "id": "anvilrage-officer",
+      "name": "Anvilrage Officer",
+      "entry": 8895,
+      "displayIds": [
+        8753
+      ],
+      "archetype": "Gunner",
+      "health": 30,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Hitscan",
+        "spellId": 15620,
+        "clip": "Attack1H",
+        "tellSeconds": 0.5,
+        "damage": 10,
+        "range": 30,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 2.0,
+        "burstCount": 3,
+        "burstInterval": 0.15,
+        "spreadDegrees": 2
+      },
+      "drops": [
+        "shot-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "Shoot 15620 from its spell list; the baked dwarf clips carry no ReadyRifle/AttackRifle, so the aim pose is Attack1H for now."
+    },
+    {
+      "id": "anvilrage-warden",
+      "name": "Anvilrage Warden",
+      "entry": 8890,
+      "displayIds": [
+        8758
+      ],
+      "archetype": "Charger",
+      "health": 60,
+      "speedFactor": 0.8,
+      "detectionRange": 0,
+      "painChance": 0.3,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 11972,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 25,
+        "range": 2.0,
+        "arcDegrees": 120,
+        "cadenceSeconds": 2,
+        "playerEffect": "Push",
+        "pushSpeed": 12,
+        "dashSpeedFactor": 2,
+        "dashSeconds": 0.45
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "DEC-070: source Hooked Net 14030 travels as its actual net model (no orb overlay); dodge sideways. Shield Bash retains its locked charge and strike; no root/stun. DEC-077:60HP; two full starter blasts, one full headshot blast.",
+      "secondaryAttack": {
+        "archetype": "Bolt",
+        "spellId": 14030,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.9,
+        "damage": 20,
+        "range": 24,
+        "projectileSpeed": 12.375,
+        "cadenceSeconds": 6,
+        "accentColor": "#dcc58e",
+        "accentRank": 0
+      },
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "anvilrage-medic",
+      "name": "Anvilrage Medic",
+      "entry": 8894,
+      "displayIds": [
+        8752
+      ],
+      "archetype": "Priority",
+      "health": 30,
+      "speedFactor": 0.9,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Heal",
+        "spellId": 15586,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.6,
+        "damage": 0,
+        "range": 15,
+        "cadenceSeconds": 4.0,
+        "healAmount": 40,
+        "signature": "Solar",
+        "accentColor": "#ffe994"
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "anvilrage-marshal",
+      "name": "Anvilrage Marshal",
+      "entry": 8898,
+      "displayIds": [
+        8751
+      ],
+      "archetype": "Brute",
+      "health": 300,
+      "speedFactor": 0.9,
+      "detectionRange": 0,
+      "painChance": 0.3,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 13953,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 45,
+        "range": 2.2,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.8,
+        "playerEffect": "Push",
+        "pushSpeed": 14
+      },
+      "drops": [
+        "armor-light"
+      ],
+      "intendedWeapon": "fire-staff",
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 13953,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 18,
+        "range": 22,
+        "arcDegrees": 40,
+        "waveSpeed": 14,
+        "groundOnly": true,
+        "cadenceSeconds": 7,
+        "accentColor": "#dc8bff"
+      }
+    },
+    {
+      "id": "twilight-ambassador",
+      "name": "Twilight's Hammer Ambassador",
+      "entry": 8915,
+      "displayIds": [
+        8778,
+        8779
+      ],
+      "archetype": "Gunner",
+      "health": 30,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Hitscan",
+        "spellId": 15501,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.6,
+        "damage": 16,
+        "range": 25,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 2.2,
+        "burstCount": 1,
+        "signature": "Storm",
+        "accentColor": "#7bafff"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "Its real spells are shocks (instant, no missile), so it is a magic Gunner with Earth Shock 15501 after a cast pose, not SPEC §6's Shadow Bolt volley."
+    },
+    {
+      "id": "twilight-emissary",
+      "name": "Twilight Emissary",
+      "entry": 8913,
+      "displayIds": [
+        8772,
+        8774
+      ],
+      "archetype": "Elemental",
+      "health": 100,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.3,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 13745,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 26,
+        "range": 6,
+        "arcDegrees": 360,
+        "cadenceSeconds": 2.5
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "Arcane Explosion 13745 from its spell list is the radial burst; SPEC §6's Fireguard cannot be the Elemental (its only spell is Fireball)."
+    },
+    {
+      "id": "twilight-torturer",
+      "name": "Twilight's Hammer Torturer",
+      "entry": 8912,
+      "displayIds": [
+        8790,
+        9350
+      ],
+      "archetype": "Caster",
+      "health": 60,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 14032,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 25,
+        "range": 30,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 3.5,
+        "projectileSpeed": 16,
+        "fanCount": 3,
+        "fanDegrees": 40,
+        "accent": "bolt",
+        "accentColor": "#969dff",
+        "accentRank": 0,
+        "signature": "Shackles"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "DEC-070: own Shadow Word: Pain 14032 adapted into three narrow shadow darts and a distinct 80-degree ground sweep. Strafe between darts; jump or sidestep the sweeping front. Source cast/impact retained; no invented Mind Flay. DEC-077:60HP; two full starter blasts, one full headshot blast.",
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 14032,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 1,
+        "damage": 20,
+        "range": 18,
+        "arcDegrees": 80,
+        "groundOnly": true,
+        "waveSpeed": 11,
+        "cadenceSeconds": 7,
+        "accentColor": "#b757ed"
+      },
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "fireguard",
+      "name": "Fireguard",
+      "entry": 8909,
+      "displayIds": [
+        2172
+      ],
+      "archetype": "Heavy",
+      "health": 295,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.15,
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 15242,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.9,
+        "damage": 16,
+        "range": 65,
+        "holdMin": 12,
+        "holdMax": 22,
+        "cadenceSeconds": 4,
+        "projectileSpeed": 10,
+        "splashRadius": 2,
+        "splashDamage": 16,
+        "accent": "orb",
+        "accentColor": "#ff8a28",
+        "accentRank": 1,
+        "signature": "Kiln"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "fire-staff",
+      "capsuleRadius": 0.75,
+      "capsuleHeight": 3,
+      "eyeHeight": 1.7,
+      "note": "DEC-073: source Fireball15242; ranged support,270HP=9full starter blasts. Slow fireballs, source position/patrol, keeps12–22yd."
+    },
+    {
+      "id": "fireguard-destroyer",
+      "name": "Fireguard Destroyer",
+      "entry": 8911,
+      "displayIds": [
+        5488
+      ],
+      "archetype": "Heavy",
+      "health": 295,
+      "speedFactor": 0.5,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Lob",
+        "spellId": 15285,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.7,
+        "damage": 26,
+        "range": 25,
+        "cadenceSeconds": 2.5,
+        "projectileSpeed": 16,
+        "splashRadius": 3,
+        "splashDamage": 25,
+        "fieldRadius": 3,
+        "fieldSeconds": 3,
+        "fieldDamagePerSecond": 10
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "fire-staff",
+      "note": "SPEC §6's Molten War Golem has no spell on its template, so it cannot lob; Fireball Volley 15285 makes the Destroyer the Heavy (DEC-035)."
+    },
+    {
+      "id": "bloodhound",
+      "name": "Bloodhound",
+      "entry": 8921,
+      "displayIds": [
+        8180
+      ],
+      "archetype": "Rusher",
+      "health": 60,
+      "speedFactor": 1.1,
+      "detectionRange": 0,
+      "painChance": 0.6,
+      "capsuleRadius": 0.5,
+      "capsuleHeight": 1.0,
+      "eyeHeight": 0.7,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 13445,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.4,
+        "damage": 13,
+        "range": 1.6,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "blunderbuss",
+      "headRadius": 0.45,
+      "headAttachment": 17,
+      "note": " DEC-077:60HP; two full starter blasts, one full headshot blast. DEC-086: critical region follows source animated muzzle17, offset toward skull; independently verify visible skull, cheek and snout shots. HP unchanged.",
+      "headOffset": [
+        -0.1,
+        0.04,
+        0
+      ]
+    },
+    {
+      "id": "bloodhound-mastiff",
+      "name": "Bloodhound Mastiff",
+      "entry": 8922,
+      "displayIds": [
+        8181
+      ],
+      "archetype": "Rusher",
+      "health": 30,
+      "speedFactor": 1.1,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "capsuleRadius": 0.55,
+      "capsuleHeight": 1.1,
+      "eyeHeight": 0.8,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15608,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.4,
+        "damage": 18,
+        "range": 1.8,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "blunderbuss",
+      "headAttachment": 17,
+      "headOffset": [
+        -0.1,
+        0.04,
+        0
+      ],
+      "headRadius": 0.5,
+      "note": " DEC-086: critical region follows source animated muzzle17, offset toward skull; independently verify visible skull, cheek and snout shots. HP unchanged."
+    },
+    {
+      "id": "ragereaver-golem",
+      "name": "Ragereaver Golem",
+      "entry": 8906,
+      "displayIds": [
+        8177
+      ],
+      "archetype": "Brute",
+      "health": 360,
+      "speedFactor": 0.9,
+      "detectionRange": 0,
+      "painChance": 0.3,
+      "capsuleRadius": 0.7,
+      "capsuleHeight": 2.2,
+      "eyeHeight": 1.8,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 45,
+        "range": 2.4,
+        "arcDegrees": 120,
+        "cadenceSeconds": 2.0,
+        "playerEffect": "Push",
+        "pushSpeed": 16
+      },
+      "drops": [
+        "armor-light"
+      ],
+      "intendedWeapon": "fire-staff",
+      "note": "No spell on the template: the swing is the creature's own attack clip and sounds."
+    },
+    {
+      "id": "warbringer-construct",
+      "name": "Warbringer Construct",
+      "entry": 8905,
+      "displayIds": [
+        8289
+      ],
+      "archetype": "Brute",
+      "health": 300,
+      "speedFactor": 0.9,
+      "detectionRange": 0,
+      "painChance": 0.3,
+      "capsuleRadius": 0.8,
+      "capsuleHeight": 2.6,
+      "eyeHeight": 2.0,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15621,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 45,
+        "range": 2.4,
+        "arcDegrees": 120,
+        "cadenceSeconds": 2.0,
+        "playerEffect": "Push",
+        "pushSpeed": 16
+      },
+      "drops": [
+        "arrows-small"
+      ],
+      "intendedWeapon": "fire-staff",
+      "note": "Skull Crack 15621 is a stun in 1.12; here it is a big push (MOVE-04). SPEC §6 wanted a Rocket Heavy, which the template cannot support."
+    },
+    {
+      "id": "ring-8925",
+      "name": "Dredge Worm",
+      "entry": 8925,
+      "displayIds": [
+        8182
+      ],
+      "archetype": "Rusher",
+      "health": 20,
+      "speedFactor": 1.1,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 13298,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.5,
+        "damage": 18,
+        "range": 1.8,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.5
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "Script-summoned RingMob entry, source summon position; DEC-055."
+    },
+    {
+      "id": "ring-8926",
+      "name": "Deep Stinger",
+      "entry": 8926,
+      "displayIds": [
+        7347
+      ],
+      "archetype": "Rusher",
+      "health": 20,
+      "speedFactor": 1.1,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15584,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.5,
+        "damage": 18,
+        "range": 1.8,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.5
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "Script-summoned RingMob entry, source summon position; DEC-055."
+    },
+    {
+      "id": "ring-8927",
+      "name": "Dark Screecher",
+      "entry": 8927,
+      "displayIds": [
+        1955
+      ],
+      "archetype": "Rusher",
+      "health": 20,
+      "speedFactor": 1.1,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 8281,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.5,
+        "damage": 18,
+        "range": 1.8,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.5
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "Script-summoned RingMob entry, source summon position; DEC-055."
+    },
+    {
+      "id": "ring-8928",
+      "name": "Burrowing Thundersnout",
+      "entry": 8928,
+      "displayIds": [
+        8184
+      ],
+      "archetype": "Rusher",
+      "health": 20,
+      "speedFactor": 1.1,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15611,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.5,
+        "damage": 18,
+        "range": 1.8,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.5
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "Script-summoned RingMob entry, source summon position; DEC-055."
+    },
+    {
+      "id": "ring-8933",
+      "name": "Cave Creeper",
+      "entry": 8933,
+      "displayIds": [
+        8014
+      ],
+      "archetype": "Rusher",
+      "health": 20,
+      "speedFactor": 1.1,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 745,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.5,
+        "damage": 18,
+        "range": 1.8,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.5
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "Script-summoned RingMob entry, source summon position; DEC-055."
+    },
+    {
+      "id": "ring-8932",
+      "name": "Borer Beetle",
+      "entry": 8932,
+      "displayIds": [
+        7470
+      ],
+      "archetype": "Rusher",
+      "health": 20,
+      "speedFactor": 1.1,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6016,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.5,
+        "damage": 18,
+        "range": 1.8,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.5
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "note": "Script-summoned RingMob entry, source summon position; DEC-055."
+    },
+    {
+      "id": "shadowforge-peasant",
+      "name": "Shadowforge Peasant",
+      "entry": 8896,
+      "displayIds": [
+        8793
+      ],
+      "archetype": "Caster",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 9053,
+        "range": 46,
+        "fanCount": 1,
+        "fanDegrees": 25,
+        "projectileSpeed": 17,
+        "damage": 12,
+        "accent": "bolt",
+        "accentColor": "#ff6b24",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 3.6,
+        "holdMin": 9,
+        "holdMax": 17,
+        "clip": "SpellCastDirected"
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "doomforge-craftsman",
+      "name": "Doomforge Craftsman",
+      "entry": 8897,
+      "displayIds": [
+        8803
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Burst",
+        "range": 2.4,
+        "arcDegrees": 110,
+        "damage": 10,
+        "clip": "Attack1H",
+        "spellId": 15619,
+        "accentColor": "#ffbf59",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 1.75,
+        "holdMin": 0,
+        "holdMax": 0
+      },
+      "drops": [
+        "lowest-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "doomforge-dragoon",
+      "name": "Doomforge Dragoon",
+      "entry": 8899,
+      "displayIds": [
+        8820
+      ],
+      "archetype": "Caster",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15620,
+        "range": 46,
+        "fanCount": 1,
+        "fanDegrees": 25,
+        "projectileSpeed": 17,
+        "damage": 12,
+        "accent": "bolt",
+        "accentColor": "#ffbf59",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 3.6,
+        "holdMin": 9,
+        "holdMax": 17,
+        "clip": "SpellCastDirected"
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "doomforge-arcanasmith",
+      "name": "Doomforge Arcanasmith",
+      "entry": 8900,
+      "displayIds": [
+        8812
+      ],
+      "archetype": "Caster",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 13748,
+        "range": 46,
+        "fanCount": 3,
+        "fanDegrees": 25,
+        "projectileSpeed": 17,
+        "damage": 12,
+        "accent": "bolt",
+        "accentColor": "#5ee9ff",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 3.6,
+        "holdMin": 9,
+        "holdMax": 17,
+        "clip": "SpellCastDirected",
+        "signature": "Glacier"
+      },
+      "drops": [
+        "lowest-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "shadowforge-citizen",
+      "name": "Shadowforge Citizen",
+      "entry": 8902,
+      "displayIds": [
+        8798
+      ],
+      "archetype": "Caster",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15547,
+        "range": 46,
+        "fanCount": 1,
+        "fanDegrees": 25,
+        "projectileSpeed": 17,
+        "damage": 12,
+        "accent": "bolt",
+        "accentColor": "#ffbf59",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 3.6,
+        "holdMin": 9,
+        "holdMax": 17,
+        "clip": "SpellCastDirected"
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "anvilrage-captain",
+      "name": "Anvilrage Captain",
+      "entry": 8903,
+      "displayIds": [
+        8749
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Burst",
+        "range": 2.4,
+        "arcDegrees": 110,
+        "damage": 10,
+        "clip": "Attack1H",
+        "spellId": 11972,
+        "accentColor": "#ffbf59",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 1.75,
+        "holdMin": 0,
+        "holdMax": 0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "shadowforge-senator",
+      "name": "Shadowforge Senator",
+      "entry": 8904,
+      "displayIds": [
+        8825
+      ],
+      "archetype": "Caster",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15498,
+        "range": 46,
+        "fanCount": 1,
+        "fanDegrees": 25,
+        "projectileSpeed": 17,
+        "damage": 12,
+        "accent": "bolt",
+        "accentColor": "#b579ff",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 3.6,
+        "holdMin": 9,
+        "holdMax": 17,
+        "clip": "SpellCastDirected",
+        "signature": "Mirror"
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "wrath-hammer-construct",
+      "name": "Wrath Hammer Construct",
+      "entry": 8907,
+      "displayIds": [
+        8178
+      ],
+      "archetype": "Brute",
+      "health": 180,
+      "headRadius": 0,
+      "headAttachment": -1,
+      "speedFactor": 0.42,
+      "detectionRange": 0,
+      "painChance": 0.1,
+      "attack": {
+        "archetype": "Burst",
+        "range": 2.4,
+        "arcDegrees": 110,
+        "damage": 23,
+        "clip": "AttackUnarmed",
+        "spellId": 10966,
+        "accentColor": "#ffbf59",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 1.75,
+        "holdMin": 0,
+        "holdMax": 0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "molten-war-golem",
+      "name": "Molten War Golem",
+      "entry": 8908,
+      "displayIds": [
+        8179
+      ],
+      "archetype": "Brute",
+      "health": 180,
+      "headRadius": 0,
+      "headAttachment": -1,
+      "speedFactor": 0.42,
+      "detectionRange": 0,
+      "painChance": 0.1,
+      "attack": {
+        "archetype": "Burst",
+        "range": 2.4,
+        "arcDegrees": 110,
+        "damage": 23,
+        "clip": "AttackUnarmed",
+        "spellId": 0,
+        "accentColor": "#ff6b24",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 1.75,
+        "holdMin": 0,
+        "holdMax": 0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "blazing-fireguard",
+      "name": "Blazing Fireguard",
+      "entry": 8910,
+      "displayIds": [
+        1070
+      ],
+      "archetype": "Heavy",
+      "health": 180,
+      "headRadius": 0,
+      "headAttachment": -1,
+      "speedFactor": 0.42,
+      "detectionRange": 0,
+      "painChance": 0.1,
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 13341,
+        "range": 45,
+        "projectileSpeed": 14,
+        "damage": 18,
+        "splashRadius": 3,
+        "splashDamage": 12.6,
+        "accent": "orb",
+        "accentRank": 2,
+        "accentColor": "#ff6b24",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 3.6,
+        "holdMin": 0,
+        "holdMax": 0,
+        "clip": "SpellCastDirected",
+        "signature": "Pinion"
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "twilight-bodyguard",
+      "name": "Twilight Bodyguard",
+      "entry": 8914,
+      "displayIds": [
+        9346
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Burst",
+        "range": 2.4,
+        "arcDegrees": 110,
+        "damage": 10,
+        "clip": "Attack1H",
+        "spellId": 13902,
+        "accentColor": "#b579ff",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 1.75,
+        "holdMin": 0,
+        "holdMax": 0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "weapon-technician",
+      "name": "Weapon Technician",
+      "entry": 8920,
+      "displayIds": [
+        8894
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Burst",
+        "range": 2.4,
+        "arcDegrees": 110,
+        "damage": 10,
+        "clip": "Attack1H",
+        "spellId": 0,
+        "accentColor": "#ffbf59",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 1.75,
+        "holdMin": 0,
+        "holdMax": 0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "ironhand-guardian",
+      "name": "Ironhand Guardian",
+      "entry": 8982,
+      "displayIds": [
+        9189
+      ],
+      "archetype": "Heavy",
+      "health": 180,
+      "headRadius": 0,
+      "headAttachment": -1,
+      "speedFactor": 0.42,
+      "detectionRange": 0,
+      "painChance": 0.1,
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 15529,
+        "range": 45,
+        "projectileSpeed": 14,
+        "damage": 18,
+        "splashRadius": 3,
+        "splashDamage": 12.6,
+        "accent": "orb",
+        "accentRank": 2,
+        "accentColor": "#ff6b24",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 3.6,
+        "holdMin": 0,
+        "holdMax": 0,
+        "clip": "SpellCastDirected",
+        "signature": "Hammer"
+      },
+      "drops": [
+        "lowest-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "shadowforge-flame-keeper",
+      "name": "Shadowforge Flame Keeper",
+      "entry": 9956,
+      "displayIds": [
+        9309
+      ],
+      "archetype": "Caster",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 6660,
+        "range": 46,
+        "fanCount": 1,
+        "fanDegrees": 25,
+        "projectileSpeed": 17,
+        "damage": 12,
+        "accent": "bolt",
+        "accentColor": "#ff6b24",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 3.6,
+        "holdMin": 9,
+        "holdMax": 17,
+        "clip": "SpellCastDirected"
+      },
+      "drops": [
+        "lowest-small",
+        "key-torch"
+      ],
+      "intendedWeapon": "starter-blunderbuss"
+    },
+    {
+      "id": "ribbly-s-crony",
+      "name": "Ribbly's Crony",
+      "entry": 10043,
+      "displayIds": [
+        9233
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.4,
+      "attack": {
+        "archetype": "Burst",
+        "range": 2.4,
+        "arcDegrees": 110,
+        "damage": 10,
+        "clip": "Attack1H",
+        "spellId": 15581,
+        "accentColor": "#ffbf59",
+        "tellSeconds": 0.85,
+        "cadenceSeconds": 1.75,
+        "holdMin": 0,
+        "holdMax": 0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss"
+    }
+  ]
+}

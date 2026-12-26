@@ -1,0 +1,1083 @@
+{
+  "schemaVersion": 1,
+  "_law": "FPS-LAW §4 (WEAP-01..11). A weapon is a row; a fire mode is a row. Kit spell ids name the SpellVisual played (WEAP-05); gameplay is the archetype. Damage and cadence are project targets (DEF-03). Display candidates are BRD-tier item entries from data/vmangos/brd/items.json (DEC-020, DEC-023).",
+  "ammo": {
+    "Shot": {
+      "cap": 100,
+      "small": 10,
+      "large": 25
+    },
+    "Arrows": {
+      "cap": 200,
+      "small": 25,
+      "large": 50
+    },
+    "Mana": {
+      "cap": 100,
+      "small": 10,
+      "large": 25
+    }
+  },
+  "weapons": [
+    {
+      "id": "starter-blunderbuss",
+      "slot": 1,
+      "name": "Percussion Shotgun",
+      "family": "gun",
+      "ammo": "None",
+      "range": "close-mid",
+      "shape": "tight-spread",
+      "targets": 2,
+      "rewards": "Unlimited LMB shotgun; six starting RMB piercing blasts for lined-up groups. Shell pickups replenish RMB.",
+      "displayCandidates": [
+        15323
+      ],
+      "modes": [
+        {
+          "slot": "Primary",
+          "archetype": "Pellets",
+          "kitSpellId": 3018,
+          "refirePerSecond": 1.4,
+          "damage": 5,
+          "pelletCount": 6,
+          "spreadDegrees": 3,
+          "ammoCost": 0,
+          "visualScale": 0.5,
+          "visualSeconds": 0.3,
+          "fireSoundKitId": 1148,
+          "centerPellets": true
+        },
+        {
+          "slot": "Secondary",
+          "archetype": "Pierce",
+          "kitSpellId": 3018,
+          "pierceCount": 3,
+          "damage": 65,
+          "ammoCost": 2,
+          "refirePerSecond": 1,
+          "fireSoundKitId": 1148,
+          "ammoType": "Shot",
+          "instantHit": true,
+          "pressOnly": true,
+          "cooldownSeconds": 1.6
+        }
+      ],
+      "itemProfiles": [
+        {
+          "itemEntry": 15323,
+          "description": "Unlimited LMB shotgun; instant RMB pierces up to3 enemies for65damage each, costs2 shells, then1.6s recovery.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Pellets",
+              "kitSpellId": 3018,
+              "refirePerSecond": 1.4,
+              "damage": 5,
+              "pelletCount": 6,
+              "spreadDegrees": 3,
+              "ammoCost": 0,
+              "visualScale": 0.5,
+              "visualSeconds": 0.3,
+              "fireSoundKitId": 1148,
+              "centerPellets": true
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Pierce",
+              "kitSpellId": 3018,
+              "pierceCount": 3,
+              "damage": 65,
+              "ammoCost": 2,
+              "refirePerSecond": 1,
+              "fireSoundKitId": 1148,
+              "ammoType": "Shot",
+              "instantHit": true,
+              "pressOnly": true,
+              "cooldownSeconds": 1.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blunderbuss",
+      "slot": 2,
+      "name": "Blunderbuss",
+      "family": "gun",
+      "ammo": "Shot",
+      "range": "point-blank",
+      "shape": "spread",
+      "targets": 3,
+      "rewards": "Close in, fire, back out; Rushers.",
+      "displayCandidates": [
+        13139,
+        11629,
+        13146,
+        2099
+      ],
+      "modes": [
+        {
+          "slot": "Primary",
+          "archetype": "Pellets",
+          "kitSpellId": 3018,
+          "refirePerSecond": 1.2,
+          "damage": 7,
+          "pelletCount": 8,
+          "spreadDegrees": 12,
+          "ammoCost": 1,
+          "fireSoundKitId": 1148
+        },
+        {
+          "slot": "Secondary",
+          "archetype": "Charge",
+          "kitSpellId": 3018,
+          "chargeSeconds": 0.6,
+          "releases": "Pierce",
+          "pierceCount": 3,
+          "damage": 120,
+          "ammoCost": 2,
+          "refirePerSecond": 1,
+          "fireSoundKitId": 1148,
+          "autoCharge": true
+        }
+      ],
+      "itemProfiles": [
+        {
+          "itemEntry": 13139,
+          "description": "Charged three-target slug.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Pellets",
+              "kitSpellId": 3018,
+              "refirePerSecond": 1.2,
+              "damage": 7,
+              "pelletCount": 8,
+              "spreadDegrees": 12,
+              "ammoCost": 1,
+              "fireSoundKitId": 1148
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Charge",
+              "kitSpellId": 3018,
+              "chargeSeconds": 0.6,
+              "releases": "Pierce",
+              "pierceCount": 3,
+              "damage": 120,
+              "ammoCost": 2,
+              "refirePerSecond": 1,
+              "fireSoundKitId": 1148,
+              "autoCharge": true
+            }
+          ]
+        },
+        {
+          "itemEntry": 11629,
+          "description": "Charged heavy single-target slug.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Pellets",
+              "kitSpellId": 3018,
+              "refirePerSecond": 1.2,
+              "damage": 7,
+              "pelletCount": 8,
+              "spreadDegrees": 12,
+              "ammoCost": 1,
+              "fireSoundKitId": 1148
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Charge",
+              "kitSpellId": 3018,
+              "chargeSeconds": 0.9,
+              "releases": "Pierce",
+              "pierceCount": 1,
+              "damage": 170,
+              "ammoCost": 2,
+              "refirePerSecond": 1,
+              "fireSoundKitId": 1148,
+              "autoCharge": true
+            }
+          ]
+        },
+        {
+          "itemEntry": 13146,
+          "description": "Charged close-range double scatter.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Pellets",
+              "kitSpellId": 3018,
+              "refirePerSecond": 1.2,
+              "damage": 7,
+              "pelletCount": 8,
+              "spreadDegrees": 12,
+              "ammoCost": 1,
+              "fireSoundKitId": 1148
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Charge",
+              "kitSpellId": 3018,
+              "chargeSeconds": 0.6,
+              "releases": "Pellets",
+              "pierceCount": 3,
+              "damage": 10,
+              "ammoCost": 2,
+              "refirePerSecond": 1,
+              "pelletCount": 16,
+              "spreadDegrees": 18,
+              "fireSoundKitId": 1148,
+              "autoCharge": true
+            }
+          ]
+        },
+        {
+          "itemEntry": 2099,
+          "description": "Charged long-line four-target slug.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Pellets",
+              "kitSpellId": 3018,
+              "refirePerSecond": 1.2,
+              "damage": 7,
+              "pelletCount": 8,
+              "spreadDegrees": 12,
+              "ammoCost": 1,
+              "fireSoundKitId": 1148
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Charge",
+              "kitSpellId": 3018,
+              "chargeSeconds": 0.7,
+              "releases": "Pierce",
+              "pierceCount": 4,
+              "damage": 100,
+              "ammoCost": 2,
+              "refirePerSecond": 1,
+              "fireSoundKitId": 1148,
+              "autoCharge": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bow",
+      "slot": 3,
+      "name": "Bow",
+      "family": "bow",
+      "ammo": "Arrows",
+      "range": "mid",
+      "shape": "stream",
+      "targets": 1,
+      "rewards": "Track a target while circle-strafing; the nailgun.",
+      "displayCandidates": [
+        13022,
+        11628,
+        2824
+      ],
+      "modes": [
+        {
+          "slot": "Primary",
+          "archetype": "Bolt",
+          "kitSpellId": 2643,
+          "refirePerSecond": 6,
+          "damage": 19,
+          "projectileSpeed": 74,
+          "ammoCost": 1,
+          "fireSoundKitId": 1146
+        },
+        {
+          "slot": "Secondary",
+          "archetype": "Lob",
+          "kitSpellId": 1510,
+          "refirePerSecond": 1,
+          "damage": 40,
+          "fieldRadius": 4,
+          "fieldSeconds": 6,
+          "fieldDamagePerSecond": 20,
+          "ammoCost": 10,
+          "fireSoundKitId": 1146
+        }
+      ],
+      "itemProfiles": [
+        {
+          "itemEntry": 13022,
+          "description": "Lob a persistent arrow volley field.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Bolt",
+              "kitSpellId": 2643,
+              "refirePerSecond": 6,
+              "damage": 19,
+              "projectileSpeed": 74,
+              "ammoCost": 1,
+              "fireSoundKitId": 1146
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Lob",
+              "kitSpellId": 1510,
+              "refirePerSecond": 1,
+              "damage": 40,
+              "fieldRadius": 4,
+              "fieldSeconds": 6,
+              "fieldDamagePerSecond": 20,
+              "ammoCost": 10,
+              "fireSoundKitId": 1146
+            }
+          ]
+        },
+        {
+          "itemEntry": 11628,
+          "description": "Charge a piercing arrow through a line.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Bolt",
+              "kitSpellId": 2643,
+              "refirePerSecond": 6,
+              "damage": 19,
+              "projectileSpeed": 74,
+              "ammoCost": 1,
+              "fireSoundKitId": 1146
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Charge",
+              "kitSpellId": 20904,
+              "chargeSeconds": 0.6,
+              "releases": "Pierce",
+              "pierceCount": 3,
+              "damage": 100,
+              "projectileSpeed": 75,
+              "ammoCost": 6,
+              "refirePerSecond": 1,
+              "fireSoundKitId": 1146,
+              "autoCharge": true
+            }
+          ]
+        },
+        {
+          "itemEntry": 2824,
+          "description": "Charge a five-arrow burst.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Bolt",
+              "kitSpellId": 2643,
+              "refirePerSecond": 6,
+              "damage": 19,
+              "projectileSpeed": 74,
+              "ammoCost": 1,
+              "fireSoundKitId": 1146
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Charge",
+              "kitSpellId": 2643,
+              "chargeSeconds": 0.45,
+              "releases": "Bolt",
+              "releaseCount": 5,
+              "damage": 24,
+              "projectileSpeed": 60,
+              "ammoCost": 5,
+              "refirePerSecond": 1,
+              "fireSoundKitId": 1146,
+              "autoCharge": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire-staff",
+      "slot": 4,
+      "name": "Fire Staff",
+      "family": "staff",
+      "ammo": "Mana",
+      "range": "mid-long",
+      "shape": "splash",
+      "targets": 8,
+      "rewards": "Fireball for corridors; slow white Arcane Orb super for grouped enemies. Keep distance from the large explosion.",
+      "displayCandidates": [
+        11750,
+        812
+      ],
+      "modes": [
+        {
+          "slot": "Primary",
+          "archetype": "Rocket",
+          "kitSpellId": 133,
+          "refirePerSecond": 1,
+          "damage": 140,
+          "projectileSpeed": 30,
+          "splashRadius": 4,
+          "splashDamage": 90,
+          "selfDamageFraction": 0.5,
+          "ammoCost": 5,
+          "fireSoundKitId": 1484,
+          "showCastVisual": false
+        },
+        {
+          "slot": "Secondary",
+          "archetype": "Rocket",
+          "kitSpellId": 13748,
+          "accent": "arcane-orb",
+          "refirePerSecond": 0.5,
+          "ammoCost": 25,
+          "damage": 300,
+          "projectileSpeed": 12,
+          "splashRadius": 8,
+          "splashDamage": 240,
+          "selfDamageFraction": 0.5,
+          "fireSoundKitId": 1641,
+          "showCastVisual": false,
+          "travelParticleScale": 0.2
+        },
+        {
+          "slot": "Tertiary",
+          "archetype": "Hitscan",
+          "kitSpellId": 2948,
+          "refirePerSecond": 3,
+          "damage": 20,
+          "ammoCost": 1,
+          "fireSoundKitId": 1484,
+          "showCastVisual": false
+        }
+      ],
+      "itemProfiles": [
+        {
+          "itemEntry": 11750,
+          "description": "Slow white orb: concentrated impact plus a wide explosion.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Rocket",
+              "kitSpellId": 133,
+              "refirePerSecond": 1,
+              "damage": 140,
+              "projectileSpeed": 30,
+              "splashRadius": 4,
+              "splashDamage": 90,
+              "selfDamageFraction": 0.5,
+              "ammoCost": 5,
+              "fireSoundKitId": 1484,
+              "showCastVisual": false
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Rocket",
+              "kitSpellId": 13748,
+              "accent": "arcane-orb",
+              "refirePerSecond": 0.5,
+              "ammoCost": 25,
+              "damage": 300,
+              "projectileSpeed": 12,
+              "splashRadius": 8,
+              "splashDamage": 240,
+              "selfDamageFraction": 0.5,
+              "fireSoundKitId": 1641,
+              "showCastVisual": false,
+              "travelParticleScale": 0.2
+            },
+            {
+              "slot": "Tertiary",
+              "archetype": "Hitscan",
+              "kitSpellId": 2948,
+              "refirePerSecond": 3,
+              "damage": 20,
+              "ammoCost": 1,
+              "fireSoundKitId": 1484,
+              "showCastVisual": false
+            }
+          ]
+        },
+        {
+          "itemEntry": 812,
+          "description": "Slower white siege orb: broader explosion, lower direct impact.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Rocket",
+              "kitSpellId": 133,
+              "refirePerSecond": 1,
+              "damage": 140,
+              "projectileSpeed": 30,
+              "splashRadius": 4,
+              "splashDamage": 90,
+              "selfDamageFraction": 0.5,
+              "ammoCost": 5,
+              "fireSoundKitId": 1484,
+              "showCastVisual": false
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Rocket",
+              "kitSpellId": 13748,
+              "accent": "arcane-orb",
+              "refirePerSecond": 0.4,
+              "ammoCost": 25,
+              "damage": 240,
+              "projectileSpeed": 8,
+              "splashRadius": 10,
+              "splashDamage": 280,
+              "selfDamageFraction": 0.5,
+              "fireSoundKitId": 1641,
+              "showCastVisual": false,
+              "travelParticleScale": 0.2
+            },
+            {
+              "slot": "Tertiary",
+              "archetype": "Hitscan",
+              "kitSpellId": 2948,
+              "refirePerSecond": 3,
+              "damage": 20,
+              "ammoCost": 1,
+              "fireSoundKitId": 1484,
+              "showCastVisual": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frost-staff",
+      "slot": 5,
+      "name": "Frost Staff",
+      "family": "staff",
+      "ammo": "Mana",
+      "range": "mid",
+      "shape": "single-status",
+      "targets": 1,
+      "rewards": "Frostbolt controls approaching enemies; hold RMB lightning for high single-target damage at 25 Mana/s; track while strafing.",
+      "displayCandidates": [
+        12532,
+        1607,
+        11932
+      ],
+      "modes": [
+        {
+          "slot": "Primary",
+          "archetype": "Bolt",
+          "kitSpellId": 116,
+          "refirePerSecond": 2,
+          "damage": 62,
+          "projectileSpeed": 37,
+          "ammoCost": 2,
+          "enemyStatus": {
+            "kind": "Slow",
+            "seconds": 2,
+            "factor": 0.5
+          },
+          "fireSoundKitId": 2559,
+          "showCastVisual": false,
+          "travelParticleScale": 0.5,
+          "hiddenTravelEmitter": 2
+        },
+        {
+          "slot": "Secondary",
+          "archetype": "Beam",
+          "kitSpellId": 403,
+          "accent": "lightning",
+          "refirePerSecond": 10,
+          "ammoCost": 25,
+          "damage": 180,
+          "fireSoundKitId": 2561,
+          "showCastVisual": false
+        },
+        {
+          "slot": "Tertiary",
+          "archetype": "Burst",
+          "kitSpellId": 122,
+          "refirePerSecond": 0.5,
+          "damage": 30,
+          "splashRadius": 6,
+          "ammoCost": 8,
+          "enemyStatus": {
+            "kind": "Freeze",
+            "seconds": 2,
+            "factor": 0
+          },
+          "fireSoundKitId": 3076,
+          "showCastVisual": false
+        }
+      ],
+      "itemProfiles": [
+        {
+          "itemEntry": 12532,
+          "description": "Held lightning and a close-range frost nova.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Bolt",
+              "kitSpellId": 116,
+              "refirePerSecond": 2,
+              "damage": 62,
+              "projectileSpeed": 37,
+              "ammoCost": 2,
+              "enemyStatus": {
+                "kind": "Slow",
+                "seconds": 2,
+                "factor": 0.5
+              },
+              "fireSoundKitId": 2559,
+              "showCastVisual": false,
+              "travelParticleScale": 0.5,
+              "hiddenTravelEmitter": 2
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Beam",
+              "kitSpellId": 403,
+              "accent": "lightning",
+              "refirePerSecond": 10,
+              "ammoCost": 25,
+              "damage": 180,
+              "fireSoundKitId": 2561,
+              "showCastVisual": false
+            },
+            {
+              "slot": "Tertiary",
+              "archetype": "Burst",
+              "kitSpellId": 122,
+              "refirePerSecond": 0.5,
+              "damage": 30,
+              "splashRadius": 6,
+              "ammoCost": 8,
+              "enemyStatus": {
+                "kind": "Freeze",
+                "seconds": 2,
+                "factor": 0
+              },
+              "fireSoundKitId": 3076,
+              "showCastVisual": false
+            }
+          ]
+        },
+        {
+          "itemEntry": 1607,
+          "description": "Stronger, hungrier lightning with a smaller, harder-hitting nova.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Bolt",
+              "kitSpellId": 116,
+              "refirePerSecond": 2,
+              "damage": 62,
+              "projectileSpeed": 37,
+              "ammoCost": 2,
+              "enemyStatus": {
+                "kind": "Slow",
+                "seconds": 2,
+                "factor": 0.5
+              },
+              "fireSoundKitId": 2559,
+              "showCastVisual": false,
+              "travelParticleScale": 0.5,
+              "hiddenTravelEmitter": 2
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Beam",
+              "kitSpellId": 403,
+              "accent": "lightning",
+              "refirePerSecond": 10,
+              "ammoCost": 30,
+              "damage": 220,
+              "fireSoundKitId": 2561,
+              "showCastVisual": false
+            },
+            {
+              "slot": "Tertiary",
+              "archetype": "Burst",
+              "kitSpellId": 122,
+              "refirePerSecond": 0.5,
+              "damage": 50,
+              "splashRadius": 4,
+              "ammoCost": 8,
+              "enemyStatus": {
+                "kind": "Freeze",
+                "seconds": 2,
+                "factor": 0
+              },
+              "fireSoundKitId": 3076,
+              "showCastVisual": false
+            }
+          ]
+        },
+        {
+          "itemEntry": 11932,
+          "description": "Efficient lightning with a wider, shorter freeze nova.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Bolt",
+              "kitSpellId": 116,
+              "refirePerSecond": 2,
+              "damage": 62,
+              "projectileSpeed": 37,
+              "ammoCost": 2,
+              "enemyStatus": {
+                "kind": "Slow",
+                "seconds": 2,
+                "factor": 0.5
+              },
+              "fireSoundKitId": 2559,
+              "showCastVisual": false,
+              "travelParticleScale": 0.5,
+              "hiddenTravelEmitter": 2
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Beam",
+              "kitSpellId": 403,
+              "accent": "lightning",
+              "refirePerSecond": 10,
+              "ammoCost": 20,
+              "damage": 150,
+              "fireSoundKitId": 2561,
+              "showCastVisual": false
+            },
+            {
+              "slot": "Tertiary",
+              "archetype": "Burst",
+              "kitSpellId": 122,
+              "refirePerSecond": 0.5,
+              "damage": 30,
+              "splashRadius": 8,
+              "ammoCost": 8,
+              "enemyStatus": {
+                "kind": "Freeze",
+                "seconds": 1,
+                "factor": 0
+              },
+              "fireSoundKitId": 3076,
+              "showCastVisual": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sword",
+      "slot": 6,
+      "name": "Arbiter's Blade",
+      "family": "sword",
+      "ammo": "None",
+      "range": "close",
+      "shape": "cleave",
+      "targets": 2,
+      "rewards": "Cut through a pair or thrust at one distant target.",
+      "displayCandidates": [
+        11784
+      ],
+      "modes": [
+        {
+          "archetype": "Burst",
+          "kitSpellId": 845,
+          "damage": 66,
+          "refirePerSecond": 2.2,
+          "showCastVisual": false,
+          "splashRadius": 3.4,
+          "spreadDegrees": 105,
+          "pierceCount": 2,
+          "cooldownSeconds": 0,
+          "slot": "Primary",
+          "fireSoundKitId": 3091
+        },
+        {
+          "archetype": "Burst",
+          "kitSpellId": 15580,
+          "damage": 150,
+          "refirePerSecond": 1,
+          "showCastVisual": false,
+          "splashRadius": 5,
+          "spreadDegrees": 32,
+          "pierceCount": 1,
+          "cooldownSeconds": 1.4,
+          "slot": "Secondary",
+          "fireSoundKitId": 3091
+        }
+      ],
+      "floorOnly": true,
+      "itemProfiles": [
+        {
+          "itemEntry": 11784,
+          "modes": [
+            {
+              "archetype": "Burst",
+              "kitSpellId": 845,
+              "damage": 66,
+              "refirePerSecond": 2.2,
+              "showCastVisual": false,
+              "splashRadius": 3.4,
+              "spreadDegrees": 105,
+              "pierceCount": 2,
+              "cooldownSeconds": 0,
+              "slot": "Primary",
+              "fireSoundKitId": 3091
+            },
+            {
+              "archetype": "Burst",
+              "kitSpellId": 15580,
+              "damage": 150,
+              "refirePerSecond": 1,
+              "showCastVisual": false,
+              "splashRadius": 5,
+              "spreadDegrees": 32,
+              "pierceCount": 1,
+              "cooldownSeconds": 1.4,
+              "slot": "Secondary",
+              "fireSoundKitId": 3091
+            }
+          ],
+          "description": "Cut through a pair or thrust at one distant target."
+        }
+      ]
+    },
+    {
+      "id": "wand",
+      "slot": 7,
+      "name": "Pyric Caduceus",
+      "family": "wand",
+      "ammo": "None",
+      "range": "mid",
+      "shape": "ember",
+      "targets": 1,
+      "rewards": "Strafe while stitching a line of sparks or spend mana to detonate a pack.",
+      "displayCandidates": [
+        11748
+      ],
+      "modes": [
+        {
+          "archetype": "Bolt",
+          "kitSpellId": 2948,
+          "damage": 31,
+          "refirePerSecond": 3.6,
+          "showCastVisual": false,
+          "projectileSpeed": 48,
+          "fireSoundKitId": 1484,
+          "slot": "Primary"
+        },
+        {
+          "archetype": "Rocket",
+          "kitSpellId": 11366,
+          "damage": 112,
+          "refirePerSecond": 1,
+          "showCastVisual": false,
+          "ammoType": "Mana",
+          "ammoCost": 4,
+          "projectileSpeed": 34,
+          "splashRadius": 4,
+          "splashDamage": 85,
+          "selfDamageFraction": 0.4,
+          "cooldownSeconds": 1.4,
+          "fireSoundKitId": 1484,
+          "slot": "Secondary"
+        }
+      ],
+      "floorOnly": false,
+      "itemProfiles": [
+        {
+          "itemEntry": 11748,
+          "modes": [
+            {
+              "archetype": "Bolt",
+              "kitSpellId": 2948,
+              "damage": 31,
+              "refirePerSecond": 3.6,
+              "showCastVisual": false,
+              "projectileSpeed": 48,
+              "fireSoundKitId": 1484,
+              "slot": "Primary"
+            },
+            {
+              "archetype": "Rocket",
+              "kitSpellId": 11366,
+              "damage": 112,
+              "refirePerSecond": 1,
+              "showCastVisual": false,
+              "ammoType": "Mana",
+              "ammoCost": 4,
+              "projectileSpeed": 34,
+              "splashRadius": 4,
+              "splashDamage": 85,
+              "selfDamageFraction": 0.4,
+              "cooldownSeconds": 1.4,
+              "fireSoundKitId": 1484,
+              "slot": "Secondary"
+            }
+          ],
+          "description": "Strafe while stitching a line of sparks or spend mana to detonate a pack."
+        }
+      ]
+    },
+    {
+      "id": "crossbow",
+      "slot": 8,
+      "name": "Blackcrow",
+      "family": "crossbow",
+      "ammo": "Arrows",
+      "range": "long",
+      "shape": "rail",
+      "targets": 2,
+      "rewards": "Line up distant heads. A heavy bolt punches through six bodies.",
+      "displayCandidates": [
+        12651
+      ],
+      "modes": [
+        {
+          "archetype": "Pierce",
+          "kitSpellId": 19434,
+          "damage": 108,
+          "refirePerSecond": 1.25,
+          "showCastVisual": false,
+          "pierceCount": 2,
+          "instantHit": true,
+          "ammoCost": 1,
+          "fireSoundKitId": 1146,
+          "slot": "Primary"
+        },
+        {
+          "archetype": "Pierce",
+          "kitSpellId": 2643,
+          "damage": 210,
+          "refirePerSecond": 1,
+          "showCastVisual": false,
+          "pierceCount": 6,
+          "instantHit": true,
+          "ammoCost": 4,
+          "fireSoundKitId": 1146,
+          "cooldownSeconds": 2,
+          "slot": "Secondary"
+        }
+      ],
+      "floorOnly": false,
+      "itemProfiles": [
+        {
+          "itemEntry": 12651,
+          "modes": [
+            {
+              "archetype": "Pierce",
+              "kitSpellId": 19434,
+              "damage": 108,
+              "refirePerSecond": 1.25,
+              "showCastVisual": false,
+              "pierceCount": 2,
+              "instantHit": true,
+              "ammoCost": 1,
+              "fireSoundKitId": 1146,
+              "slot": "Primary"
+            },
+            {
+              "archetype": "Pierce",
+              "kitSpellId": 2643,
+              "damage": 210,
+              "refirePerSecond": 1,
+              "showCastVisual": false,
+              "pierceCount": 6,
+              "instantHit": true,
+              "ammoCost": 4,
+              "fireSoundKitId": 1146,
+              "cooldownSeconds": 2,
+              "slot": "Secondary"
+            }
+          ],
+          "description": "Line up distant heads. A heavy bolt punches through six bodies."
+        }
+      ]
+    },
+    {
+      "id": "axe",
+      "slot": 9,
+      "name": "Angerforge's Battle Axe",
+      "family": "axe",
+      "ammo": "None",
+      "range": "close",
+      "shape": "sweep",
+      "targets": 5,
+      "rewards": "Commit to a wide sweep or spin through surrounding enemies.",
+      "displayCandidates": [
+        11816
+      ],
+      "modes": [
+        {
+          "archetype": "Burst",
+          "kitSpellId": 845,
+          "damage": 128,
+          "refirePerSecond": 1.12,
+          "showCastVisual": false,
+          "splashRadius": 4,
+          "spreadDegrees": 138,
+          "pierceCount": 5,
+          "cooldownSeconds": 0,
+          "slot": "Primary",
+          "fireSoundKitId": 1489
+        },
+        {
+          "archetype": "Burst",
+          "kitSpellId": 15589,
+          "damage": 185,
+          "refirePerSecond": 1,
+          "showCastVisual": false,
+          "splashRadius": 5,
+          "spreadDegrees": 360,
+          "pierceCount": 12,
+          "cooldownSeconds": 3,
+          "slot": "Secondary",
+          "fireSoundKitId": 1489
+        }
+      ],
+      "floorOnly": false,
+      "itemProfiles": [
+        {
+          "itemEntry": 11816,
+          "modes": [
+            {
+              "archetype": "Burst",
+              "kitSpellId": 845,
+              "damage": 128,
+              "refirePerSecond": 1.12,
+              "showCastVisual": false,
+              "splashRadius": 4,
+              "spreadDegrees": 138,
+              "pierceCount": 5,
+              "cooldownSeconds": 0,
+              "slot": "Primary",
+              "fireSoundKitId": 1489
+            },
+            {
+              "archetype": "Burst",
+              "kitSpellId": 15589,
+              "damage": 185,
+              "refirePerSecond": 1,
+              "showCastVisual": false,
+              "splashRadius": 5,
+              "spreadDegrees": 360,
+              "pierceCount": 12,
+              "cooldownSeconds": 3,
+              "slot": "Secondary",
+              "fireSoundKitId": 1489
+            }
+          ],
+          "description": "Commit to a wide sweep or spin through surrounding enemies."
+        }
+      ]
+    }
+  ],
+  "_kits": "DEC-028: Shoot 5019 / Auto Shot 75 have no SpellVisual in 1.12, so ranged primaries present through real ranged kits: wand = Arcane Missiles 7268 (charged = 13748), blunderbuss = Scatter Shot 19503 (aimed = Aimed Shot 20904), bow = Multi-Shot 2643 arrows (volley = 1510).",
+  "startingLoadout": [
+    {
+      "weaponId": "starter-blunderbuss",
+      "ammoType": "Shot",
+      "ammo": 12
+    }
+  ]
+}

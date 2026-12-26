@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "key": "stilgiss",
+  "name": "Warder Stilgiss",
+  "primaryEntry": 9041,
+  "displayIds": [
+    9089
+  ],
+  "health": 1300,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "verek",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9041",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "ice-lattice",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 12675,
+        "range": 46,
+        "projectileSpeed": 17,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#5ee9ff",
+        "tellSeconds": 0.75,
+        "signature": "Orrery"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 9,
+      "fanDegrees": 98
+    },
+    {
+      "id": "snap-freeze",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 12674,
+        "range": 18,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 14,
+        "particleRing": true,
+        "damage": 18,
+        "clip": "SpellCastOmni",
+        "accentColor": "#5ee9ff",
+        "tellSeconds": 0.9,
+        "signature": "Glacier"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "shatter",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15044,
+        "range": 46,
+        "projectileSpeed": 10,
+        "damage": 9,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#5ee9ff",
+        "tellSeconds": 1.05,
+        "sweepDegrees": 10,
+        "burstCount": 2,
+        "burstInterval": 0.88,
+        "fanCount": 18,
+        "fanDegrees": 360,
+        "signature": "Mirror"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 0,
+      "fanCount": 18,
+      "fanDegrees": 360
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "ice-lattice",
+        "snap-freeze"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "ice-lattice",
+        "snap-freeze",
+        "shatter"
+      ],
+      "healthBelow": 0.57,
+      "say": "Jump the frost line",
+      "saySpellKit": 15044,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

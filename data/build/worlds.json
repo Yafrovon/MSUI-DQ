@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "_law": "FPS-LAW PIPE-03. A globalWmo world is baked by Fps.PackBuilder global-wmo; a tiled world would use the ARPG's vanilla-world bake. Spawn is WoW space (x north, y west, z up, facing radians) and is converted once at bake (PIPE-05).",
+  "worlds": [
+    {
+      "map": "BlackrockDepths",
+      "output": "brd",
+      "globalWmo": true,
+      "spawn": { "world": [456.929, 34.0923, -68.0896], "facing": 4.71239, "source": "areatrigger_teleport 1466 (data/vmangos/brd/teleports.json)" }
+    }
+  ]
+}

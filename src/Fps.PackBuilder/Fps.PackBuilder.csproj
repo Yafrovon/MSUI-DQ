@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The FPS's own bake commands (FPS-LAW PIPE-02/03): the global-WMO world bake, the navmesh
+       bake and data validation. Readers and writers come from the sibling SuperUI-ARPG checkout
+       by project reference; nothing under Formats is duplicated here. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+    <AssemblyName>Fps.PackBuilder</AssemblyName>
+    <RootNamespace>Fps.PackBuilder</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SuperUI-ARPG\src\Arpg.Formats\Arpg.Formats.csproj" />
+    <ProjectReference Include="..\..\..\SuperUI-ARPG\src\Arpg.PackBuilder\Arpg.PackBuilder.csproj" />
+  </ItemGroup>
+</Project>

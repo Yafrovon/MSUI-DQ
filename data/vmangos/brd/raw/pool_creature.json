@@ -1,0 +1,101 @@
+[
+ {
+  "guid": 90627,
+  "pool_entry": 23001,
+  "chance": 0,
+  "description": "Paysan Ombreforge",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 7
+ },
+ {
+  "guid": 47771,
+  "pool_entry": 23001,
+  "chance": 15,
+  "description": "Pyromancer Loregrain",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 7
+ },
+ {
+  "guid": 47777,
+  "pool_entry": 23002,
+  "chance": 0,
+  "description": "Golem de lave de guerre",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "guid": 300627,
+  "pool_entry": 23002,
+  "chance": 15,
+  "description": "Panzor the Invincible",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "guid": 47774,
+  "pool_entry": 42907,
+  "chance": 100,
+  "description": "BRD : Warder Stilgiss",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 7
+ },
+ {
+  "guid": 47775,
+  "pool_entry": 42907,
+  "chance": 100,
+  "description": "BRD : Verek (pet of Warder Stilgiss)",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 7
+ },
+ {
+  "guid": 47895,
+  "pool_entry": 42908,
+  "chance": 100,
+  "description": "BRD : Anvilrage Guardsman",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 7
+ },
+ {
+  "guid": 47894,
+  "pool_entry": 42908,
+  "chance": 100,
+  "description": "BRD : Anvilrage Guardsman",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 7
+ },
+ {
+  "guid": 47893,
+  "pool_entry": 42908,
+  "chance": 100,
+  "description": "BRD : Anvilrage Guardsman",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 7
+ },
+ {
+  "guid": 47304,
+  "pool_entry": 42909,
+  "chance": 25,
+  "description": "BRD : Lord Roccor",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 7
+ },
+ {
+  "guid": 90861,
+  "pool_entry": 42909,
+  "chance": 0,
+  "description": "BRD : Bloodhound",
+  "flags": 0,
+  "patch_min": 0,
+  "patch_max": 7
+ }
+]

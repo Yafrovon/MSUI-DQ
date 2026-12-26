@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Engine-free simulation (FPS-LAW ENG-02): movement intent, weapons, enemies, encounters,
+       pickups. No Godot reference, deterministic, unit-tested. Godot integrates collision and renders. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+    <AssemblyName>Fps.Core</AssemblyName>
+    <RootNamespace>Fps.Core</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Fps.Core.Tests" />
+  </ItemGroup>
+</Project>

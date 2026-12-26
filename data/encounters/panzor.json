@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "key": "panzor",
+  "name": "Panzor the Invincible",
+  "primaryEntry": 8923,
+  "displayIds": [
+    8270
+  ],
+  "health": 1450,
+  "speedFactor": 0.32,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.95,
+  "capsuleHeight": 3,
+  "eyeHeight": 2.25,
+  "source": {
+    "script": "map-230-8923",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.6,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 0,
+    "holdMax": 0
+  },
+  "patterns": [
+    {
+      "id": "obsidian-march",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 9941,
+        "range": 17,
+        "arcDegrees": 180,
+        "groundOnly": true,
+        "waveSpeed": 9,
+        "particleRing": true,
+        "damage": 25,
+        "clip": "SpellCastOmni",
+        "accentColor": "#ba91ff",
+        "tellSeconds": 0.75,
+        "signature": "Mirror"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "reflection",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 9941,
+        "range": 46,
+        "projectileSpeed": 23,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#ba91ff",
+        "tellSeconds": 0.9,
+        "sweepDegrees": -15,
+        "burstCount": 2,
+        "burstInterval": 0.63,
+        "fanCount": 12,
+        "fanDegrees": 360,
+        "signature": "Orrery"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 12,
+      "fanDegrees": 360
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "obsidian-march"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "obsidian-march",
+        "reflection"
+      ],
+      "healthBelow": 0.57,
+      "say": "Dodge the reflected shards",
+      "saySpellKit": 9941,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

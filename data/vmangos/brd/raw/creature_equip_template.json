@@ -1,0 +1,542 @@
+[
+ {
+  "entry": 151,
+  "probability": 1,
+  "item1": 2197,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8889,
+  "probability": 1,
+  "item1": 2184,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8890,
+  "probability": 1,
+  "item1": 1895,
+  "item2": 1961,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8891,
+  "probability": 1,
+  "item1": 2809,
+  "item2": 1984,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8892,
+  "probability": 1,
+  "item1": 1896,
+  "item2": 1896,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8893,
+  "probability": 1,
+  "item1": 5289,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8894,
+  "probability": 1,
+  "item1": 2176,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8895,
+  "probability": 1,
+  "item1": 4991,
+  "item2": 0,
+  "item3": 2552,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8896,
+  "probability": 1,
+  "item1": 0,
+  "item2": 0,
+  "item3": 2552,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8897,
+  "probability": 1,
+  "item1": 1903,
+  "item2": 0,
+  "item3": 6886,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8898,
+  "probability": 1,
+  "item1": 3326,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8899,
+  "probability": 1,
+  "item1": 5287,
+  "item2": 0,
+  "item3": 2552,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8900,
+  "probability": 1,
+  "item1": 2177,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8901,
+  "probability": 1,
+  "item1": 1896,
+  "item2": 2052,
+  "item3": 2552,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8902,
+  "probability": 1,
+  "item1": 0,
+  "item2": 0,
+  "item3": 2552,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8903,
+  "probability": 1,
+  "item1": 2178,
+  "item2": 1984,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8904,
+  "probability": 1,
+  "item1": 11383,
+  "item2": 0,
+  "item3": 15460,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8912,
+  "probability": 1,
+  "item1": 5532,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8913,
+  "probability": 1,
+  "item1": 2177,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8914,
+  "probability": 1,
+  "item1": 5293,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8915,
+  "probability": 1,
+  "item1": 5285,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8916,
+  "probability": 1,
+  "item1": 0,
+  "item2": 0,
+  "item3": 2552,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8920,
+  "probability": 1,
+  "item1": 1911,
+  "item2": 0,
+  "item3": 2552,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 8983,
+  "probability": 1,
+  "item1": 5284,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9018,
+  "probability": 1,
+  "item1": 10617,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9019,
+  "probability": 1,
+  "item1": 11369,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9024,
+  "probability": 1,
+  "item1": 11343,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9027,
+  "probability": 1,
+  "item1": 10611,
+  "item2": 10611,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9030,
+  "probability": 1,
+  "item1": 5277,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9033,
+  "probability": 1,
+  "item1": 11342,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9034,
+  "probability": 1,
+  "item1": 11342,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9035,
+  "probability": 1,
+  "item1": 2182,
+  "item2": 11589,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9036,
+  "probability": 1,
+  "item1": 4993,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9037,
+  "probability": 1,
+  "item1": 11591,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9038,
+  "probability": 1,
+  "item1": 11588,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9039,
+  "probability": 1,
+  "item1": 2559,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9040,
+  "probability": 1,
+  "item1": 10616,
+  "item2": 5285,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9041,
+  "probability": 1,
+  "item1": 2177,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9056,
+  "probability": 1,
+  "item1": 12901,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9156,
+  "probability": 1,
+  "item1": 12063,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9319,
+  "probability": 1,
+  "item1": 11763,
+  "item2": 11762,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9499,
+  "probability": 1,
+  "item1": 2705,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9503,
+  "probability": 1,
+  "item1": 2703,
+  "item2": 0,
+  "item3": 6886,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9543,
+  "probability": 1,
+  "item1": 5280,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9545,
+  "probability": 1,
+  "item1": 0,
+  "item2": 2704,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9547,
+  "probability": 1,
+  "item1": 2559,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9554,
+  "probability": 1,
+  "item1": 5289,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9681,
+  "probability": 1,
+  "item1": 10617,
+  "item2": 10617,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 9956,
+  "probability": 1,
+  "item1": 2179,
+  "item2": 1957,
+  "item3": 2552,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 10043,
+  "probability": 1,
+  "item1": 11019,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 12944,
+  "probability": 1,
+  "item1": 13894,
+  "item2": 2081,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 16049,
+  "probability": 1,
+  "item1": 22210,
+  "item2": 22211,
+  "item3": 0,
+  "patch_min": 8,
+  "patch_max": 10
+ },
+ {
+  "entry": 16050,
+  "probability": 1,
+  "item1": 22215,
+  "item2": 5284,
+  "item3": 0,
+  "patch_min": 8,
+  "patch_max": 10
+ },
+ {
+  "entry": 16051,
+  "probability": 1,
+  "item1": 14618,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 16052,
+  "probability": 1,
+  "item1": 3433,
+  "item2": 0,
+  "item3": 5259,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 16053,
+  "probability": 1,
+  "item1": 22213,
+  "item2": 12456,
+  "item3": 0,
+  "patch_min": 8,
+  "patch_max": 10
+ },
+ {
+  "entry": 16054,
+  "probability": 1,
+  "item1": 22341,
+  "item2": 11587,
+  "item3": 0,
+  "patch_min": 8,
+  "patch_max": 10
+ },
+ {
+  "entry": 16055,
+  "probability": 1,
+  "item1": 2176,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 0,
+  "patch_max": 10
+ },
+ {
+  "entry": 16058,
+  "probability": 1,
+  "item1": 18122,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 8,
+  "patch_max": 10
+ },
+ {
+  "entry": 16059,
+  "probability": 1,
+  "item1": 22199,
+  "item2": 0,
+  "item3": 0,
+  "patch_min": 8,
+  "patch_max": 10
+ }
+]

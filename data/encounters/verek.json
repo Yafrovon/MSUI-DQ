@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "key": "verek",
+  "name": "Verek",
+  "primaryEntry": 9042,
+  "displayIds": [
+    9019
+  ],
+  "health": 935,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9042",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 0,
+    "holdMax": 0
+  },
+  "patterns": [
+    {
+      "id": "pounce",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 15042,
+        "range": 29,
+        "dashSpeedFactor": 2.1,
+        "dashSeconds": 0.75,
+        "damage": 12,
+        "clip": "Attack1H",
+        "afterDash": {
+          "archetype": "Burst",
+          "spellId": 15042,
+          "clip": "AttackUnarmed",
+          "range": 3,
+          "arcDegrees": 360,
+          "damage": 30,
+          "tellSeconds": 1.1,
+          "particleRing": true,
+          "accentColor": "#ff5040",
+          "signature": "Fangs"
+        },
+        "accentColor": "#ff5040",
+        "tellSeconds": 0.75,
+        "signature": "Fangs"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "frenzy",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 8599,
+        "range": 3,
+        "arcDegrees": 360,
+        "spinSpeedFactor": 0.85,
+        "burstCount": 5,
+        "burstInterval": 0.32,
+        "damage": 9,
+        "clip": "Attack2H",
+        "accentColor": "#ff5040",
+        "tellSeconds": 0.9,
+        "signature": "Vortex"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 0.18,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "pounce"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "pounce",
+        "frenzy"
+      ],
+      "healthBelow": 0.57,
+      "say": "Keep moving",
+      "saySpellKit": 8599,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

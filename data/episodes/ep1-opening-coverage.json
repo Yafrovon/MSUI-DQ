@@ -1,0 +1,10 @@
+{
+  "decision": "DEC-071",
+  "description": "Opening Detention Block through Gerstahn, including adjoining upper gallery, cells and main-hall exit thresholds. Bounds checked against source WMO floor. Include patrols crossing this footprint and complete their source groups.",
+  "wowBounds": {"minX": 270, "maxX": 555, "minY": -215, "maxY": 0, "minZ": -80, "maxZ": -53},
+  "hostileFactions": [54],
+  "bossGuids": [47250],
+  "includePatrols": true,
+  "includeWholeGroups": true,
+  "exclusions": "Friendly slaves and quest prisoners are not enemies. This coverage does not certify legs 3-5, the Shadowforge district beyond its gate, or the rest of map230."
+}

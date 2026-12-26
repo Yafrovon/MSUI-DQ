@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "key": "moira",
+  "name": "Princess Moira Bronzebeard",
+  "primaryEntry": 8929,
+  "displayIds": [
+    8705
+  ],
+  "health": 1350,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "magmus",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "boss_moira_bronzebeard",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "smite",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15587,
+        "range": 46,
+        "projectileSpeed": 19,
+        "damage": 10,
+        "accent": "bolt",
+        "burstCount": 5,
+        "burstInterval": 0.28,
+        "clip": "SpellCastDirected",
+        "accentColor": "#ffe994",
+        "tellSeconds": 0.75,
+        "signature": "Seraph"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "radiance",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15587,
+        "range": 46,
+        "projectileSpeed": 16,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#ffe994",
+        "tellSeconds": 0.9,
+        "signature": "Solar"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.5,
+      "fanCount": 16,
+      "fanDegrees": 360
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "smite"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "smite",
+        "radiance"
+      ],
+      "healthBelow": 0.57,
+      "say": "Find a gap in the radiance",
+      "saySpellKit": 15587,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

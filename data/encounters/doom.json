@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "key": "doom",
+  "name": "Doom'rel",
+  "primaryEntry": 9039,
+  "displayIds": [
+    8687
+  ],
+  "health": 1400,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "dope",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "boss_doomrel",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "doom-volley",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15245,
+        "range": 46,
+        "projectileSpeed": 18,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#da52ff",
+        "tellSeconds": 0.75,
+        "signature": "Shackles"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 9,
+      "fanDegrees": 125
+    },
+    {
+      "id": "dark-flame",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 12742,
+        "range": 45,
+        "projectileSpeed": 13,
+        "damage": 22,
+        "splashRadius": 4,
+        "splashDamage": 15.399999999999999,
+        "accent": "orb",
+        "accentRank": 2,
+        "clip": "SpellCastDirected",
+        "accentColor": "#da52ff",
+        "tellSeconds": 0.9,
+        "signature": "Eclipse"
+      },
+      "cadenceSeconds": 4.5,
+      "initialDelaySeconds": 0.6,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "curse",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 12493,
+        "range": 24,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 12,
+        "particleRing": true,
+        "damage": 18,
+        "clip": "SpellCastOmni",
+        "accentColor": "#da52ff",
+        "tellSeconds": 1.05,
+        "signature": "Rift"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 0,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "doom-volley",
+        "dark-flame"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "doom-volley",
+        "dark-flame",
+        "curse"
+      ],
+      "healthBelow": 0.57,
+      "say": "Dodge the dark flame",
+      "saySpellKit": 12493,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large",
+    "armor-light"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "key": "anger",
+  "name": "Anger'rel",
+  "primaryEntry": 9035,
+  "displayIds": [
+    8686
+  ],
+  "health": 1050,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "hate",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9035",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 0,
+    "holdMax": 0
+  },
+  "patterns": [
+    {
+      "id": "sunder",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 11971,
+        "range": 29,
+        "dashSpeedFactor": 2.1,
+        "dashSeconds": 0.75,
+        "damage": 12,
+        "clip": "Attack1H",
+        "afterDash": {
+          "archetype": "Burst",
+          "spellId": 11971,
+          "clip": "AttackUnarmed",
+          "range": 3.8,
+          "arcDegrees": 360,
+          "damage": 30,
+          "tellSeconds": 0.85,
+          "particleRing": true,
+          "accentColor": "#ffbf59",
+          "signature": "Hammer"
+        },
+        "accentColor": "#ffbf59",
+        "tellSeconds": 0.75,
+        "signature": "Cleaver"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "strike",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15580,
+        "range": 13,
+        "arcDegrees": 100,
+        "groundOnly": true,
+        "waveSpeed": 15,
+        "particleRing": true,
+        "damage": 18,
+        "clip": "SpellCastOmni",
+        "accentColor": "#ffbf59",
+        "tellSeconds": 0.9,
+        "signature": "Knives"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.42,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "sunder"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "sunder",
+        "strike"
+      ],
+      "healthBelow": 0.57,
+      "say": "Step across the strike",
+      "saySpellKit": 15580,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

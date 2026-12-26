@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "key": "dope",
+  "name": "Dope'rel",
+  "primaryEntry": 9040,
+  "displayIds": [
+    8688
+  ],
+  "health": 1050,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "seeth",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9040",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 0,
+    "holdMax": 0
+  },
+  "patterns": [
+    {
+      "id": "ambush",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 15581,
+        "range": 29,
+        "dashSpeedFactor": 2.1,
+        "dashSeconds": 0.75,
+        "damage": 12,
+        "clip": "Attack1H",
+        "afterDash": {
+          "archetype": "Burst",
+          "spellId": 15581,
+          "clip": "AttackUnarmed",
+          "range": 3,
+          "arcDegrees": 360,
+          "damage": 30,
+          "tellSeconds": 0.82,
+          "particleRing": true,
+          "accentColor": "#88ed68",
+          "signature": "Fangs"
+        },
+        "accentColor": "#88ed68",
+        "tellSeconds": 0.75,
+        "signature": "Knives"
+      },
+      "cadenceSeconds": 3.8,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "venom",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15087,
+        "range": 46,
+        "projectileSpeed": 17,
+        "damage": 10,
+        "accent": "bolt",
+        "burstCount": 4,
+        "burstInterval": 0.3,
+        "clip": "SpellCastDirected",
+        "accentColor": "#88ed68",
+        "tellSeconds": 0.9,
+        "sweepDegrees": -30,
+        "signature": "Serpent"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.05,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "ambush"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "ambush",
+        "venom"
+      ],
+      "healthBelow": 0.57,
+      "say": "Run across the venom",
+      "saySpellKit": 15087,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

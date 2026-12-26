@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "key": "dagran",
+  "name": "Emperor Dagran Thaurissan",
+  "primaryEntry": 9019,
+  "displayIds": [
+    8807
+  ],
+  "health": 3600,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "moira",
+  "requiresAll": true,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "boss_emperor_dagran_thaurissan",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 0,
+    "holdMax": 0
+  },
+  "patterns": [
+    {
+      "id": "hand-of-thaurissan",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 17492,
+        "range": 29,
+        "dashSpeedFactor": 2.1,
+        "dashSeconds": 0.75,
+        "damage": 12,
+        "clip": "Attack1H",
+        "afterDash": {
+          "archetype": "Burst",
+          "spellId": 17492,
+          "clip": "AttackUnarmed",
+          "range": 6,
+          "arcDegrees": 360,
+          "damage": 38,
+          "tellSeconds": 1.1,
+          "particleRing": true,
+          "accentColor": "#ff9342",
+          "signature": "Hammer"
+        },
+        "accentColor": "#ff9342",
+        "tellSeconds": 0.75,
+        "signature": "Solar"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "imperial-flame",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15636,
+        "range": 46,
+        "projectileSpeed": 22,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff9342",
+        "tellSeconds": 0.9,
+        "sweepDegrees": -48,
+        "burstCount": 3,
+        "burstInterval": 0.38,
+        "fanCount": 7,
+        "fanDegrees": 80,
+        "signature": "Pinion"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 7,
+      "fanDegrees": 80
+    },
+    {
+      "id": "wrath",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 17492,
+        "range": 32,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 19,
+        "particleRing": true,
+        "damage": 28,
+        "clip": "SpellCastOmni",
+        "accentColor": "#ff9342",
+        "tellSeconds": 1.05,
+        "signature": "Rift"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 0,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "hand-of-thaurissan",
+        "imperial-flame"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "hand-of-thaurissan",
+        "imperial-flame",
+        "wrath"
+      ],
+      "healthBelow": 0.57,
+      "say": "Dodge the imperial flame",
+      "saySpellKit": 17492,
+      "cadenceMultiplier": 1.12
+    },
+    {
+      "id": "last-stand",
+      "patterns": [
+        "hand-of-thaurissan",
+        "wrath"
+      ],
+      "healthBelow": 0.24,
+      "cadenceMultiplier": 1.4,
+      "say": "Final assault",
+      "saySpellKit": 17492
+    }
+  ],
+  "deathDrops": []
+}

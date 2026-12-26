@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "key": "grebmar",
+  "name": "Houndmaster Grebmar",
+  "primaryEntry": 9319,
+  "displayIds": [
+    9212
+  ],
+  "health": 1950,
+  "speedFactor": 0.62,
+  "detectionRange": 0,
+  "capsuleRadius": 0.5,
+  "capsuleHeight": 1.8,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "EventAI 931901 + creature_template 9319",
+    "path": "data/vmangos/brd/scripts.json + creatures.json",
+    "timers": [
+      "EventAI health 0–15%: flee once",
+      "Template spells 21049 Bloodlust, 13730 Demoralizing Shout, 15615 Pummel"
+    ],
+    "note": "The attached list 89130 is named Twilight Emissary; use the three spells on Grebmar himself. The eight kennel hounds are snapshot guids, not duplicates."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 15615,
+    "clip": "Attack1H",
+    "tellSeconds": 0.8,
+    "damage": 16,
+    "range": 2.2,
+    "arcDegrees": 120,
+    "cadenceSeconds": 2
+  },
+  "patterns": [
+    {
+      "id": "whirlwind",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15615,
+        "clip": "Attack1H",
+        "tellSeconds": 1,
+        "damage": 8,
+        "range": 4.5,
+        "arcDegrees": 360,
+        "burstCount": 6,
+        "burstInterval": 0.35,
+        "spinSpeedFactor": 0.35,
+        "accent": "whirlwind",
+        "accentColor": "#ffd69a",
+        "signature": "Fangs"
+      },
+      "cadenceSeconds": 11,
+      "initialDelaySeconds": 5
+    },
+    {
+      "id": "shout-volley",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 13730,
+        "clip": "SpellCastOmni",
+        "tellSeconds": 0.9,
+        "damage": 18,
+        "range": 65,
+        "projectileSpeed": 16,
+        "accent": "bolt",
+        "accentColor": "#ffc178",
+        "signature": "Knives"
+      },
+      "fanCount": 3,
+      "fanDegrees": 18,
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 2
+    },
+    {
+      "id": "shout",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 13730,
+        "clip": "SpellCastOmni",
+        "tellSeconds": 1,
+        "damage": 22,
+        "range": 19,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 10,
+        "accentColor": "#e09053",
+        "signature": "Vortex"
+      },
+      "cadenceSeconds": 10,
+      "initialDelaySeconds": 2
+    }
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "patterns": [
+        "whirlwind",
+        "shout-volley"
+      ],
+      "releasesCloset": "grebmar-hounds-1",
+      "tellSeconds": 1
+    },
+    {
+      "id": "p2",
+      "healthBelow": 0.6,
+      "patterns": [
+        "whirlwind",
+        "shout-volley",
+        "shout"
+      ],
+      "releasesCloset": "grebmar-hounds-2",
+      "say": "Demoralizing Shout",
+      "saySpellKit": 13730,
+      "tellSeconds": 1
+    },
+    {
+      "id": "p3",
+      "healthBelow": 0.3,
+      "patterns": [
+        "whirlwind",
+        "shout-volley",
+        "shout"
+      ],
+      "cadenceMultiplier": 1.4,
+      "say": "Bloodlust",
+      "saySpellKit": 21049,
+      "tellSeconds": 1
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ],
+  "activateAfterEncounter": "roccor"
+}

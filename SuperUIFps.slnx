@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Fps.Core/Fps.Core.csproj" />
+    <Project Path="src/Fps.PackBuilder/Fps.PackBuilder.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Fps.Core.Tests/Fps.Core.Tests.csproj" />
+  </Folder>
+  <Project Path="../SuperUI-ARPG/src/Arpg.Formats/Arpg.Formats.csproj" />
+  <Project Path="../SuperUI-ARPG/src/Arpg.PackBuilder/Arpg.PackBuilder.csproj" />
+</Solution>

@@ -1,0 +1,6324 @@
+{
+  "schemaVersion": 1,
+  "id": "ep1",
+  "name": "Blackrock Depths",
+  "map": 230,
+  "startTrigger": 1466,
+  "_law": "LEVEL-01, DEC-087. Map 230 source guids. The champion opens Shadowforge. Defeat all encounters before the Imperial Seat.",
+  "rooms": [
+    {
+      "id": "entrance-hall",
+      "musicSection": "prison",
+      "name": "Entrance hall and the first guard post",
+      "waypoint": [
+        480.2,
+        -51.1,
+        -62.2
+      ],
+      "checkpoint": true,
+      "spawns": [
+        {
+          "guid": 45927
+        },
+        {
+          "guid": 45928
+        },
+        {
+          "guid": 45930
+        },
+        {
+          "guid": 47824
+        },
+        {
+          "guid": 45914
+        },
+        {
+          "guid": 45915
+        },
+        {
+          "guid": 45916
+        },
+        {
+          "guid": 45917
+        },
+        {
+          "guid": 45923
+        },
+        {
+          "guid": 47830
+        },
+        {
+          "guid": 47831
+        },
+        {
+          "guid": 47832
+        }
+      ],
+      "pickups": [
+        {
+          "id": "shot-small",
+          "at": [
+            466.2,
+            -6.4,
+            -69.3
+          ]
+        },
+        {
+          "id": "health-small",
+          "at": [
+            460.4,
+            -97.3,
+            -61.7
+          ]
+        },
+        {
+          "id": "weapon-sword",
+          "at": [
+            495,
+            -90,
+            -62.2
+          ]
+        }
+      ],
+      "note": "The MMO's entrance hall: two Anvilrage Overseers over the Slaves (friendly, not staged) and two Wardens (DEC-042). DEC-089: the sword is in the center of the main hall beyond the ramp. DEC-071: restored omitted main-hall source spawns; standing at source coordinates, never relocated to the waypoint. Completeness audit covers X440..555/Y-165..0/Z-70..-58.",
+      "switches": [
+        {
+          "id": "entrance-lock",
+          "sourceGuid": 15351,
+          "at": [
+            491,
+            12,
+            -70.25
+          ],
+          "facing": 3.14159
+        }
+      ],
+      "doors": [
+        {
+          "guid": 15617,
+          "opens": "switch",
+          "switch": "entrance-lock",
+          "name": "Shadowforge Gate"
+        }
+      ],
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 48,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 38
+        },
+        "bow": {
+          "cost": 120,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 120
+        },
+        "fire-staff": {
+          "cost": 120,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 120
+        },
+        "frost-staff": {
+          "cost": 96,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 96
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns."
+    },
+    {
+      "id": "detention-guardpost",
+      "musicSection": "prison",
+      "name": "Guard post at the Detention Block mouth",
+      "waypoint": [
+        459.5,
+        -97.0,
+        -61.6
+      ],
+      "spawns": [
+        {
+          "guid": 47828
+        },
+        {
+          "guid": 45911
+        },
+        {
+          "guid": 90697
+        },
+        {
+          "guid": 45912
+        },
+        {
+          "guid": 90696
+        },
+        {
+          "guid": 91059
+        },
+        {
+          "guid": 90694
+        },
+        {
+          "guid": 91079
+        },
+        {
+          "guid": 45924
+        },
+        {
+          "guid": 45925
+        },
+        {
+          "guid": 45926
+        },
+        {
+          "guid": 90693
+        },
+        {
+          "guid": 45904
+        },
+        {
+          "guid": 45905
+        },
+        {
+          "guid": 45913
+        },
+        {
+          "guid": 45929
+        },
+        {
+          "guid": 47825
+        },
+        {
+          "guid": 47826
+        },
+        {
+          "guid": 47827
+        },
+        {
+          "guid": 47829
+        },
+        {
+          "guid": 90848
+        },
+        {
+          "guid": 91058
+        }
+      ],
+      "pickups": [
+        {
+          "id": "shot-small",
+          "at": [
+            460.8,
+            -94.7,
+            -61.9
+          ]
+        },
+        {
+          "id": "health-small",
+          "at": [
+            460.8,
+            -91.7,
+            -61.9
+          ]
+        }
+      ],
+      "note": "The junction guard post with its kennel: two Overseers, four Wardens, six Bloodhounds, exactly as spawned (DEC-042). The hounds come first; the Wardens dash in behind them. DEC-071: restored omitted main-hall source spawns; standing at source coordinates, never relocated to the waypoint. Completeness audit covers X440..555/Y-165..0/Z-70..-58.",
+      "switches": [
+        {
+          "id": "supply-portrait",
+          "sourceGuid": 43130,
+          "at": [
+            410,
+            -64,
+            -63.8
+          ],
+          "facing": 1.31
+        }
+      ],
+      "doors": [
+        {
+          "guid": 15380,
+          "opens": "switch",
+          "switch": "supply-portrait",
+          "name": "Supply Room Door"
+        }
+      ],
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 88,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 78
+        },
+        "bow": {
+          "cost": 220,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 220
+        },
+        "fire-staff": {
+          "cost": 220,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 220
+        },
+        "frost-staff": {
+          "cost": 176,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 176
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "checkpoint": true
+    },
+    {
+      "id": "supply-room",
+      "musicSection": "prison",
+      "name": "Supply Room",
+      "waypoint": [
+        397.56,
+        -61,
+        -62.07
+      ],
+      "offRoute": true,
+      "secret": true,
+      "spawns": [],
+      "pickups": [
+        {
+          "id": "health-mega",
+          "at": [
+            397.56,
+            -61,
+            -62.07
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            396.5,
+            -61,
+            -62.07
+          ]
+        }
+      ],
+      "note": "ENC-05: existing room behind snapshot Supply Room Door 170561 / guid 15380. DEC-048 button is an authored placement of Dark Keeper Portrait. Reachability must be measured.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "bow": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "fire-staff": {
+          "cost": 0,
+          "floor": 25,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "frost-staff": {
+          "cost": 0,
+          "floor": 25,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": []
+    },
+    {
+      "id": "detention-corridor",
+      "musicSection": "prison",
+      "name": "Detention Block corridor",
+      "waypoint": [
+        414.9,
+        -123.2,
+        -65.3
+      ],
+      "spawns": [
+        {
+          "guid": 90691
+        },
+        {
+          "guid": 47807
+        },
+        {
+          "guid": 91027
+        },
+        {
+          "guid": 91083
+        },
+        {
+          "guid": 91075
+        }
+      ],
+      "pickups": [
+        {
+          "id": "mana-small",
+          "at": [
+            441.8,
+            -111.0,
+            -64.6
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            441.8,
+            -113.0,
+            -64.6
+          ]
+        }
+      ],
+      "note": "A Warden and two Guardsmen in front of two Twilight's Hammer Torturers (2 of 5 at range), the MMO's own corridor pack.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 20,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 10
+        },
+        "bow": {
+          "cost": 50,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 50
+        },
+        "fire-staff": {
+          "cost": 50,
+          "floor": 10,
+          "drops": 20,
+          "covered": false,
+          "shortfall": 20
+        },
+        "frost-staff": {
+          "cost": 40,
+          "floor": 10,
+          "drops": 20,
+          "covered": false,
+          "shortfall": 10
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": []
+    },
+    {
+      "id": "detention-kennel",
+      "musicSection": "prison",
+      "name": "Detention Block hound pen",
+      "waypoint": [
+        382.2,
+        -129.4,
+        -64.6
+      ],
+      "spawns": [
+        {
+          "guid": 91034
+        },
+        {
+          "guid": 91033
+        },
+        {
+          "guid": 91032
+        },
+        {
+          "guid": 91104
+        },
+        {
+          "guid": 90898
+        },
+        {
+          "guid": 47806
+        },
+        {
+          "guid": 90689
+        },
+        {
+          "guid": 91081
+        }
+      ],
+      "pickups": [
+        {
+          "id": "shot-small",
+          "at": [
+            382.2,
+            -129.4,
+            -64.6
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            384.2,
+            -131.4,
+            -64.6
+          ]
+        }
+      ],
+      "note": "Six Bloodhounds with a Guardsman and a Torturer behind them: the kennel as spawned.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 32,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 22
+        },
+        "bow": {
+          "cost": 80,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 80
+        },
+        "fire-staff": {
+          "cost": 80,
+          "floor": 0,
+          "drops": 10,
+          "covered": false,
+          "shortfall": 70
+        },
+        "frost-staff": {
+          "cost": 64,
+          "floor": 0,
+          "drops": 10,
+          "covered": false,
+          "shortfall": 54
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": []
+    },
+    {
+      "id": "detention-cells",
+      "musicSection": "prison",
+      "name": "The cell block beside the corridor",
+      "waypoint": [
+        390.639,
+        -149.944,
+        -64.8657
+      ],
+      "offRoute": true,
+      "spawns": [
+        {
+          "guid": 91095
+        },
+        {
+          "guid": 91072
+        },
+        {
+          "guid": 90902
+        },
+        {
+          "guid": 91098
+        },
+        {
+          "guid": 91082
+        },
+        {
+          "guid": 91087
+        },
+        {
+          "guid": 90899
+        },
+        {
+          "guid": 90690
+        },
+        {
+          "guid": 91054
+        },
+        {
+          "guid": 91037
+        },
+        {
+          "guid": 90850
+        },
+        {
+          "guid": 45891
+        },
+        {
+          "guid": 91062
+        },
+        {
+          "guid": 45892
+        },
+        {
+          "guid": 45893
+        },
+        {
+          "guid": 91076
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-mega",
+          "at": [
+            390.639,
+            -149.944,
+            -64.8657
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            392,
+            -150,
+            -64.8657
+          ]
+        }
+      ],
+      "note": "Off the route (the bot does not walk it): the Detention Block's cells with seven Torturers, four Wardens, three Guardsmen and two hounds, staged so the block is populated like the MMO's; they wake by sight or by shots within 30 yd.",
+      "secret": true,
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 64,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 64
+        },
+        "bow": {
+          "cost": 160,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 160
+        },
+        "fire-staff": {
+          "cost": 160,
+          "floor": 25,
+          "drops": 70,
+          "covered": false,
+          "shortfall": 65
+        },
+        "frost-staff": {
+          "cost": 128,
+          "floor": 25,
+          "drops": 70,
+          "covered": false,
+          "shortfall": 33
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": [],
+      "checkpoint": true
+    },
+    {
+      "id": "detention-north-gallery",
+      "musicSection": "prison",
+      "name": "Northern Detention Block gallery",
+      "waypoint": [
+        380,
+        -77,
+        -66
+      ],
+      "offRoute": true,
+      "spawns": [
+        {
+          "guid": 45886
+        },
+        {
+          "guid": 45887
+        },
+        {
+          "guid": 45888
+        },
+        {
+          "guid": 45890
+        },
+        {
+          "guid": 45894
+        },
+        {
+          "guid": 45895
+        },
+        {
+          "guid": 47808
+        },
+        {
+          "guid": 47809
+        },
+        {
+          "guid": 90686
+        },
+        {
+          "guid": 90687
+        },
+        {
+          "guid": 90688
+        },
+        {
+          "guid": 90846
+        },
+        {
+          "guid": 90851
+        },
+        {
+          "guid": 90852
+        },
+        {
+          "guid": 90853
+        },
+        {
+          "guid": 90897
+        },
+        {
+          "guid": 90903
+        },
+        {
+          "guid": 90905
+        },
+        {
+          "guid": 91035
+        },
+        {
+          "guid": 91060
+        },
+        {
+          "guid": 91061
+        },
+        {
+          "guid": 91073
+        },
+        {
+          "guid": 91074
+        },
+        {
+          "guid": 91077
+        },
+        {
+          "guid": 91078
+        },
+        {
+          "guid": 91084
+        },
+        {
+          "guid": 91085
+        },
+        {
+          "guid": 91086
+        },
+        {
+          "guid": 91091
+        },
+        {
+          "guid": 91092
+        },
+        {
+          "guid": 91097
+        },
+        {
+          "guid": 91102
+        }
+      ],
+      "pickups": [],
+      "note": "DEC-071: source packs on the northern gallery and western approach. Source positions and full formations restored; not placed inside the Supply Room or Gerstahn chamber.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 128,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 128
+        },
+        "bow": {
+          "cost": 320,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 320
+        },
+        "fire-staff": {
+          "cost": 320,
+          "floor": 0,
+          "drops": 40,
+          "covered": false,
+          "shortfall": 280
+        },
+        "frost-staff": {
+          "cost": 256,
+          "floor": 0,
+          "drops": 40,
+          "covered": false,
+          "shortfall": 216
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns."
+    },
+    {
+      "id": "detention-south-gallery",
+      "musicSection": "prison",
+      "name": "Southern Detention Block gallery and cells",
+      "waypoint": [
+        375,
+        -195,
+        -72
+      ],
+      "offRoute": true,
+      "spawns": [
+        {
+          "guid": 45889
+        },
+        {
+          "guid": 47804
+        },
+        {
+          "guid": 47805
+        },
+        {
+          "guid": 47810
+        },
+        {
+          "guid": 47812
+        },
+        {
+          "guid": 47813
+        },
+        {
+          "guid": 90692
+        },
+        {
+          "guid": 90695
+        },
+        {
+          "guid": 90847
+        },
+        {
+          "guid": 90849
+        },
+        {
+          "guid": 90855
+        },
+        {
+          "guid": 90856
+        },
+        {
+          "guid": 90857
+        },
+        {
+          "guid": 90896
+        },
+        {
+          "guid": 90900
+        },
+        {
+          "guid": 90901
+        },
+        {
+          "guid": 90904
+        },
+        {
+          "guid": 91030
+        },
+        {
+          "guid": 91031
+        },
+        {
+          "guid": 91036
+        },
+        {
+          "guid": 91038
+        },
+        {
+          "guid": 91055
+        },
+        {
+          "guid": 91056
+        },
+        {
+          "guid": 91057
+        },
+        {
+          "guid": 91063
+        },
+        {
+          "guid": 91080
+        },
+        {
+          "guid": 91088
+        },
+        {
+          "guid": 91089
+        },
+        {
+          "guid": 91093
+        },
+        {
+          "guid": 91094
+        },
+        {
+          "guid": 91096
+        },
+        {
+          "guid": 91103
+        },
+        {
+          "guid": 91105
+        }
+      ],
+      "pickups": [],
+      "note": "DEC-071: source packs in the adjoining southern cells/gallery, including the complete source groups. Standing from start; separate from Gerstahn arena-reset membership.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 132,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 132
+        },
+        "bow": {
+          "cost": 330,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 330
+        },
+        "fire-staff": {
+          "cost": 330,
+          "floor": 0,
+          "drops": 50,
+          "covered": false,
+          "shortfall": 280
+        },
+        "frost-staff": {
+          "cost": 264,
+          "floor": 0,
+          "drops": 50,
+          "covered": false,
+          "shortfall": 214
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns."
+    },
+    {
+      "id": "gerstahn-approach",
+      "musicSection": "prison",
+      "name": "The Interrogator's antechamber",
+      "waypoint": [
+        347.1,
+        -134.5,
+        -64.6
+      ],
+      "spawns": [
+        {
+          "guid": 91099
+        },
+        {
+          "guid": 91100
+        },
+        {
+          "guid": 91101
+        },
+        {
+          "guid": 47811
+        },
+        {
+          "guid": 90685
+        },
+        {
+          "guid": 91028
+        }
+      ],
+      "pickups": [
+        {
+          "id": "mana-small",
+          "at": [
+            322.3,
+            -132.8,
+            -68.5
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            324.3,
+            -134.8,
+            -68.5
+          ]
+        }
+      ],
+      "note": "A Warden with two patrolling hounds on the ramp, and the side cell's two Wardens and Torturer; the ramp down into the chamber follows.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 24,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 24
+        },
+        "bow": {
+          "cost": 60,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 60
+        },
+        "fire-staff": {
+          "cost": 60,
+          "floor": 10,
+          "drops": 10,
+          "covered": false,
+          "shortfall": 40
+        },
+        "frost-staff": {
+          "cost": 48,
+          "floor": 10,
+          "drops": 10,
+          "covered": false,
+          "shortfall": 28
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": []
+    },
+    {
+      "id": "gerstahn-arena",
+      "musicSection": "prison",
+      "name": "High Interrogator Gerstahn",
+      "waypoint": [
+        310.6,
+        -146.3,
+        -70.1
+      ],
+      "checkpoint": true,
+      "encounter": "gerstahn",
+      "spawns": [
+        {
+          "guid": 47251
+        },
+        {
+          "guid": 47252
+        },
+        {
+          "guid": 47254
+        },
+        {
+          "guid": 47253
+        }
+      ],
+      "doors": [],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            306.6,
+            -150.3,
+            -70.1
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            310.6,
+            -150.3,
+            -70.1
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            314,
+            -145,
+            -70.1
+          ]
+        }
+      ],
+      "note": "DEC-061: open source chamber, no added barrier. Source Torturer 47251, Warden 47252, Bloodhounds 47253/47254 stand from the start. Gerstahn 47250 drops the seeded weapon and Prison Cell Key; keep it for later source-cell use.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 32,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 32
+        },
+        "bow": {
+          "cost": 108,
+          "floor": 0,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 108
+        },
+        "fire-staff": {
+          "cost": 90,
+          "floor": 0,
+          "drops": 10,
+          "covered": false,
+          "shortfall": 80
+        },
+        "frost-staff": {
+          "cost": 72,
+          "floor": 0,
+          "drops": 10,
+          "covered": false,
+          "shortfall": 62
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "checkpointAt": [
+        320,
+        -133.2,
+        -69.9
+      ]
+    },
+    {
+      "id": "cavern-junction",
+      "musicSection": "prison",
+      "name": "Cavern Junction",
+      "waypoint": [
+        501.9,
+        -158.5,
+        -62
+      ],
+      "spawns": [
+        {
+          "guid": 90705
+        },
+        {
+          "guid": 90706
+        },
+        {
+          "guid": 90700
+        },
+        {
+          "guid": 90913
+        },
+        {
+          "guid": 91042
+        }
+      ],
+      "pickups": [
+        {
+          "id": "shot-small",
+          "at": [
+            500.79999999999995,
+            -158.5,
+            -62
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            501.9,
+            -158.5,
+            -62
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            503.0,
+            -158.5,
+            -62
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            504.09999999999997,
+            -158.5,
+            -62
+          ]
+        }
+      ],
+      "note": "DEC-050: own spawns from gerstahn→roccor route probe, no replacements. Finite-ammo planning supplies; measure each weapon clear. DEC-071: restored omitted main-hall source spawns; standing at source coordinates, never relocated to the waypoint. Completeness audit covers X440..555/Y-165..0/Z-70..-58.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 20,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 10
+        },
+        "bow": {
+          "cost": 50,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 25
+        },
+        "fire-staff": {
+          "cost": 50,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 40
+        },
+        "frost-staff": {
+          "cost": 40,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 30
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": [],
+      "checkpoint": true
+    },
+    {
+      "id": "cavern-hounds",
+      "musicSection": "prison",
+      "name": "Cavern Hounds",
+      "waypoint": [
+        521.3,
+        -200.1,
+        -58.8
+      ],
+      "spawns": [
+        {
+          "guid": 45896
+        },
+        {
+          "guid": 45898
+        },
+        {
+          "guid": 45897
+        },
+        {
+          "guid": 90701
+        },
+        {
+          "guid": 90699
+        }
+      ],
+      "pickups": [
+        {
+          "id": "shot-small",
+          "at": [
+            520.1999999999999,
+            -200.1,
+            -58.8
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            521.3,
+            -200.1,
+            -58.8
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            522.4,
+            -200.1,
+            -58.8
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            523.5,
+            -200.1,
+            -58.8
+          ]
+        }
+      ],
+      "note": "DEC-050: own spawns from gerstahn→roccor route probe, no replacements. Finite-ammo planning supplies; measure each weapon clear.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 20,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 10
+        },
+        "bow": {
+          "cost": 50,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 25
+        },
+        "fire-staff": {
+          "cost": 50,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 40
+        },
+        "frost-staff": {
+          "cost": 40,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 30
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": []
+    },
+    {
+      "id": "cavern-fireguard",
+      "musicSection": "prison",
+      "name": "Cavern Fireguard",
+      "waypoint": [
+        552,
+        -250,
+        -70
+      ],
+      "spawns": [
+        {
+          "guid": 90911
+        },
+        {
+          "guid": 91039
+        },
+        {
+          "guid": 90870
+        }
+      ],
+      "pickups": [
+        {
+          "id": "shot-small",
+          "at": [
+            550.9,
+            -250.0,
+            -70
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            552.0,
+            -250.0,
+            -70
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            553.1,
+            -250.0,
+            -70
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            554.2,
+            -250.0,
+            -70
+          ]
+        },
+        {
+          "id": "armor-heavy",
+          "at": [
+            525.0,
+            -219,
+            -58
+          ]
+        },
+        {
+          "id": "health-mega",
+          "at": [
+            525.2,
+            -219,
+            -58
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            525.4,
+            -219,
+            -58
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            525.6,
+            -219,
+            -58
+          ]
+        }
+      ],
+      "note": "DEC-050: own spawns from gerstahn→roccor route probe, no replacements. Finite-ammo planning supplies; measure each weapon clear.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 18,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 8
+        },
+        "bow": {
+          "cost": 66,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 41
+        },
+        "fire-staff": {
+          "cost": 50,
+          "floor": 10,
+          "drops": 10,
+          "covered": false,
+          "shortfall": 30
+        },
+        "frost-staff": {
+          "cost": 44,
+          "floor": 10,
+          "drops": 10,
+          "covered": false,
+          "shortfall": 24
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": [],
+      "checkpoint": true,
+      "checkpointAt": [
+        525,
+        -219,
+        -58
+      ]
+    },
+    {
+      "id": "prison-cell-cache",
+      "musicSection": "prison",
+      "name": "Locked Detention Cell",
+      "waypoint": [
+        561,
+        -238,
+        -70.249
+      ],
+      "offRoute": true,
+      "secret": true,
+      "spawns": [],
+      "doors": [
+        {
+          "guid": 15628,
+          "opens": "key",
+          "key": "prison-cell-key",
+          "name": "Prison Cell Door"
+        }
+      ],
+      "pickups": [
+        {
+          "id": "armor-heavy",
+          "at": [
+            561,
+            -238,
+            -70.249
+          ]
+        },
+        {
+          "id": "health-mega",
+          "at": [
+            562,
+            -238,
+            -70.249
+          ]
+        }
+      ],
+      "note": "DEC-057: source Cell Door 170567 / guid 15628, opened by Gerstahn's Prison Cell Key. Placement requires walked fixture evidence.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "bow": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "fire-staff": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "frost-staff": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns."
+    },
+    {
+      "id": "roccor-approach",
+      "musicSection": "prison",
+      "name": "Roccor Approach",
+      "waypoint": [
+        599.2,
+        -267.8,
+        -81.8
+      ],
+      "spawns": [
+        {
+          "guid": 45908
+        },
+        {
+          "guid": 47823
+        },
+        {
+          "guid": 90865
+        },
+        {
+          "guid": 90869
+        }
+      ],
+      "pickups": [
+        {
+          "id": "shot-small",
+          "at": [
+            598.1,
+            -267.8,
+            -81.8
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            599.2,
+            -267.8,
+            -81.8
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            600.3000000000001,
+            -267.8,
+            -81.8
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            601.4000000000001,
+            -267.8,
+            -81.8
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            598.2,
+            -267.8,
+            -81.8
+          ]
+        }
+      ],
+      "note": "DEC-050: own spawns from gerstahn→roccor route probe, no replacements. Finite-ammo planning supplies; measure each weapon clear.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 16,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 6
+        },
+        "bow": {
+          "cost": 40,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 15
+        },
+        "fire-staff": {
+          "cost": 40,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 30
+        },
+        "frost-staff": {
+          "cost": 32,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 22
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": []
+    },
+    {
+      "id": "roccor-arena",
+      "musicSection": "prison",
+      "name": "Lord Roccor",
+      "waypoint": [
+        615.522,
+        -267.397,
+        -83.59
+      ],
+      "checkpoint": true,
+      "encounter": "roccor",
+      "spawns": [
+        {
+          "guid": 45909
+        },
+        {
+          "guid": 90707
+        },
+        {
+          "guid": 90812
+        },
+        {
+          "guid": 90862
+        }
+      ],
+      "doors": [],
+      "pickups": [
+        {
+          "id": "mana-large",
+          "at": [
+            618,
+            -264,
+            -83.5
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            619,
+            -271,
+            -83.5
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            618,
+            -268,
+            -83.5
+          ]
+        }
+      ],
+      "note": "DEC-073: restore omitted source companions45909,90707,90812,90862 at source coordinates; Fireguard90862 is ranged heavy support. No copied gate or invented add. Combat separation, not moved spawns.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 120,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 95
+        },
+        "bow": {
+          "cost": 526,
+          "floor": 50,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 476
+        },
+        "fire-staff": {
+          "cost": 360,
+          "floor": 25,
+          "drops": 10,
+          "covered": false,
+          "shortfall": 325
+        },
+        "frost-staff": {
+          "cost": 324,
+          "floor": 25,
+          "drops": 10,
+          "covered": false,
+          "shortfall": 289
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "checkpointAt": [
+        608.8,
+        -267.6,
+        -83.2
+      ]
+    },
+    {
+      "id": "kennels-trail",
+      "musicSection": "prison",
+      "name": "Hounds above the cavern",
+      "waypoint": [
+        620,
+        -244,
+        -82
+      ],
+      "spawns": [
+        {
+          "guid": 90860
+        },
+        {
+          "guid": 90867
+        },
+        {
+          "guid": 90868
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            619.0,
+            -244.0,
+            -82
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            620.2,
+            -244.0,
+            -82
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            621.4,
+            -244.0,
+            -82
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            622.6,
+            -244.0,
+            -82
+          ]
+        }
+      ],
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 12,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 2
+        },
+        "bow": {
+          "cost": 30,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 5
+        },
+        "fire-staff": {
+          "cost": 30,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 20
+        },
+        "frost-staff": {
+          "cost": 24,
+          "floor": 10,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 14
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": []
+    },
+    {
+      "id": "kennels-mouth",
+      "musicSection": "prison",
+      "name": "The kennels mouth",
+      "waypoint": [
+        614,
+        -215,
+        -83.7
+      ],
+      "spawns": [],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            614.0,
+            -217.0,
+            -83.7
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            615.2,
+            -217.0,
+            -83.7
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            616.4,
+            -217.0,
+            -83.7
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            617.6,
+            -217.0,
+            -83.7
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            613,
+            -215,
+            -83.7
+          ]
+        }
+      ],
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 0,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "bow": {
+          "cost": 0,
+          "floor": 25,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "fire-staff": {
+          "cost": 0,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "frost-staff": {
+          "cost": 0,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": [],
+      "checkpoint": true
+    },
+    {
+      "id": "grebmar-arena",
+      "musicSection": "prison",
+      "name": "Houndmaster Grebmar and the kennels",
+      "waypoint": [
+        607.671,
+        -174.768,
+        -84.4864
+      ],
+      "checkpoint": true,
+      "encounter": "grebmar",
+      "spawns": [
+        {
+          "guid": 46269,
+          "closet": "grebmar-hounds-1"
+        },
+        {
+          "guid": 46270,
+          "closet": "grebmar-hounds-1"
+        },
+        {
+          "guid": 46271,
+          "closet": "grebmar-hounds-1"
+        },
+        {
+          "guid": 46272,
+          "closet": "grebmar-hounds-1"
+        },
+        {
+          "guid": 46273,
+          "closet": "grebmar-hounds-2"
+        },
+        {
+          "guid": 46281,
+          "closet": "grebmar-hounds-2"
+        },
+        {
+          "guid": 46297,
+          "closet": "grebmar-hounds-2"
+        },
+        {
+          "guid": 46298,
+          "closet": "grebmar-hounds-2"
+        }
+      ],
+      "doors": [],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            608.0,
+            -179.0,
+            -84.4
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            608.0,
+            -177.8,
+            -84.4
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            609.2,
+            -179.0,
+            -84.4
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            610.4,
+            -179.0,
+            -84.4
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            611.6,
+            -179.0,
+            -84.4
+          ]
+        }
+      ],
+      "note": "DEC-054: all eight source hounds retain their positions and identities. Gate coverage is an application fixture requirement. DEC-061 source audit: copied Ring portcullises removed; use the existing open chamber. Kennel release timing remains an authored FPS encounter mechanic, not a source gate claim.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 154,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 129
+        },
+        "bow": {
+          "cost": 648,
+          "floor": 50,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 598
+        },
+        "fire-staff": {
+          "cost": 460,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 435
+        },
+        "frost-staff": {
+          "cost": 404,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 379
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "checkpointAt": [
+        614,
+        -214,
+        -84
+      ]
+    },
+    {
+      "id": "ring-return",
+      "musicSection": "prison",
+      "name": "Return up the cavern",
+      "waypoint": [
+        550,
+        -252,
+        -71
+      ],
+      "spawns": [],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            552,
+            -250,
+            -70
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            553,
+            -250,
+            -70
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            554,
+            -250,
+            -70
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            555,
+            -250,
+            -70
+          ]
+        }
+      ],
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 0,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "bow": {
+          "cost": 0,
+          "floor": 25,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "fire-staff": {
+          "cost": 0,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "frost-staff": {
+          "cost": 0,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": []
+    },
+    {
+      "id": "ring-stairs",
+      "musicSection": "prison",
+      "name": "Stairs to the Ring of Law",
+      "waypoint": [
+        535,
+        -216,
+        -58
+      ],
+      "spawns": [
+        {
+          "guid": 90702
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            531,
+            -226,
+            -61
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            532,
+            -226,
+            -61
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            533,
+            -226,
+            -61
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            534,
+            -226,
+            -61
+          ]
+        }
+      ],
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 4,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "bow": {
+          "cost": 10,
+          "floor": 25,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "fire-staff": {
+          "cost": 10,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "frost-staff": {
+          "cost": 8,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": []
+    },
+    {
+      "id": "ring-approach",
+      "musicSection": "prison",
+      "name": "Ring entrance",
+      "waypoint": [
+        550,
+        -203.7,
+        -53
+      ],
+      "spawns": [],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            549,
+            -203,
+            -53
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            550,
+            -203,
+            -53
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            551,
+            -203,
+            -53
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            552,
+            -203,
+            -53
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            549,
+            -203.7,
+            -53
+          ]
+        }
+      ],
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 0,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "bow": {
+          "cost": 0,
+          "floor": 25,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "fire-staff": {
+          "cost": 0,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "frost-staff": {
+          "cost": 0,
+          "floor": 10,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns.",
+      "doors": [],
+      "checkpoint": true
+    },
+    {
+      "id": "ring-arena",
+      "musicSection": "prison",
+      "name": "Ring of Law",
+      "waypoint": [
+        596.285156,
+        -188.698944,
+        -54.132176
+      ],
+      "checkpoint": true,
+      "encounter": "ring-of-law",
+      "spawns": [],
+      "doors": [
+        {
+          "guid": 15309,
+          "opens": "encounter",
+          "encounter": "ring-of-law",
+          "startsOpen": true
+        },
+        {
+          "guid": 18280,
+          "opens": "switch",
+          "switch": "ring-exit"
+        },
+        {
+          "guid": 15332,
+          "opens": "switch",
+          "switch": "ring-exit"
+        },
+        {
+          "guid": 15295,
+          "opens": "switch",
+          "switch": "ring-exit"
+        }
+      ],
+      "switches": [
+        {
+          "id": "ring-exit",
+          "sourceGuid": 15351,
+          "at": [
+            582,
+            -148,
+            -52.9
+          ],
+          "facing": 3.14
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            588,
+            -186,
+            -54.1
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            588,
+            -185,
+            -54.1
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            589,
+            -186,
+            -54.1
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            590,
+            -186,
+            -54.1
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            591,
+            -186,
+            -54.1
+          ]
+        }
+      ],
+      "note": "DEC-055: entrance gate 04 closes; gate 01 summons mobs; gate 02 admits champion; gate 03 exits after E. All are their own source placements.",
+      "ammoBudget": {
+        "starter-blunderbuss": {
+          "cost": 0,
+          "floor": 0,
+          "drops": 0,
+          "covered": true,
+          "shortfall": 0
+        },
+        "blunderbuss": {
+          "cost": 138,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 113
+        },
+        "bow": {
+          "cost": 600,
+          "floor": 50,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 550
+        },
+        "fire-staff": {
+          "cost": 460,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 435
+        },
+        "frost-staff": {
+          "cost": 372,
+          "floor": 25,
+          "drops": 0,
+          "covered": false,
+          "shortfall": 347
+        }
+      },
+      "ammoBudgetBasis": "Direct primary hits at 50% accuracy, each creature rounded separately, including closets and boss; Ring uses the largest champion and wave HP. No splash, infighting or lowest-small drops credited. Planning only; no carry-in credited. Shortfalls intentionally require conserved reserves, another held weapon, or the unlimited starter gun. Available weapons before boss 1: infinite LMB starter shotgun with six paid piercing RMB blasts. Initial12Shot (six RMB blasts) carry-in is not credited in these per-room planning columns."
+    },
+    {
+      "id": "loregrain-court",
+      "musicSection": "foundry",
+      "name": "Pyromancer Loregrain",
+      "waypoint": [
+        530.168,
+        -243.93,
+        -43.018
+      ],
+      "encounter": "loregrain",
+      "spawns": [
+        {
+          "guid": 45899
+        },
+        {
+          "guid": 45900
+        },
+        {
+          "guid": 45901
+        },
+        {
+          "guid": 45902
+        },
+        {
+          "guid": 45903
+        },
+        {
+          "guid": 45906
+        },
+        {
+          "guid": 45907
+        },
+        {
+          "guid": 45910
+        },
+        {
+          "guid": 46299
+        },
+        {
+          "guid": 46300
+        },
+        {
+          "guid": 46301
+        },
+        {
+          "guid": 46302
+        },
+        {
+          "guid": 46309
+        },
+        {
+          "guid": 46607
+        },
+        {
+          "guid": 47644
+        },
+        {
+          "guid": 47645
+        },
+        {
+          "guid": 47649
+        },
+        {
+          "guid": 47650
+        },
+        {
+          "guid": 47652
+        },
+        {
+          "guid": 47653
+        },
+        {
+          "guid": 47656
+        },
+        {
+          "guid": 47657
+        },
+        {
+          "guid": 47658
+        },
+        {
+          "guid": 47659
+        },
+        {
+          "guid": 47664
+        },
+        {
+          "guid": 47665
+        },
+        {
+          "guid": 47666
+        },
+        {
+          "guid": 47669
+        },
+        {
+          "guid": 47670
+        },
+        {
+          "guid": 47671
+        },
+        {
+          "guid": 47672
+        },
+        {
+          "guid": 47673
+        },
+        {
+          "guid": 47674
+        },
+        {
+          "guid": 47675
+        },
+        {
+          "guid": 47683
+        },
+        {
+          "guid": 47684
+        },
+        {
+          "guid": 47692
+        },
+        {
+          "guid": 47693
+        },
+        {
+          "guid": 47697
+        },
+        {
+          "guid": 47698
+        },
+        {
+          "guid": 47699
+        },
+        {
+          "guid": 47700
+        },
+        {
+          "guid": 47701
+        },
+        {
+          "guid": 47702
+        },
+        {
+          "guid": 47734
+        },
+        {
+          "guid": 47735
+        },
+        {
+          "guid": 47736
+        },
+        {
+          "guid": 47737
+        },
+        {
+          "guid": 47772
+        },
+        {
+          "guid": 47773
+        },
+        {
+          "guid": 47814
+        },
+        {
+          "guid": 47815
+        },
+        {
+          "guid": 47816
+        },
+        {
+          "guid": 47817
+        },
+        {
+          "guid": 47818
+        },
+        {
+          "guid": 47819
+        },
+        {
+          "guid": 47820
+        },
+        {
+          "guid": 47821
+        },
+        {
+          "guid": 47822
+        },
+        {
+          "guid": 90624
+        },
+        {
+          "guid": 90625
+        },
+        {
+          "guid": 90626
+        },
+        {
+          "guid": 90628
+        },
+        {
+          "guid": 90629
+        },
+        {
+          "guid": 90638
+        },
+        {
+          "guid": 90639
+        },
+        {
+          "guid": 90703
+        },
+        {
+          "guid": 90709
+        },
+        {
+          "guid": 90710
+        },
+        {
+          "guid": 90829
+        },
+        {
+          "guid": 90830
+        },
+        {
+          "guid": 90831
+        },
+        {
+          "guid": 90832
+        },
+        {
+          "guid": 90833
+        },
+        {
+          "guid": 90834
+        },
+        {
+          "guid": 90854
+        },
+        {
+          "guid": 90858
+        },
+        {
+          "guid": 90859
+        },
+        {
+          "guid": 90863
+        },
+        {
+          "guid": 90864
+        },
+        {
+          "guid": 90872
+        },
+        {
+          "guid": 90906
+        },
+        {
+          "guid": 90907
+        },
+        {
+          "guid": 90908
+        },
+        {
+          "guid": 90910
+        },
+        {
+          "guid": 90912
+        },
+        {
+          "guid": 90914
+        },
+        {
+          "guid": 90915
+        },
+        {
+          "guid": 90916
+        },
+        {
+          "guid": 90917
+        },
+        {
+          "guid": 90918
+        },
+        {
+          "guid": 90919
+        },
+        {
+          "guid": 91029
+        },
+        {
+          "guid": 91040
+        },
+        {
+          "guid": 91041
+        },
+        {
+          "guid": 91053
+        },
+        {
+          "guid": 91090
+        },
+        {
+          "guid": 91106
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            649.799,
+            -188.49,
+            -75.1179
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            580.26,
+            -202.699,
+            -84.4234
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            539.612,
+            -184.316,
+            -35.5069
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            633.597,
+            -227.325,
+            -36.9129
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            575.489,
+            -238.36,
+            -36.8509
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            628.49,
+            -284.308,
+            -43.0244
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            588.94,
+            -137.7,
+            -68.5618
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            560.114,
+            -279.083,
+            -43.018
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            592.006,
+            -285.288,
+            -43.0193
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            583.082,
+            -286.592,
+            -82.1588
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            574.438,
+            -122.639,
+            -65.229
+          ]
+        },
+        {
+          "id": "armor-heavy",
+          "at": [
+            588.0,
+            -126.5,
+            -49.3
+          ]
+        },
+        {
+          "id": "health-mega",
+          "at": [
+            588.2,
+            -126.5,
+            -49.3
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            588.4,
+            -126.5,
+            -49.3
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            588.6,
+            -126.5,
+            -49.3
+          ]
+        }
+      ],
+      "stream": true,
+      "checkpoint": true,
+      "checkpointAt": [
+        588,
+        -126.5,
+        -49.3
+      ]
+    },
+    {
+      "id": "verek-court",
+      "musicSection": "foundry",
+      "name": "Verek",
+      "waypoint": [
+        821.706,
+        -340.384,
+        -50.1076
+      ],
+      "encounter": "verek",
+      "spawns": [
+        {
+          "guid": 46608
+        },
+        {
+          "guid": 47743
+        },
+        {
+          "guid": 47745
+        },
+        {
+          "guid": 47746
+        },
+        {
+          "guid": 47747
+        },
+        {
+          "guid": 47748
+        },
+        {
+          "guid": 47749
+        },
+        {
+          "guid": 47750
+        },
+        {
+          "guid": 47751
+        },
+        {
+          "guid": 47754
+        },
+        {
+          "guid": 47762
+        },
+        {
+          "guid": 47764
+        },
+        {
+          "guid": 90623
+        },
+        {
+          "guid": 90630
+        },
+        {
+          "guid": 90637
+        },
+        {
+          "guid": 90642
+        },
+        {
+          "guid": 90643
+        },
+        {
+          "guid": 90644
+        },
+        {
+          "guid": 90646
+        },
+        {
+          "guid": 90824
+        },
+        {
+          "guid": 90825
+        },
+        {
+          "guid": 90826
+        },
+        {
+          "guid": 90827
+        },
+        {
+          "guid": 90835
+        },
+        {
+          "guid": 90836
+        },
+        {
+          "guid": 91107
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            813.64,
+            -341.803,
+            -50.4947
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            792.948,
+            -309.464,
+            -43.2108
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            840.412,
+            -316.446,
+            -50.201
+          ]
+        },
+        {
+          "id": "armor-heavy",
+          "at": [
+            765.0,
+            -271,
+            -43
+          ]
+        },
+        {
+          "id": "health-mega",
+          "at": [
+            765.2,
+            -271,
+            -43
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            765.4,
+            -271,
+            -43
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            765.6,
+            -271,
+            -43
+          ]
+        }
+      ],
+      "stream": true,
+      "checkpoint": true,
+      "checkpointAt": [
+        765,
+        -271,
+        -43
+      ]
+    },
+    {
+      "id": "stilgiss-court",
+      "musicSection": "foundry",
+      "name": "Warder Stilgiss",
+      "waypoint": [
+        823.387,
+        -342.278,
+        -50.1077
+      ],
+      "encounter": "stilgiss",
+      "spawns": [
+        {
+          "guid": 90641
+        },
+        {
+          "guid": 90645
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            844.938,
+            -332.622,
+            -50.1994
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "doomgrip-court",
+      "musicSection": "foundry",
+      "name": "Watchman Doomgrip",
+      "waypoint": [
+        814,
+        -351,
+        -49
+      ],
+      "encounter": "doomgrip",
+      "spawns": [
+        {
+          "guid": 46610
+        },
+        {
+          "guid": 46611
+        },
+        {
+          "guid": 46612
+        },
+        {
+          "guid": 47738
+        },
+        {
+          "guid": 47744
+        },
+        {
+          "guid": 90837
+        },
+        {
+          "guid": 90838
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            819.453,
+            -348.958,
+            -50.4947
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "fineous-court",
+      "musicSection": "foundry",
+      "name": "Fineous Darkvire",
+      "waypoint": [
+        963.267,
+        -343.735,
+        -71.7394
+      ],
+      "encounter": "fineous",
+      "spawns": [
+        {
+          "guid": 45850
+        },
+        {
+          "guid": 45851
+        },
+        {
+          "guid": 46236
+        },
+        {
+          "guid": 46266
+        },
+        {
+          "guid": 47704
+        },
+        {
+          "guid": 47705
+        },
+        {
+          "guid": 47706
+        },
+        {
+          "guid": 47707
+        },
+        {
+          "guid": 47708
+        },
+        {
+          "guid": 47709
+        },
+        {
+          "guid": 47710
+        },
+        {
+          "guid": 47711
+        },
+        {
+          "guid": 47712
+        },
+        {
+          "guid": 47713
+        },
+        {
+          "guid": 47714
+        },
+        {
+          "guid": 47715
+        },
+        {
+          "guid": 47716
+        },
+        {
+          "guid": 47717
+        },
+        {
+          "guid": 47718
+        },
+        {
+          "guid": 47719
+        },
+        {
+          "guid": 47720
+        },
+        {
+          "guid": 47721
+        },
+        {
+          "guid": 47722
+        },
+        {
+          "guid": 47723
+        },
+        {
+          "guid": 47724
+        },
+        {
+          "guid": 47725
+        },
+        {
+          "guid": 47726
+        },
+        {
+          "guid": 47727
+        },
+        {
+          "guid": 47728
+        },
+        {
+          "guid": 47729
+        },
+        {
+          "guid": 47730
+        },
+        {
+          "guid": 47731
+        },
+        {
+          "guid": 47732
+        },
+        {
+          "guid": 90734
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            940.976,
+            -305.621,
+            -71.6783
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            955.358,
+            -430.303,
+            -54.8118
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            969.065,
+            -333.381,
+            -70.9416
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            1005.06,
+            -386.346,
+            -65.2483
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            940.82,
+            -409.57,
+            -54.75
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            940.82,
+            -409.57,
+            -54.75
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            933.16,
+            -404.16,
+            -53.85
+          ]
+        }
+      ],
+      "stream": true,
+      "checkpoint": true,
+      "checkpointAt": [
+        933.16,
+        -404.16,
+        -53.85
+      ]
+    },
+    {
+      "id": "incendius-court",
+      "musicSection": "foundry",
+      "name": "Lord Incendius",
+      "waypoint": [
+        893.546,
+        -267.056,
+        -71.9002
+      ],
+      "encounter": "incendius",
+      "spawns": [
+        {
+          "guid": 46248
+        },
+        {
+          "guid": 46249
+        },
+        {
+          "guid": 46250
+        },
+        {
+          "guid": 46251
+        },
+        {
+          "guid": 46252
+        },
+        {
+          "guid": 46253
+        },
+        {
+          "guid": 46254
+        },
+        {
+          "guid": 46255
+        },
+        {
+          "guid": 46256
+        },
+        {
+          "guid": 46258
+        },
+        {
+          "guid": 46259
+        },
+        {
+          "guid": 46260
+        },
+        {
+          "guid": 46268
+        },
+        {
+          "guid": 47763
+        },
+        {
+          "guid": 47765
+        },
+        {
+          "guid": 47766
+        },
+        {
+          "guid": 47767
+        },
+        {
+          "guid": 47878
+        },
+        {
+          "guid": 47881
+        },
+        {
+          "guid": 47882
+        },
+        {
+          "guid": 47948
+        },
+        {
+          "guid": 47950
+        },
+        {
+          "guid": 47951
+        },
+        {
+          "guid": 47952
+        },
+        {
+          "guid": 48039
+        },
+        {
+          "guid": 90631
+        },
+        {
+          "guid": 90632
+        },
+        {
+          "guid": 90633
+        },
+        {
+          "guid": 90634
+        },
+        {
+          "guid": 90635
+        },
+        {
+          "guid": 90636
+        },
+        {
+          "guid": 90736
+        },
+        {
+          "guid": 90828
+        },
+        {
+          "guid": 90844
+        },
+        {
+          "guid": 90845
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            931.065,
+            -289.693,
+            -49.8563
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            927.385,
+            -260.026,
+            -49.8526
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            901.834,
+            -227.637,
+            -50.0352
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            913.444,
+            -310.126,
+            -49.856
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            928.5,
+            -301.52,
+            -71.76
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            928.5,
+            -301.52,
+            -71.76
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            937.92,
+            -311.85,
+            -71.76
+          ]
+        }
+      ],
+      "stream": true,
+      "checkpoint": true,
+      "checkpointAt": [
+        937.92,
+        -311.85,
+        -71.76
+      ],
+      "approach": [
+        [
+          930.9,
+          -401.9,
+          -50.13
+        ],
+        [
+          933.16,
+          -404.16,
+          -53.85
+        ],
+        [
+          940.82,
+          -409.57,
+          -54.75
+        ],
+        [
+          947,
+          -414,
+          -54.85
+        ],
+        [
+          953.25,
+          -417.83,
+          -54.89
+        ],
+        [
+          955.47,
+          -414.56,
+          -56.49
+        ],
+        [
+          960.14,
+          -408.85,
+          -59.33
+        ],
+        [
+          956.8,
+          -402,
+          -60.16
+        ],
+        [
+          959.25,
+          -393.84,
+          -60.84
+        ],
+        [
+          964.7,
+          -394.22,
+          -60.84
+        ]
+      ]
+    },
+    {
+      "id": "baelgar-court",
+      "musicSection": "foundry",
+      "name": "Bael'Gar",
+      "waypoint": [
+        702.416,
+        184.462,
+        -71.988
+      ],
+      "encounter": "baelgar",
+      "spawns": [
+        {
+          "guid": 45867
+        },
+        {
+          "guid": 45868
+        },
+        {
+          "guid": 45880
+        },
+        {
+          "guid": 45881
+        },
+        {
+          "guid": 45882
+        },
+        {
+          "guid": 45883
+        },
+        {
+          "guid": 45884
+        },
+        {
+          "guid": 47781
+        },
+        {
+          "guid": 47782
+        },
+        {
+          "guid": 47783
+        },
+        {
+          "guid": 47784
+        },
+        {
+          "guid": 47785
+        },
+        {
+          "guid": 47786
+        },
+        {
+          "guid": 47787
+        },
+        {
+          "guid": 47788
+        },
+        {
+          "guid": 47789
+        },
+        {
+          "guid": 47790
+        },
+        {
+          "guid": 47791
+        },
+        {
+          "guid": 90658
+        },
+        {
+          "guid": 90659
+        },
+        {
+          "guid": 90660
+        },
+        {
+          "guid": 90661
+        },
+        {
+          "guid": 90662
+        },
+        {
+          "guid": 90668
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            649.059,
+            144.845,
+            -73.8695
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            728.826,
+            155.449,
+            -72.2943
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            664.806,
+            195.915,
+            -72.1177
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            692.16,
+            161.46,
+            -72.33
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            692.16,
+            161.46,
+            -72.33
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            680.68,
+            155.14,
+            -71.61
+          ]
+        }
+      ],
+      "stream": true,
+      "checkpoint": true,
+      "checkpointAt": [
+        680.68,
+        155.14,
+        -71.61
+      ]
+    },
+    {
+      "id": "angerforge-court",
+      "musicSection": "foundry",
+      "name": "General Angerforge",
+      "waypoint": [
+        652.39,
+        21.3737,
+        -59.976
+      ],
+      "encounter": "angerforge",
+      "spawns": [
+        {
+          "guid": 45845
+        },
+        {
+          "guid": 45846
+        },
+        {
+          "guid": 45847
+        },
+        {
+          "guid": 45848
+        },
+        {
+          "guid": 45849
+        },
+        {
+          "guid": 45852
+        },
+        {
+          "guid": 45853
+        },
+        {
+          "guid": 45854
+        },
+        {
+          "guid": 45855
+        },
+        {
+          "guid": 45856
+        },
+        {
+          "guid": 45862
+        },
+        {
+          "guid": 45863
+        },
+        {
+          "guid": 45864
+        },
+        {
+          "guid": 45865
+        },
+        {
+          "guid": 45866
+        },
+        {
+          "guid": 45869
+        },
+        {
+          "guid": 45870
+        },
+        {
+          "guid": 45871
+        },
+        {
+          "guid": 45872
+        },
+        {
+          "guid": 45874
+        },
+        {
+          "guid": 45875
+        },
+        {
+          "guid": 45876
+        },
+        {
+          "guid": 45877
+        },
+        {
+          "guid": 45878
+        },
+        {
+          "guid": 45879
+        },
+        {
+          "guid": 45934
+        },
+        {
+          "guid": 45935
+        },
+        {
+          "guid": 45936
+        },
+        {
+          "guid": 45937
+        },
+        {
+          "guid": 45939
+        },
+        {
+          "guid": 45940
+        },
+        {
+          "guid": 45941
+        },
+        {
+          "guid": 45942
+        },
+        {
+          "guid": 45943
+        },
+        {
+          "guid": 45944
+        },
+        {
+          "guid": 45945
+        },
+        {
+          "guid": 45946
+        },
+        {
+          "guid": 45947
+        },
+        {
+          "guid": 45949
+        },
+        {
+          "guid": 45950
+        },
+        {
+          "guid": 45951
+        },
+        {
+          "guid": 45953
+        },
+        {
+          "guid": 45955,
+          "closet": "reserves"
+        },
+        {
+          "guid": 45956,
+          "closet": "reserves"
+        },
+        {
+          "guid": 45958,
+          "closet": "reserves"
+        },
+        {
+          "guid": 45959,
+          "closet": "reserves"
+        },
+        {
+          "guid": 47792
+        },
+        {
+          "guid": 47793
+        },
+        {
+          "guid": 47794
+        },
+        {
+          "guid": 47795
+        },
+        {
+          "guid": 47798
+        },
+        {
+          "guid": 47799
+        },
+        {
+          "guid": 47800
+        },
+        {
+          "guid": 47801
+        },
+        {
+          "guid": 47802
+        },
+        {
+          "guid": 47803
+        },
+        {
+          "guid": 47833
+        },
+        {
+          "guid": 47834
+        },
+        {
+          "guid": 47835
+        },
+        {
+          "guid": 47836
+        },
+        {
+          "guid": 47837
+        },
+        {
+          "guid": 47838
+        },
+        {
+          "guid": 47839
+        },
+        {
+          "guid": 47840
+        },
+        {
+          "guid": 47841
+        },
+        {
+          "guid": 47842
+        },
+        {
+          "guid": 47843
+        },
+        {
+          "guid": 47844
+        },
+        {
+          "guid": 47845
+        },
+        {
+          "guid": 47846
+        },
+        {
+          "guid": 47847
+        },
+        {
+          "guid": 47848
+        },
+        {
+          "guid": 47849
+        },
+        {
+          "guid": 47850
+        },
+        {
+          "guid": 47877
+        },
+        {
+          "guid": 90651
+        },
+        {
+          "guid": 90652
+        },
+        {
+          "guid": 90653
+        },
+        {
+          "guid": 90654
+        },
+        {
+          "guid": 90655
+        },
+        {
+          "guid": 90656
+        },
+        {
+          "guid": 90657
+        },
+        {
+          "guid": 90667
+        },
+        {
+          "guid": 90669
+        },
+        {
+          "guid": 90670
+        },
+        {
+          "guid": 90671
+        },
+        {
+          "guid": 90672
+        },
+        {
+          "guid": 90673
+        },
+        {
+          "guid": 90674
+        },
+        {
+          "guid": 90675
+        },
+        {
+          "guid": 90676
+        },
+        {
+          "guid": 90677
+        },
+        {
+          "guid": 90678
+        },
+        {
+          "guid": 90679
+        },
+        {
+          "guid": 90680
+        },
+        {
+          "guid": 90681
+        },
+        {
+          "guid": 90682
+        },
+        {
+          "guid": 90683
+        },
+        {
+          "guid": 90684
+        },
+        {
+          "guid": 90704
+        },
+        {
+          "guid": 90708
+        },
+        {
+          "guid": 90711
+        },
+        {
+          "guid": 90712
+        },
+        {
+          "guid": 90713
+        },
+        {
+          "guid": 90714
+        },
+        {
+          "guid": 90715
+        },
+        {
+          "guid": 90716
+        },
+        {
+          "guid": 90717
+        },
+        {
+          "guid": 90718
+        },
+        {
+          "guid": 90719
+        },
+        {
+          "guid": 90720
+        },
+        {
+          "guid": 90722
+        },
+        {
+          "guid": 90723
+        },
+        {
+          "guid": 90724
+        },
+        {
+          "guid": 90725
+        },
+        {
+          "guid": 90726
+        },
+        {
+          "guid": 90727
+        },
+        {
+          "guid": 90728
+        },
+        {
+          "guid": 90839
+        },
+        {
+          "guid": 90840
+        },
+        {
+          "guid": 90841
+        },
+        {
+          "guid": 90842
+        },
+        {
+          "guid": 90843
+        },
+        {
+          "guid": 90874
+        },
+        {
+          "guid": 90875
+        },
+        {
+          "guid": 90876
+        },
+        {
+          "guid": 90877
+        },
+        {
+          "guid": 90878
+        },
+        {
+          "guid": 90879
+        },
+        {
+          "guid": 90880
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            632.764,
+            30.5004,
+            -73.7048
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            627.693,
+            -19.5938,
+            -73.2431
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            605.628,
+            25.3446,
+            -73.6744
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            626.941,
+            -54.9923,
+            -59.9761
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            717.922,
+            36.237,
+            -45.3848
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            654.966,
+            24.1877,
+            -59.9753
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            678.626,
+            -48.8339,
+            -72.9332
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            612.218,
+            -99.9253,
+            -45.8613
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            701.977,
+            25.4987,
+            -45.3759
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            676.695,
+            -125.1,
+            -72.1019
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            648.766,
+            68.2939,
+            -73.8704
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            626.673,
+            -125.045,
+            -72.7928
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            587.621,
+            -35.401,
+            -59.9758
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            706.555,
+            13.0863,
+            -45.5852
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            609.441,
+            -97.7691,
+            -45.7332
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            672.69,
+            55.21,
+            -60.03
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            672.69,
+            55.21,
+            -60.03
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            674.78,
+            45.41,
+            -60.0
+          ]
+        }
+      ],
+      "stream": true,
+      "checkpoint": true,
+      "checkpointAt": [
+        674.78,
+        45.41,
+        -60.0
+      ]
+    },
+    {
+      "id": "argelmach-court",
+      "musicSection": "foundry",
+      "name": "Golem Lord Argelmach",
+      "waypoint": [
+        846.801,
+        16.2806,
+        -53.6395
+      ],
+      "encounter": "argelmach",
+      "spawns": [
+        {
+          "guid": 45948
+        },
+        {
+          "guid": 45952
+        },
+        {
+          "guid": 46261
+        },
+        {
+          "guid": 46262
+        },
+        {
+          "guid": 47255
+        },
+        {
+          "guid": 47256
+        },
+        {
+          "guid": 47257
+        },
+        {
+          "guid": 47258
+        },
+        {
+          "guid": 47259
+        },
+        {
+          "guid": 47260
+        },
+        {
+          "guid": 47292
+        },
+        {
+          "guid": 47293
+        },
+        {
+          "guid": 47294
+        },
+        {
+          "guid": 47295
+        },
+        {
+          "guid": 47868
+        },
+        {
+          "guid": 90587
+        },
+        {
+          "guid": 90588
+        },
+        {
+          "guid": 90589
+        },
+        {
+          "guid": 90591
+        },
+        {
+          "guid": 90592
+        },
+        {
+          "guid": 90593
+        },
+        {
+          "guid": 90594
+        },
+        {
+          "guid": 90721
+        },
+        {
+          "guid": 90808
+        },
+        {
+          "guid": 90809
+        },
+        {
+          "guid": 90810
+        },
+        {
+          "guid": 90811
+        },
+        {
+          "guid": 90813
+        },
+        {
+          "guid": 90814
+        },
+        {
+          "guid": 90815
+        },
+        {
+          "guid": 90816
+        },
+        {
+          "guid": 90817
+        },
+        {
+          "guid": 90892
+        },
+        {
+          "guid": 90894
+        },
+        {
+          "guid": 90895
+        },
+        {
+          "guid": 300809
+        },
+        {
+          "guid": 300810
+        },
+        {
+          "guid": 300811
+        },
+        {
+          "guid": 300812
+        },
+        {
+          "guid": 300813,
+          "closet": "constructs"
+        },
+        {
+          "guid": 300814,
+          "closet": "constructs"
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            752.979,
+            -48.4012,
+            -46.1504
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            776.288,
+            43.6711,
+            -53.6518
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            800.774,
+            35.1317,
+            -53.6643
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            759.862,
+            58.2598,
+            -53.6085
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            793.175,
+            -9.96733,
+            -53.735
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "ribbly-court",
+      "musicSection": "foundry",
+      "name": "Ribbly Screwspigot",
+      "waypoint": [
+        878.471,
+        -167.726,
+        -49.6751
+      ],
+      "encounter": "ribbly",
+      "spawns": [
+        {
+          "guid": 46246
+        },
+        {
+          "guid": 46247
+        },
+        {
+          "guid": 46616
+        },
+        {
+          "guid": 46617
+        },
+        {
+          "guid": 46618
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            828.983,
+            -110.763,
+            -54.0495
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "hurley-court",
+      "musicSection": "foundry",
+      "name": "Hurley Blackbreath",
+      "waypoint": [
+        852,
+        -198,
+        -44
+      ],
+      "encounter": "hurley",
+      "spawns": [
+        {
+          "guid": 45857
+        },
+        {
+          "guid": 45858
+        },
+        {
+          "guid": 45859
+        },
+        {
+          "guid": 45861
+        },
+        {
+          "guid": 45938
+        },
+        {
+          "guid": 47796
+        },
+        {
+          "guid": 47797
+        },
+        {
+          "guid": 90640
+        },
+        {
+          "guid": 90663
+        },
+        {
+          "guid": 90665
+        },
+        {
+          "guid": 90666
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            734.342,
+            -115.562,
+            -71.8692
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            821.661,
+            -174.748,
+            -73.1141
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "plugger-court",
+      "musicSection": "foundry",
+      "name": "Plugger Spazzring",
+      "waypoint": [
+        888.472,
+        -177.929,
+        -42.9623
+      ],
+      "encounter": "plugger",
+      "spawns": [],
+      "pickups": [],
+      "stream": true
+    },
+    {
+      "id": "phalanx-court",
+      "musicSection": "foundry",
+      "name": "Phalanx",
+      "waypoint": [
+        847.848,
+        -230.067,
+        -43.614
+      ],
+      "encounter": "phalanx",
+      "spawns": [
+        {
+          "guid": 47739
+        },
+        {
+          "guid": 47740
+        },
+        {
+          "guid": 47741
+        },
+        {
+          "guid": 47742
+        },
+        {
+          "guid": 47755
+        },
+        {
+          "guid": 47757
+        },
+        {
+          "guid": 47758
+        },
+        {
+          "guid": 47759
+        },
+        {
+          "guid": 47760
+        },
+        {
+          "guid": 47761
+        },
+        {
+          "guid": 90622
+        },
+        {
+          "guid": 90647
+        },
+        {
+          "guid": 90648
+        },
+        {
+          "guid": 90649
+        },
+        {
+          "guid": 90650
+        },
+        {
+          "guid": 90664
+        },
+        {
+          "guid": 90818
+        },
+        {
+          "guid": 90819
+        },
+        {
+          "guid": 90820
+        },
+        {
+          "guid": 90821
+        },
+        {
+          "guid": 90822
+        },
+        {
+          "guid": 90823
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            793.023,
+            -217.264,
+            -43.1991
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            774.474,
+            -245.2,
+            -43.22
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            858.027,
+            -255.867,
+            -49.8766
+          ]
+        }
+      ],
+      "stream": true,
+      "doors": [
+        {
+          "guid": 15298,
+          "opens": "defeat",
+          "encounter": "phalanx",
+          "name": "Bar Door"
+        }
+      ]
+    },
+    {
+      "id": "flamelash-court",
+      "musicSection": "foundry",
+      "name": "Ambassador Flamelash",
+      "waypoint": [
+        1009.75,
+        -239.017,
+        -61.3038
+      ],
+      "encounter": "flamelash",
+      "spawns": [
+        {
+          "guid": 46267
+        },
+        {
+          "guid": 47995
+        },
+        {
+          "guid": 48040
+        },
+        {
+          "guid": 90729
+        },
+        {
+          "guid": 90735
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            1027.69,
+            -245.993,
+            -111.134
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "panzor-court",
+      "musicSection": "foundry",
+      "name": "Panzor the Invincible",
+      "waypoint": [
+        1135.47,
+        -163.023,
+        -74.9241
+      ],
+      "encounter": "panzor",
+      "spawns": [
+        {
+          "guid": 46631
+        },
+        {
+          "guid": 46632
+        },
+        {
+          "guid": 46638
+        },
+        {
+          "guid": 46639
+        },
+        {
+          "guid": 46640
+        },
+        {
+          "guid": 46641
+        },
+        {
+          "guid": 46642
+        },
+        {
+          "guid": 46643
+        },
+        {
+          "guid": 46644
+        },
+        {
+          "guid": 46645
+        },
+        {
+          "guid": 46646
+        },
+        {
+          "guid": 46647
+        },
+        {
+          "guid": 46648
+        },
+        {
+          "guid": 46649
+        },
+        {
+          "guid": 46650
+        },
+        {
+          "guid": 46651
+        },
+        {
+          "guid": 46652
+        },
+        {
+          "guid": 46653
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            1186.99,
+            -165.436,
+            -74.2779
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1175.66,
+            -187.799,
+            -65.3796
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "hate-court",
+      "musicSection": "throne",
+      "name": "Hate'rel",
+      "waypoint": [
+        1246.18,
+        -189.969,
+        -85.5895
+      ],
+      "encounter": "hate",
+      "spawns": [],
+      "pickups": [],
+      "stream": true
+    },
+    {
+      "id": "anger-court",
+      "musicSection": "throne",
+      "name": "Anger'rel",
+      "waypoint": [
+        1215.05,
+        -220.656,
+        -85.5903
+      ],
+      "encounter": "anger",
+      "spawns": [
+        {
+          "guid": 48090
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            1139.25,
+            -241.24,
+            -116.368
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "vile-court",
+      "musicSection": "throne",
+      "name": "Vile'rel",
+      "waypoint": [
+        1272.32,
+        -199.817,
+        -85.5905
+      ],
+      "encounter": "vile",
+      "spawns": [],
+      "pickups": [],
+      "stream": true
+    },
+    {
+      "id": "gloom-court",
+      "musicSection": "throne",
+      "name": "Gloom'rel",
+      "waypoint": [
+        1226.69,
+        -246.124,
+        -85.5903
+      ],
+      "encounter": "gloom",
+      "spawns": [],
+      "pickups": [],
+      "stream": true
+    },
+    {
+      "id": "seeth-court",
+      "musicSection": "throne",
+      "name": "Seeth'rel",
+      "waypoint": [
+        1286.56,
+        -253.331,
+        -78.0612
+      ],
+      "encounter": "seeth",
+      "spawns": [],
+      "pickups": [],
+      "stream": true
+    },
+    {
+      "id": "dope-court",
+      "musicSection": "throne",
+      "name": "Dope'rel",
+      "waypoint": [
+        1236.55,
+        -291.534,
+        -78.1351
+      ],
+      "encounter": "dope",
+      "spawns": [
+        {
+          "guid": 46245
+        },
+        {
+          "guid": 46263
+        },
+        {
+          "guid": 46264
+        },
+        {
+          "guid": 46265
+        },
+        {
+          "guid": 47996
+        },
+        {
+          "guid": 47997
+        },
+        {
+          "guid": 48037
+        },
+        {
+          "guid": 48091
+        },
+        {
+          "guid": 53422
+        },
+        {
+          "guid": 53423
+        },
+        {
+          "guid": 53424
+        },
+        {
+          "guid": 53426
+        },
+        {
+          "guid": 53428
+        },
+        {
+          "guid": 53430
+        },
+        {
+          "guid": 90730
+        },
+        {
+          "guid": 90731
+        },
+        {
+          "guid": 90732
+        },
+        {
+          "guid": 90733
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            1161.94,
+            -315.639,
+            -105.112
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1280.16,
+            -436.085,
+            -91.9711
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "doom-court",
+      "musicSection": "throne",
+      "name": "Doom'rel",
+      "waypoint": [
+        1281.14,
+        -282.151,
+        -78.1359
+      ],
+      "encounter": "doom",
+      "spawns": [
+        {
+          "guid": 52011
+        },
+        {
+          "guid": 52012
+        },
+        {
+          "guid": 52013
+        },
+        {
+          "guid": 52014
+        },
+        {
+          "guid": 52016
+        },
+        {
+          "guid": 52017
+        },
+        {
+          "guid": 52018
+        },
+        {
+          "guid": 52019
+        },
+        {
+          "guid": 52020
+        },
+        {
+          "guid": 53311
+        },
+        {
+          "guid": 53312
+        },
+        {
+          "guid": 53313
+        },
+        {
+          "guid": 53314
+        },
+        {
+          "guid": 53315
+        },
+        {
+          "guid": 53316
+        },
+        {
+          "guid": 53317
+        },
+        {
+          "guid": 53318
+        },
+        {
+          "guid": 53319
+        },
+        {
+          "guid": 53320
+        },
+        {
+          "guid": 53321
+        },
+        {
+          "guid": 53322
+        },
+        {
+          "guid": 53323
+        },
+        {
+          "guid": 53324
+        },
+        {
+          "guid": 53325
+        },
+        {
+          "guid": 53326
+        },
+        {
+          "guid": 53327
+        },
+        {
+          "guid": 53328
+        },
+        {
+          "guid": 53329
+        },
+        {
+          "guid": 53330
+        },
+        {
+          "guid": 53341
+        },
+        {
+          "guid": 53342
+        },
+        {
+          "guid": 53343
+        },
+        {
+          "guid": 53344
+        },
+        {
+          "guid": 53345
+        },
+        {
+          "guid": 53346
+        },
+        {
+          "guid": 53347
+        },
+        {
+          "guid": 53348
+        },
+        {
+          "guid": 53349
+        },
+        {
+          "guid": 53350
+        },
+        {
+          "guid": 53361
+        },
+        {
+          "guid": 53362
+        },
+        {
+          "guid": 53363
+        },
+        {
+          "guid": 53364
+        },
+        {
+          "guid": 53365
+        },
+        {
+          "guid": 53366
+        },
+        {
+          "guid": 53367
+        },
+        {
+          "guid": 53368
+        },
+        {
+          "guid": 53369
+        },
+        {
+          "guid": 53370
+        },
+        {
+          "guid": 53371
+        },
+        {
+          "guid": 53372
+        },
+        {
+          "guid": 53373
+        },
+        {
+          "guid": 53374
+        },
+        {
+          "guid": 53375
+        },
+        {
+          "guid": 53376
+        },
+        {
+          "guid": 53377
+        },
+        {
+          "guid": 53378
+        },
+        {
+          "guid": 53379
+        },
+        {
+          "guid": 53380
+        },
+        {
+          "guid": 53381
+        },
+        {
+          "guid": 53382
+        },
+        {
+          "guid": 53383
+        },
+        {
+          "guid": 53384
+        },
+        {
+          "guid": 53385
+        },
+        {
+          "guid": 53386
+        },
+        {
+          "guid": 53387
+        },
+        {
+          "guid": 53388
+        },
+        {
+          "guid": 53389
+        },
+        {
+          "guid": 53390
+        },
+        {
+          "guid": 53391
+        },
+        {
+          "guid": 53392
+        },
+        {
+          "guid": 53393
+        },
+        {
+          "guid": 53394
+        },
+        {
+          "guid": 53395
+        },
+        {
+          "guid": 53396
+        },
+        {
+          "guid": 53397
+        },
+        {
+          "guid": 53398
+        },
+        {
+          "guid": 53399
+        },
+        {
+          "guid": 53400
+        },
+        {
+          "guid": 53401
+        },
+        {
+          "guid": 53402
+        },
+        {
+          "guid": 53403
+        },
+        {
+          "guid": 53404
+        },
+        {
+          "guid": 53405
+        },
+        {
+          "guid": 53406
+        },
+        {
+          "guid": 53407
+        },
+        {
+          "guid": 53408
+        },
+        {
+          "guid": 53409
+        },
+        {
+          "guid": 53410
+        },
+        {
+          "guid": 53411
+        },
+        {
+          "guid": 53412
+        },
+        {
+          "guid": 53413
+        },
+        {
+          "guid": 53414
+        },
+        {
+          "guid": 53415
+        },
+        {
+          "guid": 53416
+        },
+        {
+          "guid": 53417
+        },
+        {
+          "guid": 53418
+        },
+        {
+          "guid": 53419
+        },
+        {
+          "guid": 53420
+        },
+        {
+          "guid": 53421
+        },
+        {
+          "guid": 53425
+        },
+        {
+          "guid": 53427
+        },
+        {
+          "guid": 53429
+        },
+        {
+          "guid": 53431
+        },
+        {
+          "guid": 53432
+        },
+        {
+          "guid": 53433
+        },
+        {
+          "guid": 53434
+        },
+        {
+          "guid": 53435
+        },
+        {
+          "guid": 53436
+        },
+        {
+          "guid": 53437
+        },
+        {
+          "guid": 53438
+        },
+        {
+          "guid": 53439
+        },
+        {
+          "guid": 53440
+        },
+        {
+          "guid": 53441
+        },
+        {
+          "guid": 53442
+        },
+        {
+          "guid": 53443
+        },
+        {
+          "guid": 53444
+        },
+        {
+          "guid": 53445
+        },
+        {
+          "guid": 53446
+        },
+        {
+          "guid": 53447
+        },
+        {
+          "guid": 53448
+        },
+        {
+          "guid": 53449
+        },
+        {
+          "guid": 53450
+        },
+        {
+          "guid": 53471
+        },
+        {
+          "guid": 53472
+        },
+        {
+          "guid": 53473
+        },
+        {
+          "guid": 53474
+        },
+        {
+          "guid": 53475
+        },
+        {
+          "guid": 53476
+        },
+        {
+          "guid": 53477
+        },
+        {
+          "guid": 53478
+        },
+        {
+          "guid": 53479
+        },
+        {
+          "guid": 53480
+        },
+        {
+          "guid": 53481
+        },
+        {
+          "guid": 53482
+        },
+        {
+          "guid": 53483
+        },
+        {
+          "guid": 53484
+        },
+        {
+          "guid": 53485
+        },
+        {
+          "guid": 53486
+        },
+        {
+          "guid": 53487
+        },
+        {
+          "guid": 53488
+        },
+        {
+          "guid": 53489
+        },
+        {
+          "guid": 53490
+        },
+        {
+          "guid": 53491
+        },
+        {
+          "guid": 53492
+        },
+        {
+          "guid": 53493
+        },
+        {
+          "guid": 53494
+        },
+        {
+          "guid": 53495
+        },
+        {
+          "guid": 53496
+        },
+        {
+          "guid": 53497
+        },
+        {
+          "guid": 53498
+        },
+        {
+          "guid": 53499
+        },
+        {
+          "guid": 53500
+        },
+        {
+          "guid": 53521
+        },
+        {
+          "guid": 53522
+        },
+        {
+          "guid": 53523
+        },
+        {
+          "guid": 53524
+        },
+        {
+          "guid": 53525
+        },
+        {
+          "guid": 53526
+        },
+        {
+          "guid": 53527
+        },
+        {
+          "guid": 53528
+        },
+        {
+          "guid": 53529
+        },
+        {
+          "guid": 53530
+        },
+        {
+          "guid": 53537
+        },
+        {
+          "guid": 53538
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            1396.89,
+            -343.453,
+            -91.957
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1437.16,
+            -344.403,
+            -91.9564
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            1439.42,
+            -345.832,
+            -91.9542
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            1331.03,
+            -443.818,
+            -91.9295
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            1429.61,
+            -437.877,
+            -91.9352
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            1449.61,
+            -423.579,
+            -91.9415
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1362.02,
+            -361.091,
+            -91.9255
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            1386.06,
+            -415.762,
+            -94.5913
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            1408.35,
+            -317.216,
+            -91.9711
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            1364.16,
+            -322.884,
+            -91.9711
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            1406.14,
+            -375.048,
+            -91.9306
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1298.25,
+            -441.673,
+            -91.9653
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            1379.32,
+            -334.435,
+            -91.9711
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            1463.34,
+            -401.115,
+            -91.9648
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            1374.89,
+            -426.135,
+            -94.5913
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            1343.56,
+            -416.644,
+            -91.9291
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1297.11,
+            -407.795,
+            -91.9676
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            1385.38,
+            -320.173,
+            -91.9744
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            1386.93,
+            -314.545,
+            -92.0544
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "magmus-court",
+      "musicSection": "throne",
+      "name": "Magmus",
+      "waypoint": [
+        1380.72,
+        -659.314,
+        -91.9711
+      ],
+      "encounter": "magmus",
+      "spawns": [
+        {
+          "guid": 47566
+        },
+        {
+          "guid": 47568
+        },
+        {
+          "guid": 47569
+        },
+        {
+          "guid": 47586
+        },
+        {
+          "guid": 47588
+        },
+        {
+          "guid": 47590
+        },
+        {
+          "guid": 47591
+        },
+        {
+          "guid": 47612
+        },
+        {
+          "guid": 52015
+        },
+        {
+          "guid": 52021
+        },
+        {
+          "guid": 52022
+        },
+        {
+          "guid": 53301
+        },
+        {
+          "guid": 53302
+        },
+        {
+          "guid": 53303
+        },
+        {
+          "guid": 53304
+        },
+        {
+          "guid": 53305
+        },
+        {
+          "guid": 53306
+        },
+        {
+          "guid": 53307
+        },
+        {
+          "guid": 53308
+        },
+        {
+          "guid": 53309
+        },
+        {
+          "guid": 53310
+        },
+        {
+          "guid": 53331
+        },
+        {
+          "guid": 53332
+        },
+        {
+          "guid": 53333
+        },
+        {
+          "guid": 53334
+        },
+        {
+          "guid": 53335
+        },
+        {
+          "guid": 53336
+        },
+        {
+          "guid": 53337
+        },
+        {
+          "guid": 53338
+        },
+        {
+          "guid": 53339
+        },
+        {
+          "guid": 53340
+        },
+        {
+          "guid": 53351
+        },
+        {
+          "guid": 53352
+        },
+        {
+          "guid": 53353
+        },
+        {
+          "guid": 53354
+        },
+        {
+          "guid": 53355
+        },
+        {
+          "guid": 53356
+        },
+        {
+          "guid": 53357
+        },
+        {
+          "guid": 53358
+        },
+        {
+          "guid": 53359
+        },
+        {
+          "guid": 53360
+        },
+        {
+          "guid": 53451
+        },
+        {
+          "guid": 53452
+        },
+        {
+          "guid": 53453
+        },
+        {
+          "guid": 53454
+        },
+        {
+          "guid": 53455
+        },
+        {
+          "guid": 53456
+        },
+        {
+          "guid": 53457
+        },
+        {
+          "guid": 53458
+        },
+        {
+          "guid": 53459
+        },
+        {
+          "guid": 53460
+        },
+        {
+          "guid": 53461
+        },
+        {
+          "guid": 53462
+        },
+        {
+          "guid": 53463
+        },
+        {
+          "guid": 53464
+        },
+        {
+          "guid": 53465
+        },
+        {
+          "guid": 53466
+        },
+        {
+          "guid": 53467
+        },
+        {
+          "guid": 53468
+        },
+        {
+          "guid": 53469
+        },
+        {
+          "guid": 53470
+        },
+        {
+          "guid": 53501
+        },
+        {
+          "guid": 53502
+        },
+        {
+          "guid": 53503
+        },
+        {
+          "guid": 53504
+        },
+        {
+          "guid": 53505
+        },
+        {
+          "guid": 53506
+        },
+        {
+          "guid": 53507
+        },
+        {
+          "guid": 53508
+        },
+        {
+          "guid": 53509
+        },
+        {
+          "guid": 53510
+        },
+        {
+          "guid": 53511
+        },
+        {
+          "guid": 53512
+        },
+        {
+          "guid": 53513
+        },
+        {
+          "guid": 53514
+        },
+        {
+          "guid": 53515
+        },
+        {
+          "guid": 53516
+        },
+        {
+          "guid": 53517
+        },
+        {
+          "guid": 53518
+        },
+        {
+          "guid": 53519
+        },
+        {
+          "guid": 53520
+        },
+        {
+          "guid": 53531
+        },
+        {
+          "guid": 53532
+        },
+        {
+          "guid": 53533
+        },
+        {
+          "guid": 53534
+        },
+        {
+          "guid": 53535
+        },
+        {
+          "guid": 53536
+        },
+        {
+          "guid": 53539
+        },
+        {
+          "guid": 53540
+        },
+        {
+          "guid": 90514
+        },
+        {
+          "guid": 90606
+        },
+        {
+          "guid": 90607
+        },
+        {
+          "guid": 90608
+        },
+        {
+          "guid": 90609
+        },
+        {
+          "guid": 90610
+        },
+        {
+          "guid": 90611
+        },
+        {
+          "guid": 90612
+        },
+        {
+          "guid": 90613
+        },
+        {
+          "guid": 90614
+        },
+        {
+          "guid": 90615
+        },
+        {
+          "guid": 90616
+        },
+        {
+          "guid": 90767
+        },
+        {
+          "guid": 300354
+        },
+        {
+          "guid": 300355
+        },
+        {
+          "guid": 300356
+        },
+        {
+          "guid": 300357
+        },
+        {
+          "guid": 300358
+        },
+        {
+          "guid": 300359
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            1416.87,
+            -740.27,
+            -85.0697
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1382,
+            -528.688,
+            -91.9619
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            1410.2,
+            -479.192,
+            -91.9359
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            1400.04,
+            -537.496,
+            -91.9307
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            1450.16,
+            -495.335,
+            -91.9548
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            1348.78,
+            -543.973,
+            -91.9493
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1360.74,
+            -476.122,
+            -91.9302
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            1394.31,
+            -493.644,
+            -91.9296
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            1316.12,
+            -523.707,
+            -91.9594
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            1461.99,
+            -444.457,
+            -91.9634
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            1406.73,
+            -722.535,
+            -91.8983
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1354.74,
+            -723.03,
+            -91.8983
+          ]
+        },
+        {
+          "id": "armor-heavy",
+          "at": [
+            1382.0,
+            -324,
+            -91.97
+          ]
+        },
+        {
+          "id": "health-mega",
+          "at": [
+            1382.2,
+            -324,
+            -91.97
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1382.4,
+            -324,
+            -91.97
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            1382.6,
+            -324,
+            -91.97
+          ]
+        }
+      ],
+      "stream": true,
+      "switches": [
+        {
+          "id": "brazier-west",
+          "sourceGuid": 15229,
+          "key": "shadowforge-torch"
+        },
+        {
+          "id": "brazier-east",
+          "sourceGuid": 15544,
+          "key": "shadowforge-torch"
+        }
+      ],
+      "doors": [
+        {
+          "guid": 15540,
+          "opens": "switch",
+          "switch": "brazier-east",
+          "secondSwitch": "brazier-west",
+          "name": "Golem Room"
+        },
+        {
+          "guid": 15651,
+          "opens": "switch",
+          "switch": "brazier-east",
+          "secondSwitch": "brazier-west",
+          "name": "Golem Room"
+        },
+        {
+          "guid": 35820,
+          "opens": "defeat",
+          "encounter": "magmus",
+          "name": "Throne Room"
+        }
+      ],
+      "checkpoint": true,
+      "checkpointAt": [
+        1382,
+        -324,
+        -91.97
+      ]
+    },
+    {
+      "id": "moira-court",
+      "musicSection": "throne",
+      "name": "Princess Moira Bronzebeard",
+      "waypoint": [
+        1384.64,
+        -831.486,
+        -87.5893
+      ],
+      "encounter": "moira",
+      "spawns": [
+        {
+          "guid": 47478
+        },
+        {
+          "guid": 47561
+        },
+        {
+          "guid": 47562
+        },
+        {
+          "guid": 47563
+        },
+        {
+          "guid": 47564
+        },
+        {
+          "guid": 47565
+        },
+        {
+          "guid": 90596
+        },
+        {
+          "guid": 90597
+        },
+        {
+          "guid": 90598
+        },
+        {
+          "guid": 90599
+        },
+        {
+          "guid": 90602
+        },
+        {
+          "guid": 90603
+        },
+        {
+          "guid": 90604
+        },
+        {
+          "guid": 90605
+        },
+        {
+          "guid": 90621
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            1408.46,
+            -769.655,
+            -92.6389
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1406.05,
+            -816.533,
+            -91.8983
+          ]
+        }
+      ],
+      "stream": true
+    },
+    {
+      "id": "dagran-court",
+      "musicSection": "throne",
+      "name": "Emperor Dagran Thaurissan",
+      "waypoint": [
+        1380.18,
+        -831.645,
+        -87.59
+      ],
+      "encounter": "dagran",
+      "spawns": [
+        {
+          "guid": 47587
+        },
+        {
+          "guid": 47589
+        },
+        {
+          "guid": 47592
+        },
+        {
+          "guid": 47593
+        },
+        {
+          "guid": 47594
+        },
+        {
+          "guid": 47595
+        },
+        {
+          "guid": 47598
+        },
+        {
+          "guid": 47599
+        },
+        {
+          "guid": 47601
+        },
+        {
+          "guid": 47602
+        },
+        {
+          "guid": 47603
+        },
+        {
+          "guid": 47606
+        },
+        {
+          "guid": 47611
+        },
+        {
+          "guid": 90600
+        },
+        {
+          "guid": 90601
+        },
+        {
+          "guid": 90617
+        },
+        {
+          "guid": 90618
+        },
+        {
+          "guid": 90619
+        },
+        {
+          "guid": 90620
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            1353.81,
+            -750.287,
+            -85.0639
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            1355.33,
+            -817.552,
+            -91.8983
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            1349.8,
+            -806.159,
+            -85.0689
+          ]
+        }
+      ],
+      "stream": true
+    }
+  ]
+}

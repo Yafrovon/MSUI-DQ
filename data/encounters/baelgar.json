@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "key": "baelgar",
+  "name": "Bael'Gar",
+  "primaryEntry": 9016,
+  "displayIds": [
+    12162
+  ],
+  "health": 1850,
+  "speedFactor": 0.32,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.95,
+  "capsuleHeight": 3,
+  "eyeHeight": 2.25,
+  "source": {
+    "script": "map-230-9016",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.6,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 0,
+    "holdMax": 0
+  },
+  "patterns": [
+    {
+      "id": "fissure",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 13895,
+        "range": 28,
+        "arcDegrees": 72,
+        "groundOnly": true,
+        "waveSpeed": 18,
+        "particleRing": true,
+        "damage": 26,
+        "clip": "SpellCastOmni",
+        "accentColor": "#ff963b",
+        "tellSeconds": 0.75,
+        "signature": "Rift"
+      },
+      "cadenceSeconds": 3.5,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "volcanic-seeds",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 13895,
+        "range": 46,
+        "projectileSpeed": 13,
+        "damage": 17,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff963b",
+        "tellSeconds": 0.9,
+        "signature": "Kiln"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 11,
+      "fanDegrees": 360
+    },
+    {
+      "id": "molten-stride",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 13895,
+        "range": 29,
+        "dashSpeedFactor": 2.1,
+        "dashSeconds": 0.75,
+        "damage": 12,
+        "clip": "Attack1H",
+        "afterDash": {
+          "archetype": "Burst",
+          "spellId": 13895,
+          "clip": "AttackUnarmed",
+          "range": 6,
+          "arcDegrees": 360,
+          "damage": 35,
+          "tellSeconds": 1.1,
+          "particleRing": true,
+          "accentColor": "#ff963b",
+          "signature": "Rift"
+        },
+        "accentColor": "#ff963b",
+        "tellSeconds": 1.05,
+        "signature": "Fangs"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 0,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "fissure",
+        "volcanic-seeds"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "fissure",
+        "volcanic-seeds",
+        "molten-stride"
+      ],
+      "healthBelow": 0.57,
+      "say": "Find a gap between the seeds",
+      "saySpellKit": 13895,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

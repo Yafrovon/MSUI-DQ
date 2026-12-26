@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "key": "vile",
+  "name": "Vile'rel",
+  "primaryEntry": 9036,
+  "displayIds": [
+    8692
+  ],
+  "health": 900,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "anger",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9036",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "penance",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15587,
+        "range": 46,
+        "projectileSpeed": 22,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#ffedbc",
+        "tellSeconds": 0.75,
+        "signature": "Solar"
+      },
+      "cadenceSeconds": 3,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 3,
+      "fanDegrees": 24
+    },
+    {
+      "id": "reckoning",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 11974,
+        "range": 45,
+        "projectileSpeed": 10,
+        "damage": 22,
+        "splashRadius": 3,
+        "splashDamage": 15.399999999999999,
+        "accent": "orb",
+        "accentRank": 2,
+        "clip": "SpellCastDirected",
+        "accentColor": "#ffedbc",
+        "tellSeconds": 0.9,
+        "signature": "Seraph"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.3,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "penance"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "penance",
+        "reckoning"
+      ],
+      "healthBelow": 0.57,
+      "say": "Dodge the reckoning",
+      "saySpellKit": 11974,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

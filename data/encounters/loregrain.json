@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "key": "loregrain",
+  "name": "Pyromancer Loregrain",
+  "primaryEntry": 9024,
+  "displayIds": [
+    8762
+  ],
+  "health": 1450,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9024",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "kindling",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15038,
+        "range": 46,
+        "projectileSpeed": 18,
+        "damage": 10,
+        "accent": "bolt",
+        "burstCount": 4,
+        "burstInterval": 0.23,
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff6b24",
+        "tellSeconds": 0.75,
+        "sweepDegrees": 52,
+        "fanCount": 1,
+        "fanDegrees": 0,
+        "signature": "Solar"
+      },
+      "cadenceSeconds": 4,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "flame-fan",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 15616,
+        "range": 46,
+        "projectileSpeed": 14,
+        "damage": 12,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff6b24",
+        "tellSeconds": 0.9,
+        "signature": "Pinion"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 6,
+      "fanDegrees": 80
+    },
+    {
+      "id": "kiln",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 15041,
+        "range": 45,
+        "projectileSpeed": 10,
+        "damage": 22,
+        "splashRadius": 5,
+        "splashDamage": 15.399999999999999,
+        "accent": "orb",
+        "accentRank": 2,
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff6b24",
+        "tellSeconds": 1.05,
+        "signature": "Kiln"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 0,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "kindling",
+        "flame-fan"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "kindling",
+        "flame-fan",
+        "kiln"
+      ],
+      "healthBelow": 0.57,
+      "say": "Run across the fire",
+      "saySpellKit": 15041,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

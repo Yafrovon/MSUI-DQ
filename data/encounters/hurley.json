@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "key": "hurley",
+  "name": "Hurley Blackbreath",
+  "primaryEntry": 9537,
+  "displayIds": [
+    8658
+  ],
+  "health": 1250,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ribbly",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9537",
+    "path": "https://database.stonetavern.app/npc/9537-hurley-blackbreath",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "flame-breath",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 9573,
+        "range": 46,
+        "projectileSpeed": 16,
+        "damage": 6,
+        "accent": "bolt",
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff6b24",
+        "tellSeconds": 0.75,
+        "sweepDegrees": -39,
+        "burstCount": 3,
+        "burstInterval": 0.32,
+        "fanCount": 11,
+        "fanDegrees": 85,
+        "signature": "Serpent"
+      },
+      "cadenceSeconds": 3.2,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 11,
+      "fanDegrees": 85
+    },
+    {
+      "id": "backdraft",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 9573,
+        "range": 45,
+        "projectileSpeed": 8,
+        "damage": 22,
+        "splashRadius": 4,
+        "splashDamage": 15.399999999999999,
+        "accent": "orb",
+        "accentRank": 2,
+        "clip": "SpellCastDirected",
+        "accentColor": "#ff6b24",
+        "tellSeconds": 0.9,
+        "signature": "Kiln"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 0.65,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "flame-breath"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "flame-breath",
+        "backdraft"
+      ],
+      "healthBelow": 0.57,
+      "say": "Stay clear of the backdraft",
+      "saySpellKit": 9573,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}

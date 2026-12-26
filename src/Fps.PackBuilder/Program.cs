@@ -1,0 +1,84 @@
+using System.Globalization;
+using System.Numerics;
+using Fps.PackBuilder;
+
+// Fps.PackBuilder global-wmo --client-data <Data dir> --output <world dir> --map BlackrockDepths
+//                            [--force] [--spawn x,y,z,facing --spawn-source "areatrigger_teleport 1466"]
+static string? Value(string[] args, string name)
+{
+    for (int i = 0; i + 1 < args.Length; i++)
+        if (string.Equals(args[i], name, StringComparison.OrdinalIgnoreCase)) return args[i + 1];
+    return null;
+}
+
+if (args.Length == 0 || args[0] is "-h" or "--help")
+{
+    Console.WriteLine("usage: Fps.PackBuilder global-wmo|ui|items|gameobjects --client-data <Data> --output <dir> [--map <MapDirectory>] [--recipe <json>] [--force] [--spawn x,y,z,o] [--spawn-source text]");
+    return 2;
+}
+
+switch (args[0].ToLowerInvariant())
+{
+    case "list-client":
+    {
+        using var mount=new Arpg.Formats.MpqMount(Value(args,"--client-data")!);
+        var pattern=new System.Text.RegularExpressions.Regex(Value(args,"--match")!,System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        foreach(string file in mount.ListedFiles().Where(f=>pattern.IsMatch(f)))Console.WriteLine(file);
+        return 0;
+    }
+    case "inspect-client":
+    {
+        using var mount=new Arpg.Formats.MpqMount(Value(args,"--client-data")!);
+        string path=Value(args,"--file")!;
+        byte[] bytes=mount.ReadFile(path)??throw new FileNotFoundException(path);
+        string output=Value(args,"--output")!;Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
+        if(path.EndsWith(".blp",StringComparison.OrdinalIgnoreCase))bytes=Arpg.Formats.TextureDecoding.TryDecodePng(bytes)??throw new InvalidDataException(path);
+        File.WriteAllBytes(output,bytes);Console.WriteLine(output);return 0;
+    }
+    case "global-wmo":
+    {
+        string clientData = Value(args, "--client-data") ?? throw new ArgumentException("--client-data is required");
+        string output = Value(args, "--output") ?? throw new ArgumentException("--output is required");
+        string map = Value(args, "--map") ?? throw new ArgumentException("--map is required");
+        bool force = args.Contains("--force", StringComparer.OrdinalIgnoreCase);
+        Vector3? spawn = null;
+        float facing = 0f;
+        if (Value(args, "--spawn") is { } spawnText)
+        {
+            float[] parts = spawnText.Split(',').Select(s => float.Parse(s, CultureInfo.InvariantCulture)).ToArray();
+            if (parts.Length < 3) throw new ArgumentException("--spawn needs x,y,z[,facing]");
+            spawn = new Vector3(parts[0], parts[1], parts[2]);
+            facing = parts.Length > 3 ? parts[3] : 0f;
+        }
+        var options = new GlobalWmoWorldBake.Options(clientData, output, map, force, spawn, facing, Value(args, "--spawn-source"));
+        return await GlobalWmoWorldBake.RunAsync(options, Console.Out, CancellationToken.None);
+    }
+    case "ui":
+    {
+        string clientData = Value(args, "--client-data") ?? throw new ArgumentException("--client-data is required");
+        string output = Value(args, "--output") ?? throw new ArgumentException("--output is required");
+        string recipe = Value(args, "--recipe") ?? "data/build/ui.json";
+        string items = Value(args, "--items") ?? "data/vmangos/brd/items.json";
+        bool force = args.Contains("--force", StringComparer.OrdinalIgnoreCase);
+        return await UiPackBake.RunAsync(clientData, recipe, items, output, force, Console.Out, CancellationToken.None);
+    }
+    case "items":
+    {
+        string clientData = Value(args, "--client-data") ?? throw new ArgumentException("--client-data is required");
+        string output = Value(args, "--output") ?? throw new ArgumentException("--output is required");
+        string recipe = Value(args, "--recipe") ?? "data/build/gear.json";
+        bool force = args.Contains("--force", StringComparer.OrdinalIgnoreCase);
+        return await ItemModelBake.RunAsync(clientData, recipe, output, force, Console.Out, CancellationToken.None);
+    }
+    case "gameobjects":
+    {
+        string clientData = Value(args, "--client-data") ?? throw new ArgumentException("--client-data is required");
+        string output = Value(args, "--output") ?? throw new ArgumentException("--output is required");
+        string recipe = Value(args, "--recipe") ?? "data/build/gameobjects.json";
+        bool force = args.Contains("--force", StringComparer.OrdinalIgnoreCase);
+        return await GameObjectBake.RunAsync(clientData, recipe, output, force, Console.Out, CancellationToken.None);
+    }
+    default:
+        Console.Error.WriteLine($"unknown command '{args[0]}'");
+        return 2;
+}

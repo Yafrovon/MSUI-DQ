@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "_law": "FPS-LAW ENC-03/04, LEVEL-01, PRES-01/04. GameObjectDisplayInfo ids of every door, gate, lock and switch on the Episode 1 route (from data/vmangos/brd/objects.json: Supply Room Door and Cell Doors 2751, The Lyceum 2752, Shadowforge Gate 2753, Giant Doors 2790, The Shadowforge Lock 2851, Giant Door Mechanism 2852, Ironfel 2931, Dark Keeper Portrait 3391, ArenaGate01-04 3751). Compiled by Fps.PackBuilder gameobjects into the fps-gameobjects pack with the door clips and open/close sounds.",
+  "displays": [
+    2751,
+    2752,
+    2753,
+    2790,
+    2851,
+    2852,
+    2931,
+    3391,
+    3751,
+    3411
+  ]
+}

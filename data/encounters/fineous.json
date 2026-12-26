@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "key": "fineous",
+  "name": "Fineous Darkvire",
+  "primaryEntry": 9056,
+  "displayIds": [
+    8704
+  ],
+  "health": 1500,
+  "speedFactor": 0.44,
+  "detectionRange": 0,
+  "activateAfterEncounter": "ring-of-law",
+  "requiresAll": false,
+  "capsuleRadius": 0.52,
+  "capsuleHeight": 1.85,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "map-230-9056",
+    "path": "data/vmangos/brd/creatures.json + scripts.json",
+    "note": "DEC-087. Authored FPS patterns and timing, using the source actor and kits."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.73,
+    "damage": 13,
+    "range": 2.1,
+    "arcDegrees": 112,
+    "cadenceSeconds": 2,
+    "holdMin": 8,
+    "holdMax": 14
+  },
+  "patterns": [
+    {
+      "id": "smithing-hammer",
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 13953,
+        "range": 45,
+        "projectileSpeed": 19,
+        "damage": 22,
+        "splashRadius": 3,
+        "splashDamage": 15.399999999999999,
+        "accent": "orb",
+        "accentRank": 2,
+        "clip": "SpellCastDirected",
+        "accentColor": "#ffe994",
+        "tellSeconds": 0.75,
+        "fieldRadius": 2,
+        "fieldSeconds": 2.1,
+        "fieldDamagePerSecond": 8,
+        "signature": "Hammer"
+      },
+      "cadenceSeconds": 3.6,
+      "initialDelaySeconds": 0.35,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "temper",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 11978,
+        "range": 19,
+        "arcDegrees": 105,
+        "groundOnly": true,
+        "waveSpeed": 12,
+        "particleRing": true,
+        "damage": 18,
+        "clip": "SpellCastOmni",
+        "accentColor": "#ffe994",
+        "tellSeconds": 0.9,
+        "signature": "Solar"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 2.2,
+      "fanCount": 1,
+      "fanDegrees": 0
+    },
+    {
+      "id": "divine-hammer",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 8258,
+        "range": 29,
+        "dashSpeedFactor": 2.1,
+        "dashSeconds": 0.75,
+        "damage": 12,
+        "clip": "Attack1H",
+        "afterDash": {
+          "archetype": "Burst",
+          "spellId": 8258,
+          "clip": "AttackUnarmed",
+          "range": 5,
+          "arcDegrees": 360,
+          "damage": 30,
+          "tellSeconds": 1.1,
+          "particleRing": true,
+          "accentColor": "#ffe994",
+          "signature": "Hammer"
+        },
+        "accentColor": "#ffe994",
+        "tellSeconds": 1.05,
+        "signature": "Hammer"
+      },
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 0,
+      "fanCount": 1,
+      "fanDegrees": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "smithing-hammer",
+        "temper"
+      ]
+    },
+    {
+      "id": "reversal",
+      "patterns": [
+        "smithing-hammer",
+        "temper",
+        "divine-hammer"
+      ],
+      "healthBelow": 0.57,
+      "say": "Clear the hammer arc",
+      "saySpellKit": 8258,
+      "cadenceMultiplier": 1.12
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large",
+    "arrows-large",
+    "shot-large"
+  ]
+}
