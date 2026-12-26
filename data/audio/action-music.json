@@ -9,7 +9,8 @@
       "file": "frag-pulse.mp3",
       "sha256": "c7958780cf7ad48e0d023dd69c6d60e6f3871ea5889454324f8a253966cf1959",
       "license": "user-provided",
-      "source": "Nico supplied his own AI-created MP3 for use in QuakeDoom. Local optional asset; no CC0 claim or public download URL."
+      "source": "Project soundtrack supplied by Yafrovon for distribution with MSUI-DQ.",
+      "bundled": true
     },
     {
       "title": "Untitled Metal Track",
@@ -52,36 +53,36 @@
       "author": "ElevenLabs Music v2.5",
       "file": "cellblock-overdrive.mp3",
       "license": "user-generated",
-      "source": "Original instrumental generated for this game with ElevenLabs Music v2.5. Local optional asset.",
-      "generationId": "DF09QqWxpd4a0ca1AgC0",
+      "source": "Project soundtrack supplied by Yafrovon for distribution with MSUI-DQ.",
       "section": "prison",
       "opener": true,
       "gainDb": -3.4,
-      "sha256": "c084aef85d3fda6419b04c2dcb27df01b11830249937919888805984ad2c5863"
+      "sha256": "c084aef85d3fda6419b04c2dcb27df01b11830249937919888805984ad2c5863",
+      "bundled": true
     },
     {
       "title": "Piston Choir",
       "author": "ElevenLabs Music v2.5",
       "file": "piston-choir.mp3",
       "license": "user-generated",
-      "source": "Original instrumental generated for this game with ElevenLabs Music v2.5. Local optional asset.",
-      "generationId": "UNkBr1s3bQVASmcgcc03",
+      "source": "Project soundtrack supplied by Yafrovon for distribution with MSUI-DQ.",
       "section": "foundry",
       "opener": true,
       "gainDb": -3.2,
-      "sha256": "f3799e453c35a5134723126449f88d0e986508b6cea2024f6531843e5e2eba59"
+      "sha256": "f3799e453c35a5134723126449f88d0e986508b6cea2024f6531843e5e2eba59",
+      "bundled": true
     },
     {
       "title": "Crown of Cinders",
       "author": "ElevenLabs Music v2.5",
       "file": "crown-of-cinders.mp3",
       "license": "user-generated",
-      "source": "Original instrumental generated for this game with ElevenLabs Music v2.5. Local optional asset.",
-      "generationId": "mhEXyp8LeLFRCtbmYl8K",
+      "source": "Project soundtrack supplied by Yafrovon for distribution with MSUI-DQ.",
       "section": "throne",
       "opener": true,
       "gainDb": -4.1,
-      "sha256": "4ac16f4d6afc2c3d12688a9f20b803865e296eecdba4c5f991be43a6b26bc496"
+      "sha256": "4ac16f4d6afc2c3d12688a9f20b803865e296eecdba4c5f991be43a6b26bc496",
+      "bundled": true
     }
   ],
   "firstTrack": "frag-pulse.mp3"

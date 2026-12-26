@@ -33,7 +33,10 @@ public partial class ActionSoundtrack : Node
         {
             string file = track!["file"]!.GetValue<string>();
             if (Path.GetFileName(file) != file) continue;
-            string path = Path.Combine(root, "_work", "action-music", file);
+            // DEC-091 keeps the four approved recordings separate from optional downloads.
+            string path = track["bundled"]?.GetValue<bool>() == true
+                ? Path.Combine(root, "data", "audio", file)
+                : Path.Combine(root, "_work", "action-music", file);
             if (!File.Exists(path)) continue;
             byte[] bytes = File.ReadAllBytes(path);
             if (!Convert.ToHexString(SHA256.HashData(bytes)).Equals(track["sha256"]!.GetValue<string>(), StringComparison.OrdinalIgnoreCase))

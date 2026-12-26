@@ -1,4 +1,8 @@
-# Optional action soundtrack — DEC-070
+# Action soundtrack
+
+DEC-091 ships Frag Pulse, Cellblock Overdrive, Piston Choir and Crown of Cinders in `data/audio`. The game verifies their SHA-256 hashes before playback. These recordings are separate from the optional CC0 downloads below.
+
+## Historical mix — DEC-070
 
 The original BRD ZoneMusic continues. A separate, quieter action layer rotates through three CC0 tracks, with a three-second crossfade and a shuffled playlist that plays every track before reshuffling. No immediate repeat across shuffles. Transport fades out and pauses in menus, resumes with play, and stops at the episode tally. Options → Action music adjusts this independent bus, cycling through volumes and off. Its initial 18% volume and -12 dB player gain put it about 8 dB below the nominal BRD channel at the default mix; perceived loudness still needs manual review.
 

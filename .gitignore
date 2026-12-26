@@ -58,3 +58,9 @@ id_ed25519
 *.zip
 *.7z
 *.res
+
+# DEC-091 approved soundtrack only
+!/data/audio/frag-pulse.mp3
+!/data/audio/cellblock-overdrive.mp3
+!/data/audio/piston-choir.mp3
+!/data/audio/crown-of-cinders.mp3

@@ -21,7 +21,7 @@ A Quake/Doom-style first-person shooter inside the real vanilla 1.12.1 Blackrock
 
 ## Distribution boundary (inherited from SuperUI-ARPG)
 
-- Ship gameplay definitions under `data/` and all compiler source. Never commit MPQs, extracted models/textures/audio, generated packs, builds, saves, credentials or machine paths. `_work/` is ignored. `python tools/check-source.py --staged` gates every commit; do not bypass it to add assets.
+- DEC-091 permits the four owner-supplied soundtrack MP3s pinned by SHA-256 in the source gate. Ship gameplay definitions under `data/` and all compiler source. Never commit MPQs, extracted models/textures/audio, generated packs, builds, saves, credentials or machine paths. `_work/` is ignored. `python tools/check-source.py --staged` gates every commit; do not bypass it to add assets.
 - Player setup is the player's own complete 1.12.1 MPQs plus this repo and a sibling `SuperUI-ARPG` checkout (prototype phase); no SQL, no SSH, no database dump, no prebuilt cache. Vendoring the ARPG projects is a later distribution task, not a setup shortcut.
 - The map-230 vmangos snapshot under `data/vmangos/brd/` is produced **by an agent** as a read-only export (DEC-019): `SELECT` only, through MangosSuperUI's `/Database/Export/mangos/<table>` endpoint or `ssh` + `mysql -B` on the box, with `provenance.json` recording the query, row counts and hashes. Agents never deploy, restart, or write to a server or its database, and never run the export against anything but the world database.
 

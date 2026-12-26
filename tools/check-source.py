@@ -2,6 +2,7 @@
 Never stage MPQs, extracted assets, generated packs, builds, profiles or credentials.
 """
 import argparse
+import hashlib
 import subprocess
 from pathlib import Path
 
@@ -13,6 +14,13 @@ mode.add_argument('--all',action='store_true')
 args=parser.parse_args()
 excluded={'.git','_work','GameData','bin','obj','.godot','.vs','__pycache__'}
 binary={'.mpq','.m2','.mdx','.wmo','.blp','.dds','.glb','.gltf','.png','.jpg','.jpeg','.wav','.ogg','.mp3','.pck','.exe','.dll','.pdb','.zip','.7z','.res','.mp4','.mov','.mkv','.webm','.avi','.m4a','.flac','.aac','.webp','.tga','.bmp','.ttf','.otf','.sqlite','.db','.pem','.key','.rar','.tar','.gz','.pak','.bin'}
+# DEC-091. Only these exact owner-supplied recordings may ship.
+soundtrack = {
+    "data/audio/frag-pulse.mp3": "c7958780cf7ad48e0d023dd69c6d60e6f3871ea5889454324f8a253966cf1959",
+    "data/audio/cellblock-overdrive.mp3": "c084aef85d3fda6419b04c2dcb27df01b11830249937919888805984ad2c5863",
+    "data/audio/piston-choir.mp3": "f3799e453c35a5134723126449f88d0e986508b6cea2024f6531843e5e2eba59",
+    "data/audio/crown-of-cinders.mp3": "4ac16f4d6afc2c3d12688a9f20b803865e296eecdba4c5f991be43a6b26bc496",
+}
 errors=[]
 if args.staged:
     result=subprocess.run(['git','diff','--cached','--name-only','--diff-filter=ACMR','-z'],cwd=ROOT,capture_output=True)
@@ -29,9 +37,15 @@ else:
     walk(ROOT)
 for p in paths:
     if any(x in excluded for x in p.parts): errors.append(f'{p}: generated/private directory')
+    if p.as_posix() in soundtrack:
+        content = (subprocess.check_output(['git', 'show', ':' + p.as_posix()], cwd=ROOT)
+                   if args.staged else (ROOT / p).read_bytes())
+        if hashlib.sha256(content).hexdigest() != soundtrack[p.as_posix()]:
+            errors.append(f'{p}: unapproved soundtrack content')
+        continue
     if p.suffix.lower() in binary: errors.append(f'{p}: extracted/generated binary asset')
     if p.name.lower().startswith('.env.') or p.name.lower() in {'.env','credentials.json','id_rsa','id_ed25519','mangosd.conf'}:
         errors.append(f'{p}: private configuration or credential file')
 if errors:
     print('\n'.join(errors));raise SystemExit(1)
-print(f'PASS: {len(paths)} source paths checked ({"index" if args.staged else "tree"}); no asset/cache/credential filenames.')
+print(f'PASS: {len(paths)} source paths checked ({"index" if args.staged else "tree"}); no prohibited assets, caches or credential filenames.')

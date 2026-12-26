@@ -467,3 +467,8 @@ Nico wants enemies to engage on clear sight and one opening weapon upgrade. Acti
 ## DEC-090 - Section music (P4, AUDIO, PIPE-01)
 
 Nico requested fast, heavy instrumental metal across BRD with changes by section. Original ElevenLabs Music v2.5 tracks are optional local assets in _work/action-music. Keep their provenance, hashes and playback gains in data/audio/action-music.json. Do not redistribute audio or store signed links. Cellblock Overdrive opens the prison through the Ring, Piston Choir opens the district from Loregrain through Panzor, and Crown of Cinders opens the Seven through the throne. Each section also rotates the shared tracks. DEC-078's Frag Pulse stays available as the fallback opener. Use the nearest room waypoint with extra weight on floor height, two seconds of stable section change and the existing three-second crossfade. Keep pause and Action music volume controls.
+
+
+## DEC-091 - Bundled project soundtrack (PIPE-01, Nico)
+
+Supersedes the local-only distribution of the DEC-078 and DEC-090 tracks. Ship Frag Pulse, Cellblock Overdrive, Piston Choir and Crown of Cinders directly in `data/audio`. Verify the four approved MP3s by path and SHA-256. Client audio stays in locally compiled packs and optional third-party music stays under `_work`.

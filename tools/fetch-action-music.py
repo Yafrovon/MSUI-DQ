@@ -39,7 +39,8 @@ def ffmpeg():
         raise RuntimeError('Install imageio-ffmpeg==0.6.0 into _work/audio-tools or supply --ffmpeg') from exc
 
 for track in manifest['tracks']:
-    path = output / filename(track['file'])
+    folder = root / 'data/audio' if track.get('bundled') else output
+    path = folder / filename(track['file'])
     if path.exists() and digest(path.read_bytes()) == track['sha256']:
         print('Verified cached:', track['title'])
         continue

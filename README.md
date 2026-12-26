@@ -6,6 +6,10 @@ My MangosSuperUI Quake/Doom project turns the full Blackrock Depths map into a s
 >
 > **A private dependency is required.** You also need read access to [Yafrovon/SuperUI-ARPG](https://github.com/Yafrovon/SuperUI-ARPG) for its asset readers and pack compiler. A GitHub 404 can mean you lack access. Without that source you cannot build this version, even with the MPQs.
 
+## Soundtrack
+
+The clone includes **Frag Pulse**, **Cellblock Overdrive**, **Piston Choir** and **Crown of Cinders**. The game loads them from `data/audio`. Adjust Action music in Options. In-game client sounds still require your own MPQs.
+
 ## Quickstart for players and AI agents
 
 Use Windows, Git, PowerShell, the .NET 9 SDK and [Godot 4.6.3 .NET for Windows x86_64](https://godotengine.org/download/archive/4.6.3-stable/). Extract the entire Godot archive. Keep the console executable together with GodotSharp. Allow NuGet access for the first restore.
