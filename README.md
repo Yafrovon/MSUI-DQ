@@ -3,8 +3,6 @@
 My MangosSuperUI Quake/Doom project turns the full Blackrock Depths map into a single-player FPS. Start in the Detention Block, fight through 29 encounters and reach the Imperial Seat. The weapon is your class.
 
 > **Bring your own complete World of Warcraft 1.12.1 client files.** You need the original MPQ archives in the client's Data folder. This repository contains source and gameplay definitions. It includes no client, extracted assets or playable build.
->
-> **One public checkout is enough.** The [asset compiler sources](vendor/SuperUI-ARPG/README.md) are included. No private repository access, second checkout, database or WoW server is required.
 
 ## Soundtrack
 
