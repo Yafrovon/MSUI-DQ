@@ -15,7 +15,8 @@
         -453.18,
         54.57
       ],
-      "after": []
+      "after": [],
+      "parSeconds": 90
     },
     {
       "id": "sneed",
@@ -29,7 +30,8 @@
       ],
       "after": [
         "rhahkzor"
-      ]
+      ],
+      "parSeconds": 90
     },
     {
       "id": "gilnid",
@@ -42,8 +44,10 @@
         19.31
       ],
       "after": [
+        "rhahkzor",
         "sneed"
-      ]
+      ],
+      "parSeconds": 105
     },
     {
       "id": "smite",
@@ -56,8 +60,11 @@
         20.37
       ],
       "after": [
+        "rhahkzor",
+        "sneed",
         "gilnid"
-      ]
+      ],
+      "parSeconds": 100
     },
     {
       "id": "greenskin",
@@ -70,8 +77,12 @@
         40.75
       ],
       "after": [
+        "rhahkzor",
+        "sneed",
+        "gilnid",
         "smite"
-      ]
+      ],
+      "parSeconds": 150
     },
     {
       "id": "vancleef",
@@ -84,8 +95,13 @@
         39.3
       ],
       "after": [
+        "rhahkzor",
+        "sneed",
+        "gilnid",
+        "smite",
         "greenskin"
-      ]
+      ],
+      "parSeconds": 70
     }
   ],
   "rewards": {

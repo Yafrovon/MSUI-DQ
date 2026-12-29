@@ -34,7 +34,8 @@ public partial class FpsGame
         string file = Path.Combine(repo, "data", "campaign", "alliance.json");
         if (!File.Exists(file)) return;
         _campaign = CampaignDefinition.Load(File.ReadAllText(file));
-        string? id = args.FirstOrDefault(a => a.StartsWith("--chapter="))?["--chapter=".Length..] ?? _nextChapter;
+        // Explicit chapter selection is a fixture tool. Normal play follows the saved road.
+        string? id = _nextChapter ?? (_fixture ? args.FirstOrDefault(a => a.StartsWith("--chapter="))?["--chapter=".Length..] : null);
         _nextChapter = null;
         if (id is null) return;
         _chapter = _campaign.Find(id) ?? throw new ArgumentException($"no chapter '{id}' in {file}");
@@ -52,6 +53,7 @@ public partial class FpsGame
         _liquids = new FpsLiquidWorld(); AddChild(_liquids);
         _liquids.Load(_zone.LiquidRoot, _zone.TileSet, _coords.OriginX, _coords.OriginZ);
         _zoneSky = ZoneSky.Open(worldRoot, chapter.Map, chapter.Hour, chapter.Sky, _coords, GetChildren().OfType<WorldEnvironment>().First().Environment!);
+        _zoneSky.Water = _liquids;
         AddChild(_zoneSky);
         Vector3 start = _coords.FromWorld(chapter.Start[0], chapter.Start[1], chapter.Start[2]);
         _zoneSky.Apply(start);
@@ -85,9 +87,38 @@ public partial class FpsGame
     {
         Rect2 area = PlayArea(c);
         var body = new StaticBody3D { Name = "ZoneEdge", CollisionLayer = PlayerBody.ZoneEdgeLayer, CollisionMask = 0 };
-        foreach (var (normal, at) in new[] { (Vector3.Right, area.Position.X), (Vector3.Left, -area.End.X), (Vector3.Back, area.Position.Y), (Vector3.Forward, -area.End.Y) })
-            body.AddChild(new CollisionShape3D { Shape = new WorldBoundaryShape3D { Plane = new Plane(normal, at) } });
+        // DEC-110. Explicit local slabs span the entire play box, including its corners.
+        // An origin-centred WorldBoundaryShape3D could miss the road on remote terrain tiles.
+        const float depth = 8;
+        Vector2 centre = area.GetCenter();
+        void Wall(float x, float z, float width, float length) => body.AddChild(new CollisionShape3D
+        {
+            Position = new Vector3(x, 0, z),
+            Shape = new BoxShape3D { Size = new Vector3(width, 2048, length) },
+        });
+        Wall(area.Position.X - depth / 2, centre.Y, depth, area.Size.Y + depth * 2);
+        Wall(area.End.X + depth / 2, centre.Y, depth, area.Size.Y + depth * 2);
+        Wall(centre.X, area.Position.Y - depth / 2, area.Size.X, depth);
+        Wall(centre.X, area.End.Y + depth / 2, area.Size.X, depth);
         AddChild(body);
+    }
+
+    // Test the player's own movement mask above the terrain, without moving the player or touching a save.
+    private bool EdgesHold()
+    {
+        Rect2 area = PlayArea(_chapter!);
+        Vector2 centre = area.GetCenter();
+        bool Stops(float x, float z, Vector3 outward)
+        {
+            var start = new Transform3D(Basis.Identity, new Vector3(x, 500, z) - outward * 4);
+            using var hit = new KinematicCollision3D();
+            return _body!.TestMove(start, outward * 8, hit) && hit.GetCollider() == GetNode<StaticBody3D>("ZoneEdge")
+                && hit.GetNormal().Dot(-outward) > .99f;
+        }
+        bool left = Stops(area.Position.X, centre.Y, Vector3.Left), right = Stops(area.End.X, centre.Y, Vector3.Right);
+        bool front = Stops(centre.X, area.Position.Y, Vector3.Forward), back = Stops(centre.X, area.End.Y, Vector3.Back);
+        GD.Print($"[edges] {_chapter!.Id} left {left}, right {right}, front {front}, back {back}");
+        return left && right && front && back;
     }
 
     private Node3D? _kinds;
@@ -103,6 +134,14 @@ public partial class FpsGame
             if (!_creatures!.Has(row.DisplayIds[0])) continue;
             Node3D model = _creatures.Instantiate(row.DisplayIds[0]); _creatures.Equip(model, row);
             _kinds.AddChild(model); model.Position = new Vector3(kinds % 8 * 3, 0, kinds / 8 * 3); kinds++;
+        }
+        // DEC-110: the finale has no actor yet. Warm its source model before the player can trigger it.
+        if (_finale is { } finale && _stage.Spawn(finale.Room.EncounterGuid) is { } source)
+        {
+            Node3D model = _creatures!.Instantiate(source["model"]!.GetValue<int>());
+            _kinds.AddChild(model);
+            model.Position = new Vector3(kinds % 8 * 3, 0, kinds / 8 * 3);
+            kinds++;
         }
         // The weapons a player can be holding by the end of this chapter, and what their shots look like.
         int shown = 0;
@@ -173,6 +212,9 @@ public partial class FpsGame
         for (int i = 0; i < 30; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         _body!.Scripted = _rig!.Scripted = true; _body.Place(bed, 0);
         float? surface = _liquids!.WaterOver(bed); var log = new JsonArray(); float deepest = 0; bool swam = false, wet = false; double t = 0, dry = 0;
+        Camera3D? overlook = null;
+        var hud = _viewModel?.GetParent() as CanvasLayer;
+        bool showHud = hud?.Visible ?? false;
         while (t < 14 && dry < .5)
         {
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); t += 1 / 60.0;
@@ -182,11 +224,38 @@ public partial class FpsGame
             _body.ScriptedInput = new(up ? 0 : 1, 0, _body.Swimming);
             dry = _body.IsOnFloor() && !_body.Swimming ? dry + 1 / 60.0 : 0;
             if ((int)(t * 60) % 30 == 0) { Vector3 w = _coords.ToWorld(_body.GlobalPosition); log.Add($"{t:F1}: {w.X:F1},{w.Y:F1},{w.Z:F1} {(_body.Swimming ? "swim" : "dry")} {_body.State.Velocity.Length():F1}"); }
-            if (t > 1 && t < 1.02 && DisplayServer.GetName() != "headless") SaveScreenshot(Path.Combine(root, "under.png"));
+            if (DisplayServer.GetName() != "headless")
+            {
+                int frame = (int)Math.Round(t * 60);
+                if (frame == 12) SaveScreenshot(Path.Combine(root, "under.png"));
+                if (frame == 45) SaveScreenshot(Path.Combine(root, "surface.png"));
+                if (t > .8 && t < 1.5)
+                {
+                    // A fixture camera above the swimmer, looking back along the wake.
+                    if (overlook == null)
+                    {
+                        overlook = new Camera3D();
+                        AddChild(overlook);
+                        overlook.MakeCurrent();
+                        if (hud != null) hud.Visible = false;
+                    }
+                    overlook.GlobalPosition = _body.GlobalPosition + Vector3.Up * 5 + Vector3.Right;
+                    overlook.LookAt(_body.GlobalPosition + (_body.GlobalPosition - bank).Normalized() * 1.5f);
+                    if (frame == 78) SaveScreenshot(Path.Combine(root, "wake.png"));
+                }
+                else if (overlook != null)
+                {
+                    _body.Camera.MakeCurrent();
+                    overlook.QueueFree();
+                    overlook = null;
+                    if (hud != null) hud.Visible = showHud;
+                }
+            }
         }
+        GD.Print($"[swim-qa] {_liquids.Rings} rings and {_liquids.Wakes} wakes, {root}");
         if (dry < .5) GD.Print("[swim-qa] stuck: " + _body.Around());
         Vector3 end = _coords.ToWorld(_body.GlobalPosition); bool pass = swam && dry >= .5 && end.Z > _coords.ToWorld(new Vector3(0, surface ?? 0, 0)).Z - 1.4f;
-        File.WriteAllText(Path.Combine(root, "swim.json"), new JsonObject { ["pass"] = pass, ["surface"] = surface, ["deepest"] = deepest, ["submerged"] = wet, ["seconds"] = Math.Round(t, 1), ["end"] = $"{end.X:F1},{end.Y:F1},{end.Z:F1}", ["trace"] = log }.ToJsonString(new() { WriteIndented = true }));
+        File.WriteAllText(Path.Combine(root, "swim.json"), new JsonObject { ["pass"] = pass, ["build"] = typeof(FpsGame).Assembly.ManifestModule.ModuleVersionId.ToString(), ["seed"] = _run?.Seed, ["profile"] = "QA", ["input"] = "scripted swim to bank", ["rings"] = _liquids.Rings, ["wakes"] = _liquids.Wakes, ["surface"] = surface, ["deepest"] = deepest, ["submerged"] = wet, ["seconds"] = Math.Round(t, 1), ["end"] = $"{end.X:F1},{end.Y:F1},{end.Z:F1}", ["trace"] = log }.ToJsonString(new() { WriteIndented = true }));
         GD.Print($"[swim-qa] {(pass ? "PASS" : "FAIL")} surface {surface:F1}, bed {deepest:F1} yd down, out after {t:F1} s at {end.X:F1},{end.Y:F1},{end.Z:F1}; {string.Join(" | ", log.Select(l => l!.ToString()).TakeLast(9))}");
         GetTree().Quit(pass ? 0 : 1);
     }
@@ -253,6 +322,16 @@ public partial class FpsGame
     private async void StartZoneQa()
     {
         string root = QaRoot("zone-qa");
+        if (OS.GetCmdlineUserArgs().Contains("--edges"))
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+            bool pass = EdgesHold();
+            var receipt = new JsonObject { ["chapter"] = _chapter!.Id, ["edgesHold"] = pass, ["input"] = "player capsule sweeps",
+                ["profile"] = "_work/qa-profiles", ["seed"] = _run!.Seed, ["build"] = typeof(FpsGame).Assembly.ManifestModule.ModuleVersionId.ToString() };
+            File.WriteAllText(Path.Combine(root, "edges.json"), receipt.ToJsonString());
+            GetTree().Quit(pass ? 0 : 1);
+            return;
+        }
         var views = new List<float[]> { new[] { _chapter!.Start[0], _chapter.Start[1], _chapter.Start[2], _chapter.Facing } };
         string? look = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--look="))?["--look=".Length..];
         if (look is not null) views.AddRange(look.Split(';').Select(v => v.Split(',').Select(n => float.Parse(n, System.Globalization.CultureInfo.InvariantCulture)).ToArray()));

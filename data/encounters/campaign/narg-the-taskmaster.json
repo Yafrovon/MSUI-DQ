@@ -91,7 +91,8 @@
     {
       "id": "opening",
       "patterns": [
-        "cave-in"
+        "cave-in",
+        "taskmasters-shout"
       ]
     },
     {
@@ -99,10 +100,11 @@
       "healthBelow": 0.66,
       "patterns": [
         "cave-in",
-        "taskmasters-shout"
+        "taskmasters-shout",
+        "pick"
       ],
       "say": "becomes enraged!",
-      "cadenceMultiplier": 1
+      "cadenceMultiplier": 1.08
     },
     {
       "id": "phase-3",

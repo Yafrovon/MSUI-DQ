@@ -81,6 +81,26 @@ public partial class FpsSpellAccent : Node3D
         AddChild(Band(.996f,.008f,Mathf.DegToRad(arcDegrees),color with{A=color.A*.5f}));
         foreach(var mesh in _meshes)((ShaderMaterial)mesh.MaterialOverride!).SetShaderParameter("particulate",particulate);
     }
+    // DEC-112. A short tilted edge sweeps through the actual melee sector.
+    // Claws split into three narrow traces. Keep the impact at the attack's true tick.
+    public void Swipe(float reach, float arcDegrees, bool claws, Color tint)
+    {
+        _duration = claws ? .18f : .23f;
+        _arc = new Node3D { Rotation = new Vector3(0, -.55f, claws ? -.44f : .28f) };
+        AddChild(_arc);
+        float radius = Math.Clamp(reach * .68f, .72f, 2.25f);
+        float arc = Mathf.DegToRad(Math.Clamp(arcDegrees * .64f, 36, 94));
+        int count = claws ? 3 : 1;
+        for (int i = 0; i < count; i++)
+        {
+            float y = (i - (count - 1) * .5f) * .095f;
+            var edge = Band(radius, claws ? .045f : .066f, arc, tint.Lightened(.52f) with { A = .67f });
+            edge.Position = Vector3.Up * y;
+            _arc.AddChild(edge);
+        }
+        _arc.AddChild(Band(radius - .08f, .22f, arc, tint with { A = .23f }));
+    }
+
     public void Whirlwind(float radius,Color color,float seconds)
     {
         _duration=seconds;_arc=new Node3D();AddChild(_arc);

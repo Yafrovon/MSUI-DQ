@@ -2,9 +2,13 @@
 
 Choose **Begin: Alliance** on the title. Five chapters, each opened by finishing the one before: Northshire, Elwynn Forest, Westfall, the Deadmines, Stormwind.
 
-- The upper right lists what is left to do here, with its direction and distance. Out of doors, take the objectives in any order; the last one shows once the others are done.
+- Follow the gold arrow to the current fight. It moves to the edge when you need to turn. The pace clock counts down for that objective, then shows overtime with a plus sign. Take as long as you need. Each new objective gets its own clock. Qualifying kills along the way still count when their objective opens.
+- In **Northshire**, the Abbey gives you a bow in slot 3 alongside the shotgun in slot 1. Kill 12 kobolds at Echo Ridge and 10 Defias in the vineyards. Watch for paired fire bolts and fans of frost. Collect the arrows after each fight. When the sky darkens, head for Garrick’s shack.
+- In **Elwynn**, watch for bears on the way to Jasperlode. Pick up 50 arrows at the mine and keep moving to avoid Mother Fang’s poison. Next, kill 12 murlocs at Crystal Lake, then jump Narg’s shockwaves at Fargodeep. Hogger appears at Forest’s Edge after all three.
+- Finish the chapter boss to open the next road. The chapter screen lets you move on after you collect the spoils.
 - An enemy that sees you comes for you from up to 100 yards away. Trees and walls hide you.
 - Bosses and objectives give weapons. You keep nine slots; a better weapon takes its slot by itself.
+- If an older save put you beyond the new Northshire boundary, you resume at the Abbey with your gear and progress. Previous kills count toward the shorter objectives.
 - The game saves when things are calm. **Continue** on the title goes on from there. **Chapters** plays a finished one again without losing your place.
 - In water you swim where you look. Space rises. Push against a bank or a dock at the surface to climb out.
 - In the Deadmines a door does not open by hand: the cannon opens it, and the cannon wants powder.
@@ -22,7 +26,7 @@ Move with WASD, turn with the mouse and jump with Space. Use E at a switch. Sele
 | --- | --- | --- |
 | 1 | Percussion Shotgun | The primary has unlimited shots. Use the six starting piercing blasts on lined-up groups. Shells refill the secondary. |
 | 2 | Blunderbuss | Close for a spread or charge a heavy shot. |
-| 3 | Bow | Track a moving enemy with quick arrows. Lob a volley where a pack will be. |
+| 3 | Bow | The starting bow fires four arrows per second and spends one per shot. Lob a volley where a pack will be. |
 | 4 | Fire Staff | Fire down a corridor. Leave space for the orb’s explosion. |
 | 5 | Frost Staff | Slow a pursuer, hold the lightning channel or freeze a crowd around you. |
 | 6 | Arbiter’s Blade | Cut across two enemies or thrust farther at one. |
@@ -74,3 +78,9 @@ Every gun has its own right click. The Percussion Shotgun’s goes straight thro
 A checkpoint message marks the state you will return to. The game takes checkpoints at the entrance, at marked approaches and after victories, weapon or key pickups and brazier use. A pending checkpoint waits for stable footing outside active encounters, and until nothing that is awake can see you or stands close by. If you want it sooner, finish the fight.
 
 Death restores the latest checkpoint after two seconds. **F9** restores it on demand. Your health, armor, weapons, equipped slot and ammunition return to their saved values. Enemies, doors, items, switches, secrets and boss progress rewind too. The timer keeps counting. Shots in flight, temporary fields and corpses clear on restore. Restarting or closing the game discards the run.
+
+## DEC-111 and DEC-112 · Health, armor and sound
+
+Look for one +10 potion and one +5 protection scroll at each of the mine and vineyard fights and at each Elwynn objective. These are placed on a fresh chapter floor. A saved checkpoint keeps the floor it recorded. In Northshire and Elwynn, ordinary kills 10, 50, 90 and so on drop potions. Every twentieth ordinary kill drops a scroll. From Westfall onward and in BRD, every tenth ordinary kill alternates between a potion and a scroll. A scroll adds to either armor tier and grants light protection when unarmored. Normal health stops at 100 and armor at 200. Full pickups stay on the ground. Enemy damage and encounter tuning are unchanged.
+
+The [music guide](MUSIC.md) covers local playlists. The [sound ledger](SOUND-LEDGER.md) lists the source of the battle calls.

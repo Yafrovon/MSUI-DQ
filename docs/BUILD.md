@@ -27,6 +27,7 @@ Optional CC0 action music: run `python tools/fetch-action-music.py`. Files go to
 | To do | Command after `--path godot --` |
 | --- | --- |
 | Rebuild one chapter's floor | `--bake-navmesh --chapter=westfall` (headless) |
+| Check all four chapter walls with the player capsule | `--zone-qa --edges --chapter=northshire` (headless) |
 | Look at places | `--zone-qa --chapter=elwynn --look=x,y,z,facing[,pitch];...`, with `--staged` for enemies |
 | Ask for ways | `--zone-qa --chapter=elwynn --paths=x,y,z;... [--from=x,y,z]`, with `--compare-nav` against the engine |
 | Let the bot play | `--chapter-qa --chapter=stormwind`, with `--headless --fixed-fps 60` for speed, or in a window with `--pictures=6` |
@@ -73,3 +74,13 @@ python tools/spell-review.py _work/signature-qa/<timestamp>
 ```
 
 `--title-qa` needs a window. `--episode-qa` takes `--until=<encounter>` to stop once that boss is beaten, and `--no-room` to switch DEC-104 off for a comparison on the same seed. The first line of `combat.jsonl` holds the arguments of a run, so one that is cut off can still be read. The `creatures` stage also writes `fps-creature-parts` beside its pack.
+
+### DEC-111 · Music checks
+
+`--music-qa --seed=7` tests all eight areas, combat and boss overrides, pause and fallback on controlled streams. It also decodes the battle calls. Add `--with-music` to `--chapter-qa` or `--episode-qa` to exercise the installed playlist in a running level. Keep this off for weapon isolation tests.
+
+### DEC-112 · Campaign water and movement
+
+Run the normal compile command with your own client data to refresh both tiled worlds. Each `liquids` directory should have `wake.png` and `splash.png` alongside the animated water. These come from the player’s MPQs and stay under `_work`. Earlier packs can still draw the water without the two movement masks.
+
+Use `--fixed-fps 60 -- --swim-qa --chapter=deadmines --swim=-48,-747,-8,-17.2,-756.9,-1.3 --seed=7` with the Godot .NET player. Read `swim.json` for the bank exit and ring and wake counts. A windowed run also captures the surface and an overhead view of the swimmer’s trail. Use `--fixed-fps 30 -- --chapter-qa --chapter=elwynn --seed=1 --only=jasperlode,crystal-lake` to check the approach, bow supply and first two objectives. Add `--wait-for-melee` to let the first melee attacker get two swings in view.

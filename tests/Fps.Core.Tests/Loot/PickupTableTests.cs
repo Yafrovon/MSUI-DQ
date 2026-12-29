@@ -60,6 +60,46 @@ public class PickupTableTests
     }
 
     [Fact]
+    public void RecoveryAlternatesAcrossOrdinaryKillsAndRewinds()
+    {
+        var (_, _, r) = Fresh();
+        for (int i = 1; i < 10; i++) Assert.Null(r.CountKill($"enemy:{i}"));
+        Assert.Null(r.CountKill("boss:one"));
+        r.BossDefeated();
+        var checkpoint = r.Save();
+        Assert.Equal("health-small", r.CountKill("enemy:10"));
+        Assert.Null(r.CountKill("enemy:10"));
+        r.Restore(checkpoint);
+        Assert.Equal("health-small", r.CountKill("enemy:10"));
+        for (int i = 11; i < 20; i++) Assert.Null(r.CountKill($"enemy:{i}"));
+        Assert.Equal("armor-small", r.CountKill("enemy:20"));
+    }
+
+    [Fact]
+    public void EarlyChaptersThinPotionsOnly()
+    {
+        var (_, _, run) = Fresh();
+        var drops = Enumerable.Range(1, 50).Select(i => run.CountKill($"enemy:{i}", sparseHealing: true))
+            .Where(drop => drop != null);
+        Assert.Equal(new[] { "health-small", "armor-small", "armor-small", "health-small" }, drops);
+    }
+
+    [Fact]
+    public void RecoveryShowsActualGainAndKeepsTheArmorTier()
+    {
+        var (v, a, r) = Fresh();
+        var scroll = Table.Find("armor-small")!;
+        Assert.True(Table.Collect(scroll, v, a, r).Consumed);
+        Assert.Equal(5, v.Armor);
+        Assert.Equal(ArmorTier.Light, v.Tier);
+        v.ResetToCheckpoint(96, 198, ArmorTier.Heavy);
+        Assert.EndsWith("+4 health", Table.Collect(Table.Find("health-small")!, v, a, r).Message);
+        Assert.EndsWith("+2 armor", Table.Collect(scroll, v, a, r).Message);
+        Assert.Equal(ArmorTier.Heavy, v.Tier);
+        Assert.False(Table.Collect(scroll, v, a, r).Consumed);
+    }
+
+    [Fact]
     public void HealthIsRefusedAtFullButOverhealIsNot()
     {
         var (v, a, r) = Fresh();

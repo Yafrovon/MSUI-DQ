@@ -14,7 +14,7 @@ namespace Fps.Client.Qa;
 
 /// <summary>
 /// DEC-106 fixture (<c>--chapter-qa --chapter=&lt;id&gt;</c>): a bot plays a campaign chapter from its first step to its last
-/// objective. It goes to the nearest open objective as the HUD names it, fights what comes, takes what is dropped and starts
+/// objective. It follows the current objective as the HUD names it, fights what comes, takes what is dropped and starts
 /// again from the last save when it dies. Input source: injected application input. Writes <c>_work/chapter-qa/&lt;run&gt;/chapter.json</c>.
 /// </summary>
 public partial class ChapterQa : Node
@@ -38,6 +38,12 @@ public partial class ChapterQa : Node
         text += $" kills {_game.Run!.Kills} awake {Living().Count(e => e.Brain.State != BrainState.Idle)} hp {_game.Vitals.Health}+{_game.Vitals.Armor}, particles {Performance.GetMonitor(Performance.Monitor.RenderTotalDrawCallsInFrame):F0} draws, video {Performance.GetMonitor(Performance.Monitor.RenderVideoMemUsed) / 1048576:F0} MB";
         now.CopyTo(_was, 0); return text;
     }
+    // Released casts distinguish a roster entry from a projectile the player actually has to dodge.
+    private readonly Dictionary<int, int> _casterShots = [];
+    private readonly HashSet<int> _observed = [];
+    private readonly HashSet<int> _bearsAwake = [];
+    private int _meleeSwings;
+    private readonly bool _waitForMelee = OS.GetCmdlineUserArgs().Contains("--wait-for-melee");
     private readonly List<string> _slow = []; private bool _justShot; private int _before;
     private readonly Queue<string> _shots = []; private int _wait;
 
@@ -69,7 +75,20 @@ public partial class ChapterQa : Node
     {
         if (_done || _game.Board is not { } board) return;
         _t += delta;
-        if (_game.EpisodeFinished || board.Complete && _t - _openAt > 30 || _only is not null && _only.All(board.Done)) { Finish(true); return; }
+        foreach (var enemy in _game.Enemies)
+        {
+            if (!IsInstanceValid(enemy) || !_observed.Add(enemy.Id)) continue;
+            if (enemy.Row.Entry == 822)
+                enemy.Woke += e => { if (_bearsAwake.Add(e.SourceGuid) && _bearsAwake.Count <= 3) Capture($"bear-{e.SourceGuid}"); };
+            enemy.Fired += e =>
+            {
+                if (!e.Brain.CurrentAttack.IsMelee || e.GlobalPosition.DistanceSquaredTo(_body.GlobalPosition) >= 32 * 32) return;
+                if (++_meleeSwings <= 6) Capture($"swipe-{_meleeSwings}");
+            };
+            if (enemy.Row.Archetype != EnemyArchetype.Caster) continue;
+            enemy.Fired += e => _casterShots[e.Row.Entry] = _casterShots.GetValueOrDefault(e.Row.Entry) + 1;
+        }
+        if (_game.EpisodeFinished || _only is not null && _only.All(board.Done)) { Finish(true); return; }
         if (_t > _budget) { Finish(false); return; }
         bool dead = _game.PlayerDead;
         if (dead && !_wasDead)
@@ -90,7 +109,8 @@ public partial class ChapterQa : Node
         if (_aim is not null && board.Done(_aim.Id)) { Close(); }
         if (_aim is null)
         {
-            _aim = board.All.Where(o => board.Open(o) && (_only is null || _only.Contains(o.Id))).OrderBy(o => _game.ObjectivePlace(o, _body.GlobalPosition).DistanceTo(_body.GlobalPosition)).FirstOrDefault();
+            // DEC-112. --only selects the stopping point. Follow the prerequisites to get there.
+            _aim = board.Current;
             if (_aim is not null) { _openAt = _t; GD.Print($"[chapter-qa] {_t:F0} s → {_aim.Id}"); }
         }
         if (_t - _lastSay > _say) { _lastSay = _t; GD.Print($"[chapter-qa] {_t:F0} s {Where()} hp {_game.Vitals.Health}+{_game.Vitals.Armor} kills {_game.Run!.Kills} awake {awake} {_aim?.Id} {(_aim is null ? "" : board.Progress(_aim))} {_rig.Arsenal.ActiveId}{(_say < 10 ? $" swim {_body.Swimming} corner {_corner}/{_path.Length} next {(_corner < _path.Length ? _game.Coords!.ToWorld(_path[_corner]).ToString("F0") : "-")} fetch {_fetching?.Definition.Id}" : "")}"); }
@@ -158,6 +178,13 @@ public partial class ChapterQa : Node
         var foe = Living().Where(e => !(_ignore.TryGetValue(e.Id, out double until) && _t < until)).Select(e => (e, d: e.GlobalPosition.DistanceTo(here)))
             .Where(x => x.d < (x.e.Brain.State != BrainState.Idle ? 40 : Counts(x.e) ? 30 : 9)).OrderBy(x => x.d + (x.e.Encounter is null ? 0 : 6)).Select(x => x.e).FirstOrDefault(Sees);
         if (foe is null) return false;
+        // Opt-in visual check. Let the first melee attacker close and swing in view.
+        if (_waitForMelee && _t < 20 && _meleeSwings < 2 && foe.Brain.CurrentAttack.IsMelee)
+        {
+            Still();
+            _body.AimAt(foe.GlobalPosition + Vector3.Up * (foe.Row.CapsuleHeight * .55f));
+            return true;
+        }
         if (foe.Encounter is not null && _seen.Add(foe.Row.Id)) Capture(foe.Row.Id);
         if (_firing.TryGetValue(foe.Id, out var f))
         {
@@ -284,7 +311,11 @@ public partial class ChapterQa : Node
         var board = _game.Board!; var sorted = _frames.Order().ToArray(); double P(double q) => sorted.Length == 0 ? 0 : Math.Round(sorted[(int)((sorted.Length - 1) * q)], 2);
         var report = new JsonObject
         {
-            ["chapter"] = _game.Chapter!.Id, ["won"] = won, ["seconds"] = Math.Round(_t), ["deaths"] = _deaths, ["kills"] = _game.Run!.Kills, ["damage"] = _game.PlayerDamageTaken, ["peakAwake"] = _peak, ["stuck"] = _stuck,
+            ["waitForMelee"] = _waitForMelee,
+            ["meleeSwings"] = _meleeSwings, ["bearsAwake"] = new JsonArray(_bearsAwake.Order().Select(i => (JsonNode?)i).ToArray()),
+            ["casterShotsByEntry"] = new JsonObject(_casterShots.Select(p => KeyValuePair.Create(p.Key.ToString(), (JsonNode?)p.Value))),
+            ["profile"] = "_work/qa-profiles", ["speedBoostPercent"] = 25, ["savedChapter"] = _game.Saved?.Chapter,
+            ["chapter"] = _game.Chapter!.Id, ["won"] = won, ["seconds"] = Math.Round(_t), ["deaths"] = _deaths, ["kills"] = _game.Run!.Kills, ["damage"] = _game.PlayerDamageTaken, ["battleCalls"] = _game.BattleCallCount, ["peakAwake"] = _peak, ["stuck"] = _stuck,
             ["objectives"] = new JsonArray(board.All.Select(o => (JsonNode)new JsonObject { ["id"] = o.Id, ["done"] = board.Done(o.Id), ["progress"] = $"{board.Progress(o)}/{o.Count}" }).ToArray()),
             ["order"] = new JsonArray(_log.Select(x => (JsonNode)x).ToArray()), ["deathsTo"] = new JsonObject(_deathsTo.Select(k => KeyValuePair.Create(k.Key, (JsonNode?)k.Value))),
             ["frameMs"] = new JsonObject { ["median"] = P(.5), ["p99"] = P(.99), ["max"] = P(1), ["over25ms"] = _slow.Count, ["slow"] = new JsonArray(_slow.Take(40).Select(x => (JsonNode)x).ToArray()) }, ["display"] = DisplayServer.GetName(), ["seed"] = _game.Run.Seed, ["build"] = typeof(FpsGame).Assembly.ManifestModule.ModuleVersionId.ToString(),

@@ -7,7 +7,7 @@
     2073
   ],
   "health": 720,
-  "speedFactor": 0.72,
+  "speedFactor": 0.86,
   "detectionRange": 0,
   "capsuleRadius": 0.5,
   "capsuleHeight": 1.8,
@@ -22,8 +22,8 @@
     "spellId": 0,
     "clip": "Attack1H",
     "tellSeconds": 0.6,
-    "damage": 12,
-    "range": 2.0,
+    "damage": 15,
+    "range": 3.0,
     "arcDegrees": 120,
     "cadenceSeconds": 1.2
   },
@@ -43,8 +43,8 @@
         "pushSpeed": 13,
         "accentColor": "#ffcf7a"
       },
-      "cadenceSeconds": 6,
-      "initialDelaySeconds": 2
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 1.5
     },
     {
       "id": "knives",
@@ -55,10 +55,10 @@
         "tellSeconds": 0.8,
         "damage": 11,
         "range": 60,
-        "projectileSpeed": 19,
+        "projectileSpeed": 22,
         "burstCount": 2,
         "burstInterval": 0.3,
-        "leadFactor": 0,
+        "leadFactor": 0.5,
         "accent": "bolt",
         "accentColor": "#d8d8e8",
         "accentRank": 1,
@@ -94,7 +94,8 @@
     {
       "id": "opening",
       "patterns": [
-        "knives"
+        "knives",
+        "snap-kick"
       ]
     },
     {
@@ -102,10 +103,11 @@
       "healthBelow": 0.66,
       "patterns": [
         "knives",
-        "snap-kick"
+        "snap-kick",
+        "brothers"
       ],
       "say": "The Brotherhood will not tolerate your actions.",
-      "cadenceMultiplier": 1
+      "cadenceMultiplier": 1.08
     },
     {
       "id": "phase-3",
@@ -122,5 +124,6 @@
   "deathDrops": [
     "health-large",
     "arrows-large"
-  ]
+  ],
+  "revealScale": 1.85
 }

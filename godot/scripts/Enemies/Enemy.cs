@@ -161,7 +161,7 @@ public partial class Enemy : CharacterBody3D, IHittable
         DisplayId=display;
         _model = _visuals.Instantiate(display);
         (EquipmentCount,_armedReady)=_visuals.Equip(_model,_row);
-        _modelScale = _visuals.Scale(display);
+        _modelScale = _visuals.Scale(display) * (Encounter?.Definition.RevealScale ?? 1f);
         _model.Scale = Vector3.One * _modelScale;
         // ENEMY-01 / PRES-05. The large golems and molten giants extend well
         // above their gameplay capsule. Base the windup on the bare M2 bounds.
@@ -625,6 +625,19 @@ public partial class Enemy : CharacterBody3D, IHittable
         Vector3 to = target.GlobalPosition - GlobalPosition;
         Vector3 flat = new(to.X, 0f, to.Z);
         float distance = flat.Length();
+        // DEC-112. Show committed swings even when the player sidesteps them.
+        if (a.IsMelee && GlobalPosition.DistanceSquaredTo(_player.GlobalPosition) < 32 * 32)
+        {
+            bool claws = a.Clip == "AttackUnarmed";
+            Color tint = a.SpellId == 16400 ? new Color("#9ad860")
+                : a.SpellId > 0 && a.AccentColor != "#b757ed" ? new Color(a.AccentColor)
+                : new Color(claws ? "#ffa265" : "#b6ddff");
+            var swipe = new FpsSpellAccent { Energy = 1.45f };
+            _fxRoot.AddChild(swipe);
+            swipe.GlobalPosition = GlobalPosition + Vector3.Up * (_row.EyeHeight * .69f);
+            swipe.GlobalBasis = Basis.LookingAt(_facing, Vector3.Up);
+            swipe.Swipe(a.Range, a.ArcDegrees, claws, tint);
+        }
         float reach = a.Range + (target is PlayerBody ? 0.45f : 0.5f);
         if (distance > reach || Math.Abs(to.Y) > OtherFloor || !CanSee(target)) return;
         float angle = distance > 1e-3f ? Mathf.RadToDeg(_facing.AngleTo(flat / distance)) : 0f;

@@ -1,0 +1,7 @@
+[
+{"entry": 822, "name": "Young Forest Bear", "model": 1006, "equipment_id": 0, "spells": [], "speed_walk": 1, "guid": 9200201, "postGuid": 81099, "creatureGuid": 79609, "movement_type": 0, "wander_distance": 0, "x": -9296, "y": -104.049, "z": 68.5179, "facing": 0.02945},
+{"entry": 30, "name": "Forest Spider", "model": 382, "equipment_id": 0, "spells": [744], "speed_walk": 1, "guid": 9200202, "postGuid": 81095, "creatureGuid": 79883, "movement_type": 0, "wander_distance": 0, "x": -9350.46, "y": -186.499, "z": 65.0208, "facing": 4.24482},
+{"entry": 822, "name": "Young Forest Bear", "model": 1006, "equipment_id": 0, "spells": [], "speed_walk": 1, "guid": 9200203, "postGuid": 81110, "creatureGuid": 79609, "movement_type": 0, "wander_distance": 0, "x": -9337.26, "y": -330.813, "z": 67.7179, "facing": 4.41076},
+{"entry": 822, "name": "Young Forest Bear", "model": 1006, "equipment_id": 0, "spells": [], "speed_walk": 1, "guid": 9200204, "postGuid": 81059, "creatureGuid": 79609, "movement_type": 0, "wander_distance": 0, "x": -9304.71, "y": -423.768, "z": 69.4074, "facing": 3.451},
+{"entry": 118, "name": "Prowler", "model": 11415, "equipment_id": 0, "spells": [], "speed_walk": 1, "guid": 9200205, "postGuid": 81056, "creatureGuid": 80874, "movement_type": 0, "wander_distance": 0, "x": -9341.48, "y": -490.621, "z": 69.2226, "facing": 5.61361}
+]

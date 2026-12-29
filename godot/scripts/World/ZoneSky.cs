@@ -18,6 +18,10 @@ public partial class ZoneSky : Node
     private readonly RandomNumberGenerator _random = new() { Seed = 7 };
     public Func<Vector3>? Eye { get; set; }
     public bool Storm { get; private set; }
+    /// <summary>DEC-110: crossfade the local light tables to late evening when the chapter boss appears.</summary>
+    public bool Dusk { get; set; }
+    public FpsLiquidWorld? Water { get; set; }
+    private float _dusk;
     /// <summary>Where the storm turns and glows from, region space (the necropolis).</summary>
     public Vector3? StormCentre { get; set; }
     public float FogEnd { get; private set; } = 500;
@@ -46,7 +50,9 @@ public partial class ZoneSky : Node
     {
         float dt = (float)delta;
         if (Storm) Lightning(dt);
-        if ((_clock -= dt) > 0 && Submerged == _wasSubmerged) return;
+        float before = _dusk;
+        _dusk = Mathf.MoveToward(_dusk, Dusk ? 1 : 0, dt / 2.5f);
+        if ((_clock -= dt) > 0 && Submerged == _wasSubmerged && before == _dusk) return;
         _clock = .5f; _wasSubmerged = Submerged;
         Apply(Eye?.Invoke() ?? Vector3.Zero);
     }
@@ -69,10 +75,23 @@ public partial class ZoneSky : Node
     {
         var at = new System.Numerics.Vector3(region.X + _coords.OriginX, region.Y, region.Z + _coords.OriginZ);
         var s = _lights.Resolve(_map, at, _hour);
-        Vector3 C(int i) => new(s.Colors[i][0], s.Colors[i][1], s.Colors[i][2]);
+        const float night = 22f;
+        var evening = _dusk > 0 ? _lights.Resolve(_map, at, night) : s;
+        Vector3 C(int i)
+        {
+            var a = s.Colors[i]; var b = evening.Colors[i];
+            return new Vector3(a[0], a[1], a[2]).Lerp(new Vector3(b[0], b[1], b[2]), _dusk);
+        }
+        Water?.SetColors(C(14), C(15), C(16), C(17));
         var sun = VanillaDayNight.Direction(_hour);
         Vector3 ambient = C(1), diffuse = C(0) * (_lights.DirectionalIntensity?.Sample(_hour)[0] ?? 1f), fog = C(7), toSun = new(sun.X, sun.Y, sun.Z);
-        float start = s.FogStart, end = s.FogEnd;
+        float start = Mathf.Lerp(s.FogStart, evening.FogStart, _dusk), end = Mathf.Lerp(s.FogEnd, evening.FogEnd, _dusk);
+        if (_dusk > 0)
+        {
+            var moon = VanillaDayNight.Direction(night);
+            toSun = toSun.Slerp(new Vector3(moon.X, moon.Y, moon.Z), _dusk);
+            diffuse = C(0) * Mathf.Lerp(_lights.DirectionalIntensity?.Sample(_hour)[0] ?? 1f, _lights.DirectionalIntensity?.Sample(night)[0] ?? 1f, _dusk);
+        }
         if (Storm)
         {
             // Stormwind under the necropolis: little light, all of it cold, from the thing overhead; smoke and plague close the streets.
@@ -95,6 +114,6 @@ public partial class ZoneSky : Node
         if (Storm) { foreach (string band in new[] { "top", "middle", "band1", "band2", "smog" }) _sky.SetShaderParameter(band, fog); return; }
         _sky.SetShaderParameter("top", C(2)); _sky.SetShaderParameter("middle", C(3)); _sky.SetShaderParameter("band1", C(4));
         _sky.SetShaderParameter("band2", C(5)); _sky.SetShaderParameter("smog", C(6)); _sky.SetShaderParameter("sun_color", C(9));
-        _sky.SetShaderParameter("cloud_light", C(9)); _sky.SetShaderParameter("cloud_dark", C(11)); _sky.SetShaderParameter("cloud_density", s.Scalars[3]);
+        _sky.SetShaderParameter("cloud_light", C(9)); _sky.SetShaderParameter("cloud_dark", C(11)); _sky.SetShaderParameter("cloud_density", Mathf.Lerp(s.Scalars[3], evening.Scalars[3], _dusk));
     }
 }

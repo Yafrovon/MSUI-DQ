@@ -30,8 +30,12 @@ public partial class GameAudio : Node
     private readonly AudioStreamPlayer _weaponChannel = new();
     // DEC-076 / PRES-04: dedicated listener-relative player speech and continuous source prison bed.
     private readonly AudioStreamPlayer _playerSpeech=new(), _prison=new();
+    private readonly AudioStreamPlayer3D _battleCall = new() { Bus = CombatBus, UnitSize = 22, MaxDistance = 65 };
+    private int _speaker;
     public Func<bool> GameplayActive {get;set;}=()=>true;
     public bool PrisonMix {get;set;}
+    public bool LocalScore { get; set; }
+    private float _zoneDuck;
     private float _prisonGain;
     private double _pickupVoiceUntil;
     private float _prisonSourceGain=1;
@@ -79,6 +83,11 @@ public partial class GameAudio : Node
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(_preferences))!);
         foreach (string bus in new[] { MusicBus, CombatBus, UiBus, ActionMusicBus })
             if (AudioServer.GetBusIndex(bus) < 0) { AudioServer.AddBus(); int i = AudioServer.BusCount - 1; AudioServer.SetBusName(i, bus); AudioServer.SetBusSend(i, "Master"); }
+        // DEC-110: overlapping hits and tails can exceed full scale even after trimming the trigger.
+        // Buses survive scene reloads. Install one ceiling, with no makeup gain.
+        int combat = AudioServer.GetBusIndex(CombatBus);
+        if (!Enumerable.Range(0, AudioServer.GetBusEffectCount(combat)).Any(i => AudioServer.GetBusEffect(combat, i) is AudioEffectHardLimiter))
+            AudioServer.AddBusEffect(combat, new AudioEffectHardLimiter { PreGainDb = 0, CeilingDb = -1 });
         if (AudioServer.GetBusIndex(PlayerSpellBus)<0)
         {
             AudioServer.AddBus();int i=AudioServer.BusCount-1;
@@ -94,7 +103,7 @@ public partial class GameAudio : Node
         foreach (var voice in _ui) { voice.Bus = UiBus; AddChild(voice); }
         foreach (var voice in _weaponFire) { voice.Bus = CombatBus; AddChild(voice); }
         _weaponChannel.Bus = CombatBus; AddChild(_weaponChannel);
-        _playerSpeech.Bus=CombatBus;AddChild(_playerSpeech);
+        _playerSpeech.Bus=CombatBus;AddChild(_playerSpeech);AddChild(_battleCall);
         _prison.Bus=MusicBus;_prison.VolumeDb=-80;AddChild(_prison);
         foreach (var voice in _vocals) { voice.Bus=CombatBus;voice.MaxDistance=55;voice.UnitSize=10;AddChild(voice); }
         foreach(var voice in _hounds){voice.Bus=CombatBus;voice.MaxDistance=45;voice.UnitSize=12;AddChild(voice);}
@@ -127,7 +136,7 @@ public partial class GameAudio : Node
     {
         if(!weapon&&!usefulHealth)return;
         double now=Time.GetTicksMsec()/1000.0;
-        if(now<_pickupVoiceUntil || _playerSpeech.Playing)return;
+        if(now<_pickupVoiceUntil || _playerSpeech.Playing || _battleCall.Playing)return;
         uint kit=PlayerKit(weapon?"cheer":"thank");
         if(kit==0)return;
         var selected=Pick(kit,_lastPlayerAsset);
@@ -138,7 +147,7 @@ public partial class GameAudio : Node
     public bool HeadshotReaction()
     {
         double now=Time.GetTicksMsec()/1000.0;
-        if(now<_pickupVoiceUntil || _playerSpeech.Playing)return false;
+        if(now<_pickupVoiceUntil || _playerSpeech.Playing || _battleCall.Playing)return false;
         uint kit=PlayerKit("congratulate");if(kit==0)kit=PlayerKit("cheer");
         var selected=Pick(kit,_lastPlayerAsset);
         if(!_uiCache.TryGetValue(selected.Asset,out var stream))return false;
@@ -273,7 +282,7 @@ public partial class GameAudio : Node
 
     // DEC-069: the player's firing cue is immediate and listener-relative, separate from impact audio.
     // DEC-101: a layer sits under the shot and is not counted as one.
-    public void WeaponLayer(uint kit) => WeaponFire(kit, -4f, layer: true);
+    public void WeaponLayer(uint kit, float trimDb = 0) => WeaponFire(kit, -4f + trimDb, layer: true);
     public void WeaponFire(uint kit, float trimDb = 0, bool layer = false)
     {
         var selected = Pick(kit);
@@ -327,8 +336,38 @@ public partial class GameAudio : Node
             _houndLast[i]=selected.Asset;HoundVariants.Add(selected.Asset);HoundSnarls++;
         }
     }
+    // DEC-111. Only preselected variants, so a faction-specific cheer cannot slip into a fight.
+    public bool PrepareBattleCall(string variant)
+    {
+        string asset = "audio/vanilla/game/" + variant;
+        if (_uiCache.ContainsKey(asset)) return true;
+        if (Load(asset) is not { } stream || stream.GetLength() <= 0) return false;
+        _uiCache.Add(asset, stream);
+        return true;
+    }
+
+    public void StopBattleCall() => _battleCall.Stop();
+    public bool Speak(string variant, float pitch, Vector3 position, int instance, bool boss)
+    {
+        if (!_uiCache.TryGetValue("audio/vanilla/game/" + variant, out var stream)) return false;
+        if (!boss && (_battleCall.Playing || _playerSpeech.Playing)) return false;
+        if (boss) _playerSpeech.Stop();
+        _speaker = instance;
+        _battleCall.Stop();
+        _battleCall.GlobalPosition = position;
+        _battleCall.PitchScale = pitch;
+        _battleCall.Stream = stream;
+        _battleCall.Play();
+        return true;
+    }
+
     public void CreatureVoice(int display,string role,Vector3 position,int instance)
     {
+        if (_battleCall.Playing && _speaker == instance)
+        {
+            if (role != "death") return;
+            _battleCall.Stop();
+        }
         if(role=="attack" && _houndOwners.Contains(instance))return;
         Vocal(_data?["creatures"]?[display.ToString()]?[role]?.GetValue<uint>()??0,position,$"{instance}:{role}",role=="attack"?2:1,instance:instance);
     }
@@ -465,13 +504,16 @@ public partial class GameAudio : Node
         foreach(var voice in _music)voice.StreamPaused=!active&&!_login;
         foreach(var voice in _vocals)voice.StreamPaused=!active;
         foreach(var voice in _hounds)voice.StreamPaused=!active;
-        _prison.StreamPaused=!active;_playerSpeech.StreamPaused=GetTree().Paused;
+        _prison.StreamPaused=!active;_playerSpeech.StreamPaused=GetTree().Paused;_battleCall.StreamPaused=!active;
         if(!active&&!_login)return;
         _prisonGain=Mathf.MoveToward(_prisonGain,PrisonMix?1:0,(float)delta*.5f);
         if(_prisonGain>0 && !_prison.Playing && _prison.Stream is not null)_prison.Play();
         _prison.VolumeDb=-5+Mathf.LinearToDb(Math.Max(.0001f,_prisonGain*_prisonSourceGain));
         if(_prisonGain<=0)_prison.Stop();
-        float musicDb=-15+6*_prisonGain;
+        // DEC-111. The prison environment stays audible. Avoid two competing scores.
+        bool duck = !_login && LocalScore && _levels[ActionMusicBus] > 0;
+        _zoneDuck = Mathf.MoveToward(_zoneDuck, duck ? 24 : 0, (float)delta * 8);
+        float musicDb=-15+6*_prisonGain-_zoneDuck;
         _fade = Math.Min(1, _fade + (float)delta / 2);
         _music[_active].VolumeDb = musicDb + Mathf.LinearToDb(Math.Max(.0001f, _incomingGain * _fade));
         _music[1 - _active].VolumeDb = musicDb + Mathf.LinearToDb(Math.Max(.0001f, _outgoingGain * (1 - _fade)));

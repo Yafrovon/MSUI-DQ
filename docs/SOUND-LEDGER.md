@@ -67,17 +67,19 @@ DEC-071: all43 weapon modes audited against SoundEntries and baked WAV duration;
 Removed: 1489, which is Divine Shield, from the axe. Boss cues added: Wolf_GhostAggro 6699 and Furious Howl 8464. `FpsAudioAssets` bakes every `cueSoundKitId` found in the encounters. Loudness on real speakers is Nico's to judge.
 
 
-## DEC-101 - a sound of its own for every weapon
+## DEC-101 and DEC-110 - a sound of its own for every weapon
+
+The 12 seconds of DarkIronKegShotGun 6489 contain liquid, a pop and a hiss. The mortar scene 6266 also has a long wind-up. Both are gone from gun triggers. Guns use 3 dB less gain for the trigger and its layer. A single hard limiter on the combat bus holds peaks to −1 dB before the user volume setting. The weapon fixture checks that the recorded shot stays below full scale.
 
 A mode may carry a second source sound 4 dB under its first (`layerSoundKitId`) and one where it lands (`impactSoundKitId`). `FpsAudioAssets` bakes all three for every item and upgrade. Everything comes from the player's MPQs.
 
 | Weapon | Fire | Under it | Where it lands |
 |---|---|---|---|
-| Percussion Shotgun RMB | GunRelease 1148 | ShootWandLaunchHoly 5416 | blade on metal 139 |
+| Percussion Shotgun RMB | GunRelease 1148 | GunLoad 1147 | blade on metal 139 |
 | Calibrated Boomstick | 1148 over GunLoad 1147; RMB 1148 | ShootWandLaunchArcane 5414 | Arcane Explosion 6539 |
-| Houndmaster's Rifle RMB | Mortar 6266 | ShootWandLaunchFire 5415 | Molten Blast 1507 |
-| Shell Launcher | DarkIronKegShotGun 6489 | 5415 on RMB | Rain of Fire 3181 |
-| Dwarven Hand Cannon | 6489 over 1148; RMB Cannon01 1400 | Flamestrike 3077 | Dynamite 4100 |
+| Houndmaster's Rifle RMB | Cannon01 1400 | ShootWandLaunchFire 5415 | Molten Blast 1507 |
+| Shell Launcher | 1148 on LMB, 1400 on RMB | 1400 on LMB, 1148 on RMB | Rain of Fire 3181 on RMB |
+| Dwarven Hand Cannon | Cannon01 1400 | 1148 on LMB, Flamestrike 3077 on RMB | Dynamite 4100 on RMB |
 | Hurricane RMB | BowRelease 1146 | short Whirlwind 5674 | arrow hit 4296 |
 | Heartseeking Crossbow | 1146 | Shadow 5419, Poison 5434 on RMB | Death Coil 743 |
 | Flame Wrath | Flamestrike 3077 | 5415 on the orb | 1507, Infernal 7315 |
@@ -102,3 +104,9 @@ Films and the Scourge city use the client's own recordings by SoundEntries kit, 
 | Music | Stormwind 5054, Naxxramas 8677, 8884 and 8889, Plaguelands 6066 |
 
 The guards' and citizens' lines have no recording in 1.12. They are subtitles only.
+
+## DEC-111 · Enemy speech
+
+`data/game/battle-calls.json` selects 29 individual variants for 86 creature entries from the client audio pack. Each number pair identifies a SoundEntries kit and a zero-based take. Rhahk'Zor, Mr. Smite and VanCleef have matching speech on their scripted beats. The original kobold candle and Defias Brotherhood texts have no dialogue audio on their records. The voices for those groups are adaptations of short client calls, including higher gnome calls for kobolds and a deeper human command voice for Garrick. His phase text remains the original dialogue.
+
+One 3D Combat voice, one speaking enemy at a time. Require sight and range. Ordinary enemies speak once with at least eight seconds between calls. Boss phases can interrupt. The music fixture checks every selected recording decodes. See [local soundtrack instructions](MUSIC.md).

@@ -72,6 +72,8 @@ public sealed class Encounter
     public Encounter[] Champions { get; init; } = Array.Empty<Encounter>();
     public int[] SummonEntries { get; init; } = Array.Empty<int>();
     public int[] DisplayIds { get; init; } = Array.Empty<int>();
+    /// <summary>DEC-110. A staged finale only enters once its prerequisites are done, at this multiple of source size.</summary>
+    public float? RevealScale { get; init; }
     public float Health { get; init; }
     public float SpeedFactor { get; init; } = 0.7f;
     public float DetectionRange { get; init; } = 30f;
@@ -107,6 +109,7 @@ public sealed class Encounter
         if (PrimaryEntry <= 0) problems.Add("needs the creature entry (ENC-01)");
         if (string.IsNullOrWhiteSpace(Source.Script) || string.IsNullOrWhiteSpace(Source.Path)) problems.Add("needs the vmangos script name and path (ENC-01)");
         if (Phases.Length < 2 || Phases.Length > 3) problems.Add($"{Phases.Length} phases; a boss has 2–3 (ENC-02)");
+        if (RevealScale is < 1 or > 2) problems.Add("reveal scale must be between 1 and 2 (DEC-110)");
         if (Health < 400 || Health > 6000) problems.Add($"health {Health} outside the Boss band 400–6,000 (§5, DEC-058)");
         var ids = new HashSet<string>();
         foreach (var p in Patterns)

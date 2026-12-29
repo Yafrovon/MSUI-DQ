@@ -291,9 +291,11 @@ public partial class FpsGame : Node3D
         _body.AddChild(_rig);
         _run!.EquipStartingLoadout(_rig.Arsenal);
         _rig.Fired += OnShotFired;
-        _rig.FireSound = id => _audio?.WeaponFire((uint)id);
+        // DEC-110. Leave headroom for the impact, the layer and the preceding shot's tail.
+        float GunTrim() => _rig.Arsenal.Active?.Family == "gun" ? -3f : 0f;
+        _rig.FireSound = id => _audio?.WeaponFire((uint)id, GunTrim());
         _rig.ChannelSound = id => _audio?.WeaponChannel((uint)id);
-        _rig.LayerSound = id => _audio?.WeaponLayer((uint)id);
+        _rig.LayerSound = id => _audio?.WeaponLayer((uint)id, GunTrim());
         _rig.ImpactSound = (id, at) => _audio?.SourceCue((uint)id, at, -1);
         _rig.HitLanded += () => _crosshair?.HitConfirm();
 
@@ -462,9 +464,12 @@ public partial class FpsGame : Node3D
             if (room.Encounter is null || !_encounters.TryGetValue(room.Encounter, out Encounter? encounter)) continue;
             if (encounter.Champions.Length > 0) { StageRing(encounter, room); continue; }
             if (_run!.Defeated(encounter.Key)) continue;
-            JsonObject? spawn = room.EncounterGuid != 0 ? _stage.Spawn(room.EncounterGuid) : _stage.SpawnOfEntry(encounter.PrimaryEntry);
-            if (spawn is null) { GD.PrintErr($"[fps] {encounter.Key}: entry {encounter.PrimaryEntry} has no spawn in the snapshot"); continue; }
-            SpawnBoss(encounter, room, _stage.Position(spawn) + Vector3.Up * 0.2f, _stage.Yaw(spawn), spawn);
+            if (_board is not null && encounter.RevealScale.HasValue)
+            {
+                _finale = (room, encounter);
+                if (!_board.Ready(encounter.Key)) continue;
+            }
+            StageBoss(room, encounter);
         }
         LoadStep(.75);
         PrepareDistrict();
@@ -498,14 +503,22 @@ public partial class FpsGame : Node3D
         return door;
     }
 
+    private void StageBoss(Room room, Encounter encounter)
+    {
+        JsonObject? spawn = room.EncounterGuid != 0 ? _stage!.Spawn(room.EncounterGuid) : _stage!.SpawnOfEntry(encounter.PrimaryEntry);
+        if (spawn is null) throw new InvalidDataException($"{encounter.Key}: missing source spawn for {encounter.PrimaryEntry}");
+        SpawnBoss(encounter, room, _stage.Position(spawn) + Vector3.Up * .2f, _stage.Yaw(spawn), spawn);
+    }
+
     private void SpawnBoss(Encounter encounter, Room room, Vector3 feet, float yaw, JsonObject? source=null)
     {
+        float scale = encounter.RevealScale ?? 1f;
         var row = new EnemyRow
         {
             Id = encounter.Key, Name = encounter.Name, Entry = encounter.PrimaryEntry, DisplayIds = source is null ? encounter.DisplayIds : new[]{source["model"]!.GetValue<int>()}, Archetype = EnemyArchetype.Boss,
             SourceEquipmentId=source?["equipment_id"]?.GetValue<int>(),
             Health = encounter.Health, SpeedFactor = encounter.SpeedFactor, DetectionRange = _board is null ? encounter.DetectionRange : _campaign!.SightYards, PainChance = 0f,
-            CapsuleRadius = encounter.CapsuleRadius, CapsuleHeight = encounter.CapsuleHeight, EyeHeight = encounter.EyeHeight, Attack = encounter.Melee, Drops = Array.Empty<string>(),
+            CapsuleRadius = encounter.CapsuleRadius * scale, CapsuleHeight = encounter.CapsuleHeight * scale, EyeHeight = encounter.EyeHeight * scale, Attack = encounter.Melee, Drops = Array.Empty<string>(),
         };
         var runner = new EncounterRunner(encounter);
         var boss = new Enemy(row, _creatures!, _body!, DamagePlayer, Combatants, _spellVisuals, _fxRoot!, 777) { SpawnPoint = feet, Encounter = runner, ActivationReady = () => ReadyFor(encounter) };
@@ -750,11 +763,11 @@ public partial class FpsGame : Node3D
     private void OnEnemyDied(Enemy enemy)
     {
         string body = _board is not null && enemy.SourceGuid != 0 ? $"spawn:{enemy.SourceGuid}" : $"enemy:{enemy.Row.Entry}:{enemy.SourceSeed}";
-        _run?.CountKill(body);
+        string? recovery = _run?.CountKill(body, sparseHealing: _chapter?.Id is "northshire" or "elwynn");
         Vector3 fell = _coords?.ToWorld(enemy.SourceGuid != 0 ? enemy.SpawnPoint : enemy.GlobalPosition) ?? default; // where it stood guard, however far it chased
-        if (_board is not null) foreach (var won in _board.Killed(enemy.Row.Entry, body, fell.X, fell.Y)) { Reward(won.Id, enemy.GlobalPosition + Vector3.Up * .2f); ObjectiveDone(won); RequestCheckpoint(); }
+        if (_board is not null) foreach (var won in _board.Killed(enemy.Row.Entry, body, fell.X, fell.Y)) { RewardGoal(won, enemy.GlobalPosition + Vector3.Up * .2f); ObjectiveDone(won); RequestCheckpoint(); }
         if (_pickups is null || _rig is null) return;
-        foreach (string dropId in enemy.Row.Drops)
+        foreach (string dropId in recovery is null ? enemy.Row.Drops : enemy.Row.Drops.Append(recovery))
         {
             string id = dropId == "lowest-small" ? LowestSmallPickup() : dropId;
             if (_pickups.Find(id) is { } def)
@@ -900,6 +913,7 @@ public partial class FpsGame : Node3D
         if (_frames > 5) _frameTimes.Add(delta * 1000.0);
         _vitals.Tick((float)delta);
         UpdateViewModel(delta);
+        TurnGuide();
         UpdateSoundscape(delta);
         TickDressing((float)delta);
         if (_zoneSky is not null) _zoneSky.Submerged = _body?.Submerged == true && _film is null;
@@ -922,6 +936,15 @@ public partial class FpsGame : Node3D
     public override void _PhysicsProcess(double delta)
     {
         if (_filming) return;
+        if (_zoneSky != null && _liquids != null && _body != null)
+        {
+            _liquids.BeginWakes((float)delta);
+            _liquids.Wade(0, _body.GlobalPosition, _body.Yaw, 2.4f);
+            foreach (var actor in _nearby)
+                if (IsInstanceValid(actor) && !actor.Dead && actor.GlobalPosition.DistanceSquaredTo(_body.GlobalPosition) < 30 * 30)
+                    _liquids.Wade(actor.Id, actor.GlobalPosition, actor.Rotation.Y, actor.Row.CapsuleHeight);
+            _liquids.EndWakes();
+        }
         if (_stage is not null && !EpisodeFinished) EpisodeSeconds += (float)delta;
         if (_dead && Time.GetTicksMsec() / 1000.0 - _deadSince >= 2.0) RestoreCheckpoint();
         if (_stage is not null && _body is not null && _run is not null && !_dead)
@@ -1214,11 +1237,12 @@ public partial class FpsGame : Node3D
         Vector3 right = forward.Cross(Vector3.Up);
         float scale = _creatures.Scale(_creatureQa);
         // Four of one creature, far enough apart that nobody's arm lies over a neighbour (DEC-105).
-        float gap = Mathf.Max(2.2f, PackGltf.FindNodes<MeshInstance3D>(_creatures.Instantiate(_creatureQa)).Select(m => m.GetAabb().Size.Z * scale * 1.1f).DefaultIfEmpty(2.2f).Max());
+        var first = _creatures.Instantiate(_creatureQa);
+        float gap = Mathf.Max(2.2f, PackGltf.FindNodes<MeshInstance3D>(first).Select(m => m.GetAabb().Size.Z * scale * 1.1f).DefaultIfEmpty(2.2f).Max());
         var models = new List<Node3D>();
         for (int k = 0; k < 4; k++)
         {
-            Node3D model = _creatures.Instantiate(_creatureQa);
+            Node3D model = k == 0 ? first : _creatures.Instantiate(_creatureQa);
             AddChild(model);
             Vector3 at = _body.GlobalPosition + forward * Mathf.Max(5f, gap * 2.2f) + right * ((k - 1.5f) * gap);
             Vector3 toBody = (_body.GlobalPosition - at) with { Y = 0f };

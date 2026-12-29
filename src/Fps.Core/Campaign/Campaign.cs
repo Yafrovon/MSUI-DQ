@@ -30,6 +30,10 @@ public sealed record Chapter
     public string[] Without { get; init; } = [];
     /// <summary>WoW-space box the chapter is played in: south, north (x), east, west (y). The player is stopped at its edge.</summary>
     public float[] Play { get; init; } = [];
+
+    /// <summary>DEC-110. Older saves can stand beyond a tightened chapter boundary. Keep the kit and objectives.</summary>
+    public float[] ResumeFeet(float[] feet) => feet.Length == 3 && feet[0] > Play[0] && feet[0] < Play[1]
+        && feet[1] > Play[2] && feet[1] < Play[3] ? feet : Start;
     public string? Intro { get; init; }
     public string? Outro { get; init; }
 }
@@ -110,6 +114,8 @@ public sealed record Objective
     public int[] Entries { get; init; } = [];
     public int Count { get; init; } = 1;
     public string? Encounter { get; init; }
+    /// <summary>DEC-110. Supplies dropped once at the end of an objective.</summary>
+    public string? Supply { get; init; }
     /// <summary>WoW-space place the guide points at.</summary>
     public float[] At { get; init; } = [];
     public float Radius { get; init; } = 12f;
@@ -117,6 +123,7 @@ public sealed record Objective
     public float Within { get; init; }
     /// <summary>Objective ids that must be finished first. The finale lists every other one.</summary>
     public string[] After { get; init; } = [];
+    public int ParSeconds { get; init; }
 }
 
 /// <summary>Keeps a chapter's objectives (engine-free). Kills count by the creature's source spawn, so a restored checkpoint
@@ -139,6 +146,22 @@ public sealed class ObjectiveBoard
     /// <summary>A boss that is an objective fights only once its turn has come.</summary>
     public bool Ready(string encounter) => For(encounter) is not { } o || o.After.All(Done);
 
+    // DEC-112. A soft pace target. Store elapsed simulation time with the objective so
+    // pause, death and a restored save cannot charge time from another attempt.
+    public Objective? Current => _all.FirstOrDefault(Open);
+    public float Elapsed { get; private set; }
+    public void Tick(float seconds) { if (!Complete) Elapsed += seconds; }
+    private Objective Finish(Objective o)
+    {
+        _done.Add(o.Id);
+        Elapsed = 0;
+        return o;
+    }
+
+    // Finite enemies killed on the way to an earlier stop cannot be killed again.
+    public Objective? BankedKillGoal() =>
+        Current is { Kind: ObjectiveKind.Kill } o && Progress(o) == o.Count ? Finish(o) : null;
+
     /// <summary>Returns the objectives this finished.</summary>
     public IReadOnlyList<Objective> Killed(int entry, string body, float worldX = 0, float worldY = 0)
     {
@@ -148,26 +171,30 @@ public sealed class ObjectiveBoard
             if (o.Kind != ObjectiveKind.Kill || Done(o.Id) || !o.Entries.Contains(entry)) continue;
             if (o.Within > 0 && MathF.Sqrt((worldX - o.At[0]) * (worldX - o.At[0]) + (worldY - o.At[1]) * (worldY - o.At[1])) > o.Within) continue;
             if (!_kills.TryGetValue(o.Id, out var bodies)) _kills[o.Id] = bodies = [];
-            if (bodies.Add(body) && bodies.Count >= o.Count && _done.Add(o.Id)) finished.Add(o);
+            if (bodies.Add(body) && bodies.Count >= o.Count && Open(o)) finished.Add(Finish(o));
         }
         return finished;
     }
 
-    public Objective? Beaten(string encounter) => For(encounter) is { } o && _done.Add(o.Id) ? o : null;
+    public Objective? Beaten(string encounter) => For(encounter) is { } o && Open(o) ? Finish(o) : null;
 
     public Objective? Reached(Func<Objective, float> yardsTo)
     {
         foreach (var o in _all)
-            if (o.Kind == ObjectiveKind.Reach && Open(o) && yardsTo(o) <= o.Radius) { _done.Add(o.Id); return o; }
+            if (o.Kind == ObjectiveKind.Reach && Open(o) && yardsTo(o) <= o.Radius) return Finish(o);
         return null;
     }
 
-    public sealed record Snapshot(string[] Done, Dictionary<string, string[]> Kills);
-    public Snapshot Save() => new(_done.ToArray(), _kills.ToDictionary(k => k.Key, k => k.Value.ToArray()));
+    public sealed record Snapshot(string[] Done, Dictionary<string, string[]> Kills, float Elapsed = 0);
+    public Snapshot Save() => new(_done.ToArray(), _kills.ToDictionary(k => k.Key, k => k.Value.ToArray()), Elapsed);
     public void Restore(Snapshot s)
     {
+        Elapsed = s.Elapsed;
         _done.Clear(); _done.UnionWith(s.Done);
         _kills.Clear(); foreach (var (id, bodies) in s.Kills) _kills[id] = [.. bodies];
+        // DEC-110: a checkpoint made under a longer quota may already be over the new target.
+        foreach (var o in _all)
+            if (o.Kind == ObjectiveKind.Kill && Open(o) && Progress(o) == o.Count) Finish(o);
     }
 
     public static IReadOnlyList<string> Validate(IReadOnlyList<Objective> all, Func<string, bool> encounterStands)

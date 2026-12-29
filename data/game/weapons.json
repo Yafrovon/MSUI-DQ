@@ -63,7 +63,7 @@
           "look": "Ironbolt",
           "tint": "#ffc247",
           "iconSpellId": 20904,
-          "layerSoundKitId": 5416,
+          "layerSoundKitId": 1147,
           "impactSoundKitId": 139
         }
       ],
@@ -102,7 +102,7 @@
               "look": "Ironbolt",
               "tint": "#ffc247",
               "iconSpellId": 20904,
-              "layerSoundKitId": 5416,
+              "layerSoundKitId": 1147,
               "impactSoundKitId": 139
             }
           ]
@@ -189,7 +189,7 @@
           "damage": 170,
           "ammoCost": 2,
           "refirePerSecond": 1,
-          "fireSoundKitId": 6266,
+          "fireSoundKitId": 1400,
           "autoCharge": true,
           "look": "Tracer",
           "tint": "#ff5a24",
@@ -227,7 +227,7 @@
               "damage": 170,
               "ammoCost": 2,
               "refirePerSecond": 1,
-              "fireSoundKitId": 6266,
+              "fireSoundKitId": 1400,
               "autoCharge": true,
               "look": "Tracer",
               "tint": "#ff5a24",
@@ -254,7 +254,8 @@
               "pelletCount": 8,
               "spreadDegrees": 12,
               "ammoCost": 1,
-              "fireSoundKitId": 6489
+              "fireSoundKitId": 1148,
+              "layerSoundKitId": 1400
             },
             {
               "slot": "Secondary",
@@ -268,12 +269,12 @@
               "refirePerSecond": 1,
               "pelletCount": 16,
               "spreadDegrees": 18,
-              "fireSoundKitId": 6489,
+              "fireSoundKitId": 1400,
               "autoCharge": true,
               "look": "Scatter",
               "tint": "#ffb24a",
               "iconSpellId": 19503,
-              "layerSoundKitId": 5415,
+              "layerSoundKitId": 1148,
               "impactSoundKitId": 3181
             }
           ]
@@ -295,7 +296,7 @@
               "pelletCount": 10,
               "spreadDegrees": 12,
               "ammoCost": 1,
-              "fireSoundKitId": 6489,
+              "fireSoundKitId": 1400,
               "layerSoundKitId": 1148
             },
             {
@@ -342,7 +343,7 @@
           "slot": "Primary",
           "archetype": "Bolt",
           "kitSpellId": 2643,
-          "refirePerSecond": 6,
+          "refirePerSecond": 4,
           "damage": 19,
           "projectileSpeed": 74,
           "ammoCost": 1,
@@ -373,7 +374,7 @@
               "slot": "Primary",
               "archetype": "Bolt",
               "kitSpellId": 2643,
-              "refirePerSecond": 6,
+              "refirePerSecond": 4,
               "damage": 19,
               "projectileSpeed": 74,
               "ammoCost": 1,
@@ -404,7 +405,7 @@
               "slot": "Primary",
               "archetype": "Bolt",
               "kitSpellId": 2643,
-              "refirePerSecond": 6,
+              "refirePerSecond": 4,
               "damage": 19,
               "projectileSpeed": 74,
               "ammoCost": 1,

@@ -74,7 +74,7 @@ public partial class FpsGame
                     var slices=Take().Chunk(Math.Max(1,(int)(rate*.02f))).ToArray();
                     covered=slices.Count(c=>c.Max()>.063f)/(float)Math.Max(1,slices.Length);await Wait(1.1f);
                 }
-                bool ok=sounded&&kit==mode.FireSoundKitId&&heard is >=0 and <260&&peak>-14&&peak<4; // a first use may hitch while its effect loads
+                bool ok=sounded&&kit==mode.FireSoundKitId&&heard is >=0 and <260&&peak>-14&&peak<0; // a first use may hitch while its effect loads
                 rows.Add(new{weapon=weapon.Id,item,mode=mode.Slot.ToString(),kit,asset,startSeconds=start,gainDb=gain,firstAudibleMs=heard,noticedMs=triggered,voices=_audio.ActiveWeaponSounds,envelopeDb=sample.Chunk((int)(rate*.02f)).Select(c=>MathF.Round(Db(c),1)).ToArray(),earlyPeakDb=early,peakDb=peak,heldAudible=covered,pass=ok});
                 GD.Print($"[weapon-audio] {weapon.Id} {item} {mode.Slot} kit {kit} start {start:F3}s trim {gain:F1} dB, audible {heard:F0} ms, first 160 ms {early:F1} dB, peak {peak:F1} dB, held {covered:P0} {(ok?"PASS":"FAIL")}");
                 pass&=ok;

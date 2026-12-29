@@ -429,3 +429,21 @@ Nico: "in-game cinematics after DM killing VC, and then we rush to save SW", do 
 - `VanCleefFalls` ends the Deadmines (28 s). `TheScourgeComes` opens Stormwind (32 s), and its last shot settles into the player's own eyes.
 - The voices are the client's: VanCleef, Kel'Thuzad. The guards' and citizens' lines have no recording in 1.12 and stay subtitles.
 - The storm is a sky shader of our own (`ZoneSky`), the one thing in the city that no file of 1.12 contains. Nico asked for it.
+
+## DEC-110 - A shorter opening and a boss at dusk (Nico, 2026-12-29)
+
+Nico reported hundreds of shotgun kills with little pressure, an unpleasant Shell Launcher and uncertainty about the next objective. This pass is ready for playtesting.
+
+- The Abbey bow moves to the start. Echo Ridge and the vineyards each leave 50 arrows. Twelve kobolds and ten Defias draw Garrick. Six Geomancers and six Rogue Wizards cover the approaches in pairs. Their fire bursts and frost fans can start at 58 yards while the ordinary cast still uses the 10–20 yard band. The posts are authored for this campaign. The creature templates, equipment and spells come from the Elwynn snapshot.
+- Northshire ends at world X −9160 on the south side, before Elwynn's start at −9250. The board rejects early boss credit, recognizes older kill totals and controls victory after a rewind.
+- Garrick appears at his shack at 1.85× scale and opens with his kick and knives. Narg opens with cave-ins and a shout. Mother Fang pairs web volleys with a lunge. Hogger appears at Forest's Edge at 1.4× scale once the mines and lake are clear. Both outdoor finales crossfade the zone's own light tables to 22:00 over 2.5 seconds. The player keeps control.
+- The guide uses the client's arrow and Friz font. With two or three independent stops it estimates the whole trip to the finale. It follows a nearby encounter if the player takes a detour. The distances between distant camps are estimates. The local guide uses the walking route when available.
+- The Shell Launcher had a 12-second keg sequence. The [sound ledger](docs/SOUND-LEDGER.md) records the new gun and cannon layers. Gun triggers and layers come down 3 dB. One limiter on the combat bus catches overlapping transients at −1 dB without changing saved volume preferences.
+
+## DEC-111 - More recovery without reducing threat, spoken enemies and a quieter score
+
+Nico wants health and armor, voices throughout the campaign and BRD, and space for rhythm and ambience. Keep encounters, damage, caps, regeneration rules and the sky unchanged. Use deterministic alternating drops counted from the checkpointed ordinary kill total, plus fixed supplies in the two opening maps. Use client battle calls for dialogue without a recorded take and matching encounter speech when available. Favor local area music and make combat and boss overrides optional. Keep the approved four recordings and source gate intact.
+
+## DEC-112 · One destination, lighter sustain and client presentation (Nico)
+
+The player's route should be readable at a sprint. Show only the current stop and a countdown that continues into overtime. Keep the pace target optional. The populated forest has frequent fights on the way to the mine. Test any future mount first on cleared return roads, with dismount on contact. Keep Mother Fang's mechanics and the outdoor sky. The bow already pays one arrow per shot. Lower its base cadence to four per second and leave damage per arrow and late upgrades intact. Keep floor armor and thin early potion drops. For models use the SuperUI-ARPG PackCharacter selection before caching. Adapt the textured MSUIClient water path and WaterFoamLaw to Godot with the existing yard-depth fallback.

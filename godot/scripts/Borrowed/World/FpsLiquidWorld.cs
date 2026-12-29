@@ -60,13 +60,46 @@ public partial class FpsLiquidWorld : Node3D
     {
         var index = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "index.json")))!;
         var materials = new Dictionary<int, ShaderMaterial>();
+        var wake = Mask(root, "wake");
+        var ring = Mask(root, "splash");
+        _foamEnabled = wake != null && ring != null;
+        if (!_foamEnabled) GD.PushWarning("Rebuild the campaign tiles to enable water wakes and rings.");
         foreach (var info in index["textures"]!.AsArray())
         {
-            var image = Image.LoadFromFile(Path.Combine(root, info!["file"]!.GetValue<string>()));
-            var material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/liquid.gdshader") };
+            using var image = Image.LoadFromFile(Path.Combine(root, info!["file"]!.GetValue<string>()));
+            int kind = info["kind"]!.GetValue<int>();
+            var material = new ShaderMaterial { Shader = GD.Load<Shader>(kind < 2
+                ? "res://shaders/campaign_water.gdshader" : "res://shaders/liquid.gdshader") };
+            if (kind < 2)
+            {
+                _surfaces[kind] = material;
+                if (wake != null && ring != null)
+                {
+                    material.SetShaderParameter("wake_mask", wake);
+                    material.SetShaderParameter("ring_mask", ring);
+                }
+            }
             material.SetShaderParameter("kind", info["kind"]!.GetValue<int>());
             material.SetShaderParameter("frames", info["frames"]!.GetValue<int>());
-            material.SetShaderParameter("animation_atlas", ImageTexture.CreateFromImage(image));
+            if (kind < 2)
+            {
+                // DEC-112. Give each frame its own wrapping edge and mip chain. Clamping
+                // atlas UVs to pixel centres leaves a seam every 6.25 yards.
+                int frames = info["frames"]!.GetValue<int>();
+                var layers = new Godot.Collections.Array<Image>();
+                for (int i = 0; i < frames; i++)
+                {
+                    var frame = image.GetRegion(new Rect2I(i % 6 * 128, i / 6 * 128, 128, 128));
+                    frame.GenerateMipmaps();
+                    layers.Add(frame);
+                }
+                var animation = new Texture2DArray();
+                if (animation.CreateFromImages(layers) != Error.Ok)
+                    throw new InvalidDataException("Invalid campaign water sequence " + kind);
+                material.SetShaderParameter("water_frames", animation);
+                foreach (var frame in layers) frame.Dispose();
+            }
+            else material.SetShaderParameter("animation_atlas", ImageTexture.CreateFromImage(image));
             materials.Add(info["kind"]!.GetValue<int>(), material);
         }
         foreach (var tile in index["tiles"]!.AsArray())
@@ -80,9 +113,19 @@ public partial class FpsLiquidWorld : Node3D
                 for (int q = 0; q < d.Length / 4; q++)
                 {
                     var p = Enumerable.Range(0, 4).Select(i => new Vector3(v[(q * 4 + i) * 3] - originX, v[(q * 4 + i) * 3 + 1], v[(q * 4 + i) * 3 + 2] - originZ)).ToArray();
-                    var key = Cell((p[0] + p[2]) * .5f);
-                    if (!_water.TryGetValue(key, out var bucket)) _water[key] = bucket = [];
-                    bucket.Add(p);
+                    if (kind < 2)
+                    {
+                        // Deep ocean quads can span an entire 33-yard chunk. Index every touched cell.
+                        var lo = Cell(new Vector3(p.Min(a => a.X), 0, p.Min(a => a.Z)));
+                        var hi = Cell(new Vector3(p.Max(a => a.X), 0, p.Max(a => a.Z)));
+                        for (int x = lo.X; x <= hi.X; x++)
+                        for (int z = lo.Y; z <= hi.Y; z++)
+                        {
+                            var key = new Vector2I(x, z);
+                            if (!_water.TryGetValue(key, out var bucket)) _water[key] = bucket = [];
+                            bucket.Add(p);
+                        }
+                    }
                     foreach (int i in new[] { 0, 1, 2, 0, 2, 3 }) { vertices.Add(p[i]); uv.Add(new Vector2(p[i].X, p[i].Z) / 12); depth.Add(new Vector2(d[q * 4 + i], 0)); }
                     QuadCount++;
                 }
@@ -101,17 +144,12 @@ public partial class FpsLiquidWorld : Node3D
     {
         float? best = null;
         var home = Cell(feet); var p = new Vector2(feet.X, feet.Z);
-        // Quads are filed under their middle, so the neighbours can reach in.
-        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++)
+        if (!_water.TryGetValue(home, out var quads)) return null;
+        foreach (var q in quads)
         {
-            if (!_water.TryGetValue(home + new Vector2I(x, z), out var quads)) continue;
-            foreach (var q in quads)
-            {
-                float height = (q[0].Y + q[1].Y + q[2].Y + q[3].Y) * .25f;
-                // Within a deep lake below the surface; water in a cave under a hill is not over anybody on the hill.
-                if (height < feet.Y || height - feet.Y > 60 || height <= best) continue;
-                if (InTriangle(p, q[0], q[1], q[2]) || InTriangle(p, q[0], q[2], q[3])) best = height;
-            }
+            float height = (q[0].Y + q[1].Y + q[2].Y + q[3].Y) * .25f;
+            if (height < feet.Y || height - feet.Y > 60 || height <= best) continue;
+            if (InTriangle(p, q[0], q[1], q[2]) || InTriangle(p, q[0], q[2], q[3])) best = height;
         }
         return best;
     }

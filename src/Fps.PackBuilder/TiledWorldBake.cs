@@ -170,6 +170,14 @@ public static class TiledWorldBake
             File.WriteAllText(Path.Combine(output, file), JsonSerializer.Serialize(surfaces.Values));
             list.Add(new { col = key.Col, row = key.Row, file });
         }
+        // DEC-112. MSUIClient LiquidRenderer uses these two separate RGB + alpha masks.
+        foreach (string name in new[] { "wake", "splash" })
+        {
+            string path = $@"XTextures\splash\{name}.blp";
+            byte[] bytes = mount.ReadFile(path) ?? throw new InvalidDataException("Missing " + path);
+            File.WriteAllBytes(Path.Combine(output, name + ".png"),
+                TextureDecoding.TryDecodePng(bytes) ?? throw new InvalidDataException("Invalid " + path));
+        }
         string[] patterns = [@"XTextures\river\lake_a.{0}.blp", @"XTextures\ocean\ocean_h.{0}.blp", @"XTextures\lava\lava.{0}.blp", @"XTextures\slime\slime.{0}.blp"];
         var textures = new List<object>();
         for (int kind = 0; kind < 4; kind++)

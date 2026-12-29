@@ -15,7 +15,8 @@
         1448.09,
         40.83
       ],
-      "after": []
+      "after": [],
+      "parSeconds": 135
     },
     {
       "id": "riverpaw",
@@ -27,7 +28,10 @@
         1725.84,
         32.88
       ],
-      "after": []
+      "after": [
+        "molsen"
+      ],
+      "parSeconds": 90
     },
     {
       "id": "longshore",
@@ -39,7 +43,11 @@
         1992.28,
         11.35
       ],
-      "after": []
+      "after": [
+        "molsen",
+        "riverpaw"
+      ],
+      "parSeconds": 170
     },
     {
       "id": "the-mine",
@@ -55,7 +63,8 @@
         "molsen",
         "riverpaw",
         "longshore"
-      ]
+      ],
+      "parSeconds": 120
     }
   ],
   "rewards": {

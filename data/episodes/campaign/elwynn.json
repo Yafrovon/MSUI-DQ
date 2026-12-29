@@ -6,51 +6,59 @@
   "startTrigger": 0,
   "objectives": [
     {
-      "id": "fargodeep",
-      "kind": "Boss",
-      "text": "Kill Narg the Taskmaster in the Fargodeep Mine",
-      "encounter": "narg-the-taskmaster",
-      "at": [
-        -9733.94,
-        115.48,
-        24.59
-      ],
-      "after": []
-    },
-    {
       "id": "jasperlode",
       "kind": "Boss",
-      "text": "Kill Mother Fang in the Jasperlode Mine",
+      "text": "Mother Fang at Jasperlode",
       "encounter": "mother-fang",
       "at": [
         -9051.83,
         -621.32,
         53.58
       ],
-      "after": []
+      "after": [],
+      "parSeconds": 150
     },
     {
       "id": "crystal-lake",
       "kind": "Kill",
-      "text": "Drive the murlocs from Crystal Lake",
+      "text": "Crystal Lake murlocs",
       "entries": [
         285,
         735,
         46,
         732
       ],
-      "count": 30,
+      "count": 12,
       "at": [
         -9470.0,
         -330.0,
         57.0
       ],
-      "after": []
+      "after": [
+        "jasperlode"
+      ],
+      "parSeconds": 90
+    },
+    {
+      "id": "fargodeep",
+      "kind": "Boss",
+      "text": "Narg the Taskmaster at Fargodeep",
+      "encounter": "narg-the-taskmaster",
+      "at": [
+        -9733.94,
+        115.48,
+        24.59
+      ],
+      "after": [
+        "jasperlode",
+        "crystal-lake"
+      ],
+      "parSeconds": 135
     },
     {
       "id": "hogger",
       "kind": "Boss",
-      "text": "Kill Hogger",
+      "text": "Hogger at Forest's Edge",
       "encounter": "hogger",
       "at": [
         -9946,
@@ -58,10 +66,11 @@
         38.29
       ],
       "after": [
-        "fargodeep",
         "jasperlode",
-        "crystal-lake"
-      ]
+        "crystal-lake",
+        "fargodeep"
+      ],
+      "parSeconds": 145
     }
   ],
   "rewards": {
@@ -93,7 +102,7 @@
             0
           ],
           "radius": 720,
-          "every": 1
+          "every": 3
         },
         {
           "entries": [
@@ -105,7 +114,7 @@
             0
           ],
           "radius": 720,
-          "every": 1
+          "every": 3
         },
         {
           "entries": [
@@ -116,7 +125,7 @@
             -200
           ],
           "radius": 900,
-          "every": 1
+          "every": 2
         },
         {
           "entries": [
@@ -127,7 +136,33 @@
             0
           ],
           "radius": 900,
-          "every": 1
+          "every": 3
+        }
+      ],
+      "spawns": [
+        {
+          "guid": 9200201
+        },
+        {
+          "guid": 9200202
+        },
+        {
+          "guid": 9200203
+        },
+        {
+          "guid": 9200204
+        },
+        {
+          "guid": 9200205
+        },
+        {
+          "guid": 79921
+        },
+        {
+          "guid": 81098
+        },
+        {
+          "guid": 81063
         }
       ],
       "pickups": [
@@ -244,7 +279,7 @@
           ]
         },
         {
-          "id": "arrows-small",
+          "id": "arrows-large",
           "at": [
             -9074.04,
             -584.79,
@@ -523,7 +558,25 @@
             170
           ],
           "radius": 230,
-          "every": 1
+          "every": 2
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-small",
+          "at": [
+            -9794.49,
+            150.14,
+            24.61
+          ]
+        },
+        {
+          "id": "armor-small",
+          "at": [
+            -9770.64,
+            155.55,
+            25.37
+          ]
         }
       ],
       "encounter": "narg-the-taskmaster",
@@ -552,7 +605,25 @@
             -640
           ],
           "radius": 260,
-          "every": 1
+          "every": 2
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-small",
+          "at": [
+            -9087.81,
+            -556.63,
+            61.22
+          ]
+        },
+        {
+          "id": "armor-small",
+          "at": [
+            -9115.08,
+            -566.87,
+            59.56
+          ]
         }
       ],
       "encounter": "mother-fang",
@@ -581,7 +652,25 @@
             -330
           ],
           "radius": 260,
-          "every": 1
+          "every": 2
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-small",
+          "at": [
+            -9475.54,
+            -337.64,
+            58.86
+          ]
+        },
+        {
+          "id": "armor-small",
+          "at": [
+            -9474.9,
+            -353.1,
+            60.94
+          ]
         }
       ]
     },
@@ -646,6 +735,24 @@
           ],
           "radius": 260,
           "every": 1
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-small",
+          "at": [
+            -9944.83,
+            572.91,
+            37.95
+          ]
+        },
+        {
+          "id": "armor-small",
+          "at": [
+            -9947.88,
+            594.77,
+            39.91
+          ]
         }
       ],
       "encounter": "hogger",

@@ -74,11 +74,13 @@ public sealed class PickupTable
         switch (p.Kind)
         {
             case PickupKind.Health:
-                return vitals.Heal(p.Amount, p.Overheal) ? new(true, $"{p.Label}: +{p.Amount} health") : new(false, "");
+                int health = vitals.Health;
+                return vitals.Heal(p.Amount, p.Overheal) ? new(true, $"{p.Label}: +{vitals.Health - health} health") : new(false, "");
             case PickupKind.Armor:
                 return vitals.GiveArmor(p.Tier, p.Amount) ? new(true, $"{p.Label}: armor {p.Amount}") : new(false, "");
             case PickupKind.ArmorBonus:
-                return vitals.ArmorBonus(p.Amount) ? new(true, $"{p.Label}: +{p.Amount} armor") : new(false, "");
+                int armor = vitals.Armor;
+                return vitals.ArmorBonus(p.Amount) ? new(true, $"{p.Label}: +{vitals.Armor - armor} armor") : new(false, "");
             case PickupKind.Ammo:
             {
                 if (!arsenal.UsesAmmo(p.Ammo)) return new(false, "");

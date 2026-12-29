@@ -47,6 +47,16 @@ public partial class FpsGame
         // In a chapter, the player's hands on the controls.
         Task<bool> Playing(string chapter) => Until(() => Now() is { HasStarted: true, _entering: true, _curtain: null } g && g._chapter?.Id == chapter && g._film is null && !g.GetTree().Paused && g._body is { InputEnabled: true }, 60);
         bool Titled() => Now() is { HasStarted: false, _shell.Page: "main" } g && g._region is null;
+        bool EdgeStopsPlayer()
+        {
+            FpsGame g = Now();
+            var next = g._campaign!.After(g._chapter!.Id)!;
+            Vector3 start = g._body!.GlobalPosition;
+            Vector3 end = g._coords!.FromWorld(next.Start[0], next.Start[1], next.Start[2]);
+            uint mask = g._body.CollisionMask & Player.PlayerBody.ZoneEdgeLayer;
+            using var ray = PhysicsRayQueryParameters3D.Create(start, end, mask);
+            return g.EdgesHold() && g.GetWorld3D().DirectSpaceState.IntersectRay(ray).Count != 0;
+        }
         void Win(FpsGame g, Func<Objective, bool> which)
         {
             foreach (Objective o in g._board!.All.Where(which))
@@ -74,10 +84,29 @@ public partial class FpsGame
             checks["samePlace"] = Now()._body!.GlobalPosition.DistanceTo(stood) < 4; checks["sameKills"] = Now()._run!.Kills == kills; checks["sameRun"] = Now()._save!.Seed == seed;
             checks["deadStayDead"] = Now()._stage!.SourceEnemies.Keys.All(guid => !Now()._run!.WasKilled($"spawn:{guid}"));
 
+            // DEC-110. Neither touching the exit nor crediting a locked boss opens another chapter.
+            checks["abbeyBow"] = Now()._rig!.Arsenal.Held.Contains("bow");
+            checks["northshireEdge"] = EdgeStopsPlayer();
+            checks["oneAbbeyGoal"] = await Until(() => Now()._board!.Current is { Id: "echo-ridge", ParSeconds: > 0 }
+                && Now()._objective?.Text.Contains("Pace") == true && !Now()._objective!.Text.Contains("Vineyard"), 3);
+            Win(Now(), o => o.Id is "echo-ridge" or "garrick");
+            await Tick(5);
+            checks["garrickHeld"] = Now().BossFor("garrick-padfoot") is null && !Now()._zoneSky!.Dusk
+                && !Now()._board!.Done("garrick") && !Now()._save!.Unlocked("elwynn");
+            Win(Now(), o => o.Id == "vineyards");
+            checks["garrickAppears"] = await Until(() => Now().BossFor("garrick-padfoot") is { Row.CapsuleHeight: > 3 } && Now()._zoneSky!.Dusk, 5);
+            await Press(Key.F9);
+            checks["rewindHidesGarrick"] = await Until(() => Now().BossFor("garrick-padfoot") is null && !Now()._zoneSky!.Dusk, 5);
+
             // Win it and walk on.
             Win(Now(), _ => true); checks["endPage"] = await Until(() => Now()._shell?.Page == "chapter-end", 40); await Shot("04-chapter-end");
             checks["savedAhead"] = Now().ReadSave() is { Chapter: "elwynn", Place: null } s1 && s1.Unlocked("northshire");
             await Click("On to Elwynn Forest"); checks["elwynnOpens"] = await Playing("elwynn"); await Shot("05-elwynn"); seen["elwynnMs"] = Math.Round(Now().EnterMs);
+
+            checks["elwynnEdge"] = EdgeStopsPlayer();
+            checks["oneForestGoal"] = await Until(() => Now()._board!.Current?.Id == "jasperlode" &&
+                !Now()._board!.Ready("narg-the-taskmaster") && Now()._objective?.Text.Contains("Mother Fang") == true && !Now()._objective!.Text.Contains("Crystal Lake"), 3);
+            checks["hoggerHeld"] = Now().BossFor("hogger") is null && !Now()._save!.Unlocked("westfall");
 
             // To the last fight of the Deadmines, by a save as the game writes them.
             {
@@ -104,7 +133,7 @@ public partial class FpsGame
         }
         catch (Exception ex) { GD.PrintErr(ex); checks["exception"] = false; await Shot("failure"); }
         string[] failed = checks.Where(c => c.Value!.GetValue<bool>() == false).Select(c => c.Key).ToArray();
-        File.WriteAllText(Path.Combine(root, "results.json"), new JsonObject { ["pass"] = failed.Length == 0, ["checks"] = checks, ["seen"] = seen, ["input"] = "real clicks and keys through the window; kills and objectives injected", ["profile"] = "isolated QA" }.ToJsonString(new() { WriteIndented = true }));
+        File.WriteAllText(Path.Combine(root, "results.json"), new JsonObject { ["pass"] = failed.Length == 0, ["build"] = typeof(FpsGame).Assembly.ManifestModule.ModuleVersionId.ToString(), ["seed"] = Now()._save?.Seed, ["checks"] = checks, ["seen"] = seen, ["input"] = "real clicks and keys through the window; kills and objectives injected", ["profile"] = "isolated QA" }.ToJsonString(new() { WriteIndented = true }));
         GD.Print($"[flow-qa] {(failed.Length == 0 ? "PASS" : "FAIL " + string.Join(", ", failed))} {checks.Count} checks; {root}");
         tree.Quit(failed.Length == 0 ? 0 : 1);
     }

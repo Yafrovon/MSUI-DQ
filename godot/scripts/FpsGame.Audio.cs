@@ -11,6 +11,7 @@ public partial class FpsGame
     // DEC-090. Follow the player even when backtracking. Weight height in the stacked halls.
     private string MusicSectionAt(Vector3 from)
     {
+        if (_chapter is not null) return _chapter.Id;
         string section = "prison";
         float closest = float.PositiveInfinity;
         foreach (var room in _episode!.Rooms)
@@ -46,10 +47,19 @@ public partial class FpsGame
             modes.SelectMany(m=>new[]{m.FireSoundKitId,m.LayerSoundKitId}).Where(k=>k>0),
             _table.Weapons.Where(w=>w.Family is "staff" or "wand").SelectMany(w=>w.Modes.Concat(w.ItemProfiles.SelectMany(p=>p.Modes)).Concat(w.Upgrades.SelectMany(u=>u.Modes))).Select(m=>m.FireSoundKitId));
         }
-        _audio.SetContext(false,"Blackrock Depths",true);
-        _actionMusic=new Audio.ActionSoundtrack();AddChild(_actionMusic);
+        PrepareBattleCalls();
+        string area = _chapter?.Id switch
+        {
+            "northshire" => "Northshire Valley",
+            "stormwind" => "Stormwind City",
+            _ => _chapter?.Name ?? "Blackrock Depths"
+        };
+        _audio.SetContext(false, area, _chapter is null || _chapter.Hour is >= 6 and < 18);
+        _actionMusic = new Audio.ActionSoundtrack { RequestedSection = _chapter?.Id ?? "prison" };
+        AddChild(_actionMusic);
+        bool scoreFixture = _fixture && OS.GetCmdlineUserArgs().Contains("--with-music");
         _actionMusic.Initialize(Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"),"..")),
-            ()=>HasStarted&&!GetTree().Paused&&_shell?.Page!="end");
+            () => (HasStarted || scoreFixture) && !GetTree().Paused && _shell?.Page != "end");
     }
     private double _headMessageUntil;
     private void BindVoice(Enemy enemy)

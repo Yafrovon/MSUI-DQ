@@ -15,35 +15,8 @@
         632.0,
         94.2
       ],
-      "after": []
-    },
-    {
-      "id": "cathedral",
-      "kind": "Boss",
-      "text": "Kill the Patchwork Terror in Cathedral Square",
-      "encounter": "patchwork-terror",
-      "at": [
-        -8560.0,
-        828.0,
-        106.6
-      ],
-      "after": [
-        "trade"
-      ]
-    },
-    {
-      "id": "dwarven",
-      "kind": "Boss",
-      "text": "Kill the Lumbering Horror in the Dwarven District",
-      "encounter": "lumbering-horror",
-      "at": [
-        -8385.0,
-        636.0,
-        95.0
-      ],
-      "after": [
-        "trade"
-      ]
+      "after": [],
+      "parSeconds": 80
     },
     {
       "id": "mage-quarter",
@@ -69,7 +42,41 @@
       "after": [
         "trade"
       ],
-      "within": 165
+      "within": 165,
+      "parSeconds": 110
+    },
+    {
+      "id": "cathedral",
+      "kind": "Boss",
+      "text": "Kill the Patchwork Terror in Cathedral Square",
+      "encounter": "patchwork-terror",
+      "at": [
+        -8560.0,
+        828.0,
+        106.6
+      ],
+      "after": [
+        "trade",
+        "mage-quarter"
+      ],
+      "parSeconds": 105
+    },
+    {
+      "id": "dwarven",
+      "kind": "Boss",
+      "text": "Kill the Lumbering Horror in the Dwarven District",
+      "encounter": "lumbering-horror",
+      "at": [
+        -8385.0,
+        636.0,
+        95.0
+      ],
+      "after": [
+        "trade",
+        "mage-quarter",
+        "cathedral"
+      ],
+      "parSeconds": 100
     },
     {
       "id": "old-town",
@@ -93,9 +100,13 @@
         100.0
       ],
       "after": [
-        "trade"
+        "trade",
+        "mage-quarter",
+        "cathedral",
+        "dwarven"
       ],
-      "within": 150
+      "within": 150,
+      "parSeconds": 120
     },
     {
       "id": "keep",
@@ -108,11 +119,13 @@
         121.8
       ],
       "after": [
+        "trade",
+        "mage-quarter",
         "cathedral",
         "dwarven",
-        "mage-quarter",
         "old-town"
-      ]
+      ],
+      "parSeconds": 140
     }
   ],
   "rewards": {

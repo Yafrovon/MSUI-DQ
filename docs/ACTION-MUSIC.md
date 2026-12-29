@@ -1,5 +1,11 @@
 # Action soundtrack
 
+## DEC-111 · Local playlists
+
+See [the ten slots and Suno prompts](MUSIC.md). The game scans `_work/music/` on start. A local slot can contain one track or several takes. For three or more nearby active enemies, a three-second delay keeps a passing skirmish from interrupting the area. Combat holds for nine seconds after pressure drops, then uses the normal two-second section delay. Bosses and the two outdoor finales take priority. Use `09@foundry` for a section-specific combat mix or `10@hogger` for a boss-specific entrance. See [the slot guide](MUSIC.md). After a fight the area resumes from its previous position when enough of the track remains.
+
+The action layer sits 8 dB lower during travel, 5 dB lower under pressure and 2 dB lower for bosses, before the player's volume setting. Local tracks lower the client area's music by another 24 dB over three seconds while Action music is on. The separate prison ambience stays audible. Campaign chapters select their own client zone music. A missing local slot leaves the shipped or optional tracks available.
+
 DEC-091 ships Frag Pulse, Cellblock Overdrive, Piston Choir and Crown of Cinders in `data/audio`. The game verifies their SHA-256 hashes before playback. These recordings are separate from the optional CC0 downloads below.
 
 ## Historical mix — DEC-070

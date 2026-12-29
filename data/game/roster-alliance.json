@@ -46,15 +46,15 @@
       ],
       "archetype": "Fodder",
       "health": 24,
-      "speedFactor": 0.58,
+      "speedFactor": 0.6,
       "detectionRange": 0,
       "painChance": 0.5,
       "attack": {
         "archetype": "Burst",
         "spellId": 0,
         "clip": "Attack1H",
-        "tellSeconds": 0.55,
-        "damage": 6,
+        "tellSeconds": 0.45,
+        "damage": 8,
         "range": 1.9,
         "arcDegrees": 120,
         "cadenceSeconds": 1.2
@@ -79,17 +79,17 @@
       "displayIds": [
         365
       ],
-      "archetype": "Fodder",
-      "health": 24,
-      "speedFactor": 0.58,
+      "archetype": "Rusher",
+      "health": 28,
+      "speedFactor": 0.98,
       "detectionRange": 0,
       "painChance": 0.5,
       "attack": {
         "archetype": "Burst",
         "spellId": 0,
         "clip": "Attack1H",
-        "tellSeconds": 0.55,
-        "damage": 6,
+        "tellSeconds": 0.42,
+        "damage": 10,
         "range": 1.9,
         "arcDegrees": 120,
         "cadenceSeconds": 1.2
@@ -175,17 +175,17 @@
         5035,
         5036
       ],
-      "archetype": "Grunt",
+      "archetype": "Rusher",
       "health": 30,
-      "speedFactor": 0.7,
+      "speedFactor": 0.91,
       "detectionRange": 0,
       "painChance": 0.5,
       "attack": {
         "archetype": "Burst",
         "spellId": 0,
         "clip": "Attack1H",
-        "tellSeconds": 0.55,
-        "damage": 9,
+        "tellSeconds": 0.45,
+        "damage": 12,
         "range": 1.9,
         "arcDegrees": 120,
         "cadenceSeconds": 1.2
@@ -287,11 +287,12 @@
         "holdMin": 10,
         "holdMax": 20,
         "cadenceSeconds": 3.2,
-        "projectileSpeed": 17,
+        "projectileSpeed": 20,
         "accent": "bolt",
         "accentColor": "#ff8a3c",
         "accentRank": 0,
-        "signature": "Kiln"
+        "signature": "Kiln",
+        "leadFactor": 0.4
       },
       "drops": [
         "mana-small"
@@ -306,7 +307,26 @@
         0,
         0.06,
         0
-      ]
+      ],
+      "secondaryAttack": {
+        "archetype": "Bolt",
+        "spellId": 20793,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.65,
+        "damage": 12,
+        "range": 58,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 5.5,
+        "projectileSpeed": 24,
+        "accent": "bolt",
+        "accentColor": "#ff8a3c",
+        "accentRank": 0,
+        "signature": "Kiln",
+        "leadFactor": 0.75,
+        "burstCount": 2,
+        "burstInterval": 0.35
+      }
     },
     {
       "id": "mine-spider",
@@ -644,18 +664,38 @@
         "holdMin": 10,
         "holdMax": 20,
         "cadenceSeconds": 3.2,
-        "projectileSpeed": 18,
+        "projectileSpeed": 20,
         "accent": "bolt",
         "accentColor": "#8fd2ff",
         "accentRank": 0,
-        "signature": "Glacier"
+        "signature": "Glacier",
+        "leadFactor": 0.4
       },
       "drops": [
         "mana-small"
       ],
       "intendedWeapon": "starter-blunderbuss",
       "headRadius": 0.28,
-      "headAttachment": 11
+      "headAttachment": 11,
+      "secondaryAttack": {
+        "archetype": "Bolt",
+        "spellId": 13322,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.65,
+        "damage": 12,
+        "range": 58,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 5,
+        "projectileSpeed": 23,
+        "accent": "bolt",
+        "accentColor": "#8fd2ff",
+        "accentRank": 0,
+        "fanCount": 3,
+        "fanDegrees": 30,
+        "signature": "Glacier",
+        "leadFactor": 0.6
+      }
     },
     {
       "id": "riverpaw-runt",

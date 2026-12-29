@@ -9,8 +9,8 @@ namespace Fps.Client.Enemies;
 /// <summary>
 /// A creature's baked skinned GLB from the brd-creatures pack (FPS-LAW ENEMY-01, PRES-01): the real
 /// model, textures and animation clips (Stand, Walk, Run, Death, CombatWound, AttackUnarmed, …).
-/// Lean on purpose: the ARPG's PackCharacter composes player gear and appearances, which enemies
-/// never need. Character-based displays (the Anvilrage dwarves) arrive at M3 with the baked skin.
+/// The static NPC outfit is selected once from the display metadata. Its baked body atlas
+/// stays on the model. Hand equipment is attached per creature after instantiation.
 /// </summary>
 public sealed class CreatureVisual
 {
@@ -36,7 +36,12 @@ public sealed class CreatureVisual
             int socket=b["socket"]!.GetValue<int>();
             if(!drawn)socket=slot=="OffHand"?28:32;
             if(model.FindChild("Attachment_"+socket,true,false) is not Node3D hand)
-            {GD.PushError($"[equipment] {row.Entry} missing animated source socket {socket} for {b["item"]}");continue;}
+            {
+                // DEC-112. HumanThief (watchman 1725) has hand sockets but no hip sheath.
+                // Leave the spare weapon hidden when the M2 has nowhere to stow it.
+                if (drawn) GD.PushError($"[equipment] {row.Entry} missing animated source socket {socket} for {b["item"]}");
+                continue;
+            }
             string asset=b["assetId"]!.GetValue<string>();
             if(!_items.Has(asset))throw new InvalidDataException("Missing source NPC equipment: "+asset);
             var weapon=PackGltf.LoadScene(_items.PathOf(asset),_items.Root);
@@ -121,6 +126,21 @@ public sealed class CreatureVisual
         if (!_scenes.TryGetValue(displayId, out PackedScene? packed))
         {
             Node3D original = PackGltf.LoadScene(_pack.PathOf(id), _pack.Root, cache: false);
+            // DEC-112. The GLB includes all outfits. Select this display before adding clip tracks
+            // and before packing, otherwise movement and death can expose the discarded meshes.
+            if (_pack.Find(id)?.Metadata is { } meta && meta["characterAppearance"] != null &&
+                meta["visibleGeosets"] is JsonArray { Count: > 0 } sets)
+            {
+                var visible = sets.Select(n => n!.GetValue<int>()).ToHashSet();
+                visible.Add(0);
+                if (!visible.Any(i => i is > 0 and < 100)) visible.Add(1);
+                foreach (var mesh in PackGltf.FindNodes<MeshInstance3D>(original).ToArray())
+                    if (CharacterParts.Geoset(mesh, original) is int part && part <= 1700 && !visible.Contains(part))
+                    {
+                        if (mesh.GetChildCount() == 0) mesh.Free();
+                        else mesh.Visible = false;
+                    }
+            }
             KeyParts(original, displayId);
             packed = new PackedScene();
             void Own(Node n) { foreach (Node child in n.GetChildren()) { child.Owner = original; Own(child); } }

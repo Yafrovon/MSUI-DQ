@@ -144,5 +144,6 @@
     "health-mega",
     "shot-large",
     "mana-large"
-  ]
+  ],
+  "revealScale": 1.4
 }

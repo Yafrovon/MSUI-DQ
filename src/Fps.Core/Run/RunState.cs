@@ -76,7 +76,22 @@ public sealed class RunState
     /// <summary>DEC-108. A source spawn killed in this run stays dead when the chapter is loaded again.</summary>
     public bool WasKilled(string identity) => _killed.Contains(identity);
 
-    public void CountKill(string? identity = null) { if(identity is null || _killed.Add(identity)) Kills++; }
+    /// <summary>ENEMY-05 / DEC-111. The checkpoint already carries both counts and the unique identities.</summary>
+    public string? CountKill(string? identity = null, bool sparseHealing = false)
+    {
+        if (identity is not null && !_killed.Add(identity)) return null;
+        Kills++;
+        if (identity?.StartsWith("boss:", StringComparison.Ordinal) == true) return null;
+        int ordinary = Kills - BossesDefeated;
+        // DEC-112. In the opening chapters omit every second potion, retaining all armor.
+        if (sparseHealing && ordinary % 40 == 30) return null;
+        return (ordinary % 20) switch
+        {
+            10 => "health-small",
+            0 => "armor-small",
+            _ => null
+        };
+    }
     public void CountSecret() => SecretsFound++;
     public bool DiscoverSecret(string id)
     {

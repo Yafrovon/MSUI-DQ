@@ -133,6 +133,10 @@ public sealed class Episode
     public Dictionary<string, string> Rewards { get; init; } = [];
     public bool OpenZone => Objectives.Length > 0;
 
+    /// <summary>DEC-110. Include weapons waiting on the ground when reconstructing a fully collected chapter kit.</summary>
+    public IEnumerable<string> FloorWeapons(PickupTable pickups) => Rooms.SelectMany(r => r.Pickups)
+        .Select(p => pickups.Find(p.Id)?.WeaponId).OfType<string>();
+
     /// <summary>One source spawn as a fill sees it.</summary>
     public readonly record struct SpawnPoint(int Guid, int Entry, float X, float Y);
 
@@ -234,6 +238,9 @@ public sealed class Episode
             }
         }
         problems.AddRange(Campaign.ObjectiveBoard.Validate(Objectives, key => Rooms.Any(r => r.Encounter == key)));
+        foreach (var o in Objectives)
+            if (o.Supply is { } supply && (o.Kind != Campaign.ObjectiveKind.Kill || pickups.Find(supply)?.Kind != PickupKind.Ammo))
+                problems.Add($"{o.Id}: supply must name an ammo pickup for a kill objective");
         foreach (var f in Rooms.SelectMany(r => r.Fill))
             if (f.At.Length != 2 || f.Radius <= 0 || f.Entries.Length == 0 || f.Every < 1) problems.Add("a fill needs creatures, x,y and a radius");
         if (Rooms.Length > 0 && !Rooms[0].Checkpoint) problems.Add("the first room is the episode-start checkpoint (ENC-08)");

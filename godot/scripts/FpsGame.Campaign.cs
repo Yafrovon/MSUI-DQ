@@ -107,6 +107,7 @@ public partial class FpsGame
     private void RestoreCheckpoint()
     {
         if (_checkpoint is not {} cp || _worldState is not {} world || _body is null || _rig is null) return;
+        ResetBattleCalls();
         _run!.Restore(world.Run);
         if (_board is not null && _boardSaved is not null) _board.Restore(_boardSaved);
         _rig.Arsenal.Restore(cp.Arsenal);
@@ -178,7 +179,7 @@ public partial class FpsGame
         if (!_duelFixture) _stage!.Populate(from, SpawnEnemyAt);
         if (_doorways?.Refresh(_run!.HasKey) == true) _doorsChanged = true;
         if (_chest is not null) _chest.Visible = _run!.Defeated(_chestOwner);
-        if (_actionMusic != null) _actionMusic.RequestedSection = MusicSectionAt(from);
+
         _nearby.Clear();
         foreach (var enemy in _enemies)
         {
@@ -191,11 +192,12 @@ public partial class FpsGame
                 enemy.ProcessMode = nearby ? ProcessModeEnum.Inherit : ProcessModeEnum.Disabled;
             }
         }
+        UpdateBattleAudio(from);
         if (_ui?.Font("friz") is not {} font || _statusBar is null) return;
         if (_objective == null)
         {
             _objective = new Label { HorizontalAlignment = HorizontalAlignment.Right,
-                MouseFilter = Control.MouseFilterEnum.Ignore, Modulate = new Color(1,.84f,.47f) };
+                MouseFilter = Control.MouseFilterEnum.Ignore, SelfModulate = new Color(1,.84f,.47f) };
             _objective.AddThemeFontOverride("font",font);
             _objective.AddThemeConstantOverride("outline_size",_board is null ? 5 : 8);
             if (_board is not null) _objective.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, .92f)); // read against a noon sky, not a cellar

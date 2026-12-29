@@ -1,3 +1,19 @@
+## DEC-110 · Opening chapters, December 29, 2026
+
+The client built with zero warnings or errors. All 240 core tests passed. The chapter runs used Godot 4.6.3 .NET, build `e75acfd2-5217-473e-8dd6-1c2aff4be380`, seed 1, a 60 Hz fixed step and the fixture's 25% shared speed boost. Input came from the chapter bot. All profiles below were isolated in `_work/qa-profiles`. Receipt paths are relative to `_work`.
+
+| Chapter | Previous seed 1 run | Revised seed 1 run | Receipt |
+| --- | --- | --- | --- |
+| Northshire | 186 s, 188 kills, 14 damage taken | 79 s, 46 kills, 61 damage taken, 0 deaths | `chapter-qa/20261229-144652` |
+| Elwynn | 420 s, 191 kills, 178 damage taken | 384 s, 108 kills, 208 damage taken, 1 death | `chapter-qa/20261229-144736` |
+
+The bot followed the suggested route and waited for the actual chapter transition. Earlier runs used nearest-first routing. Both fights and route choice affect these times. Northshire places 15 wolves, 25 mine defenders and 22 vineyard defenders, with six casters at each objective. Geomancers and Rogue Wizards both fired in the seed 1 run. The player can clear the two goals in either order. The final saves pointed to Elwynn and Westfall respectively.
+
+- `zone-qa/20261229-144445`, `144506`, `144529`, `144539` and `144600` on build `a7ab7af5-625b-42ff-b624-f24f4e57c36d`, seed 7. All four player capsule sweeps hit the correct wall in each of five chapters. The earlier plane implementation failed both road probes.
+- `flow-qa/20261229-144501` on the same build passed 30 checks using scripted clicks and keys with injected kills and objectives. The title created campaign seed `639341523016555696`. Checks included both exit roads, the early boss lock, the Abbey bow, reveal, F9 rewind, Continue, replay and film transitions. The existing Deadmines warning for display 184's missing sheathed dagger socket remains.
+- `chapter-qa/20261229-144336` on build `ba65000c-4a24-49a1-bb06-3eab5d0f608b`, seed 7. Inspected the rendered arrow and Garrick fight at 1280 × 720. The run took 76 s with 45 kills. The fixed 30 fps picture run cannot establish frame pacing.
+- `weapon-audio-qa/20261229-144037` on that build, seed 7. All ten gun modes passed at normal speed with scripted trigger input and live combat bus capture. Shell Launcher LMB and RMB began at 34 and 42 ms. Peak levels were −8.6 and −1.0 dB respectively. These figures cover the combat bus. Listening preference and human difficulty remain open.
+
 ## Standalone campaign build (PIPE-01/02/03, DEC-092, DEC-106)
 
 On December 29, 2026, a Windows source ZIP built in an empty folder outside the working tree. It contained no Git metadata, sibling checkout, generated packs or profiles. The run used SDK 9.0.316, new NuGet package and HTTP caches, a separate Godot 4.6.3 .NET installation and 18 local player MPQs. All 17 stages in `compile-receipt.json` completed in 5 min 23 s. All 232 tests passed. The compiler and client built with zero warnings and errors.
@@ -775,3 +791,25 @@ Normal play relaunched after the audit (DEC-075): wrapper PID 83876, plain --pat
 On 2026-12-26 a source archive with no sibling checkout and no generated packs built from 17 local player MPQs with Godot 4.6.3 .NET on Windows. The compiler passed 156 core tests and baked a 28,153-polygon navigation mesh. The five presentation pack manifests matched the prior sibling build byte for byte. A second clean extraction built the solution in Release and Godot client in Debug under SDK 9.0.316 with zero warnings and errors.
 
 Godot build `83abc366-48ea-4903-b00e-260e5c364be9`, seed 7, no player profile. Opening-room source placement passed with the injected inspection camera. Music QA passed using campaign waypoints and simulated 60 Hz frames. Local receipts live under `_work/standalone/MSUI-DQ/_work/` in `compile-receipt.json`, `chamber-qa/20261226-053836/` and `music-qa/20261226-053840/`. This checks source independence on one configured PC. Different client archives and a fresh Windows installation remain untested.
+
+## DEC-111 · Recovery, battle calls and soundtrack
+
+Godot 4.6.3 .NET. Client build clean and 244 core tests passing. Each Godot receipt records build and seed. QA saves only. Movement and combat input from the route bots.
+
+- Seed 1, 60 Hz headless, `_work/chapter-qa/20261229-151533` and `20261229-151620`. Northshire finished 3/3 in 81 s, 46 kills. Elwynn finished 4/4 in 353 s, 108 kills. Zero deaths in both. Health and armor collections appeared in the Northshire log.
+- Seed 7, headless `_work/music-qa/20261229-152359`. Controlled streams passed the eight area slots, fight hold and return, scoped fight and boss overrides, section openers, pause and crossfades. All selected battle call variants decoded for 86 creature entries.
+- Seed 1, 1280×720, fixed 30 FPS, `--chapter-qa --chapter=northshire --with-music`, `_work/chapter-qa/20261229-152519`. Thirteen installed local tracks preloaded. Area to Garrick at the 56 s sky change and back. Eight calls including kobolds, both Defias groups and all three Garrick phases. 3/3 in 81 s. Logs document playback events. The player still judges mix quality.
+- Seed 7, headless `--episode-qa --until=gerstahn`, `_work/m4-qa/20261229-151653`. Dark Iron, Twilight and Gerstahn speech and recovery drops observed. The route timed out at Gerstahn after 44 deaths in 5/6 rooms. The isolated 30 Hz encounter with `--duel --from-room=gerstahn-arena --with-music` in `_work/m4-qa/20261229-152558` killed Gerstahn in 5.8 s and returned from boss music to prison music. The bot spent 40 s trying to collect a drop. Full route clearance is open.
+
+## DEC-112 · One active objective, early supplies and presentation
+
+Godot 4.6.3 .NET with local 1.12.1 assets and isolated QA profiles. Builds and seeds are in the receipts. Route bots inject movement and aim with the shared 25% speed boost. These checks do not measure player difficulty or performance.
+
+- The Defias previews under `_work/creature-qa` for 5035, 5036 and 2359 show the selected humanoid outfits. The two thug previews exposed a surplus preview instance, removed before the wizard preview.
+- Seed 1, Northshire `_work/chapter-qa/20261229-160404`. All three objectives in 89 s, 45 kills, 47 damage and no deaths. The first two fights lead to Garrick. The HUD shows the current objective and its pace target.
+- Isolated window input with injected objective completions, `_work/flow-qa/20261229-160652/results.json`, recorded seed 639341572130014334. All 32 checks passed including save, resume and chapter progression. The log also reported a missing sheath for 1725. Its HumanThief model has hand sockets and no hip attachment. The subsequent Deadmines load kept the drawn bow and omitted the spare dagger without an equipment error.
+- Seed 1, Elwynn `_work/chapter-qa/20261229-161516`, headless 60 FPS, before the last supply adjustment. All four objectives in 350 s, 126 kills, no deaths. One path retry near the lake. Five kills by 20 s. From 110 to 125 s the five-second samples show 35 kills and no enemies awake on the return road.
+- Elwynn at 1280×720, seed 1, fixed 30 FPS, `20261229-161101`. All three new bears engaged. The bot cleared Jasperlode and Crystal Lake in 158 s. The ordinary 25-arrow chest left zero arrows at Mother Fang’s death. The 60 FPS run left four. The pickup position in the log identified Battered Chest 30782. That chest now has the larger stack. The separate off-route placement was removed. In `20261229-161248` the bot waited for melee at the start. Three swings recorded and the first claw trail is visible in `elwynn-swipe-1.png`.
+- Seed 7, scripted swims at 1280×720, fixed 60 FPS. `_work/swim-qa/20261229-161351` in the Deadmines recorded 4 rings, 48 wakes, bank exit at 5.7 s. Westfall `20261229-161409` recorded 9 rings, 23 wakes, exit at 4.1 s. Checked overhead trail images with independently tiled frames. Depth uses yards over terrain and a constant for WMO pools. The shader budgets 24 simultaneous marks. Exact client parity and player acceptance remain open.
+- Seed 1, headless 30 FPS, `_work/chapter-qa/20261229-161632`, final chest placement. The bot collected 50 Thorium Headed Arrows and finished Mother Fang at 103 s with 29 arrows left. It cleared all four objectives in 322 s, 117 kills, no deaths and one successful path retry at the lake.
+- A clean export of 476 source paths passed the source gate. The pack builder and Godot C# client built without warnings, and all 252 core tests passed there. This build used no local packs. Gameplay fixtures used the existing player data with both tiled worlds refreshed.

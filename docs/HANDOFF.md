@@ -1,6 +1,12 @@
-## DEC-106 to DEC-109 · Start here
+## DEC-106 to DEC-112 · Start here
 
 The Alliance campaign from Northshire to Stormwind is playable from the title. Rules in FPS-LAW 11 and its amendments, chapters in SPEC 13, measurements in [VERIFICATION](VERIFICATION.md). Player acceptance is still open.
+
+DEC-110 revises the first two chapters. Rebuild the Northshire floor with `--headless --path godot -- --bake-navmesh --chapter=northshire` after taking the new boundary. `--chapter=` is for fixtures. Normal play follows the title and the save. The new casters have their own rows in `data/campaign/northshire-spawns.json`. Regenerate them with the chapter script.
+
+DEC-111 adds recovery drops, client battle calls and area, combat and boss music. See [MUSIC](MUSIC.md), [SOUND-LEDGER](SOUND-LEDGER.md) and [VERIFICATION](VERIFICATION.md). Player music belongs under ignored `_work/music/` and stays out of source exports. Use `--with-music` for installed tracks during a route fixture.
+
+DEC-112 orders every chapter, adds a pace clock and reduces early potion drops. The chapter script also writes `data/campaign/elwynn-spawns.json`. Rebuild tiled worlds with `tools/compile-data.ps1` for the water masks. Older bakes still load without wakes. The Defias use the appearance data already in the creature pack.
 
 **Where things are**
 

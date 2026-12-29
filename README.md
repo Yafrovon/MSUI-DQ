@@ -4,7 +4,7 @@ MSUI-DQ is a single-player first-person shooter for Windows. Fight through five 
 
 **The weapon is your class.** Switch between nine weapon slots, from a shotgun and a bow to elemental staves and a great axe. Each weapon has its own attacks. Boss victories can replace a weapon with a stronger one in the same slot.
 
-- **Begin: Alliance** takes you through Northshire, Elwynn Forest, Westfall and the Deadmines before you defend Stormwind. The campaign saves between sessions. Choose **Continue** to pick up where you left off.
+- **Begin: Alliance** takes you through Northshire, Elwynn Forest, Westfall and the Deadmines before you defend Stormwind. Northshire opens with a shotgun and a bow. Follow the gold arrow through one objective at a time. The pace clock counts overtime without ending your run. Each chapter ends with a boss fight. The campaign saves between sessions. Choose **Continue** to pick up where you left off.
 - **Blackrock Depths** starts in the Detention Block and ends at the Imperial Seat. Checkpoints last until you restart or close the game.
 
 ## Build and play on Windows
@@ -47,7 +47,7 @@ Move with **WASD**, jump with **Space**, use switches with **E** and select weap
 
 ## Soundtrack
 
-The game includes **Frag Pulse**, **Cellblock Overdrive**, **Piston Choir** and **Crown of Cinders** in `data/audio`. Adjust **Action music** in Options. In-game client sounds come from your MPQs.
+The game includes **Frag Pulse**, **Cellblock Overdrive**, **Piston Choir** and **Crown of Cinders** in `data/audio`. Adjust **Action music** in Options. To add your own area, combat and boss playlists, put numbered MP3 or Ogg Vorbis files in `_work/music/` and restart. See [the ten slots and Suno prompts](docs/MUSIC.md). In-game client sounds come from your MPQs.
 
 ## Agent verification and recovery
 

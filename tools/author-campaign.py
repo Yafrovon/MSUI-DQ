@@ -48,19 +48,21 @@ def wave(dmg, spell, reach=20, arc=45, speed=13, every=7, tell=.85, color='#dcaa
 def rush(dmg, spell, clip='AttackUnarmed'): return dict(archetype='Burst', spellId=spell, clip=clip, tellSeconds=.7, damage=dmg, range=2.0, arcDegrees=130, cadenceSeconds=2, playerEffect='Push', pushSpeed=10, dashSpeedFactor=2.2, dashSeconds=.55)
 SMALL, HOUND, BOAR, SPIDER, BIRD = (.45, 1.3, 1.0), (.5, 1.0, .7), (.55, 1.1, .7), (.6, 1.0, .6), (.45, 1.2, .8)
 BEASTHEAD = (.4, 17)
-# Northshire: things that come in numbers.
-row(6, 'Fodder', 20, .55, swing(5), size=SMALL); row(257, 'Fodder', 24, .58, swing(6), size=SMALL); row(80, 'Fodder', 24, .58, swing(6), size=SMALL)
+# DEC-110: light bodies die to a close blast, runners and ranged defenders press the flanks.
+row(6, 'Fodder', 20, .55, swing(5), size=SMALL); row(257, 'Fodder', 24, .6, swing(8, tell=.45), size=SMALL); row(80, 'Rusher', 28, .98, swing(10, tell=.42), size=SMALL)
 row(299, 'Rusher', 22, .95, bite(6), size=HOUND, head=BEASTHEAD); row(69, 'Rusher', 30, 1.0, bite(8), size=HOUND, head=BEASTHEAD)
-row(38, 'Grunt', 30, .7, swing(9))
+row(38, 'Rusher', 30, .91, swing(12, tell=.45))
 # Elwynn.
 row(475, 'Fodder', 28, .6, swing(7), size=SMALL); row(40, 'Grunt', 40, .65, swing(10, 6016), size=SMALL)
-row(476, 'Caster', 32, .6, cast(14, 20793, 17, form='Kiln'), drops=['mana-small'], size=SMALL)
+row(476, 'Caster', 32, .6, cast(14, 20793, 20, leadFactor=.4, form='Kiln'), drops=['mana-small'], size=SMALL,
+    second=cast(12, 20793, 24, every=5.5, range=58, tell=.65, leadFactor=.75, burstCount=2, burstInterval=.35, form='Kiln'))
 row(43, 'Rusher', 34, .95, bite(9, 744), size=SPIDER, head=False); row(30, 'Rusher', 30, .9, bite(8, 744), size=SPIDER, head=False)
 row(525, 'Rusher', 30, 1.0, bite(9), size=HOUND, head=BEASTHEAD); row(118, 'Rusher', 40, 1.05, bite(11), size=HOUND, head=BEASTHEAD); row(1922, 'Rusher', 36, 1.0, bite(10), size=HOUND, head=BEASTHEAD)
 row(822, 'Grunt', 60, .75, bite(14, tell=.6, reach=2.1, every=1.4), size=(.7, 1.5, 1.0), head=(.45, 17))
 row(524, 'Charger', 60, .8, rush(12, 6268), size=BOAR, head=BEASTHEAD); row(113, 'Charger', 60, .8, rush(10, 6268), size=BOAR, head=BEASTHEAD)
 row(116, 'Grunt', 44, .72, swing(13, 8646), second=wave(10, 8646)); row(94, 'Rusher', 32, .95, swing(12, 53, tell=.45))
-row(474, 'Caster', 36, .6, cast(16, 13322, 18, color='#8fd2ff', form='Glacier'), drops=['mana-small'])
+row(474, 'Caster', 36, .6, cast(16, 13322, 20, leadFactor=.4, color='#8fd2ff', form='Glacier'), drops=['mana-small'],
+    second=cast(12, 13322, 23, every=5, range=58, fan=3, spread=30, tell=.65, leadFactor=.6, color='#8fd2ff', form='Glacier'))
 row(97, 'Fodder', 34, .62, swing(9)); row(478, 'Rusher', 42, .95, swing(12, 3417, tell=.45))
 row(285, 'Fodder', 28, .62, bite(8)); row(735, 'Rusher', 34, .95, bite(10)); row(46, 'Grunt', 46, .7, bite(12, 3368, tell=.55)); row(732, 'Rusher', 46, .95, bite(13, 7159))
 # Westfall.
@@ -118,16 +120,16 @@ def phases(first, *later):
     return out
 AMMO = ('health-large', 'shot-large')
 # Northshire
-boss(103, 720, .72, swing(12, tell=.6, reach=2.0), [P('snap-kick', charge(8646, 14), 6, 2), P('knives', bolts(8646, 11, 19, form='Knives', color='#d8d8e8', clip='Attack1H', n=2), 5, 3.5, 3, 24), P('brothers', ring(8646, 12, reach=14), 9, 5)],
-     phases(['knives'], (.66, ['knives', 'snap-kick'], 'The Brotherhood will not tolerate your actions.', 1), (.33, ['knives', 'snap-kick', 'brothers'], 'Feel the power of the Brotherhood!', 1.15)), 'creature_template 103; broadcast 1866, 1867', drops=('health-large', 'arrows-large'),
+boss(103, 720, .86, swing(15, tell=.6, reach=3.0), [P('snap-kick', charge(8646, 14), 5, 1.5), P('knives', bolts(8646, 11, 22, lead=.5, form='Knives', color='#d8d8e8', clip='Attack1H', n=2), 5, 3.5, 3, 24), P('brothers', ring(8646, 12, reach=14), 9, 5)],
+     phases(['knives', 'snap-kick'], (.66, ['knives', 'snap-kick', 'brothers'], 'The Brotherhood will not tolerate your actions.', 1.08), (.33, ['knives', 'snap-kick', 'brothers'], 'Feel the power of the Brotherhood!', 1.15)), 'creature_template 103; broadcast 1866, 1867', drops=('health-large', 'arrows-large'), extra=dict(revealScale=1.85),
      note="Garrick has no spell of his own in the source; his kick and knives use Snap Kick 8646, the Defias Bandits' own, on the same faction.")
 # Elwynn
 boss(79, 900, .66, swing(14, 9128, tell=.65), [P('cave-in', marks(9128, 14, n=3, r=2.4, form='Hammer', color='#e7b860'), 6.5, 2), P('taskmasters-shout', ring(9128, 14, reach=16, n=2), 9, 4.5), P('pick', charge(9128, 16, secs=.7), 8, 6)],
-     phases(['cave-in'], (.66, ['cave-in', 'taskmasters-shout'], ENRAGED, 1), (.33, ['cave-in', 'taskmasters-shout', 'pick'], ENRAGED, 1.15)), 'spell list 790: Battle Shout 9128', size=(.5, 1.5, 1.2), drops=AMMO)
+     phases(['cave-in', 'taskmasters-shout'], (.66, ['cave-in', 'taskmasters-shout', 'pick'], ENRAGED, 1.08), (.33, ['cave-in', 'taskmasters-shout', 'pick'], ENRAGED, 1.15)), 'spell list 790: Battle Shout 9128', size=(.5, 1.5, 1.2), drops=AMMO)
 boss(471, 900, .78, bite(14, 16400, tell=.55, reach=2.6), [P('web', bolts(12023, 10, 16, form='Shackles', color='#e8f0ff', clip='AttackUnarmed'), 5, 2, 5, 60), P('ambush', charge(16400, 16, clip='AttackUnarmed'), 7, 4), P('brood', marks(16400, 12, n=4, r=2.2, form='Fangs', color='#9ad860', clip='AttackUnarmed'), 8, 6)],
-     phases(['web'], (.66, ['web', 'ambush'], ENRAGED, 1), (.33, ['web', 'ambush', 'brood'], ENRAGED, 1.2)), 'spell list 4710: Web 12023, Poison 16400', size=(.95, 1.4, .9), drops=('health-large', 'mana-large'))
+     phases(['web', 'ambush'], (.66, ['web', 'ambush', 'brood'], ENRAGED, 1.1), (.33, ['web', 'ambush', 'brood'], ENRAGED, 1.2)), 'spell list 4710: Web 12023, Poison 16400', size=(.95, 1.4, .9), drops=('health-large', 'mana-large'))
 boss(448, 1400, .84, swing(18, 6730, tell=.6, reach=2.4), [P('rushing-charge', charge(6268, 20, secs=.95, speed=2.6), 6, 2), P('head-butt', spin(6730, 7), 9, 5), P('gnolls', pack(6016, 14), 8, 4), P('eviscerate', marks(6016, 16, n=4, r=2.6, form='Cleaver', color='#ff6a4a'), 7, 6)],
-     phases(['rushing-charge', 'gnolls'], (.66, ['rushing-charge', 'gnolls', 'head-butt'], 'More bones to gnaw on...', 1), (.33, ['rushing-charge', 'gnolls', 'head-butt', 'eviscerate'], ENRAGED, 1.2)), 'spell list 4480: Head Butt 6730, Pierce Armor 6016, Rushing Charge 6268; broadcast 1871', size=(.6, 2.1, 1.7), drops=('health-mega', 'shot-large', 'mana-large'))
+     phases(['rushing-charge', 'gnolls'], (.66, ['rushing-charge', 'gnolls', 'head-butt'], 'More bones to gnaw on...', 1), (.33, ['rushing-charge', 'gnolls', 'head-butt', 'eviscerate'], ENRAGED, 1.2)), 'spell list 4480: Head Butt 6730, Pierce Armor 6016, Rushing Charge 6268; broadcast 1871', size=(.6, 2.1, 1.7), drops=('health-mega', 'shot-large', 'mana-large'), extra=dict(revealScale=1.4))
 # Westfall
 boss(573, 1500, .5, swing(24, 5568, tell=.75, reach=2.8, every=1.8), [P('reap', spin(5568, 9, n=7, reach=5.4), 9, 2.5), P('trample', ring(5568, 18, reach=22, n=2, form='Hammer', color='#ffce7a'), 8, 4.5), P('furrows', pack(5568, 16, speed=14, lanes=3.4, ranks=3, color='#ffd060'), 9, 6)],
      phases(['reap', 'furrows'], (.6, ['reap', 'furrows', 'trample'], ENRAGED, 1), (.3, ['reap', 'furrows', 'trample'], ENRAGED, 1.3)), 'spell list 5730: Trample 5568', size=(.8, 2.6, 2.0), drops=AMMO)
@@ -183,39 +185,105 @@ def supplies(zone, rooms, play, gap=34, reach=1.15, most=46):
         if not any(math.dist((o['x'], o['y']), c[:2]) < c[2] for c in circles) or any(math.dist((o['x'], o['y'], o['z']), t) < gap for t in taken): continue
         kind = SUPPLY[o['name']]
         if kind is None: kind = ['shot-small', 'armor-bonus', 'arrows-small', 'mana-small', 'armor-light', 'shot-large'][chest % 6]; chest += 1
+        # DEC-112. Upgrade the chest on the actual path through Jasperlode before Mother Fang.
+        # Preserve the rotation for every later supply.
+        if zone == 'elwynn' and o['guid'] == 30782: kind = 'arrows-large'
         taken.append((o['x'], o['y'], o['z'])); out.append(dict(id=kind, at=[round(o['x'], 2), round(o['y'], 2), round(o['z'] + .3, 2)]))
         if len(out) >= most: break
     return out
 def level(id, name, map, rooms, objectives, rewards, zone=None, play=None):
+    # DEC-112. One route, with a soft pace target in seconds for each leg.
+    routes = {
+        'northshire': [('echo-ridge', 50), ('vineyards', 60), ('garrick', 45)],
+        'elwynn': [('jasperlode', 150), ('crystal-lake', 90), ('fargodeep', 135), ('hogger', 145)],
+        'westfall': [('molsen', 135), ('riverpaw', 90), ('longshore', 170), ('the-mine', 120)],
+        'deadmines': [('rhahkzor', 90), ('sneed', 90), ('gilnid', 105), ('smite', 100), ('greenskin', 150), ('vancleef', 70)],
+        'stormwind': [('trade', 80), ('mage-quarter', 110), ('cathedral', 105), ('dwarven', 100), ('old-town', 120), ('keep', 140)]
+    }
+    by_id = {o['id']: o for o in objectives}
+    assert set(by_id) == {key for key, _ in routes[id]}
+    objectives = []
+    for key, seconds in routes[id]:
+        goal = by_id[key]
+        goal['parSeconds'] = seconds
+        # All earlier stops matter when an old save has completed them out of order.
+        goal['after'] = [o['id'] for o in objectives]
+        objectives.append(goal)
     if zone:
         rooms[0].setdefault('pickups', []).extend(supplies(zone, rooms, play))
     write(f'data/episodes/campaign/{id}.json', dict(schemaVersion=1, id=id, name=name, map=map, startTrigger=0, objectives=objectives, rewards=rewards, rooms=rooms))
-def kill(id, text, entries, count, where, after=(), within=0): return dict(id=id, kind='Kill', text=text, entries=entries, count=count, at=where, after=list(after), **(dict(within=within) if within else {}))
+def kill(id, text, entries, count, where, after=(), within=0, supply=None):
+    goal = dict(id=id, kind='Kill', text=text, entries=entries, count=count, at=where, after=list(after))
+    if within: goal['within'] = within
+    if supply: goal['supply'] = supply
+    return goal
 def beat(id, text, key, where, after=()): return dict(id=id, kind='Boss', text=text, encounter=key, at=where, after=list(after))
 campaign = read('data/campaign/alliance.json'); PLAY = {c['id']: c['play'] for c in campaign['chapters']}; START = {c['id']: c['start'] for c in campaign['chapters']}
 
+# DEC-110. Keep every fifth defender. Put Elwynn casters at selected *vacated* posts,
+# retaining the source caster model and kit, with separate campaign identities for saves.
 KOBOLD, WOLF, THUG = [6, 257, 80], [299, 69], [38]
+reinforcements = []
+def reinforce(entries, center, caster, first_guid, sentries):
+    posts = sorted((s for s in SPAWNS['elwynn'] if s['entry'] in entries and math.dist(at(s)[:2], center) <= 260), key=lambda s: s['guid'])
+    models = [s for s in SPAWNS['elwynn'] if s['entry'] == caster]
+    ids = []
+    available = {p['guid']: p for i, p in enumerate(posts) if i % 5}
+    for i, post_guid in enumerate(sentries):
+        post = available.pop(post_guid)
+        source = models[i % len(models)]
+        unit = {k: source[k] for k in ('entry', 'name', 'model', 'equipment_id', 'spells', 'speed_walk')}
+        unit.update(guid=first_guid + i, postGuid=post_guid, casterGuid=source['guid'], movement_type=0, wander_distance=0, **{k: post[k] for k in ('x', 'y', 'z', 'facing')})
+        reinforcements.append(unit)
+        ids.append(dict(guid=unit['guid']))
+    return ids
+# Two sightlines into the mine approach, two along its slope and two guarding the turn south.
+geomancers = reinforce(KOBOLD, (-8750, -170), 476, 9200001, [79994, 80021, 80024, 80033, 80094, 80108])
+# Cover the crossing, the vineyard path and the approach to the shack in pairs.
+wizards = reinforce(THUG, (-9050, -350), 474, 9200101, [80244, 80237, 80148, 80236, 80195, 80209])
+write('data/campaign/northshire-spawns.json', reinforcements, compact=True)
+# DEC-111. Anchor small paired supplies to known ground on the two opening maps.
+def recovery(potion, scroll):
+    def post(guid):
+        x, y, z = at(next(s for s in SPAWNS['elwynn'] if s['guid'] == guid))
+        return [x, y, round(z + .3, 2)]
+    return [dict(id='health-small', at=post(potion)), dict(id='armor-small', at=post(scroll))]
+
 garrick = near('elwynn', 'Garrick Padfoot')
 level('northshire', 'Northshire', 0, [
-    zone_room('abbey', 'Northshire Abbey', START['northshire'], [fill(WOLF, -8900, -60, 260), fill(WOLF, -8850, -300, 260), fill(WOLF, -9080, -120, 200)], checkpoint=True),
-    zone_room('echo-ridge', 'Echo Ridge Mine', [-8690.0, -130.0, 89.0], [fill(KOBOLD, -8750, -170, 260)]),
-    zone_room('vineyards', 'Northshire Vineyards', [-9060.0, -330.0, 73.0], [fill(THUG, -9050, -350, 260)]),
+    zone_room('abbey', 'Northshire Abbey', START['northshire'], [fill(WOLF, -8900, -160, 260, 5)], checkpoint=True, pickups=[dict(id='weapon-bow', at=START['northshire'])]),
+    zone_room('echo-ridge', 'Echo Ridge Mine', [-8690.0, -130.0, 89.0], [fill(KOBOLD, -8750, -170, 260, 5)], spawns=geomancers, pickups=recovery(79995, 80000)),
+    zone_room('vineyards', 'Northshire Vineyards', [-9060.0, -330.0, 73.0], [fill(THUG, -9050, -350, 260, 5)], spawns=wizards, pickups=recovery(80210, 80150)),
     zone_room('padfoot', "Garrick's Shack", at(garrick), encounter='garrick-padfoot', guid=garrick['guid']),
-], [kill('echo-ridge', 'Clear the kobolds out of Echo Ridge', KOBOLD, 60, [-8690.0, -130.0, 89.0]), kill('vineyards', 'Break the Brotherhood in the vineyards', THUG, 45, [-9060.0, -330.0, 73.0]),
+], [kill('echo-ridge', 'Echo Ridge kobolds', KOBOLD + [476], 12, [-8690.0, -130.0, 89.0], supply='arrows-large'),
+    kill('vineyards', 'Vineyard Defias', THUG + [474], 10, [-9060.0, -330.0, 73.0], supply='arrows-large'),
     beat('garrick', 'Kill Garrick Padfoot', 'garrick-padfoot', at(garrick), ['echo-ridge', 'vineyards'])],
-    {'echo-ridge': 'blunderbuss', 'vineyards': 'bow', 'garrick-padfoot': 'sword'}, 'elwynn', PLAY['northshire'])
+    {'echo-ridge': 'blunderbuss', 'garrick-padfoot': 'sword'}, 'elwynn', PLAY['northshire'])
 
 narg, fang, hogger = near('elwynn', 'Narg the Taskmaster'), near('elwynn', 'Mother Fang'), near('elwynn', 'Hogger')
 MURLOC = [285, 735, 46, 732]
+# DEC-112. The mine approach has no original bears. Use known ground and the zone's
+# own creatures, with distinct save identities. Keep the wolves at their original posts.
+forest = []
+for i, (post_guid, entry) in enumerate([(81099, 822), (81095, 30), (81110, 822), (81059, 822), (81056, 118)]):
+    post = next(s for s in SPAWNS['elwynn'] if s['guid'] == post_guid)
+    model = next(s for s in SPAWNS['elwynn'] if s['entry'] == entry)
+    unit = {k: model[k] for k in ('entry', 'name', 'model', 'equipment_id', 'spells', 'speed_walk')}
+    unit.update(guid=9200201 + i, postGuid=post_guid, creatureGuid=model['guid'], movement_type=0, wander_distance=0,
+                **{k: post[k] for k in ('x', 'y', 'z', 'facing')})
+    forest.append(unit)
+write('data/campaign/elwynn-spawns.json', forest, compact=True)
+wildlife = [dict(guid=s['guid']) for s in forest] + [dict(guid=g) for g in (79921, 81098, 81063)]
+
 level('elwynn', 'Elwynn Forest', 0, [
-    zone_room('road', 'The Goldshire Road', START['elwynn'], [fill([525, 1922, 118], -9500, 0, 720), fill([524, 113], -9500, 0, 720), fill([822], -9500, -200, 900), fill([30], -9500, 0, 900)], checkpoint=True),
-    zone_room('fargodeep', 'Fargodeep Mine', [-9790.0, 160.0, 25.0], [fill([475, 40, 476], -9820, 170, 230)], encounter='narg-the-taskmaster', guid=narg['guid']),
-    zone_room('jasperlode', 'Jasperlode Mine', [-9100.0, -560.0, 61.0], [fill([40, 476, 43, 475], -9180, -640, 260)], encounter='mother-fang', guid=fang['guid']),
-    zone_room('crystal-lake', 'Crystal Lake', [-9470.0, -350.0, 57.0], [fill(MURLOC, -9490, -330, 260)]),
+    zone_room('road', 'The Goldshire Road', START['elwynn'], [fill([525, 1922, 118], -9500, 0, 720, 3), fill([524, 113], -9500, 0, 720, 3), fill([822], -9500, -200, 900, 2), fill([30], -9500, 0, 900, 3)], checkpoint=True, spawns=wildlife),
+    zone_room('fargodeep', 'Fargodeep Mine', [-9790.0, 160.0, 25.0], [fill([475, 40, 476], -9820, 170, 230, 2)], encounter='narg-the-taskmaster', guid=narg['guid'], pickups=recovery(80620, 80617)),
+    zone_room('jasperlode', 'Jasperlode Mine', [-9100.0, -560.0, 61.0], [fill([40, 476, 43, 475], -9180, -640, 260, 2)], encounter='mother-fang', guid=fang['guid'], pickups=recovery(80982, 80985)),
+    zone_room('crystal-lake', 'Crystal Lake', [-9470.0, -350.0, 57.0], [fill(MURLOC, -9490, -330, 260, 2)], pickups=recovery(81065, 81051)),
     zone_room('brackwell', 'The Orchard and the Fields', [-9450.0, 470.0, 53.0], [fill([116, 474, 94], -9420, 480, 330), fill([116, 94], -9880, -150, 220)], offRoute=True),
-    zone_room('forests-edge', "Forest's Edge", [-9960.0, 590.0, 40.0], [fill([97, 478], -9980, 620, 260)], encounter='hogger', guid=hogger['guid']),
-], [beat('fargodeep', 'Kill Narg the Taskmaster in the Fargodeep Mine', 'narg-the-taskmaster', at(narg)), beat('jasperlode', 'Kill Mother Fang in the Jasperlode Mine', 'mother-fang', at(fang)), kill('crystal-lake', 'Drive the murlocs from Crystal Lake', MURLOC, 30, [-9470.0, -330.0, 57.0]),
-    beat('hogger', 'Kill Hogger', 'hogger', at(hogger), ['fargodeep', 'jasperlode', 'crystal-lake'])],
+    zone_room('forests-edge', "Forest's Edge", [-9960.0, 590.0, 40.0], [fill([97, 478], -9980, 620, 260)], encounter='hogger', guid=hogger['guid'], pickups=recovery(80505, 80731)),
+], [beat('fargodeep', 'Narg the Taskmaster at Fargodeep', 'narg-the-taskmaster', at(narg)), beat('jasperlode', 'Mother Fang at Jasperlode', 'mother-fang', at(fang)), kill('crystal-lake', 'Crystal Lake murlocs', MURLOC, 12, [-9470.0, -330.0, 57.0]),
+    beat('hogger', "Hogger at Forest's Edge", 'hogger', at(hogger), ['fargodeep', 'jasperlode', 'crystal-lake'])],
     {'narg-the-taskmaster': 'axe', 'mother-fang': 'crossbow', 'crystal-lake': 'frost-staff', 'hogger': 'fire-staff'}, 'elwynn', PLAY['elwynn'])
 
 reaper, brash, murk, marisa = (near('westfall', n) for n in ('Foe Reaper 4000', 'Sergeant Brashclaw', 'Old Murk-Eye', "Marisa du'Paige"))

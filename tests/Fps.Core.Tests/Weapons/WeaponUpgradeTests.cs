@@ -118,6 +118,15 @@ public class WeaponUpgradeTests
         Assert.Throws<InvalidDataException>(() => WeaponTable.Load(json.ToJsonString()));
     }
 
+    // DEC-110. Long staged effects are unsuitable for repeated fire.
+    [Fact]
+    public void GunsNeverPlayTheKegSequenceOrTheMortarTeamScene()
+    {
+        foreach (var w in Table.Weapons.Where(w => w.Family == "gun"))
+            foreach (var m in w.Modes.Concat(w.ItemProfiles.SelectMany(p => p.Modes)).Concat(w.Upgrades.SelectMany(u => u.Modes)))
+                Assert.DoesNotContain(new[] { m.FireSoundKitId, m.LayerSoundKitId, m.ImpactSoundKitId }, k => k is 6489 or 6266);
+    }
+
     // DEC-101. Nico: "Basically, variety." Two weapons never share the whole of a sound and a look.
     [Fact]
     public void EveryGunCarriesItsOwnMagicBullet()

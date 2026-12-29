@@ -34,6 +34,13 @@
       "label": "Scroll of Protection"
     },
     {
+      "id": "armor-small",
+      "kind": "ArmorBonus",
+      "amount": 5,
+      "itemEntry": 10305,
+      "label": "Scroll of Protection"
+    },
+    {
       "id": "armor-light",
       "kind": "Armor",
       "tier": "Light",

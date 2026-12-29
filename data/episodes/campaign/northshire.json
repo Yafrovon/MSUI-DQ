@@ -8,34 +8,42 @@
     {
       "id": "echo-ridge",
       "kind": "Kill",
-      "text": "Clear the kobolds out of Echo Ridge",
+      "text": "Echo Ridge kobolds",
       "entries": [
         6,
         257,
-        80
+        80,
+        476
       ],
-      "count": 60,
+      "count": 12,
       "at": [
         -8690.0,
         -130.0,
         89.0
       ],
-      "after": []
+      "after": [],
+      "supply": "arrows-large",
+      "parSeconds": 50
     },
     {
       "id": "vineyards",
       "kind": "Kill",
-      "text": "Break the Brotherhood in the vineyards",
+      "text": "Vineyard Defias",
       "entries": [
-        38
+        38,
+        474
       ],
-      "count": 45,
+      "count": 10,
       "at": [
         -9060.0,
         -330.0,
         73.0
       ],
-      "after": []
+      "after": [
+        "echo-ridge"
+      ],
+      "supply": "arrows-large",
+      "parSeconds": 60
     },
     {
       "id": "garrick",
@@ -50,12 +58,12 @@
       "after": [
         "echo-ridge",
         "vineyards"
-      ]
+      ],
+      "parSeconds": 45
     }
   ],
   "rewards": {
     "echo-ridge": "blunderbuss",
-    "vineyards": "bow",
     "garrick-padfoot": "sword"
   },
   "rooms": [
@@ -77,47 +85,23 @@
           ],
           "at": [
             -8900,
-            -60
+            -160
           ],
           "radius": 260,
-          "every": 1
-        },
-        {
-          "entries": [
-            299,
-            69
-          ],
-          "at": [
-            -8850,
-            -300
-          ],
-          "radius": 260,
-          "every": 1
-        },
-        {
-          "entries": [
-            299,
-            69
-          ],
-          "at": [
-            -9080,
-            -120
-          ],
-          "radius": 200,
-          "every": 1
+          "every": 5
         }
       ],
       "pickups": [
         {
-          "id": "shot-small",
+          "id": "weapon-bow",
           "at": [
-            -9159.07,
-            91.16,
-            76.51
+            -8949.95,
+            -132.49,
+            83.53
           ]
         },
         {
-          "id": "armor-bonus",
+          "id": "shot-small",
           "at": [
             -9140.58,
             -282.03,
@@ -125,7 +109,7 @@
           ]
         },
         {
-          "id": "arrows-small",
+          "id": "armor-bonus",
           "at": [
             -8593.03,
             -169.74,
@@ -133,7 +117,7 @@
           ]
         },
         {
-          "id": "mana-small",
+          "id": "arrows-small",
           "at": [
             -9038.98,
             -303.64,
@@ -141,7 +125,7 @@
           ]
         },
         {
-          "id": "armor-light",
+          "id": "mana-small",
           "at": [
             -9060.95,
             -463.42,
@@ -149,7 +133,7 @@
           ]
         },
         {
-          "id": "shot-large",
+          "id": "armor-light",
           "at": [
             -8955.38,
             -439.22,
@@ -180,7 +164,45 @@
             -170
           ],
           "radius": 260,
-          "every": 1
+          "every": 5
+        }
+      ],
+      "spawns": [
+        {
+          "guid": 9200001
+        },
+        {
+          "guid": 9200002
+        },
+        {
+          "guid": 9200003
+        },
+        {
+          "guid": 9200004
+        },
+        {
+          "guid": 9200005
+        },
+        {
+          "guid": 9200006
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-small",
+          "at": [
+            -8792.73,
+            -133.67,
+            82.88
+          ]
+        },
+        {
+          "id": "armor-small",
+          "at": [
+            -8779.66,
+            -196.19,
+            84.62
+          ]
         }
       ]
     },
@@ -204,7 +226,45 @@
             -350
           ],
           "radius": 260,
-          "every": 1
+          "every": 5
+        }
+      ],
+      "spawns": [
+        {
+          "guid": 9200101
+        },
+        {
+          "guid": 9200102
+        },
+        {
+          "guid": 9200103
+        },
+        {
+          "guid": 9200104
+        },
+        {
+          "guid": 9200105
+        },
+        {
+          "guid": 9200106
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-small",
+          "at": [
+            -9028.22,
+            -359.85,
+            75.87
+          ]
+        },
+        {
+          "id": "armor-small",
+          "at": [
+            -8931.73,
+            -359.48,
+            72.83
+          ]
         }
       ]
     },

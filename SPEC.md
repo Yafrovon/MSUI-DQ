@@ -121,7 +121,7 @@ Twelve fire modes on five weapons. Kits are the source spell whose visual is pla
 | | | | | Secondary | `Charge` (AutoCharge)→`Bolt`×3 | 7268 Arcane Missiles (travel model) | click; 0.8 s automatic charge, 4 s recovery | 3 × 30 | straight, no homing | Click to charge; aim when it fires. |
 | 2 | **Blunderbuss** (BRD-tier gun display, DEC-020) | Shot (cap 100) | point-blank / spread / 1–3 | Primary | `Pellets` 8 | 75 Auto Shot (gun flash/sound) | 1.2/s | 8 × 7 | cone 12° | Close in, fire, back out; Rushers. |
 | | | | | Secondary | `Charge`→`Pierce` | 19434 Aimed Shot | 0.6 s hold, 2 Shot | 120 | passes through 3 | Line enemies up in a corridor. |
-| 3 | **Bow** (BRD-tier bow display, DEC-020) | Arrows (cap 200) | mid / stream / 1 | Primary | `Bolt` | 75 Auto Shot (arrow missile) | 6/s | 12 | fast, flat | Track a target while circle-strafing; the nailgun. |
+| 3 | **Bow** (BRD-tier bow display, DEC-020) | Arrows (cap 200) | mid / stream / 1 | Primary | `Bolt` | 2643 (arrow missile) | 4/s | 19 | fast, flat | Track a target while circle-strafing; the nailgun. |
 | | | | | Secondary | `Lob` | 1510 Volley | 1/s, 10 Arrows | 40 land + 20/s field 6 s, r 4 yd | field | Deny a doorway; punish a pack that chases. |
 | 4 | **Fire Staff** (BRD-tier staff display, DEC-020) | Mana (cap 100) | mid-long / splash / many | Primary | `Rocket` | 133 Fireball | 1/s, 5 Mana | 90 direct + 60 splash r 4 yd, self ½ | rocket-jump | Distance and geometry; corners; Heavies. |
 | | | | | Secondary | `Lob` | 2120 Flamestrike | 0.7/s, 10 Mana | 30 land + 25/s field 5 s, r 5 yd | field | Zone control; retreat through your own fire. |
@@ -242,10 +242,10 @@ Source (snapshot): High Justice Grimstone 10096 `npc_grimstone` announces; beast
 
 | Pickup (1.12 identity) | Effect | Cap |
 |---|---|---|
-| Minor Healing Potion | +10 health | 100 |
-| Healing Potion | +25 health | 100 |
+| Greater Healing Potion | +10 health | 100 |
+| Superior Healing Potion | +25 health | 100 |
 | Major Healing Potion (overheal) | +100 health | 200 |
-| Scroll of Protection | +1 armor | 200 |
+| Scroll of Protection | +1 armor or +5 in recovery caches (DEC-111) | 200 |
 | Leather armor kit → "Armor 100" | armor = 100, absorbs ⅓ | — |
 | Dark Iron plate scraps → "Armor 200" | armor = 200, absorbs ⅔ | — |
 | Shot small / large | +10 / +25 Shot | 100 |
@@ -324,17 +324,19 @@ DEC-087 incorporates the former Episodes 2 and 3 into the same run. The Ring ope
 
 ---
 
-## 13. The campaign (DEC-106)
+## 13. The campaign (DEC-106, DEC-110)
 
 One row per chapter in `data/campaign/alliance.json`. Each opens the next. `tools/author-campaign.py` writes the levels, bestiary and bosses from the source snapshots and may be run again at any time.
 
 | Chapter | Hour | Objectives | Last |
 | --- | --- | --- | --- |
-| Northshire | morning | Echo Ridge, 60 kobolds. The vineyards, 45 Defias. | Garrick Padfoot |
-| Elwynn Forest | noon | Narg in the Fargodeep Mine. Mother Fang in the Jasperlode Mine. Crystal Lake, 30 murlocs. | Hogger |
+| Northshire | morning to dusk | Take the Abbey bow. Defeat 12 kobolds at Echo Ridge and 10 Defias in the vineyards. Both groups have casters and leave arrows. | Garrick Padfoot appears at his shack at 1.85× size. |
+| Elwynn Forest | noon to dusk | Defeat Mother Fang in Jasperlode Mine, kill 12 murlocs at Crystal Lake, then defeat Narg in Fargodeep Mine. | Hogger appears at Forest’s Edge at 1.4× size. |
 | Westfall | evening | The Foe Reaper 4000 on the Molsen Farm. Sergeant Brashclaw at the Riverpaw camp. Old Murk-Eye on the Longshore. | Marisa du'Paige in the mine under Moonbrook |
 | The Deadmines | underground | One after the other: Rhahk'Zor, Sneed's Shredder, Gilnid, the cannon and the Iron Clad Door, Mr. Smite, Captain Greenskin | Edwin VanCleef, then a film |
-| Stormwind | 2 at night | After a film, the Pallid Horror in the Trade District. Then in any order: the Patchwork Terror at the Cathedral, the Lumbering Horror in the Dwarven District, 24 Scourge in the Mage Quarter, 20 in Old Town. | The Shadow of Doom in the Keep |
+| Stormwind | 2 at night | After a film, the Pallid Horror in the Trade District. Then 24 Scourge in the Mage Quarter, the Patchwork Terror at the Cathedral, the Lumbering Horror in the Dwarven District and 20 Scourge in Old Town. | The Shadow of Doom in the Keep |
+
+The arrow points to the current objective and follows local turns. Beat all tasks and the final boss to open the next chapter. Reloading an earlier checkpoint must reverse a boss reveal and keep the next chapter locked.
 
 Acceptance per chapter: the bot finishes it, every objective can be finished with a fifth of its enemies to spare, no reward is weaker than what it replaces, and no enemy, pickup or guide lies where the player cannot walk or swim.
 
@@ -502,3 +504,11 @@ Nico requested fast, heavy instrumental metal across BRD with changes by section
 ## DEC-091 - Bundled project soundtrack (PIPE-01, Nico)
 
 Supersedes the local-only distribution of the DEC-078 and DEC-090 tracks. Ship Frag Pulse, Cellblock Overdrive, Piston Choir and Crown of Cinders directly in `data/audio`. Verify the four approved MP3s by path and SHA-256. Client audio stays in locally compiled packs and optional third-party music stays under `_work`.
+
+## DEC-111 - Campaign and BRD audio and supplies
+
+Ordinary kills 10, 30, ... drop a small potion, 20, 40, ... a +5 armor scroll in addition to the roster. Restore cadence with checkpoints. Add a potion and scroll near both Northshire objectives and near each of Elwynn's four fights. One enemy speech channel with boss priority. Area, sustained combat and boss music slots follow [the soundtrack guide](docs/MUSIC.md).
+
+## DEC-112 · Campaign playtest adjustments
+
+Show one stage at a time with a countdown that continues into overtime. Restore the clock with the checkpoint. Northshire goes through the mine and vineyards to Garrick. Elwynn goes through Jasperlode, Crystal Lake and Fargodeep to Hogger. Preserve armor, reduce early healing, place arrows before Mother Fang, slow base bow primary to four arrows per second, and draw local wildlife into the opening forest crossing. Respect humanoid display metadata. Animate ripples from the local splash and wake BLPs.
