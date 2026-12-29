@@ -18,7 +18,15 @@ public partial class FpsShell : CanvasLayer
         Vector2 size=GetViewport().GetVisibleRect().Size;float u=size.Y/1080;
         var shade=new TextureRect{Texture=_art.Texture("dialog-background"),Size=size,ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,Modulate=new Color(.25f,.25f,.25f,_scene is null?.94f:.45f)};_root.AddChild(shade);
         var panel=new FrameXmlPanel{Background=_art.Texture("dialog-background"),Border=_art.Texture("dialog-border"),Size=new Vector2(570,730)*u,Position=new Vector2(size.X/2-285*u,150*u)};_root.AddChild(panel);
-        var logo=new TextureRect{Texture=_art.Texture("wow-logo"),Size=new Vector2(390,170)*u,Position=new Vector2(size.X/2-195*u,18*u),ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,StretchMode=TextureRect.StretchModeEnum.KeepAspectCentered};if(_scene is null)_root.AddChild(logo);
+        // HUD-08: the login scene already has a logo. Only allocate a second one for in-game menus.
+        if (_scene is null)
+            _root.AddChild(new TextureRect
+            {
+                Texture = _art.Texture("wow-logo"), Size = new Vector2(390, 170) * u,
+                Position = new Vector2(size.X / 2 - 195 * u, 18 * u),
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
+            });
         Label Text(string value,float y,int pixels=28)
         {var l=new Label{Text=value,Position=new Vector2(25,y)*u,Size=new Vector2(520,50)*u,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};l.AddThemeFontOverride("font",_art.Font("friz"));l.AddThemeFontSizeOverride("font_size",(int)(pixels*u));l.AddThemeColorOverride("font_color",new Color(1,.82f,0));panel.AddChild(l);return l;}
         void Button(string text,float y,Action click,float x=65,float width=440)
