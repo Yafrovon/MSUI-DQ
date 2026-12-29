@@ -1,6 +1,6 @@
 # Ten Suno prompts for the campaign and Blackrock Depths
 
-Start with **01, 09 and 10**. Play the first on the walk out of the abbey, the second in a full pack fight, and the third when the sky turns over Garrick. If you can hear a caster wind up and pick out a voice through the shotgun fire, the arrangement is working.
+The game already includes [the complete project soundtrack](ACTION-MUSIC.md). These prompts are for players making optional replacements. Start with **01, 09 and 10**. Play the first on the walk out of the abbey, the second in a full pack fight, and the third when the sky turns over Garrick. If you can hear a caster wind up and pick out a voice through the shotgun fire, the arrangement is working.
 
 Choose **Instrumental**. Paste one block per track. Aim for 2–4 minutes with a steady opening and ending. Keep two takes you like for long areas. The common thread is a low, slightly uneven drum pulse. Give each place its own sound above that pulse.
 
@@ -64,11 +64,11 @@ Instrumental dark fantasy breakbeat, 124 BPM, immediate groove. Tight kick, ghos
 Instrumental doom-folk and industrial boss score, 132 BPM with a massive 66 BPM half-time stomp. Open on one deep cracked bell over a descending bowed bass tone. Bring in the stomp within two bars. Enormous low drums, a short serrated cello rhythm, and a few widely spaced distorted baritone guitar chords. Keep the guitar silent between answers. After sixteen bars pull back to the pulse and bell, then bring the drums back heavier. Ominous, deliberate, playable under speech. No singing, choir, solos, double kick or trailer finale.
 ```
 
-## Bringing the tracks into the game
+## Overriding the bundled tracks
 
 Put your own MP3 or Ogg Vorbis exports directly in `_work/music/` at the repository root. Start the filename with the two-digit slot above and a space, dash or underscore, for example `01 Abbey Bells.mp3`, `01 Abbey Bells B.mp3` and `10-When the Sky Turns.ogg`. Restart the game. Multiple takes in one slot shuffle. Keep the files local. The game preloads them, so start with a few takes per area.
 
-Slots 01–08 replace the background playlist for their location. Slot 09 is for sustained pack fights and 10 takes priority for bosses. Missing slots use the area's music or the existing soundtrack. Use the Action Music slider to adjust the whole mix. No pack rebuild is needed.
+Slots 01–08 replace the background playlist for their location. Slot 09 is for sustained pack fights and 10 takes priority for bosses. Each slot you leave empty keeps its bundled music. Use the Action Music slider to adjust the whole mix. No pack rebuild is needed.
 
 ### Optional fight overrides
 

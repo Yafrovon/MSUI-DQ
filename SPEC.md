@@ -512,3 +512,7 @@ Ordinary kills 10, 30, ... drop a small potion, 20, 40, ... a +5 armor scroll in
 ## DEC-112 · Campaign playtest adjustments
 
 Show one stage at a time with a countdown that continues into overtime. Restore the clock with the checkpoint. Northshire goes through the mine and vineyards to Garrick. Elwynn goes through Jasperlode, Crystal Lake and Fargodeep to Hogger. Preserve armor, reduce early healing, place arrows before Mother Fang, slow base bow primary to four arrows per second, and draw local wildlife into the opening forest crossing. Respect humanoid display metadata. Animate ripples from the local splash and wake BLPs.
+
+## DEC-113 · Soundtrack on first launch
+
+A checkout includes 17 verified MP3s. Seven area themes, two combat themes and four boss cues play through DEC-111 routing on a fresh install. Keep Crown of Cinders as the throne opener. A player can override a single slot with numbered files under `_work/music/`. No additional download or copying is required for the score.

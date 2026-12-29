@@ -59,8 +59,21 @@ id_ed25519
 *.7z
 *.res
 
-# DEC-091 approved soundtrack only
+# DEC-091 and DEC-113 approved soundtrack only
 !/data/audio/frag-pulse.mp3
 !/data/audio/cellblock-overdrive.mp3
 !/data/audio/piston-choir.mp3
 !/data/audio/crown-of-cinders.mp3
+!/data/audio/the-breach-at-dawn-2.mp3
+!/data/audio/empty-farmland-2.mp3
+!/data/audio/empty-farmland.mp3
+!/data/audio/deep-knock-2.mp3
+!/data/audio/the-breach-at-dawn.mp3
+!/data/audio/deep-knock.mp3
+!/data/audio/anvil-breathing.mp3
+!/data/audio/combat-sound-effects.mp3
+!/data/audio/anvil-breathing-2.mp3
+!/data/audio/the-toll-of-the-iron-bell-2.mp3
+!/data/audio/the-toll-of-the-iron-bell.mp3
+!/data/audio/yellow-steppe-pursuit.mp3
+!/data/audio/yellow-steppe-pursuit-2.mp3

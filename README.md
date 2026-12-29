@@ -47,7 +47,7 @@ Move with **WASD**, jump with **Space**, use switches with **E** and select weap
 
 ## Soundtrack
 
-The game includes **Frag Pulse**, **Cellblock Overdrive**, **Piston Choir** and **Crown of Cinders** in `data/audio`. Adjust **Action music** in Options. To add your own area, combat and boss playlists, put numbered MP3 or Ogg Vorbis files in `_work/music/` and restart. See [the ten slots and Suno prompts](docs/MUSIC.md). In-game client sounds come from your MPQs.
+All **17 soundtrack recordings** are included in `data/audio` and play automatically. The score changes with the area, sustained fights and boss entrances. See [where each track plays](docs/ACTION-MUSIC.md). Adjust **Action music** in Options. You can also [override individual playlists](docs/MUSIC.md) in `_work/music/`. In-game client sounds come from your MPQs.
 
 ## Agent verification and recovery
 

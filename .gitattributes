@@ -4,5 +4,5 @@
 # PIPE-04. Preserve the exact bytes recorded by the snapshot exporters on Windows.
 data/vmangos/**/*.json text eol=lf
 
-# DEC-091. The source gate checks each approved recording by SHA-256.
+# DEC-091 and DEC-113. The source gate checks each approved recording by SHA-256.
 data/audio/*.mp3 binary

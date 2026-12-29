@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 
 namespace Fps.Client.Audio;
 
-/// <summary>DEC-070/111: pinned playlist and local area overrides. Two bounded voices crossfade.</summary>
+/// <summary>DEC-070/111/113: bundled playlists and optional player overrides. Two bounded voices crossfade.</summary>
 public partial class ActionSoundtrack : Node
 {
     private readonly AudioStreamPlayer[] _voices = [new(), new()];
@@ -14,11 +14,13 @@ public partial class ActionSoundtrack : Node
     private readonly Queue<int> _order = new();
     private static readonly string[] Slots =
         ["northshire", "elwynn", "westfall", "deadmines", "stormwind", "prison", "foundry", "throne", "combat", "boss"];
+    private readonly Dictionary<string, List<int>> _score = new();
     private readonly Dictionary<string, List<int>> _local = new();
-    private readonly Dictionary<string, int> _previousLocal = new();
+    private List<int>? Playlist(string slot) => _local.GetValueOrDefault(slot) ?? _score.GetValueOrDefault(slot);
+    private readonly Dictionary<string, int> _previousTake = new();
     private readonly Dictionary<string, (int track, float position)> _interrupted = new();
     internal string CurrentSection => _section;
-    internal bool PlayingLocal => _last >= 0 && _local.ContainsKey(_section) && _playing();
+    internal bool PlayingScore => _last >= 0 && Playlist(_section) != null && _playing();
     public bool Boss { get; set; }
     public string? Encounter { get; set; }
     public bool Fighting { get; set; }
@@ -61,7 +63,10 @@ public partial class ActionSoundtrack : Node
         {
             string file = track!["file"]!.GetValue<string>();
             if (Path.GetFileName(file) != file) continue;
-            // DEC-091 keeps the four approved recordings separate from optional downloads.
+            // DEC-113. A valid player override replaces only its own slot. Do not
+            // preload the same music twice when the original local takes are installed.
+            string? slot = track["slot"]?.GetValue<string>();
+            if (slot != null && _local.ContainsKey(slot)) continue;
             string path = track["bundled"]?.GetValue<bool>() == true
                 ? Path.Combine(root, "data", "audio", file)
                 : Path.Combine(root, "_work", "action-music", file);
@@ -77,12 +82,18 @@ public partial class ActionSoundtrack : Node
             if (stream is null || stream.GetLength() <= CrossfadeSeconds * 2) { stream?.Dispose(); continue; }
             string title = track["title"]!.GetValue<string>();
             if (file == manifest["firstTrack"]?.GetValue<string>()) _preferredFirst = _tracks.Count;
-            _tracks.Add((title, stream, track["section"]?.GetValue<string>() ?? "",
+            if (slot != null)
+            {
+                if (!_score.TryGetValue(slot, out var entries)) _score.Add(slot, entries = []);
+                entries.Add(_tracks.Count);
+            }
+            string section = slot != null ? "slot/" + slot : track["section"]?.GetValue<string>() ?? "";
+            _tracks.Add((title, stream, section,
                 track["opener"]?.GetValue<bool>() ?? false, track["gainDb"]?.GetValue<float>() ?? 0));
             string license=track["license"]?.GetValue<string>() ?? manifest["license"]?.GetValue<string>() ?? "unspecified";
             GD.Print($"[action-music] verified {license}: {title}, {stream.GetLength():F2}s");
         }
-        GD.Print($"[action-music] {_tracks.Count} tracks preloaded, {_local.Count} local slots on ActionMusic");
+        GD.Print($"[action-music] {_tracks.Count} tracks preloaded, {_score.Count} bundled and {_local.Count} local slots on ActionMusic");
     }
 
     private static string? LocalSlot(string file)
@@ -113,8 +124,9 @@ public partial class ActionSoundtrack : Node
             return false;
         }
         if (!_local.TryGetValue(slot, out var tracks)) _local.Add(slot, tracks = []);
+        _interrupted.Remove(slot);
         tracks.Add(_tracks.Count);
-        _tracks.Add((Path.GetFileNameWithoutExtension(file), stream, "local/" + slot, false, 0));
+        _tracks.Add((Path.GetFileNameWithoutExtension(file), stream, "slot/" + slot, false, 0));
         GD.Print($"[action-music] local {slot}: {file}");
         return true;
     }
@@ -126,13 +138,13 @@ public partial class ActionSoundtrack : Node
     {
         if (Boss)
         {
-            if (Encounter != null && _local.ContainsKey("boss@" + Encounter)) return "boss@" + Encounter;
-            if (_local.ContainsKey("boss")) return "boss";
+            if (Encounter != null && Playlist("boss@" + Encounter) != null) return "boss@" + Encounter;
+            if (Playlist("boss") != null) return "boss";
         }
         if (Boss || Fighting || _combatHold > 0)
         {
-            if (_local.ContainsKey("combat@" + RequestedSection)) return "combat@" + RequestedSection;
-            if (_local.ContainsKey("combat")) return "combat";
+            if (Playlist("combat@" + RequestedSection) != null) return "combat@" + RequestedSection;
+            if (Playlist("combat") != null) return "combat";
         }
         return RequestedSection;
     }
@@ -147,13 +159,13 @@ public partial class ActionSoundtrack : Node
         }
         if (_order.Count == 0)
         {
-            // One local take loops alone. Other areas must never leak into its playlist.
+            // One take loops alone. Other areas must never leak into its playlist.
             int[] bag;
-            if (_local.TryGetValue(_section, out var local)) bag = local.ToArray();
+            if (Playlist(_section) is { } takes) bag = takes.ToArray();
             else
             {
                 var original = Enumerable.Range(0, _tracks.Count)
-                    .Where(i => !_tracks[i].section.StartsWith("local/", StringComparison.Ordinal));
+                    .Where(i => !_tracks[i].section.StartsWith("slot/", StringComparison.Ordinal));
                 bag = original.Where(i => _tracks[i].section == _section || _tracks[i].section == "").ToArray();
                 if (bag.Length < 2) bag = original.ToArray();
             }
@@ -162,11 +174,11 @@ public partial class ActionSoundtrack : Node
             int preferred = entering ? Array.FindIndex(bag, i => _tracks[i].section == _section && _tracks[i].opener) : -1;
             if (preferred < 0 && _last < 0) preferred = Array.IndexOf(bag, _preferredFirst);
             if (preferred >= 0) (bag[0],bag[preferred])=(bag[preferred],bag[0]);
-            if (bag.Length > 1 && bag[0] == _previousLocal.GetValueOrDefault(_section, _last)) (bag[0], bag[1]) = (bag[1], bag[0]);
+            if (bag.Length > 1 && bag[0] == _previousTake.GetValueOrDefault(_section, _last)) (bag[0], bag[1]) = (bag[1], bag[0]);
             foreach (int index in bag) _order.Enqueue(index);
         }
         _last = _order.Dequeue();
-        if (_local.ContainsKey(_section)) _previousLocal[_section] = _last;
+        if (Playlist(_section) != null) _previousTake[_section] = _last;
         _active = 1 - _active;
         _voices[_active].Stop();
         _voices[_active].Stream = _tracks[_last].stream;

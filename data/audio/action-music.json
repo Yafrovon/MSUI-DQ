@@ -83,6 +83,136 @@
       "gainDb": -4.1,
       "sha256": "4ac16f4d6afc2c3d12688a9f20b803865e296eecdba4c5f991be43a6b26bc496",
       "bundled": true
+    },
+    {
+      "title": "The Breach at Dawn 2",
+      "author": "Yafrovon",
+      "file": "the-breach-at-dawn-2.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "northshire",
+      "sha256": "b39a1518836effb7161806fb50d35d15be0bb9771947b9833758b987cd86403e",
+      "bundled": true
+    },
+    {
+      "title": "Empty Farmland 2",
+      "author": "Yafrovon",
+      "file": "empty-farmland-2.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "elwynn",
+      "sha256": "80e37e5bf2851a198da6b237240588686d02cb8fe3504faea303b62eb60daa33",
+      "bundled": true
+    },
+    {
+      "title": "Empty Farmland",
+      "author": "Yafrovon",
+      "file": "empty-farmland.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "westfall",
+      "sha256": "05e9b3d114ae20f93e4ee4782a0410dc5e0a92af4c2b6233995a1dc687014ee2",
+      "bundled": true
+    },
+    {
+      "title": "Deep Knock 2",
+      "author": "Yafrovon",
+      "file": "deep-knock-2.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "deadmines",
+      "sha256": "e836cb2bbb1b8decf59432b48860dd136839dbbe71d2b6324e0e33b43e7fe62b",
+      "bundled": true
+    },
+    {
+      "title": "The Breach at Dawn",
+      "author": "Yafrovon",
+      "file": "the-breach-at-dawn.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "stormwind",
+      "sha256": "5aeae6192f9d0d0748148d9fd7b5d4ca4c3f6b13441510ace81103cec290ab5a",
+      "bundled": true
+    },
+    {
+      "title": "Deep Knock",
+      "author": "Yafrovon",
+      "file": "deep-knock.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "prison",
+      "sha256": "3fa239d5e28926ca4d2e843da9c773a73e6f645150d3c311902cc4f00e743439",
+      "bundled": true
+    },
+    {
+      "title": "Anvil Breathing",
+      "author": "Yafrovon",
+      "file": "anvil-breathing.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "foundry",
+      "sha256": "c5c156e4f130bf38989849cc8c81900b6bdccdd549cbfc745e8ac01b378dd40b",
+      "bundled": true
+    },
+    {
+      "title": "Combat Sound Effects",
+      "author": "Yafrovon",
+      "file": "combat-sound-effects.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "combat",
+      "sha256": "507961278c48d19f9c5166d9f0ccdda8f9a2368652b8d63117bbe327da2f1e5b",
+      "bundled": true
+    },
+    {
+      "title": "Anvil Breathing 2",
+      "author": "Yafrovon",
+      "file": "anvil-breathing-2.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "combat@foundry",
+      "sha256": "79e052c68b7dc40b1ffe4d967b156a1d21f62f92da9af61cc93abd9b30d09d61",
+      "bundled": true
+    },
+    {
+      "title": "The Toll of the Iron Bell 2",
+      "author": "Yafrovon",
+      "file": "the-toll-of-the-iron-bell-2.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "boss",
+      "sha256": "1b48a3f5a7c39bcd19f9e7686a084a90294d0d917623d1b008c96b4cfb6368ed",
+      "bundled": true
+    },
+    {
+      "title": "The Toll of the Iron Bell",
+      "author": "Yafrovon",
+      "file": "the-toll-of-the-iron-bell.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "boss@garrick-padfoot",
+      "sha256": "44db9085cc21d3f7dd6a5ec0c468645cd422e3e64ff2941c8283307890563883",
+      "bundled": true
+    },
+    {
+      "title": "Yellow Steppe Pursuit",
+      "author": "Yafrovon",
+      "file": "yellow-steppe-pursuit.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "boss@hogger",
+      "sha256": "c9de64b6e18fdb8f9f2cd56a66400d188ac3b4029ebc16d6af51a001ed3e2371",
+      "bundled": true
+    },
+    {
+      "title": "Yellow Steppe Pursuit 2",
+      "author": "Yafrovon",
+      "file": "yellow-steppe-pursuit-2.mp3",
+      "license": "user-generated",
+      "source": "Suno recording supplied by Yafrovon for distribution with MSUI-DQ.",
+      "slot": "boss@ring-of-law",
+      "sha256": "fb4792ba488fa1e4237858998c555044dce15d439fa4e3d19901241ea048bc2e",
+      "bundled": true
     }
   ],
   "firstTrack": "frag-pulse.mp3"

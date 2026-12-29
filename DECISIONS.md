@@ -447,3 +447,7 @@ Nico wants health and armor, voices throughout the campaign and BRD, and space f
 ## DEC-112 · One destination, lighter sustain and client presentation (Nico)
 
 The player's route should be readable at a sprint. Show only the current stop and a countdown that continues into overtime. Keep the pace target optional. The populated forest has frequent fights on the way to the mine. Test any future mount first on cleared return roads, with dismount on contact. Keep Mother Fang's mechanics and the outdoor sky. The bow already pays one arrow per shot. Lower its base cadence to four per second and leave damage per arrow and late upgrades intact. Keep floor armor and thin early potion drops. For models use the SuperUI-ARPG PackCharacter selection before caching. Adapt the textured MSUIClient water path and WaterFoamLaw to Godot with the existing yard-depth fallback.
+
+## DEC-113 · Distribute the owner’s score (PIPE-01, Nico)
+
+Nico supplied and approved all thirteen Suno recordings for distribution with the game. Extend DEC-091 by exact filename and SHA-256. Preserve the approved takes, levels and placements in the runtime manifest. Load the score on first play and allow a personal playlist to take precedence in its own slot. Keep optional third-party downloads separate.

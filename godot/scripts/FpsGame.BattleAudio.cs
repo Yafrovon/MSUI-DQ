@@ -87,7 +87,7 @@ public partial class FpsGame
         }
 
         bool reveal = _finale is { } finale && _board is { Complete: false } && _board.Ready(finale.Boss.Key);
-        _audio.LocalScore = _actionMusic.PlayingLocal;
+        _audio.LocalScore = _actionMusic.PlayingScore;
         _actionMusic.RequestedSection = MusicSectionAt(from);
         bool ring = _ring?.State == Fps.Core.Encounters.RingState.Champion;
         _actionMusic.Encounter = ring ? "ring-of-law" : reveal ? _finale!.Value.Boss.Key : bossKey;

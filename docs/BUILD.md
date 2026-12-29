@@ -18,7 +18,7 @@ $env:FPS_WORLD='<fresh output>\world\brd\world.json'
 
 Before a commit, run `python tools/check-source.py --staged`. `--all` is a separate tree audit and cannot replace inspecting a git index. MPQs, baked models/textures/audio, packs, builds, profiles and credentials must not enter source control.
 
-Optional CC0 action music: run `python tools/fetch-action-music.py`. Files go to ignored `_work/action-music`; source manifest pins hashes and licences. BRD music works without this optional download. See [ACTION-MUSIC.md](ACTION-MUSIC.md).
+The 17 project tracks ship in `data/audio` and work offline. For optional extra CC0 music, run `python tools/fetch-action-music.py`. Files go to ignored `_work/action-music`; source manifest pins hashes and licences. BRD music works without this optional download. See [ACTION-MUSIC.md](ACTION-MUSIC.md).
 
 ## The campaign's worlds
 
@@ -77,7 +77,7 @@ python tools/spell-review.py _work/signature-qa/<timestamp>
 
 ### DEC-111 · Music checks
 
-`--music-qa --seed=7` tests all eight areas, combat and boss overrides, pause and fallback on controlled streams. It also decodes the battle calls. Add `--with-music` to `--chapter-qa` or `--episode-qa` to exercise the installed playlist in a running level. Keep this off for weapon isolation tests.
+`--music-qa --seed=7` checks the 13 bundled cues, the throne opener, area transitions, pause and personal overrides using real audio streams. It also decodes the battle calls. Add `--with-music` to `--chapter-qa` or `--episode-qa` to exercise the installed playlist in a running level. Keep this off for weapon isolation tests.
 
 ### DEC-112 · Campaign water and movement
 
