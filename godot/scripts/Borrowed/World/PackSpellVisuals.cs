@@ -25,6 +25,12 @@ public sealed class PackSpellVisuals
         _models = data["models"]!.AsObject();
         _markers=data["questMarkers"]?.AsObject()??new JsonObject();
         _spells = data["spells"]!.AsArray().Select(x => x!.AsObject()).ToDictionary(x => x["spellId"]!.GetValue<int>());
+        // FPS fork (DEC-109): a world effect plays through the same path as a spell's lasting phase.
+        foreach (var (name, model) in data["scenes"]?.AsObject() ?? new JsonObject())
+        {
+            int id = 90_000_000 + _sceneIds.Count; _sceneIds[name] = id;
+            _spells[id] = new JsonObject { ["spellId"] = id, ["aura"] = new JsonObject { ["effects"] = new JsonArray(new JsonObject { ["effect"] = model!.GetValue<string>(), ["attachment"] = "world" }), ["sounds"] = new JsonArray() } };
+        }
     }
     public static PackSpellVisuals? Open(string path, out string? error)
     {
@@ -32,6 +38,10 @@ public sealed class PackSpellVisuals
         try { return new PackSpellVisuals(pack); }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or ArgumentException) { error = ex.Message; return null; }
     }
+
+    private readonly Dictionary<string, int> _sceneIds = [];
+    /// <summary>FPS fork: a source world effect (a burning roof, plague puffs) that plays until its node is freed.</summary>
+    public Node3D? World(string name) => _sceneIds.TryGetValue(name, out int id) ? Instantiate(new SpellPresentationVariant { SourceSpellId = id }, "aura", playSound: false) : null;
 
     public void PrepareAll()
     {

@@ -6,7 +6,7 @@ A new session starts with [docs/HANDOFF.md](docs/HANDOFF.md) (state, commands, o
 
 ## What this is
 
-A Quake/Doom-style first-person shooter inside the real vanilla 1.12.1 Blackrock Depths, built in Godot 4.6 .NET (C#), Forward+, Jolt, on the SuperUI-ARPG asset pipeline (approved by Nico 2026-09-08). No classes: the weapon is the class. Old-school status bar in FrameXML art. See SPEC §1–2.
+A Quake/Doom-style first-person shooter in the real vanilla 1.12.1 world: Blackrock Depths, and a campaign that starts in Northshire (DEC-106). Built in Godot 4.6 .NET (C#), Forward+, Jolt, on the SuperUI-ARPG asset pipeline (approved by Nico 2026-09-08). No classes: the weapon is the class. Old-school status bar in FrameXML art. See SPEC §1–2.
 
 ## Standing rules (short form; the law files have the why)
 
@@ -16,7 +16,7 @@ A Quake/Doom-style first-person shooter inside the real vanilla 1.12.1 Blackrock
 4. **Nothing generic ships** (P4): real WMO, real creatures with real spells, real spell kits, real sounds, real UI art, real fonts. No Godot default particles or theme anywhere.
 5. **The simulation is engine-free** in `src/Fps.Core`, fixed-tick, unit-tested; Godot collides and renders (ENG-02). Look is per frame from raw mouse deltas (MOVE-05).
 6. **Borrow, don't rebuild** (PIPE-02). `Arpg.Formats` and `Arpg.PackBuilder` are project references under `vendor/SuperUI-ARPG/src` (DEC-092); runtime scripts copied from it live only under `godot/scripts/Borrowed/` with their source path in a header. Reader fixes go upstream as an ARPG PR. MSUIClient is read-only law and never a build dependency.
-7. **Scope is closed** (§11): no classes, levels, XP, gear, inventory, loot, quests, vendors, mounts, multiplayer, controller, other maps. A stub for an out-of-scope feature is deleted, not kept.
+7. **Scope is closed** (§11): no classes, levels, XP, gear, inventory, loot, quests, vendors, mounts, multiplayer, controller. Other places come as campaign chapters (DEC-106), never on the side. A stub for an out-of-scope feature is deleted, not kept.
 8. **Evidence, not claims.** Tag changes with rule IDs; QA entry points are `--<feature>-qa` flags writing to `_work/<feature>-qa/<run>/`; record build/seed/profile/input source; "implemented", "verified for fixtures" and "player accepted" are different states and only Nico grants the last. Performance is measured under the full arena workload with ordinary scheduling.
 
 ## Distribution boundary (inherited from SuperUI-ARPG)
@@ -29,7 +29,7 @@ A Quake/Doom-style first-person shooter inside the real vanilla 1.12.1 Blackrock
 
 - Windows, .NET 9 SDK, Godot 4.6.3 .NET/Mono (the C# edition), and the 1.12.1 MPQ path.
 - `.\tools\compile-data.ps1 -ClientData '<path>\Data' -Godot '<Godot .NET console executable>'` builds the in-tree compiler, adds the global-WMO bake for BlackrockDepths, validates `data/` ids against the DBCs, builds `Fps.Core` tests and the Godot client. Rerun after interruption; valid stages are reused.
-- Run: `& '<godot-mono>' --path .\godot`. QA flags per milestone (each writes evidence under `_work/<name>/<utc>/` and quits): `--m0-qa`, `--m1-qa`, `--m1-shoot-qa`, `--m2-qa`, `--viewmodel-qa`, `--death-qa`, `--m3-qa`, `--nav-qa`, `--infight-qa`, `--m4-qa`; builds: `--bake-navmesh`; authoring: `--route-probe`; previews: `--creature-qa=<displayId>`, `--item-qa=<gearId>`. The full list with arguments is in docs/HANDOFF.md.
+- Run: `& '<godot-mono>' --path .\godot`. QA flags per milestone (each writes evidence under `_work/<name>/<utc>/` and quits): `--m0-qa`, `--m1-qa`, `--m1-shoot-qa`, `--m2-qa`, `--viewmodel-qa`, `--death-qa`, `--m3-qa`, `--nav-qa`, `--infight-qa`, `--m4-qa`; campaign: `--chapter-qa`, `--zone-qa`, `--film-qa`, `--swim-qa`, `--flow-qa`; builds: `--bake-navmesh`; authoring: `--route-probe`; previews: `--creature-qa=<displayId>`, `--item-qa=<gearId>`. The full list with arguments is in docs/HANDOFF.md.
 - BRD snapshot: `python tools/brd-snapshot/export.py --host <world-host>` re-exports `data/vmangos/brd/` over ssh with read-only `mysql -B` (DEC-019; contract in `data/vmangos/brd/README.md`). Query dependent tables with literal id lists; nested `IN (SELECT ...)` subqueries were measured at minutes on this MariaDB.
 - Local game QA is allowed: boot, play, create isolated QA profiles, close your own instance. Preserve `_work/profiles`. Do not modify `SuperUI-ARPG` or `MSUIClient` as a side effect; if a reader fix is needed there, say so and stop.
 
@@ -41,6 +41,8 @@ A Quake/Doom-style first-person shooter inside the real vanilla 1.12.1 Blackrock
 - `godot/scripts/World`: pack world load, portal culling, interior unit lighting, doors and triggers.
 - `godot/scripts/Player`: `CharacterBody3D` integration, look, view-model camera and layer.
 - `godot/scripts/Weapons`, `Enemies`, `Hud`: presentation of the `Fps.Core` state through the source kits, navmesh agents, the status bar.
+- `src/Fps.Core/Campaign`, `src/Fps.Core/Navigation`: chapters, objectives and saves; ways over open ground (DEC-106 to DEC-108).
+- `godot/scripts/FpsGame.{Zone,Chapters,City,Films}.cs`, `godot/scripts/Cinema`: the campaign's worlds, its order, Stormwind's dress and the films.
 - `godot/scripts/Qa`: the `--*-qa` entry points.
 - `data/`: see SPEC §3.3.
 

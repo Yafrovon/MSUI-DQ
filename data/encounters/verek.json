@@ -9,7 +9,7 @@
   "health": 935,
   "speedFactor": 0.44,
   "detectionRange": 0,
-  "activateAfterEncounter": "ring-of-law",
+  "activateAfterEncounter": "fineous",
   "requiresAll": false,
   "capsuleRadius": 0.52,
   "capsuleHeight": 1.85,

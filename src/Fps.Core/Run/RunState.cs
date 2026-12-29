@@ -73,6 +73,8 @@ public sealed class RunState
     }
 
     public bool Defeated(string key) => _killed.Contains("boss:" + key);
+    /// <summary>DEC-108. A source spawn killed in this run stays dead when the chapter is loaded again.</summary>
+    public bool WasKilled(string identity) => _killed.Contains(identity);
 
     public void CountKill(string? identity = null) { if(identity is null || _killed.Add(identity)) Kills++; }
     public void CountSecret() => SecretsFound++;

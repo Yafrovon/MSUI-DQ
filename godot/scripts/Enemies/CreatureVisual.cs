@@ -51,7 +51,12 @@ public sealed class CreatureVisual
     public static CreatureVisual? Open(string packRoot, out string? error)
     {
         RegionPack? pack = RegionPack.Open(packRoot, out error, verifyHashes: false);
-        return pack is null ? null : new CreatureVisual(pack);
+        if (pack is null) return null;
+        // DEC-105. Written by the same build stage; an older set of packs simply has none.
+        string parts = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(packRoot))!, "fps-creature-parts");
+        RegionPack? beside = Directory.Exists(parts) ? RegionPack.Open(parts, out _, verifyHashes: false) : null;
+        if (beside is null) GD.PushWarning("[creatures] no part visibility; run the creatures stage of tools/compile-data.ps1");
+        return new CreatureVisual(pack) { _parts = beside?.ReadJson("data/vanilla/creature-parts")["models"] as JsonObject };
     }
 
     public bool Has(int displayId) => _pack.Has($"models/vanilla/creature/{displayId}");
@@ -76,6 +81,39 @@ public sealed class CreatureVisual
         return asset?.Metadata?["animations"]?.AsArray().Select(x => x!.GetValue<string>()).ToList() ?? new List<string>();
     }
 
+    private JsonObject? _parts;
+
+    /// <summary>
+    /// DEC-105. The client shows and hides parts of a model by clip: the heap a rock elemental falls into, the bracers a
+    /// fire elemental drops. Each such part gets a visibility track in every clip, so whatever plays, seeks or freezes the
+    /// animation carries it along, and it starts as it stands.
+    /// </summary>
+    private void KeyParts(Node3D model, int displayId)
+    {
+        if (_parts?[WowPath(displayId)] is not JsonObject parts) return;
+        foreach (MeshInstance3D mesh in PackGltf.FindNodes<MeshInstance3D>(model))
+        {
+            // The compiler names every surface by its source batch: ..__b002_...
+            string name = mesh.Mesh.SurfaceGetMaterial(0)?.ResourceName ?? "";
+            int at = name.IndexOf("__b", StringComparison.Ordinal);
+            if (at < 0 || !int.TryParse(name.AsSpan(at + 3, 3), out int batch) || parts[batch.ToString()] is not JsonObject clips) continue;
+            if (clips["Stand"] is JsonArray stand) mesh.Visible = stand[0]![1]!.GetValue<bool>();
+            foreach (AnimationPlayer player in PackGltf.FindNodes<AnimationPlayer>(model))
+            {
+                var path = new NodePath(player.GetNode(player.RootNode).GetPathTo(mesh) + ":visible");
+                foreach (string clip in player.GetAnimationList())
+                {
+                    if (clips[clip] is not JsonArray turns) continue;
+                    Animation animation = player.GetAnimation(clip);
+                    int track = animation.AddTrack(Animation.TrackType.Value);
+                    animation.TrackSetPath(track, path);
+                    animation.ValueTrackSetUpdateMode(track, Animation.UpdateMode.Discrete);
+                    foreach (JsonNode? turn in turns) animation.TrackInsertKey(track, turn![0]!.GetValue<double>(), turn[1]!.GetValue<bool>());
+                }
+            }
+        }
+    }
+
     /// <summary>Instantiate the display's scene; the caller owns and positions it.</summary>
     public Node3D Instantiate(int displayId)
     {
@@ -83,6 +121,7 @@ public sealed class CreatureVisual
         if (!_scenes.TryGetValue(displayId, out PackedScene? packed))
         {
             Node3D original = PackGltf.LoadScene(_pack.PathOf(id), _pack.Root, cache: false);
+            KeyParts(original, displayId);
             packed = new PackedScene();
             void Own(Node n) { foreach (Node child in n.GetChildren()) { child.Owner = original; Own(child); } }
             Own(original);

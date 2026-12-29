@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "id": "elwynn",
+  "name": "Elwynn Forest",
+  "map": 0,
+  "startTrigger": 0,
+  "objectives": [
+    {
+      "id": "fargodeep",
+      "kind": "Boss",
+      "text": "Kill Narg the Taskmaster in the Fargodeep Mine",
+      "encounter": "narg-the-taskmaster",
+      "at": [
+        -9733.94,
+        115.48,
+        24.59
+      ],
+      "after": []
+    },
+    {
+      "id": "jasperlode",
+      "kind": "Boss",
+      "text": "Kill Mother Fang in the Jasperlode Mine",
+      "encounter": "mother-fang",
+      "at": [
+        -9051.83,
+        -621.32,
+        53.58
+      ],
+      "after": []
+    },
+    {
+      "id": "crystal-lake",
+      "kind": "Kill",
+      "text": "Drive the murlocs from Crystal Lake",
+      "entries": [
+        285,
+        735,
+        46,
+        732
+      ],
+      "count": 30,
+      "at": [
+        -9470.0,
+        -330.0,
+        57.0
+      ],
+      "after": []
+    },
+    {
+      "id": "hogger",
+      "kind": "Boss",
+      "text": "Kill Hogger",
+      "encounter": "hogger",
+      "at": [
+        -9946,
+        604.27,
+        38.29
+      ],
+      "after": [
+        "fargodeep",
+        "jasperlode",
+        "crystal-lake"
+      ]
+    }
+  ],
+  "rewards": {
+    "narg-the-taskmaster": "axe",
+    "mother-fang": "crossbow",
+    "crystal-lake": "frost-staff",
+    "hogger": "fire-staff"
+  },
+  "rooms": [
+    {
+      "id": "road",
+      "name": "The Goldshire Road",
+      "waypoint": [
+        -9250.0,
+        -20.0,
+        71.0
+      ],
+      "stream": true,
+      "checkpoint": true,
+      "fill": [
+        {
+          "entries": [
+            525,
+            1922,
+            118
+          ],
+          "at": [
+            -9500,
+            0
+          ],
+          "radius": 720,
+          "every": 1
+        },
+        {
+          "entries": [
+            524,
+            113
+          ],
+          "at": [
+            -9500,
+            0
+          ],
+          "radius": 720,
+          "every": 1
+        },
+        {
+          "entries": [
+            822
+          ],
+          "at": [
+            -9500,
+            -200
+          ],
+          "radius": 900,
+          "every": 1
+        },
+        {
+          "entries": [
+            30
+          ],
+          "at": [
+            -9500,
+            0
+          ],
+          "radius": 900,
+          "every": 1
+        }
+      ],
+      "pickups": [
+        {
+          "id": "shot-small",
+          "at": [
+            -9484.18,
+            -349.42,
+            60.18
+          ]
+        },
+        {
+          "id": "armor-bonus",
+          "at": [
+            -9159.07,
+            91.16,
+            76.51
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            -9140.58,
+            -282.03,
+            72.19
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9460.34,
+            280.9,
+            53.32
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            -9983.97,
+            568.82,
+            38.06
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            -9743.79,
+            81.31,
+            13.98
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            -9955.09,
+            -128.52,
+            25.67
+          ]
+        },
+        {
+          "id": "armor-bonus",
+          "at": [
+            -9711.93,
+            -943.5,
+            38.72
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            -9051.11,
+            -625.67,
+            53.72
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9483.03,
+            -433.49,
+            58.66
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            -8881.7,
+            -761.71,
+            68.71
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            -9100.11,
+            -1033.55,
+            73.19
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            -9913.85,
+            -1143.97,
+            23.77
+          ]
+        },
+        {
+          "id": "armor-bonus",
+          "at": [
+            -9264.64,
+            -714.13,
+            63.16
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            -9074.04,
+            -584.79,
+            62.49
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9736.54,
+            120.22,
+            25.94
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            -9866.26,
+            221.78,
+            14.33
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            -9828.59,
+            87.25,
+            1.18
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            -9267.23,
+            -1180.15,
+            70.45
+          ]
+        },
+        {
+          "id": "armor-bonus",
+          "at": [
+            -9940.04,
+            -1118.6,
+            22.22
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            -9491.57,
+            -396.54,
+            59.81
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -10104,
+            687.49,
+            32.29
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            -9038.98,
+            -303.64,
+            74.66
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            -9060.95,
+            -463.42,
+            72.88
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            -8955.38,
+            -439.22,
+            65.1
+          ]
+        },
+        {
+          "id": "armor-bonus",
+          "at": [
+            -10071.6,
+            631.75,
+            39.67
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            -9804.66,
+            -934.96,
+            40.16
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9436.06,
+            468.59,
+            53.67
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            -9303.33,
+            -282.87,
+            71.4
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            -9021.75,
+            -606.65,
+            56.71
+          ]
+        },
+        {
+          "id": "shot-small",
+          "at": [
+            -8894.47,
+            -717.69,
+            70.02
+          ]
+        },
+        {
+          "id": "armor-bonus",
+          "at": [
+            -9913.4,
+            -1086.03,
+            25.33
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -10009.8,
+            38.9,
+            35.47
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -10004.2,
+            668.57,
+            36.04
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9947.94,
+            625.23,
+            37.57
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9930.38,
+            582.72,
+            38.01
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9909.52,
+            26.28,
+            32.33
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9862.25,
+            -230.51,
+            35.81
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9853.07,
+            366.57,
+            36.74
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9851.94,
+            173.28,
+            21.57
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9809.68,
+            718.15,
+            33.42
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9729.42,
+            656.3,
+            32.13
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9630.97,
+            -53.88,
+            44.93
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9605.92,
+            674.79,
+            38.95
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9572.89,
+            -718.31,
+            65.04
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9555.29,
+            -718.84,
+            99.39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fargodeep",
+      "name": "Fargodeep Mine",
+      "waypoint": [
+        -9790.0,
+        160.0,
+        25.0
+      ],
+      "stream": true,
+      "checkpoint": false,
+      "fill": [
+        {
+          "entries": [
+            475,
+            40,
+            476
+          ],
+          "at": [
+            -9820,
+            170
+          ],
+          "radius": 230,
+          "every": 1
+        }
+      ],
+      "encounter": "narg-the-taskmaster",
+      "encounterGuid": 80647
+    },
+    {
+      "id": "jasperlode",
+      "name": "Jasperlode Mine",
+      "waypoint": [
+        -9100.0,
+        -560.0,
+        61.0
+      ],
+      "stream": true,
+      "checkpoint": false,
+      "fill": [
+        {
+          "entries": [
+            40,
+            476,
+            43,
+            475
+          ],
+          "at": [
+            -9180,
+            -640
+          ],
+          "radius": 260,
+          "every": 1
+        }
+      ],
+      "encounter": "mother-fang",
+      "encounterGuid": 80989
+    },
+    {
+      "id": "crystal-lake",
+      "name": "Crystal Lake",
+      "waypoint": [
+        -9470.0,
+        -350.0,
+        57.0
+      ],
+      "stream": true,
+      "checkpoint": false,
+      "fill": [
+        {
+          "entries": [
+            285,
+            735,
+            46,
+            732
+          ],
+          "at": [
+            -9490,
+            -330
+          ],
+          "radius": 260,
+          "every": 1
+        }
+      ]
+    },
+    {
+      "id": "brackwell",
+      "name": "The Orchard and the Fields",
+      "waypoint": [
+        -9450.0,
+        470.0,
+        53.0
+      ],
+      "stream": true,
+      "checkpoint": false,
+      "fill": [
+        {
+          "entries": [
+            116,
+            474,
+            94
+          ],
+          "at": [
+            -9420,
+            480
+          ],
+          "radius": 330,
+          "every": 1
+        },
+        {
+          "entries": [
+            116,
+            94
+          ],
+          "at": [
+            -9880,
+            -150
+          ],
+          "radius": 220,
+          "every": 1
+        }
+      ],
+      "offRoute": true
+    },
+    {
+      "id": "forests-edge",
+      "name": "Forest's Edge",
+      "waypoint": [
+        -9960.0,
+        590.0,
+        40.0
+      ],
+      "stream": true,
+      "checkpoint": false,
+      "fill": [
+        {
+          "entries": [
+            97,
+            478
+          ],
+          "at": [
+            -9980,
+            620
+          ],
+          "radius": 260,
+          "every": 1
+        }
+      ],
+      "encounter": "hogger",
+      "encounterGuid": 80531
+    }
+  ]
+}

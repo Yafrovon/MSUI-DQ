@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "key": "hogger",
+  "name": "Hogger",
+  "primaryEntry": 448,
+  "displayIds": [
+    384
+  ],
+  "health": 1400,
+  "speedFactor": 0.84,
+  "detectionRange": 0,
+  "capsuleRadius": 0.6,
+  "capsuleHeight": 2.1,
+  "eyeHeight": 1.7,
+  "source": {
+    "script": "spell list 4480: Head Butt 6730, Pierce Armor 6016, Rushing Charge 6268; broadcast 1871",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 6730,
+    "clip": "Attack1H",
+    "tellSeconds": 0.6,
+    "damage": 18,
+    "range": 2.4,
+    "arcDegrees": 120,
+    "cadenceSeconds": 1.2
+  },
+  "patterns": [
+    {
+      "id": "rushing-charge",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 6268,
+        "clip": "Attack1H",
+        "tellSeconds": 0.9,
+        "damage": 20,
+        "range": 40,
+        "dashSpeedFactor": 2.6,
+        "dashSeconds": 0.95,
+        "playerEffect": "Push",
+        "pushSpeed": 13,
+        "accentColor": "#ffcf7a"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 2
+    },
+    {
+      "id": "head-butt",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6730,
+        "clip": "Attack1H",
+        "tellSeconds": 0.9,
+        "damage": 7,
+        "range": 4.6,
+        "arcDegrees": 360,
+        "burstCount": 6,
+        "burstInterval": 0.35,
+        "spinSpeedFactor": 0.4,
+        "accentColor": "#ff9a4a",
+        "signature": "Lash"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 5
+    },
+    {
+      "id": "gnolls",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 6016,
+        "clip": "Attack1H",
+        "tellSeconds": 1.1,
+        "damage": 14,
+        "range": 44,
+        "projectileSpeed": 15,
+        "laneSpacing": 3.6,
+        "projectileRadius": 0.75,
+        "groundHugging": true,
+        "groundOnly": true,
+        "burstCount": 2,
+        "burstInterval": 0.95,
+        "accentColor": "#ff6a2a",
+        "signature": "Pack"
+      },
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 4
+    },
+    {
+      "id": "eviscerate",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6016,
+        "clip": "Attack1H",
+        "tellSeconds": 0.75,
+        "damage": 16,
+        "range": 60,
+        "arcDegrees": 360,
+        "burstCount": 4,
+        "burstInterval": 0.55,
+        "markSeconds": 0.95,
+        "markRadius": 2.6,
+        "leadFactor": 0.45,
+        "accentColor": "#ff6a4a",
+        "signature": "Cleaver"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 6
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "rushing-charge",
+        "gnolls"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "rushing-charge",
+        "gnolls",
+        "head-butt"
+      ],
+      "say": "More bones to gnaw on...",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "rushing-charge",
+        "gnolls",
+        "head-butt",
+        "eviscerate"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1.2
+    }
+  ],
+  "deathDrops": [
+    "health-mega",
+    "shot-large",
+    "mana-large"
+  ]
+}

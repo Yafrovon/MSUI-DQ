@@ -151,7 +151,7 @@ public partial class SpellSourceMotion : Node3D
             void fragment(){vec4 texel=texture(albedo_tex,UV)*COLOR;ALBEDO=texel.rgb;ALPHA=texel.a;}
             """};
     }
-    public void BindParticles(CpuParticles3D cpu,JsonObject emitter,SpellEmitterRecipe? settings,string phase,float speed)
+    public void BindParticles(CpuParticles3D cpu,JsonObject emitter,SpellEmitterRecipe? settings,string phase,float speed,bool continuous=false)
     {
         JsonNode? animation=emitter["animation"],tracks=animation?["tracks"];
         SpellCurve? Track(string key)=>SpellCurve.Read(tracks,key);
@@ -185,14 +185,14 @@ public partial class SpellSourceMotion : Node3D
             float v=velocity?.At(time)??Read("speed"),spreadValue=spread?.At(time)??Read("spread"),variationValue=Math.Abs(variation?.At(time)??Read("variation"));
             cpu.Direction=v<0?Vector3.Down:Vector3.Up;cpu.InitialVelocityMin=Math.Max(0,Math.Abs(v)*(1-variationValue))*(float)(settings?.SpeedMultiplier??1)*speed;
             cpu.InitialVelocityMax=Math.Abs(v)*(1+variationValue)*(float)(settings?.SpeedMultiplier??1)*speed;
-            if(lifetime is not null)cpu.Lifetime=Math.Clamp(lifetime.At(time)*(float)(settings?.LifetimeMultiplier??1),.08f,3f)/speed;
+            if(lifetime is not null)cpu.Lifetime=Math.Clamp(lifetime.At(time)*(float)(settings?.LifetimeMultiplier??1),.08f,continuous?60f:3f)/speed;
             cpu.Gravity=new Vector3(0,-(gravity?.At(time)??Read("gravity"))*speed*speed,0);cpu.Spread=Math.Clamp(Mathf.RadToDeg(spreadValue),0,180);
             cpu.EmissionBoxExtents=new Vector3(Math.Abs(length?.At(time)??Read("areaLength")),.02f,Math.Abs(width?.At(time)??Read("areaWidth")))*.5f;
             // Changing CPU Amount clears live particles. Modulate emission time instead, preserving each existing particle.
             double dt=Math.Max(.00001,time-previousTime);previousTime=time;
             emissionDebt+=dt*Math.Clamp((rate?.At(time)??Read("rate"))/maximumRate,0,1);
             bool emit=emissionDebt>=dt*.5;if(emit)emissionDebt-=dt;
-            cpu.Emitting=time<emissionWindow&&(enabled?.At(time)??1)>.5f&&emit;
+            cpu.Emitting=(continuous||time<emissionWindow)&&(enabled?.At(time)??1)>.5f&&emit;
         });
     }
 }

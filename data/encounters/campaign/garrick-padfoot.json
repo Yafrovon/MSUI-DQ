@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "key": "garrick-padfoot",
+  "name": "Garrick Padfoot",
+  "primaryEntry": 103,
+  "displayIds": [
+    2073
+  ],
+  "health": 720,
+  "speedFactor": 0.72,
+  "detectionRange": 0,
+  "capsuleRadius": 0.5,
+  "capsuleHeight": 1.8,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "creature_template 103; broadcast 1866, 1867",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json",
+    "note": "Garrick has no spell of his own in the source; his kick and knives use Snap Kick 8646, the Defias Bandits' own, on the same faction."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 0,
+    "clip": "Attack1H",
+    "tellSeconds": 0.6,
+    "damage": 12,
+    "range": 2.0,
+    "arcDegrees": 120,
+    "cadenceSeconds": 1.2
+  },
+  "patterns": [
+    {
+      "id": "snap-kick",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 8646,
+        "clip": "Attack1H",
+        "tellSeconds": 0.9,
+        "damage": 14,
+        "range": 40,
+        "dashSpeedFactor": 2.4,
+        "dashSeconds": 0.8,
+        "playerEffect": "Push",
+        "pushSpeed": 13,
+        "accentColor": "#ffcf7a"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 2
+    },
+    {
+      "id": "knives",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 8646,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 11,
+        "range": 60,
+        "projectileSpeed": 19,
+        "burstCount": 2,
+        "burstInterval": 0.3,
+        "leadFactor": 0,
+        "accent": "bolt",
+        "accentColor": "#d8d8e8",
+        "accentRank": 1,
+        "signature": "Knives"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 3.5,
+      "fanCount": 3,
+      "fanDegrees": 24
+    },
+    {
+      "id": "brothers",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 8646,
+        "clip": "Attack1H",
+        "tellSeconds": 1.0,
+        "damage": 12,
+        "range": 14,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 11,
+        "burstCount": 1,
+        "burstInterval": 0.95,
+        "accentColor": "#ff8a4a",
+        "signature": "Howl"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 5
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "knives"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "knives",
+        "snap-kick"
+      ],
+      "say": "The Brotherhood will not tolerate your actions.",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "knives",
+        "snap-kick",
+        "brothers"
+      ],
+      "say": "Feel the power of the Brotherhood!",
+      "cadenceMultiplier": 1.15
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "arrows-large"
+  ]
+}

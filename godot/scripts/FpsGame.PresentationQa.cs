@@ -16,15 +16,31 @@ public partial class FpsGame
             foreach(var e in _enemies.ToArray())RemoveEnemy(e);
             _body!.Scripted=true;_rig!.Scripted=true;_body.ScriptedInput=new Player.PlayerBody.ScriptedMove(0,0,false);
             await Physics(50);Vector3 home=_body.GlobalPosition;
-            _shell!.Show("main");await Capture("main-menu");_shell.Show("pause");await Capture("pause-menu");_shell.Show("options");await Capture("options");_shell.Close();
+            _shell!.Show("pause");await Capture("pause-menu");_shell.Show("options");await Capture("options");_shell.Close();
             _vitals.ResetToCheckpoint(100,75,ArmorTier.Light);SelectVoice("orc","female");await Capture("portrait-orc-female");
             int vocals=_audio?.VocalCount??0;
             foreach(string race in new[]{"human","orc","dwarf","nightelf","scourge","tauren","gnome","troll"})foreach(string sex in new[]{"male","female"}){SelectVoice(race,sex);await Physics(12);}
             SelectVoice("human","male");
-            _rig.Arsenal.Select(1);_rig.ScriptedInput=new ArsenalInput(false,true,false);
-            await Physics(58);_rig.ScriptedInput=ArsenalInput.None;await Physics(3);await Capture("wand-cooldown");
-            float wandCooldown=_rig.Arsenal.CooldownRemaining(ModeSlot.Secondary);
-            await Physics(250);await Capture("hud-ready");
+            // DEC-081/101: the starter is a shotgun. Exercise the wand's own paid secondary.
+            var arsenal = _rig.Arsenal;
+            arsenal.Give("wand");
+            var wand = arsenal.Definition("wand")!;
+            var secondary = wand.Mode(ModeSlot.Secondary)!;
+            arsenal.Select(wand.Slot);
+            arsenal.AddAmmo(AmmoKind.Mana, 2 * secondary.AmmoCost);
+            int mana = arsenal.Ammo(AmmoKind.Mana), shots = _rig.ShotsFired;
+            _rig.ScriptedInput = new ArsenalInput(false, true, false);
+            await Physics(3);
+            _rig.ScriptedInput = ArsenalInput.None;
+            float wandCooldown = arsenal.CooldownRemaining(ModeSlot.Secondary);
+            int manaSpent = mana - arsenal.Ammo(AmmoKind.Mana);
+            bool wandFired = arsenal.ActiveId == wand.Id && _rig.ShotsFired == shots + 1
+                && manaSpent > 0 && manaSpent == secondary.AmmoCost
+                && wandCooldown > 0 && Math.Abs(wandCooldown - secondary.CooldownSeconds) <= 3 * Fps.Core.Tick.Seconds;
+            await Capture("wand-cooldown");
+            await Physics((int)Math.Ceiling(secondary.CooldownSeconds / Fps.Core.Tick.Seconds));
+            bool wandReady = arsenal.CooldownRemaining(ModeSlot.Secondary) == 0;
+            await Capture("hud-ready");
             foreach(string weapon in new[]{"fire-staff","frost-staff"})
             {
                 _rig.Arsenal.Give(weapon);_rig.Arsenal.AddAmmo(AmmoKind.Mana,120);
@@ -47,8 +63,8 @@ public partial class FpsGame
                 _body.ProcessMode=ProcessModeEnum.Inherit;_body.Place(home,0);
             }
             _audio?.AuditDecoding(Path.Combine(root,"audio-decoding.json"));
-            bool pass=wandCooldown>3&&grounded>0&&jumps>0&&lavaLost is >=29 and <=31&&_audio is {MusicPlaying:true}&&_audio.VocalCount-vocals>=16;
-            File.WriteAllText(Path.Combine(root,"results.json"),JsonSerializer.Serialize(new{pass,build=typeof(FpsGame).Assembly.ManifestModule.ModuleVersionId,seed=_run!.Seed,inputSource="injected presentation input; lava uses a held standing pose on a source MLIQ quad",groundedTremors=grounded,jumpedTremors=jumps,lavaDamageIn60Ticks=lavaLost,vocals=(_audio?.VocalCount??0)-vocals,audio=_audio?.Diagnostics()},new JsonSerializerOptions{WriteIndented=true}));
+            bool pass=wandFired&&wandReady&&grounded>0&&jumps>0&&lavaLost is >=29 and <=31&&_audio is {MusicPlaying:true}&&_audio.VocalCount-vocals>=16;
+            File.WriteAllText(Path.Combine(root,"results.json"),JsonSerializer.Serialize(new{pass,build=typeof(FpsGame).Assembly.ManifestModule.ModuleVersionId,seed=_run!.Seed,profile="isolated QA",inputSource="injected presentation input, wand and mana; lava uses a held standing pose on a source MLIQ quad",wandFired,wandCooldown,manaSpent,wandReady,groundedTremors=grounded,jumpedTremors=jumps,lavaDamageIn60Ticks=lavaLost,vocals=(_audio?.VocalCount??0)-vocals,audio=_audio?.Diagnostics()},new JsonSerializerOptions{WriteIndented=true}));
             GD.Print($"[presentation-qa] {(pass?"PASS":"FAIL")} {root}");GetTree().Quit(pass?0:1);
         }
         catch(Exception ex){GD.PrintErr(ex);GetTree().Quit(1);}

@@ -36,8 +36,17 @@ public partial class FpsGame
             var recipe=new SpellPresentationVariant{SourceSpellId=attack.SpellId};
             _spellVisuals?.PrepareAssets(recipe,"travel");_spellVisuals?.PrepareAssets(recipe,"impact");
             var watch=System.Diagnostics.Stopwatch.StartNew();var samples=new List<double>();int serial=0,minProjectiles=int.MaxValue;ulong previous=Time.GetTicksUsec();
+            // DEC-102. --spells keeps six boss windups of solid shapes in the air and fires a gun's rune circle twice a second.
+            bool spells=OS.GetCmdlineUserArgs().Contains("--spells");var forms=new[]{Fps.Core.Enemies.SpellForm.Orrery,Fps.Core.Enemies.SpellForm.Fangs,Fps.Core.Enemies.SpellForm.Solar,Fps.Core.Enemies.SpellForm.Kiln,Fps.Core.Enemies.SpellForm.Shackles,Fps.Core.Enemies.SpellForm.Glacier};
+            double nextCast=0,nextShot=0;int casts=0;
             while(watch.Elapsed.TotalSeconds<35)
             {
+                if(spells&&watch.Elapsed.TotalSeconds>nextCast)
+                {
+                    nextCast+=.25;var actor=actors[casts%actors.Count];
+                    Conjuration.Cast(actor,attack with{Signature=forms[casts++%forms.Length],TellSeconds=1.5f,AccentColor="#ff8a3a"},actor.GlobalPosition,Vector3.Back,1.8f,true);
+                }
+                if(spells&&watch.Elapsed.TotalSeconds>nextShot){nextShot+=.5;var eye=_body.Camera;MagicBullet.Muzzle(_fxRoot!,Fps.Core.Weapons.ShotLook.Starforge,new Color("ff7a1a"),eye.GlobalPosition-eye.GlobalBasis.Z*.6f,-eye.GlobalBasis.Z);}
                 _vitals.ResetToCheckpoint(200,200,ArmorTier.Heavy);
                 int live=_fxRoot!.GetChildren().OfType<EnemyProjectile>().Count(p=>!p.IsQueuedForDeletion());
                 for(int i=live;i<64;i++)

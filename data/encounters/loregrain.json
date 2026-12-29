@@ -120,6 +120,7 @@
     }
   ],
   "deathDrops": [
+    "key-shadowforge",
     "health-large",
     "mana-large",
     "arrows-large",

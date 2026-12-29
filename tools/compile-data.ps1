@@ -50,6 +50,18 @@ try {
     $fpsNav=Start-Process -FilePath $Godot -ArgumentList '--headless --path godot -- --bake-navmesh' -WindowStyle Hidden -RedirectStandardOutput $fpsNavLog -RedirectStandardError $fpsNavErr -PassThru -Wait
     $fpsReceipt.stages+=@{name='navigation';exitCode=$fpsNav.ExitCode;log='navmesh-build.log'}
     if ($fpsNav.ExitCode -ne 0 -or !(Test-Path -LiteralPath (Join-Path $fpsWorld 'navmesh.res'))) { throw 'Navigation bake failed; inspect its local logs.' }
+    # DEC-106: the campaign's outdoor worlds, then one floor map per chapter.
+    foreach($fpsTiled in @((Get-Content -LiteralPath 'data/build/worlds.json' -Raw | ConvertFrom-Json).worlds | Where-Object { $_.tiles })) {
+        Invoke-FpsStage "$($fpsTiled.map) world" 'dotnet' (@($fpsCompiler,'tiles','--client-data',$ClientData,'--output',(Join-Path $OutputRoot "world/$($fpsTiled.output)"),'--map',$fpsTiled.map,'--tiles',$fpsTiled.tiles)+$fpsForceArgs)
+        foreach($fpsChapter in $fpsTiled.chapters) {
+            $fpsFloor=Join-Path $OutputRoot "world/$($fpsTiled.output)/nav-$fpsChapter.scn"
+            if ((Test-Path -LiteralPath $fpsFloor) -and !$Force) { continue }
+            $fpsNavLog=Join-Path $OutputRoot "navmesh-$fpsChapter.log"
+            $fpsNav=Start-Process -FilePath $Godot -ArgumentList "--headless --path godot -- --bake-navmesh --chapter=$fpsChapter" -WindowStyle Hidden -RedirectStandardOutput $fpsNavLog -RedirectStandardError (Join-Path $OutputRoot "navmesh-$fpsChapter.err") -PassThru -Wait
+            $fpsReceipt.stages+=@{name="navigation $fpsChapter";exitCode=$fpsNav.ExitCode;log="navmesh-$fpsChapter.log"}
+            if ($fpsNav.ExitCode -ne 0 -or !(Test-Path -LiteralPath $fpsFloor)) { throw "Navigation bake failed for $fpsChapter; inspect its local logs." }
+        }
+    }
     # DEC-092: remember the selected editor locally for subsequent play.cmd launches.
     $fpsLocal=Join-Path $fpsRepo '_work'
     New-Item -ItemType Directory -Path $fpsLocal -Force | Out-Null

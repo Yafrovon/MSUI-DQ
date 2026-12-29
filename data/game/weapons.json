@@ -59,13 +59,18 @@
           "ammoType": "Shot",
           "instantHit": true,
           "pressOnly": true,
-          "cooldownSeconds": 1.6
+          "cooldownSeconds": 1.6,
+          "look": "Ironbolt",
+          "tint": "#ffc247",
+          "iconSpellId": 20904,
+          "layerSoundKitId": 5416,
+          "impactSoundKitId": 139
         }
       ],
       "itemProfiles": [
         {
           "itemEntry": 15323,
-          "description": "Unlimited LMB shotgun; instant RMB pierces up to3 enemies for65damage each, costs2 shells, then1.6s recovery.",
+          "description": "Unlimited blast. RMB: a golden round through up to three enemies, 65 each, 2 shells.",
           "modes": [
             {
               "slot": "Primary",
@@ -93,7 +98,57 @@
               "ammoType": "Shot",
               "instantHit": true,
               "pressOnly": true,
-              "cooldownSeconds": 1.6
+              "cooldownSeconds": 1.6,
+              "look": "Ironbolt",
+              "tint": "#ffc247",
+              "iconSpellId": 20904,
+              "layerSoundKitId": 5416,
+              "impactSoundKitId": 139
+            }
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "itemEntry": 2100,
+          "name": "Precisely Calibrated Boomstick",
+          "boss": "argelmach",
+          "description": "Still unlimited, heavier and faster. RMB: a violet round that bends from one enemy to the next, up to five.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Pellets",
+              "kitSpellId": 3018,
+              "refirePerSecond": 1.6,
+              "damage": 6,
+              "pelletCount": 8,
+              "spreadDegrees": 3,
+              "ammoCost": 0,
+              "visualScale": 0.5,
+              "visualSeconds": 0.3,
+              "fireSoundKitId": 1148,
+              "centerPellets": true,
+              "layerSoundKitId": 1147
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Pierce",
+              "kitSpellId": 3018,
+              "pierceCount": 5,
+              "damage": 105,
+              "ammoCost": 2,
+              "refirePerSecond": 1,
+              "fireSoundKitId": 1148,
+              "ammoType": "Shot",
+              "instantHit": true,
+              "pressOnly": true,
+              "cooldownSeconds": 1.2,
+              "look": "Seeker",
+              "tint": "#9a7bff",
+              "iconSpellId": 3044,
+              "chainYards": 10,
+              "layerSoundKitId": 5414,
+              "impactSoundKitId": 6539
             }
           ]
         }
@@ -110,10 +165,8 @@
       "targets": 3,
       "rewards": "Close in, fire, back out; Rushers.",
       "displayCandidates": [
-        13139,
         11629,
-        13146,
-        2099
+        13146
       ],
       "modes": [
         {
@@ -131,50 +184,28 @@
           "slot": "Secondary",
           "archetype": "Charge",
           "kitSpellId": 3018,
-          "chargeSeconds": 0.6,
-          "releases": "Pierce",
-          "pierceCount": 3,
-          "damage": 120,
+          "chargeSeconds": 0.9,
+          "releases": "Rocket",
+          "damage": 170,
           "ammoCost": 2,
           "refirePerSecond": 1,
-          "fireSoundKitId": 1148,
-          "autoCharge": true
+          "fireSoundKitId": 6266,
+          "autoCharge": true,
+          "look": "Tracer",
+          "tint": "#ff5a24",
+          "iconSpellId": 2120,
+          "projectileSpeed": 95,
+          "splashRadius": 3,
+          "splashDamage": 60,
+          "selfDamageFraction": 0.3,
+          "layerSoundKitId": 5415,
+          "impactSoundKitId": 1507
         }
       ],
       "itemProfiles": [
         {
-          "itemEntry": 13139,
-          "description": "Charged three-target slug.",
-          "modes": [
-            {
-              "slot": "Primary",
-              "archetype": "Pellets",
-              "kitSpellId": 3018,
-              "refirePerSecond": 1.2,
-              "damage": 7,
-              "pelletCount": 8,
-              "spreadDegrees": 12,
-              "ammoCost": 1,
-              "fireSoundKitId": 1148
-            },
-            {
-              "slot": "Secondary",
-              "archetype": "Charge",
-              "kitSpellId": 3018,
-              "chargeSeconds": 0.6,
-              "releases": "Pierce",
-              "pierceCount": 3,
-              "damage": 120,
-              "ammoCost": 2,
-              "refirePerSecond": 1,
-              "fireSoundKitId": 1148,
-              "autoCharge": true
-            }
-          ]
-        },
-        {
           "itemEntry": 11629,
-          "description": "Charged heavy single-target slug.",
+          "description": "Eight pellets. RMB: charge a red tracer that bursts black where it lands.",
           "modes": [
             {
               "slot": "Primary",
@@ -192,19 +223,27 @@
               "archetype": "Charge",
               "kitSpellId": 3018,
               "chargeSeconds": 0.9,
-              "releases": "Pierce",
-              "pierceCount": 1,
+              "releases": "Rocket",
               "damage": 170,
               "ammoCost": 2,
               "refirePerSecond": 1,
-              "fireSoundKitId": 1148,
-              "autoCharge": true
+              "fireSoundKitId": 6266,
+              "autoCharge": true,
+              "look": "Tracer",
+              "tint": "#ff5a24",
+              "iconSpellId": 2120,
+              "projectileSpeed": 95,
+              "splashRadius": 3,
+              "splashDamage": 60,
+              "selfDamageFraction": 0.3,
+              "layerSoundKitId": 5415,
+              "impactSoundKitId": 1507
             }
           ]
         },
         {
           "itemEntry": 13146,
-          "description": "Charged close-range double scatter.",
+          "description": "Eight pellets. RMB: charge sixteen burning pellets for close range.",
           "modes": [
             {
               "slot": "Primary",
@@ -215,7 +254,7 @@
               "pelletCount": 8,
               "spreadDegrees": 12,
               "ammoCost": 1,
-              "fireSoundKitId": 1148
+              "fireSoundKitId": 6489
             },
             {
               "slot": "Secondary",
@@ -229,38 +268,56 @@
               "refirePerSecond": 1,
               "pelletCount": 16,
               "spreadDegrees": 18,
-              "fireSoundKitId": 1148,
-              "autoCharge": true
+              "fireSoundKitId": 6489,
+              "autoCharge": true,
+              "look": "Scatter",
+              "tint": "#ffb24a",
+              "iconSpellId": 19503,
+              "layerSoundKitId": 5415,
+              "impactSoundKitId": 3181
             }
           ]
-        },
+        }
+      ],
+      "upgrades": [
         {
           "itemEntry": 2099,
-          "description": "Charged long-line four-target slug.",
+          "name": "Dwarven Hand Cannon",
+          "boss": "fineous",
+          "description": "Ten heavy pellets. RMB: half a second, then a molten shell and a six-yard explosion.",
           "modes": [
             {
               "slot": "Primary",
               "archetype": "Pellets",
               "kitSpellId": 3018,
-              "refirePerSecond": 1.2,
-              "damage": 7,
-              "pelletCount": 8,
+              "refirePerSecond": 1.3,
+              "damage": 9,
+              "pelletCount": 10,
               "spreadDegrees": 12,
               "ammoCost": 1,
-              "fireSoundKitId": 1148
+              "fireSoundKitId": 6489,
+              "layerSoundKitId": 1148
             },
             {
               "slot": "Secondary",
               "archetype": "Charge",
               "kitSpellId": 3018,
-              "chargeSeconds": 0.7,
-              "releases": "Pierce",
-              "pierceCount": 4,
-              "damage": 100,
+              "chargeSeconds": 0.5,
+              "releases": "Rocket",
+              "damage": 240,
               "ammoCost": 2,
               "refirePerSecond": 1,
-              "fireSoundKitId": 1148,
-              "autoCharge": true
+              "fireSoundKitId": 1400,
+              "autoCharge": true,
+              "look": "Starforge",
+              "tint": "#ff7a1a",
+              "iconSpellId": 11366,
+              "projectileSpeed": 62,
+              "splashRadius": 6,
+              "splashDamage": 160,
+              "selfDamageFraction": 0.12,
+              "layerSoundKitId": 3077,
+              "impactSoundKitId": 4100
             }
           ]
         }
@@ -278,8 +335,7 @@
       "rewards": "Track a target while circle-strafing; the nailgun.",
       "displayCandidates": [
         13022,
-        11628,
-        2824
+        11628
       ],
       "modes": [
         {
@@ -290,7 +346,8 @@
           "damage": 19,
           "projectileSpeed": 74,
           "ammoCost": 1,
-          "fireSoundKitId": 1146
+          "fireSoundKitId": 1146,
+          "tint": "#ffe08a"
         },
         {
           "slot": "Secondary",
@@ -302,7 +359,9 @@
           "fieldSeconds": 6,
           "fieldDamagePerSecond": 20,
           "ammoCost": 10,
-          "fireSoundKitId": 1146
+          "fireSoundKitId": 1146,
+          "tint": "#b8ff8a",
+          "layerSoundKitId": 5418
         }
       ],
       "itemProfiles": [
@@ -318,7 +377,8 @@
               "damage": 19,
               "projectileSpeed": 74,
               "ammoCost": 1,
-              "fireSoundKitId": 1146
+              "fireSoundKitId": 1146,
+              "tint": "#ffe08a"
             },
             {
               "slot": "Secondary",
@@ -330,7 +390,9 @@
               "fieldSeconds": 6,
               "fieldDamagePerSecond": 20,
               "ammoCost": 10,
-              "fireSoundKitId": 1146
+              "fireSoundKitId": 1146,
+              "tint": "#b8ff8a",
+              "layerSoundKitId": 5418
             }
           ]
         },
@@ -346,7 +408,8 @@
               "damage": 19,
               "projectileSpeed": 74,
               "ammoCost": 1,
-              "fireSoundKitId": 1146
+              "fireSoundKitId": 1146,
+              "tint": "#ff9a66"
             },
             {
               "slot": "Secondary",
@@ -360,37 +423,52 @@
               "ammoCost": 6,
               "refirePerSecond": 1,
               "fireSoundKitId": 1146,
-              "autoCharge": true
+              "autoCharge": true,
+              "look": "Gale",
+              "tint": "#ff6a3a",
+              "layerSoundKitId": 5415,
+              "impactSoundKitId": 4296
             }
           ]
-        },
+        }
+      ],
+      "upgrades": [
         {
           "itemEntry": 2824,
-          "description": "Charge a five-arrow burst.",
+          "name": "Hurricane",
+          "boss": "ribbly",
+          "description": "Eight arrows a second. The charge looses nine at once.",
           "modes": [
             {
               "slot": "Primary",
               "archetype": "Bolt",
               "kitSpellId": 2643,
-              "refirePerSecond": 6,
-              "damage": 19,
-              "projectileSpeed": 74,
+              "refirePerSecond": 8,
+              "damage": 22,
+              "projectileSpeed": 80,
               "ammoCost": 1,
-              "fireSoundKitId": 1146
+              "fireSoundKitId": 1146,
+              "look": "Gale",
+              "tint": "#9fe8ff"
             },
             {
               "slot": "Secondary",
               "archetype": "Charge",
               "kitSpellId": 2643,
-              "chargeSeconds": 0.45,
+              "chargeSeconds": 0.3,
               "releases": "Bolt",
-              "releaseCount": 5,
-              "damage": 24,
-              "projectileSpeed": 60,
+              "releaseCount": 9,
+              "damage": 27,
+              "projectileSpeed": 68,
               "ammoCost": 5,
               "refirePerSecond": 1,
               "fireSoundKitId": 1146,
-              "autoCharge": true
+              "autoCharge": true,
+              "look": "Gale",
+              "tint": "#d6f6ff",
+              "iconSpellId": 3044,
+              "layerSoundKitId": 5674,
+              "impactSoundKitId": 4296
             }
           ]
         }
@@ -407,8 +485,7 @@
       "targets": 8,
       "rewards": "Fireball for corridors; slow white Arcane Orb super for grouped enemies. Keep distance from the large explosion.",
       "displayCandidates": [
-        11750,
-        812
+        11750
       ],
       "modes": [
         {
@@ -498,50 +575,65 @@
               "showCastVisual": false
             }
           ]
-        },
+        }
+      ],
+      "upgrades": [
         {
-          "itemEntry": 812,
-          "description": "Slower white siege orb: broader explosion, lower direct impact.",
+          "itemEntry": 11809,
+          "name": "Flame Wrath",
+          "boss": "flamelash",
+          "description": "Every fireball leaves the ground burning. The orb bursts ten yards wide.",
+          "glow": "#ff5a1c",
           "modes": [
             {
               "slot": "Primary",
               "archetype": "Rocket",
               "kitSpellId": 133,
               "refirePerSecond": 1,
-              "damage": 140,
+              "damage": 170,
               "projectileSpeed": 30,
-              "splashRadius": 4,
-              "splashDamage": 90,
-              "selfDamageFraction": 0.5,
+              "splashRadius": 5,
+              "splashDamage": 110,
+              "selfDamageFraction": 0.409,
               "ammoCost": 5,
-              "fireSoundKitId": 1484,
-              "showCastVisual": false
+              "fireSoundKitId": 3077,
+              "showCastVisual": false,
+              "fieldRadius": 2.6,
+              "fieldSeconds": 3,
+              "fieldDamagePerSecond": 30,
+              "tint": "#ff3a12",
+              "impactSoundKitId": 1507
             },
             {
               "slot": "Secondary",
               "archetype": "Rocket",
               "kitSpellId": 13748,
               "accent": "arcane-orb",
-              "refirePerSecond": 0.4,
+              "refirePerSecond": 0.5,
               "ammoCost": 25,
-              "damage": 240,
-              "projectileSpeed": 8,
+              "damage": 360,
+              "projectileSpeed": 12,
               "splashRadius": 10,
-              "splashDamage": 280,
-              "selfDamageFraction": 0.5,
+              "splashDamage": 300,
+              "selfDamageFraction": 0.4,
               "fireSoundKitId": 1641,
               "showCastVisual": false,
-              "travelParticleScale": 0.2
+              "travelParticleScale": 0.2,
+              "tint": "#ffae2a",
+              "layerSoundKitId": 5415,
+              "impactSoundKitId": 7315
             },
             {
               "slot": "Tertiary",
               "archetype": "Hitscan",
               "kitSpellId": 2948,
-              "refirePerSecond": 3,
-              "damage": 20,
+              "refirePerSecond": 3.5,
+              "damage": 30,
               "ammoCost": 1,
               "fireSoundKitId": 1484,
-              "showCastVisual": false
+              "showCastVisual": false,
+              "tint": "#ff3a12",
+              "layerSoundKitId": 5755
             }
           ]
         }
@@ -692,7 +784,8 @@
               "ammoCost": 30,
               "damage": 220,
               "fireSoundKitId": 2561,
-              "showCastVisual": false
+              "showCastVisual": false,
+              "tint": "#b58aff"
             },
             {
               "slot": "Tertiary",
@@ -743,7 +836,8 @@
               "ammoCost": 20,
               "damage": 150,
               "fireSoundKitId": 2561,
-              "showCastVisual": false
+              "showCastVisual": false,
+              "tint": "#7dffc8"
             },
             {
               "slot": "Tertiary",
@@ -760,6 +854,66 @@
               },
               "fireSoundKitId": 3076,
               "showCastVisual": false
+            }
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "itemEntry": 943,
+          "name": "Warden Staff",
+          "boss": "stilgiss",
+          "description": "Colder bolts, a stronger channel for less mana, and a nine-yard nova.",
+          "modes": [
+            {
+              "slot": "Primary",
+              "archetype": "Bolt",
+              "kitSpellId": 116,
+              "refirePerSecond": 2.2,
+              "damage": 84,
+              "projectileSpeed": 37,
+              "ammoCost": 2,
+              "enemyStatus": {
+                "kind": "Slow",
+                "seconds": 3,
+                "factor": 0.5
+              },
+              "fireSoundKitId": 5417,
+              "showCastVisual": false,
+              "travelParticleScale": 0.5,
+              "hiddenTravelEmitter": 2,
+              "tint": "#d8f4ff",
+              "impactSoundKitId": 9060
+            },
+            {
+              "slot": "Secondary",
+              "archetype": "Beam",
+              "kitSpellId": 403,
+              "accent": "lightning",
+              "refirePerSecond": 10,
+              "ammoCost": 20,
+              "damage": 260,
+              "fireSoundKitId": 5435,
+              "showCastVisual": false,
+              "tint": "#ffe27a"
+            },
+            {
+              "slot": "Tertiary",
+              "archetype": "Burst",
+              "kitSpellId": 122,
+              "refirePerSecond": 0.5,
+              "damage": 70,
+              "splashRadius": 9,
+              "ammoCost": 8,
+              "enemyStatus": {
+                "kind": "Freeze",
+                "seconds": 2.5,
+                "factor": 0
+              },
+              "fireSoundKitId": 3076,
+              "showCastVisual": false,
+              "tint": "#d8f4ff",
+              "layerSoundKitId": 6616
             }
           ]
         }
@@ -790,7 +944,8 @@
           "pierceCount": 2,
           "cooldownSeconds": 0,
           "slot": "Primary",
-          "fireSoundKitId": 3091
+          "fireSoundKitId": 3091,
+          "tint": "#cfdcff"
         },
         {
           "archetype": "Burst",
@@ -803,7 +958,8 @@
           "pierceCount": 1,
           "cooldownSeconds": 1.4,
           "slot": "Secondary",
-          "fireSoundKitId": 3091
+          "fireSoundKitId": 3091,
+          "tint": "#eef3ff"
         }
       ],
       "floorOnly": true,
@@ -822,7 +978,8 @@
               "pierceCount": 2,
               "cooldownSeconds": 0,
               "slot": "Primary",
-              "fireSoundKitId": 3091
+              "fireSoundKitId": 3091,
+              "tint": "#cfdcff"
             },
             {
               "archetype": "Burst",
@@ -835,10 +992,52 @@
               "pierceCount": 1,
               "cooldownSeconds": 1.4,
               "slot": "Secondary",
-              "fireSoundKitId": 3091
+              "fireSoundKitId": 3091,
+              "tint": "#eef3ff"
             }
           ],
           "description": "Cut through a pair or thrust at one distant target."
+        }
+      ],
+      "upgrades": [
+        {
+          "itemEntry": 11786,
+          "name": "Stone of the Earth",
+          "boss": "panzor",
+          "description": "A slab of a sword. Longer reach, three at a cut, and a thrust that ends fights.",
+          "modes": [
+            {
+              "archetype": "Burst",
+              "kitSpellId": 845,
+              "damage": 112,
+              "refirePerSecond": 1.8,
+              "showCastVisual": false,
+              "splashRadius": 4.3,
+              "spreadDegrees": 120,
+              "pierceCount": 3,
+              "cooldownSeconds": 0,
+              "slot": "Primary",
+              "fireSoundKitId": 7081,
+              "tint": "#e0a85a",
+              "impactSoundKitId": 3620
+            },
+            {
+              "archetype": "Burst",
+              "kitSpellId": 15580,
+              "damage": 250,
+              "refirePerSecond": 1,
+              "showCastVisual": false,
+              "splashRadius": 6,
+              "spreadDegrees": 32,
+              "pierceCount": 1,
+              "cooldownSeconds": 1.3,
+              "slot": "Secondary",
+              "fireSoundKitId": 7081,
+              "tint": "#ffcf80",
+              "layerSoundKitId": 3091,
+              "impactSoundKitId": 3620
+            }
+          ]
         }
       ]
     },
@@ -863,7 +1062,7 @@
           "refirePerSecond": 3.6,
           "showCastVisual": false,
           "projectileSpeed": 48,
-          "fireSoundKitId": 1484,
+          "fireSoundKitId": 5415,
           "slot": "Primary"
         },
         {
@@ -895,7 +1094,7 @@
               "refirePerSecond": 3.6,
               "showCastVisual": false,
               "projectileSpeed": 48,
-              "fireSoundKitId": 1484,
+              "fireSoundKitId": 5415,
               "slot": "Primary"
             },
             {
@@ -917,12 +1116,55 @@
           ],
           "description": "Strafe while stitching a line of sparks or spend mana to detonate a pack."
         }
+      ],
+      "upgrades": [
+        {
+          "itemEntry": 13004,
+          "name": "Torch of Austen",
+          "boss": "plugger",
+          "description": "Hotter sparks. RMB: five burning brands in a fan.",
+          "glow": "#ff7a26",
+          "modes": [
+            {
+              "archetype": "Bolt",
+              "kitSpellId": 2948,
+              "damage": 44,
+              "refirePerSecond": 4,
+              "showCastVisual": false,
+              "projectileSpeed": 48,
+              "fireSoundKitId": 5415,
+              "slot": "Primary",
+              "tint": "#ffb02e",
+              "layerSoundKitId": 5755
+            },
+            {
+              "archetype": "Rocket",
+              "kitSpellId": 133,
+              "damage": 46,
+              "refirePerSecond": 1,
+              "showCastVisual": false,
+              "ammoType": "Mana",
+              "ammoCost": 4,
+              "projectileSpeed": 40,
+              "splashRadius": 2.5,
+              "splashDamage": 30,
+              "selfDamageFraction": 0.13,
+              "cooldownSeconds": 1.1,
+              "fireSoundKitId": 38,
+              "slot": "Secondary",
+              "tint": "#ffb02e",
+              "impactSoundKitId": 8392,
+              "iconSpellId": 11366,
+              "releaseCount": 5
+            }
+          ]
+        }
       ]
     },
     {
       "id": "crossbow",
       "slot": 8,
-      "name": "Blackcrow",
+      "name": "Skull Splitting Crossbow",
       "family": "crossbow",
       "ammo": "Arrows",
       "range": "long",
@@ -930,7 +1172,7 @@
       "targets": 2,
       "rewards": "Line up distant heads. A heavy bolt punches through six bodies.",
       "displayCandidates": [
-        12651
+        13039
       ],
       "modes": [
         {
@@ -943,7 +1185,10 @@
           "instantHit": true,
           "ammoCost": 1,
           "fireSoundKitId": 1146,
-          "slot": "Primary"
+          "slot": "Primary",
+          "look": "Quarrel",
+          "tint": "#cfe0ff",
+          "layerSoundKitId": 1147
         },
         {
           "archetype": "Pierce",
@@ -956,13 +1201,17 @@
           "ammoCost": 4,
           "fireSoundKitId": 1146,
           "cooldownSeconds": 2,
-          "slot": "Secondary"
+          "slot": "Secondary",
+          "look": "Ironbolt",
+          "tint": "#ffe9a8",
+          "layerSoundKitId": 1148,
+          "impactSoundKitId": 139
         }
       ],
       "floorOnly": false,
       "itemProfiles": [
         {
-          "itemEntry": 12651,
+          "itemEntry": 13039,
           "modes": [
             {
               "archetype": "Pierce",
@@ -974,7 +1223,10 @@
               "instantHit": true,
               "ammoCost": 1,
               "fireSoundKitId": 1146,
-              "slot": "Primary"
+              "slot": "Primary",
+              "look": "Quarrel",
+              "tint": "#cfe0ff",
+              "layerSoundKitId": 1147
             },
             {
               "archetype": "Pierce",
@@ -987,17 +1239,63 @@
               "ammoCost": 4,
               "fireSoundKitId": 1146,
               "cooldownSeconds": 2,
-              "slot": "Secondary"
+              "slot": "Secondary",
+              "look": "Ironbolt",
+              "tint": "#ffe9a8",
+              "layerSoundKitId": 1148,
+              "impactSoundKitId": 139
             }
           ],
           "description": "Line up distant heads. A heavy bolt punches through six bodies."
+        }
+      ],
+      "upgrades": [
+        {
+          "itemEntry": 13040,
+          "name": "Heartseeking Crossbow",
+          "boss": "doomgrip",
+          "description": "Bolts pass through four. The heavy one passes through nine.",
+          "modes": [
+            {
+              "archetype": "Pierce",
+              "kitSpellId": 19434,
+              "damage": 155,
+              "refirePerSecond": 1.4,
+              "showCastVisual": false,
+              "pierceCount": 4,
+              "instantHit": true,
+              "ammoCost": 1,
+              "fireSoundKitId": 1146,
+              "slot": "Primary",
+              "look": "Quarrel",
+              "tint": "#ff4a6a",
+              "layerSoundKitId": 5419
+            },
+            {
+              "archetype": "Pierce",
+              "kitSpellId": 2643,
+              "damage": 320,
+              "refirePerSecond": 1,
+              "showCastVisual": false,
+              "pierceCount": 9,
+              "instantHit": true,
+              "ammoCost": 4,
+              "fireSoundKitId": 1146,
+              "cooldownSeconds": 1.6,
+              "slot": "Secondary",
+              "look": "Ironbolt",
+              "tint": "#ff2348",
+              "layerSoundKitId": 5434,
+              "impactSoundKitId": 743
+            }
+          ]
         }
       ]
     },
     {
       "id": "axe",
       "slot": 9,
-      "name": "Angerforge's Battle Axe",
+      "name": "Executioner's Cleaver",
       "family": "axe",
       "ammo": "None",
       "range": "close",
@@ -1005,7 +1303,7 @@
       "targets": 5,
       "rewards": "Commit to a wide sweep or spin through surrounding enemies.",
       "displayCandidates": [
-        11816
+        13018
       ],
       "modes": [
         {
@@ -1019,7 +1317,8 @@
           "pierceCount": 5,
           "cooldownSeconds": 0,
           "slot": "Primary",
-          "fireSoundKitId": 1489
+          "fireSoundKitId": 3091,
+          "tint": "#8dff9a"
         },
         {
           "archetype": "Burst",
@@ -1032,13 +1331,14 @@
           "pierceCount": 12,
           "cooldownSeconds": 3,
           "slot": "Secondary",
-          "fireSoundKitId": 1489
+          "fireSoundKitId": 7081,
+          "tint": "#8dff9a"
         }
       ],
       "floorOnly": false,
       "itemProfiles": [
         {
-          "itemEntry": 11816,
+          "itemEntry": 13018,
           "modes": [
             {
               "archetype": "Burst",
@@ -1051,7 +1351,8 @@
               "pierceCount": 5,
               "cooldownSeconds": 0,
               "slot": "Primary",
-              "fireSoundKitId": 1489
+              "fireSoundKitId": 3091,
+              "tint": "#8dff9a"
             },
             {
               "archetype": "Burst",
@@ -1064,10 +1365,95 @@
               "pierceCount": 12,
               "cooldownSeconds": 3,
               "slot": "Secondary",
-              "fireSoundKitId": 1489
+              "fireSoundKitId": 7081,
+              "tint": "#8dff9a"
             }
           ],
           "description": "Commit to a wide sweep or spin through surrounding enemies."
+        }
+      ],
+      "upgrades": [
+        {
+          "itemEntry": 11816,
+          "name": "Angerforge's Battle Axe",
+          "boss": "angerforge",
+          "description": "The General's own. A heavier sweep and a wider spin.",
+          "modes": [
+            {
+              "archetype": "Burst",
+              "kitSpellId": 845,
+              "damage": 172,
+              "refirePerSecond": 1.2,
+              "showCastVisual": false,
+              "splashRadius": 4.3,
+              "spreadDegrees": 138,
+              "pierceCount": 6,
+              "cooldownSeconds": 0,
+              "slot": "Primary",
+              "fireSoundKitId": 7081,
+              "tint": "#ff7a34",
+              "impactSoundKitId": 160
+            },
+            {
+              "archetype": "Burst",
+              "kitSpellId": 15589,
+              "damage": 260,
+              "refirePerSecond": 1,
+              "showCastVisual": false,
+              "splashRadius": 5.5,
+              "spreadDegrees": 360,
+              "pierceCount": 12,
+              "cooldownSeconds": 2.6,
+              "slot": "Secondary",
+              "fireSoundKitId": 5674,
+              "tint": "#ff5a1c",
+              "impactSoundKitId": 160
+            }
+          ]
+        },
+        {
+          "itemEntry": 11920,
+          "name": "Wraith Scythe",
+          "boss": "doom",
+          "description": "Every enemy it cuts gives a little life back.",
+          "viewScale": 1.55,
+          "glow": "#4fe0a8",
+          "modes": [
+            {
+              "archetype": "Burst",
+              "kitSpellId": 845,
+              "damage": 215,
+              "refirePerSecond": 1.25,
+              "showCastVisual": false,
+              "splashRadius": 4.5,
+              "spreadDegrees": 138,
+              "pierceCount": 7,
+              "cooldownSeconds": 0,
+              "slot": "Primary",
+              "fireSoundKitId": 7081,
+              "lifePerHit": 3,
+              "tint": "#4fe0a8",
+              "layerSoundKitId": 6477,
+              "impactSoundKitId": 6477
+            },
+            {
+              "archetype": "Burst",
+              "kitSpellId": 15589,
+              "damage": 330,
+              "refirePerSecond": 1,
+              "showCastVisual": false,
+              "splashRadius": 6,
+              "spreadDegrees": 360,
+              "pierceCount": 14,
+              "cooldownSeconds": 2.4,
+              "slot": "Secondary",
+              "fireSoundKitId": 5674,
+              "lifePerHit": 3,
+              "tint": "#4fe0a8",
+              "layerSoundKitId": 5756,
+              "impactSoundKitId": 6477
+            }
+          ]
         }
       ]
     }

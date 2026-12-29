@@ -117,6 +117,13 @@
       "keyId": "shadowforge-torch",
       "itemEntry": 11885,
       "label": "Shadowforge Torch"
+    },
+    {
+      "id": "key-gunpowder",
+      "kind": "Key",
+      "keyId": "defias-gunpowder",
+      "itemEntry": 5397,
+      "label": "Defias Gunpowder"
     }
   ]
 }

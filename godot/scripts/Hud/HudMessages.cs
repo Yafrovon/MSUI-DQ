@@ -69,8 +69,11 @@ public partial class HudMessages : Control
 
     }
 
-    public void Show(string text, Color color, double seconds = 3.0)
+    private (string text, Color color, double seconds)? _after;
+    /// <summary>A quiet line waits for the one on screen. News of a new weapon is not wiped by a checkpoint (DEC-100).</summary>
+    public void Show(string text, Color color, double seconds = 3.0, bool quiet = false)
     {
+        if (quiet && _label.Visible) { _after = (text, color, seconds); return; }
         _label.Text = text;
         _label.AddThemeColorOverride("font_color", color);
         _label.Modulate = Colors.White;
@@ -104,7 +107,12 @@ public partial class HudMessages : Control
         }
         if (!_label.Visible) return;
         double remaining = _until - Time.GetTicksMsec() / 1000.0;
-        if (remaining <= 0) { _label.Visible = false; return; }
+        if (remaining <= 0)
+        {
+            _label.Visible = false;
+            if (_after is { } next) { _after = null; Show(next.text, next.color, next.seconds); }
+            return;
+        }
         _label.Modulate = new Color(1, 1, 1, (float)Math.Clamp(remaining / 0.6, 0, 1));
     }
 }

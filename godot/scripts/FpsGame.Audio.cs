@@ -25,16 +25,27 @@ public partial class FpsGame
         }
         return section;
     }
-    private void InitializeSound()
+    private void OpenAudio()
     {
+        if(_audio is not null)return;
         string path=Path.GetFullPath(Path.Combine(Path.GetDirectoryName(_worldPath!)!,"..","..","packs","fps-ui"));
         var pack=RegionPack.Open(path,out _);if(pack is null||!pack.Has("data/vanilla/audio"))return;
         _audio=new GameAudio{ProcessMode=ProcessModeEnum.Always};AddChild(_audio);_audio.Initialize(pack,Path.Combine(ProjectSettings.GlobalizePath("res://"),"..","_work",_fixture?"qa-profiles":"profiles","fps-interface"));
-        if (_table is not null) _audio.PrepareWeaponSounds(
-            _table.Weapons.SelectMany(w => w.Modes.Concat(w.ItemProfiles.SelectMany(p=>p.Modes))).Select(m => m.FireSoundKitId),
-            _table.Weapons.Where(w=>w.Family=="staff").SelectMany(w=>w.Modes.Concat(w.ItemProfiles.SelectMany(p=>p.Modes))).Select(m=>m.FireSoundKitId));
         _audio.GameplayActive=()=>!GetTree().Paused && (_fixture || HasStarted);
         _audio.VoiceKey=VoiceKey;
+    }
+    private void InitializeSound()
+    {
+        OpenAudio();
+        if(_audio is null)return;
+        if (_table is not null)
+        {
+        var modes=_table.Weapons.SelectMany(w=>w.Modes.Concat(w.ItemProfiles.SelectMany(p=>p.Modes)).Concat(w.Upgrades.SelectMany(u=>u.Modes))).ToArray();
+        _audio.PrepareCues(modes.Select(m=>m.ImpactSoundKitId).Where(k=>k>0).Distinct());
+        _audio.PrepareWeaponSounds(
+            modes.SelectMany(m=>new[]{m.FireSoundKitId,m.LayerSoundKitId}).Where(k=>k>0),
+            _table.Weapons.Where(w=>w.Family is "staff" or "wand").SelectMany(w=>w.Modes.Concat(w.ItemProfiles.SelectMany(p=>p.Modes)).Concat(w.Upgrades.SelectMany(u=>u.Modes))).Select(m=>m.FireSoundKitId));
+        }
         _audio.SetContext(false,"Blackrock Depths",true);
         _actionMusic=new Audio.ActionSoundtrack();AddChild(_actionMusic);
         _actionMusic.Initialize(Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"),"..")),
@@ -56,11 +67,13 @@ public partial class FpsGame
             double now=Time.GetTicksMsec()/1000.0;
             if(now<nextBlood)return; // One spray per pellet burst/target, bounded at rapid bow cadence.
             nextBlood=now+.06;
-            bool physical=hit.Mode?.FireSoundKitId is 1148 or 1146;
+            bool physical=hit.Mode?.Physical==true;
             string role=e.Row.Entry is 8925 or 8926 or 8928 or 8932 or 8933?"blood-green":"blood-red";
             if(_ui?.Texture(role) is {} texture){var blood=new World.BloodHit(texture,hit.Direction,physical);_fxRoot.AddChild(blood);blood.GlobalPosition=hit.Point+hit.Normal*.08f;}
         };
         enemy.TellStarted+=e=>_audio?.CreatureVoice(e.DisplayId,"attack",e.GlobalPosition,e.Id);
+        enemy.Cue+=(e,kit)=>_audio?.SourceCue((uint)kit,e.GlobalPosition+Vector3.Up,e.Id);
+        enemy.Fired+=e=>{if(e.Brain.CurrentAttack.Signature==Fps.Core.Enemies.SpellForm.Pack)_audio?.CreatureVoice(SpectralHound.KennelDisplay,"attack",e.GlobalPosition,e.Id);};
         enemy.Died+=e=>_audio?.CreatureVoice(e.DisplayId,"death",e.GlobalPosition,e.Id);
         enemy.Vocal+= (e,role)=>_audio?.CreatureVoice(e.DisplayId,role,e.GlobalPosition,e.Id);
         enemy.BossWoke+=e=>_audio?.CreatureVoice(e.DisplayId,"aggro",e.GlobalPosition,e.Id);
@@ -92,7 +105,7 @@ public partial class FpsGame
     public string VoiceKey {get;private set;}="human-male";
     public void SelectVoice(string race,string sex)
     {
-        VoiceKey=race+"-"+sex;if(_audio is not null){_audio.VoiceKey=VoiceKey;_audio.PlayerVoice("hello",_body!.GlobalPosition);}
+        VoiceKey=race+"-"+sex;if(_audio is not null){_audio.VoiceKey=VoiceKey;if(_body is null)_audio.Greet();else _audio.PlayerVoice("hello",_body.GlobalPosition);}
         var config=new ConfigFile();config.SetValue("player","race",race);config.SetValue("player","sex",sex);
         if(!_fixture)config.Save(Path.Combine(ProjectSettings.GlobalizePath("res://"),"..","_work","profiles","fps-voice.cfg"));
     }

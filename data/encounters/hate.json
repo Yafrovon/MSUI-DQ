@@ -6,10 +6,10 @@
   "displayIds": [
     8690
   ],
-  "health": 880,
+  "health": 1200,
   "speedFactor": 0.44,
   "detectionRange": 0,
-  "activateAfterEncounter": "ring-of-law",
+  "activateAfterEncounter": "panzor",
   "requiresAll": false,
   "capsuleRadius": 0.52,
   "capsuleHeight": 1.85,
@@ -78,7 +78,8 @@
       "id": "opening",
       "patterns": [
         "malice"
-      ]
+      ],
+      "cadenceMultiplier": 1.0
     },
     {
       "id": "reversal",

@@ -9,7 +9,7 @@
   "health": 2050,
   "speedFactor": 0.32,
   "detectionRange": 0,
-  "activateAfterEncounter": "ring-of-law",
+  "activateAfterEncounter": "baelgar",
   "requiresAll": false,
   "capsuleRadius": 0.95,
   "capsuleHeight": 3,

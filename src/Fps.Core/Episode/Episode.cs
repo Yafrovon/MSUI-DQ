@@ -36,6 +36,8 @@ public sealed record RoomDoor
     public string? Switch { get; init; }
     public string? SecondSwitch { get; init; }
     public string? Encounter { get; init; }
+    /// <summary>DEC-093. An encounter door that stays shut until this later encounter falls (the tomb closes on the first of the Seven and opens for the last).</summary>
+    public string? Until { get; init; }
     /// <summary>The door starts open (state 0 in the snapshot) and only closes for an encounter.</summary>
     public bool StartsOpen { get; init; }
 }
@@ -59,8 +61,20 @@ public sealed record RoomSwitch
     public float Facing { get; init; }
 }
 
+/// <summary>DEC-106. An open zone holds hundreds of source spawns; a fill takes every one of these creatures within a circle
+/// (WoW-space x, y) instead of naming each guid. They are the same spawns, each still standing as its own creature.</summary>
+public sealed record RoomFill
+{
+    public int[] Entries { get; init; } = [];
+    public float[] At { get; init; } = [];
+    public float Radius { get; init; } = 100f;
+    /// <summary>Keep every n-th spawn, for camps the MMO filled for a hundred players.</summary>
+    public int Every { get; init; } = 1;
+}
+
 public sealed record Room
 {
+    public RoomFill[] Fill { get; init; } = [];
     public string MusicSection { get; init; } = "";
     public string Id { get; init; } = "";
     public string Name { get; init; } = "";
@@ -74,6 +88,12 @@ public sealed record Room
     public bool Checkpoint { get; init; }
     /// <summary>An open boss chamber checkpoints at its approach without adding a door (DEC-061).</summary>
     public float[] CheckpointAt { get; init; } = Array.Empty<float>();
+    /// <summary>DEC-093. Where the encounter's key is found, when the source gives it at a place rather than on the body.</summary>
+    public float[] KeyAt { get; init; } = [];
+    /// <summary>DEC-093. Source gameobjects that only stand here (the Monument of Franclorn).</summary>
+    public int[] Scenery { get; init; } = [];
+    /// <summary>DEC-093. The chest gameobject this encounter reveals.</summary>
+    public int Chest { get; init; }
     /// <summary>LEVEL-01. Closely spaced walking samples through a hazardous bend, in WoW space.</summary>
     public float[][] Approach { get; init; } = [];
     public bool Secret { get; init; }
@@ -82,6 +102,8 @@ public sealed record Room
     public bool OffRoute { get; init; }
     /// <summary>The boss encounter that starts in this room (data/encounters/&lt;id&gt;.json).</summary>
     public string? Encounter { get; init; }
+    /// <summary>DEC-106. Which source spawn the boss is, when his creature stands in several places (Hogger has five).</summary>
+    public int EncounterGuid { get; init; }
     public string? Note { get; init; }
 }
 
@@ -105,6 +127,33 @@ public sealed class Episode
     public int Map { get; init; }
     public int StartTrigger { get; init; }
     public Room[] Rooms { get; init; } = Array.Empty<Room>();
+    /// <summary>DEC-106. What an open zone asks for; empty in the dungeon, whose route is its bosses in order.</summary>
+    public Campaign.Objective[] Objectives { get; init; } = [];
+    /// <summary>DEC-106. What a boss leaves: a weapon id, or a weapon id and the item that upgrades it ("wand:13004").</summary>
+    public Dictionary<string, string> Rewards { get; init; } = [];
+    public bool OpenZone => Objectives.Length > 0;
+
+    /// <summary>One source spawn as a fill sees it.</summary>
+    public readonly record struct SpawnPoint(int Guid, int Entry, float X, float Y);
+
+    /// <summary>The level with every fill turned into the spawns it names. A spawn already placed by an earlier room stays there.</summary>
+    public Episode Filled(IEnumerable<SpawnPoint> source)
+    {
+        if (Rooms.All(r => r.Fill.Length == 0)) return this;
+        var spawns = source.OrderBy(s => s.Guid).ToArray();
+        var used = Rooms.SelectMany(r => r.Spawns).Select(s => s.Guid).ToHashSet();
+        return new Episode
+        {
+            SchemaVersion = SchemaVersion, Id = Id, Name = Name, Map = Map, StartTrigger = StartTrigger, Objectives = Objectives, Rewards = Rewards,
+            Rooms = Rooms.Select(room => room.Fill.Length == 0 ? room : room with
+            {
+                Spawns = [.. room.Spawns, .. room.Fill.SelectMany(f => spawns
+                    .Where(s => f.Entries.Contains(s.Entry) && (s.X - f.At[0]) * (s.X - f.At[0]) + (s.Y - f.At[1]) * (s.Y - f.At[1]) <= f.Radius * f.Radius)
+                    .Where((_, i) => i % Math.Max(1, f.Every) == 0))
+                    .Where(s => used.Add(s.Guid)).Select(s => new RoomSpawn { Guid = s.Guid })],
+            }).ToArray(),
+        };
+    }
 
     public static Episode Load(string json) => JsonSerializer.Deserialize<Episode>(json, Options) ?? throw new InvalidDataException("episode is empty");
 
@@ -162,10 +211,16 @@ public sealed class Episode
                     case "key": if (d.Key is null || pickups.All.All(p => p.KeyId != d.Key)) problems.Add($"{room.Id}: door {d.Guid} needs a key from pickups.json"); break;
                     case "switch": if (d.Switch is null || !switches.Contains(d.Switch) || (d.SecondSwitch != null && !switches.Contains(d.SecondSwitch))) problems.Add($"{room.Id}: door {d.Guid} needs an existing switch (ENC-04)"); break;
                     case "defeat":
-                    case "encounter": if (d.Encounter is null) problems.Add($"{room.Id}: door {d.Guid} needs an encounter"); break;
+                    case "encounter":
+                        if (d.Encounter is null) problems.Add($"{room.Id}: door {d.Guid} needs an encounter");
+                        if (d.Until is not null && Rooms.All(r => r.Encounter != d.Until)) problems.Add($"{room.Id}: door {d.Guid} waits for an unknown encounter {d.Until}");
+                        break;
                     default: problems.Add($"{room.Id}: door {d.Guid} opens '{d.Opens}'?"); break;
                 }
             }
+            foreach (int guid in room.Scenery.Append(room.Chest).Where(g => g != 0))
+                if (!objectGuids.Contains(guid)) problems.Add($"{room.Id}: gameobject {guid} is not in the map-230 snapshot (LEVEL-01)");
+            if (room.KeyAt.Length is not (0 or 3)) problems.Add($"{room.Id}: keyAt needs x,y,z");
             foreach (var s in room.Switches)
             {
                 if (s.Key != null && pickups.All.All(p => p.KeyId != s.Key)) problems.Add($"{room.Id}: missing key {s.Key}");
@@ -178,6 +233,9 @@ public sealed class Episode
                 if (p.At.Length != 3) problems.Add($"{room.Id}: pickup {p.Id} needs x,y,z");
             }
         }
+        problems.AddRange(Campaign.ObjectiveBoard.Validate(Objectives, key => Rooms.Any(r => r.Encounter == key)));
+        foreach (var f in Rooms.SelectMany(r => r.Fill))
+            if (f.At.Length != 2 || f.Radius <= 0 || f.Entries.Length == 0 || f.Every < 1) problems.Add("a fill needs creatures, x,y and a radius");
         if (Rooms.Length > 0 && !Rooms[0].Checkpoint) problems.Add("the first room is the episode-start checkpoint (ENC-08)");
         return problems;
     }

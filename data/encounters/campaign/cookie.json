@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "key": "cookie",
+  "name": "Cookie",
+  "primaryEntry": 645,
+  "displayIds": [
+    1305
+  ],
+  "health": 1500,
+  "speedFactor": 0.8,
+  "detectionRange": 0,
+  "capsuleRadius": 0.5,
+  "capsuleHeight": 1.5,
+  "eyeHeight": 1.2,
+  "source": {
+    "script": "EventAI 64501 at 50%: Cookie's Cooking 5174; Acid Splash 6306",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 6306,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.55,
+    "damage": 18,
+    "range": 1.7,
+    "arcDegrees": 150,
+    "cadenceSeconds": 1.0
+  },
+  "patterns": [
+    {
+      "id": "acid",
+      "attack": {
+        "archetype": "Lob",
+        "spellId": 6306,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.9,
+        "damage": 20,
+        "range": 55,
+        "projectileSpeed": 15,
+        "splashRadius": 2.6,
+        "splashDamage": 14,
+        "burstCount": 4,
+        "burstInterval": 0.45,
+        "accent": "orb",
+        "accentColor": "#9ade3a",
+        "accentRank": 1,
+        "signature": "Serpent",
+        "fieldRadius": 2.6,
+        "fieldSeconds": 5,
+        "fieldDamagePerSecond": 9
+      },
+      "cadenceSeconds": 5.5,
+      "initialDelaySeconds": 1.5
+    },
+    {
+      "id": "cooking",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 5174,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.75,
+        "damage": 18,
+        "range": 60,
+        "arcDegrees": 360,
+        "burstCount": 5,
+        "burstInterval": 0.55,
+        "markSeconds": 0.95,
+        "markRadius": 2.4,
+        "leadFactor": 0.45,
+        "accentColor": "#e8d05a",
+        "signature": "Vortex"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 4
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "acid"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.5,
+      "patterns": [
+        "acid",
+        "cooking"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1.1
+    }
+  ],
+  "deathDrops": [
+    "health-mega",
+    "armor-heavy"
+  ]
+}

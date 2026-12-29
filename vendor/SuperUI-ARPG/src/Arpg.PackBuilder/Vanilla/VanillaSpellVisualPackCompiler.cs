@@ -301,7 +301,13 @@ public sealed class VanillaSpellVisualPackCompiler
             string[] markerNames=["TalkToMe","TalkToMeQuestionMark","TalkToMeQuestion_Grey","TalkToMeGrey","TalkToMeQuestion_LTBlue"];
             for(int i=0;i<markerNames.Length;i++)
                 markers[markerNames[i]]=Model((uint)(9000000+i),@"Interface\Buttons\"+markerNames[i]+".m2")??throw new InvalidDataException("Missing quest marker "+markerNames[i]);
-            var data = new JsonObject { ["questMarkers"] = markers, ["schemaVersion"] = 1, ["revision"] = "vanilla-spell-visual-1", ["spells"] = spellData, ["models"] = modelData,
+            // Local addition for this repo (DEC-109, to be offered upstream): world effect models named by the recipes, beside the spells.
+            var scenes = new JsonObject();
+            string sceneFile = Path.Combine(contentRoot, "effects.json");
+            if (File.Exists(sceneFile))
+                foreach (var (name, path) in JsonNode.Parse(File.ReadAllText(sceneFile))!["models"]!.AsObject())
+                    scenes[name] = Model((uint)(9100000 + scenes.Count), path!.GetValue<string>()) ?? throw new InvalidDataException("Missing effect model " + path);
+            var data = new JsonObject { ["scenes"] = scenes, ["questMarkers"] = markers, ["schemaVersion"] = 1, ["revision"] = "vanilla-spell-visual-1", ["spells"] = spellData, ["models"] = modelData,
 
                 ["adaptation"] = "Vanilla kit/model identity, skeletal clips, material/bone/emitter tracks, ribbon textures and geometry-particle models. Runtime particle simulation remains an adaptation." };
 

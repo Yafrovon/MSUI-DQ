@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "alliance",
+  "name": "For the Alliance",
+  "sightYards": 100,
+  "chapters": [
+    { "id": "northshire", "name": "Northshire", "tagline": "Take back the valley", "world": "azeroth", "map": 0, "tiles": "31-33,47-49", "without": ["/stormwind/stormwind"], "snapshot": "elwynn", "level": "campaign/northshire", "hour": 9.5, "start": [-8949.95, -132.49, 83.53], "facing": 0, "play": [-9260, -8480, -500, 130] },
+    { "id": "elwynn", "name": "Elwynn Forest", "tagline": "Three camps between you and the river", "world": "azeroth", "map": 0, "tiles": "29-34,48-51", "without": ["/stormwind/stormwind"], "snapshot": "elwynn", "level": "campaign/elwynn", "hour": 13, "start": [-9250.0, -20.0, 71.0], "facing": 3.4, "play": [-10150, -8780, -1330, 760] },
+    { "id": "westfall", "name": "Westfall", "tagline": "The harvest belongs to the Brotherhood", "world": "azeroth", "map": 0, "tiles": "27-31,49-54", "without": ["/stormwind/stormwind"], "snapshot": "westfall", "level": "campaign/westfall", "hour": 17.5, "start": [-9835.0, 930.0, 32.0], "facing": 3.4, "play": [-11480, -9720, 740, 2260] },
+    { "id": "deadmines", "name": "The Deadmines", "tagline": "VanCleef is at the bottom", "outro": "vancleef-falls", "world": "deadmines", "map": 36, "tiles": "32-33,31-33", "snapshot": "deadmines", "level": "campaign/deadmines", "hour": 12, "start": [-14.57, -385.48, 62.46], "facing": 1.57, "play": [-420, 90, -900, -340] },
+    { "id": "stormwind", "name": "Stormwind", "tagline": "The Scourge is inside the walls", "intro": "the-scourge-comes", "world": "azeroth", "map": 0, "tiles": "29-31,47-49", "snapshot": "stormwind", "level": "campaign/stormwind", "hour": 2, "sky": "scourge-storm", "start": [-9060.0, 435.0, 94.0], "facing": 0.65, "play": [-9150, -8240, 280, 1230] }
+  ]
+}

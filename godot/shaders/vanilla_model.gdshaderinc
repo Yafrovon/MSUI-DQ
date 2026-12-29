@@ -8,6 +8,7 @@ global uniform vec3 wow_sun;
 global uniform vec3 wow_fog;
 global uniform float wow_fog_start;
 global uniform float wow_fog_end;
+global uniform float wow_baked; // FPS fork (DEC-109): 1 everywhere but the Scourge city
 uniform sampler2D albedo_texture : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec4 tint = vec4(1.0);
 uniform bool use_vertex_color = false;
@@ -49,7 +50,7 @@ void fragment() {
     if (use_vertex_color && wmo_batch==0) texel *= COLOR;
     vec3 n = normalize(world_normal);
     vec3 light = wow_diffuse * max(dot(n, wow_sun), 0.0) + wow_ambient * mix(0.62, 1.0, n.y * 0.5 + 0.5);
-    if(wmo_batch>0){light=wow_ambient+wow_diffuse*max(dot(n,wow_sun),0.0);vec3 baked=COLOR.rgb*2.0;if(wmo_batch==1)light=mix(baked,light,COLOR.a);else if(wmo_batch==2)light=mix(baked,light+baked,COLOR.a);}
+    if(wmo_batch>0){light=wow_ambient+wow_diffuse*max(dot(n,wow_sun),0.0);vec3 baked=COLOR.rgb*2.0*wow_baked;if(wmo_batch==1)light=mix(baked,light,COLOR.a);else if(wmo_batch==2)light=mix(baked,light+baked,COLOR.a);}
     vec3 lit = texel.rgb * (unlit ? vec3(1.0) : light);
     float distance_to_camera = length(world_position - CAMERA_POSITION_WORLD);
     float fog = clamp((distance_to_camera-wow_fog_start)/max(1.0,wow_fog_end-wow_fog_start),0.0,1.0);

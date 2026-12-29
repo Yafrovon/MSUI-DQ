@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "_law": "DEC-109, PRES-05, P4. World effect models that are particle emitters, compiled beside the spell kits. Paths are the 1.12 files named by GameObjectDisplayInfo.",
+  "models": {
+    "city-fire": "World\\Lordaeron\\Stratholme\\PassiveDoodads\\FX\\StratholmeFireSmokeEmberM.m2",
+    "city-fire-small": "World\\Lordaeron\\Stratholme\\PassiveDoodads\\FX\\StratholmeFireSmokeEmberS.m2",
+    "city-smoke": "World\\Lordaeron\\Stratholme\\PassiveDoodads\\FX\\StratholmeSmokeEmitter.m2",
+    "plague-puffs": "World\\Lordaeron\\Plagueland\\PassiveDoodads\\plants\\PlaguelandPuffs01.m2",
+    "lava-smoke": "World\\Generic\\PassiveDoodads\\ParticleEmitters\\LavaSmokeEmitter.m2",
+    "campfire": "World\\Azeroth\\Elwynn\\PassiveDoodads\\Campfire\\ElwynnCampfire.m2",
+    "bonfire": "World\\Goober\\G_Bonfire.m2"
+  }
+}

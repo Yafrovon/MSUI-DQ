@@ -5,6 +5,8 @@ Source: the player's mounted 1.12 MPQs. `FpsAudioAssets` builds `data/vanilla/au
 | Use | Source resolution | Runtime |
 |---|---|---|
 | BRD music | WMOAreaTable whole-WMO entry26723, WMO2213 → ZoneMusic196 → SoundEntries2539 | Two-stream crossfade; source variants; Music bus |
+| Title screen | `Sound\Music\GlueScreenMusic\wow_main_theme.mp3` | Loops on the Music bus until the world is entered |
+| Entering the world | SoundEntries `gsCharacterSelectionEnterWorld` | UI bus |
 | Menu click/open/close | SoundEntries names `igMainMenuOption`, `igMainMenuOpen`, `igMainMenuClose` | Four bounded UI voices; UI bus |
 | Weapon cast, projectile impact | Selected item's authored kit spell → SpellVisual/SpellVisualKit sound fields | Cast on the weapon; impact at contact; Combat bus |
 | Enemy cast, melee and phase cues | Creature's own roster/encounter spell kit | Tell/source phase sound at the creature; never an invented spoken quote |
@@ -14,7 +16,7 @@ Source: the player's mounted 1.12 MPQs. `FpsAudioAssets` builds `data/vanilla/au
 | Grimstone announcement | Exported broadcast-text sound id | Play only when the source has a nonzero sound; otherwise retain source text only |
 | Door movement | GameObjectDisplayInfo sound slots3(open)/6(close) | Door-local source clips and spatial sound |
 
-Evidence: older decoding fixture `_work/presentation-qa/20260909-004236/audio-decoding.json` decoded1729 streams successfully. Its music check failed before the WMO-area lookup correction; it is not a current full audio acceptance. Current chamber and route logs show actual BRD track2539 playback. Run `--presentation-qa` for the current music, sixteen-player-voice, decoding and in-game capture receipt. NPC display coverage is47 in the current compiled recipe. Listening quality and player acceptance remain Nico's.
+The December 29 standalone build resolved 834 sound kits and 216 creature displays. With seed 7, `--presentation-qa` decoded 2,018 audio streams and played BRD music kit 2539. It also exercised all 16 player voices. Listening quality and player acceptance remain open.
 
 Missing sounds are reported as missing; no generic replacement or synthesized vanilla voice ships. This ledger describes source resolution, not a claim that every source creature has recorded dialogue for every action.
 
@@ -45,3 +47,58 @@ Owner feedback: reduce the common sphere attacks, add several copyright-free fas
 **Manual game launched:** wrapper37268 (verify current process before later action), `_work/normal-play-dec070.log/.err`, fresh-build FPS_WORLD, plain --path godot; no QA/bot/injected controls. Audio preference directory initialized for saving volume. Do not interrupt or drive Nico's game. No new route time or player acceptance. Original full <=1200 s run remains unfinished; lamp issue and earlier open items remain unless independently resolved.
 
 DEC-071: all43 weapon modes audited against SoundEntries and baked WAV duration; `_work/spawn-audit/weapon-sounds.json`. Held lightning uses one dedicated source NatureCast2561 voice rather than stacking each visual pulse. BowRelease1146 and Fire/Magic/Ice/FrostNova source firing cues stay immediate and listener-relative. Manual quality acceptance pending.
+
+
+## DEC-096 - audible at the trigger
+
+`--weapon-audio-qa` plays every kit alone, then fires all 20 base weapon modes and records the live Combat bus. Times count from the shot.
+
+| Kit | Source name | Used by | Clip starts at | Trim |
+|---|---|---|---|---|
+| 1148 | GunRelease | Shotgun, blunderbuss | 12 ms lead-in | -3.0 to -3.5 dB |
+| 1146 | BowRelease | Bow, crossbow | 12 ms lead-in | +9 dB |
+| 5415 | ShootWandLaunchFire | Wand primary | .065 s | -2.9 dB |
+| 1484 | Fire Cast | Fire staff, wand secondary | .125 s | -.5 dB |
+| 1641 | Arcane cast | Fire staff secondary | .135 s | -2.4 dB |
+| 2559, 2561, 3076 | Ice cast, Nature cast, Frost Nova | Frost staff | .125, .115, .045 s | -2.9, +1.7, -4.0 dB |
+| 3091 | Cleave swing | Sword, axe primary | .065 to .185 s | -1.2 to +.3 dB |
+| 7081 | MissWhoosh2Handed | Axe secondary | .145 s | -.7 dB |
+
+Removed: 1489, which is Divine Shield, from the axe. Boss cues added: Wolf_GhostAggro 6699 and Furious Howl 8464. `FpsAudioAssets` bakes every `cueSoundKitId` found in the encounters. Loudness on real speakers is Nico's to judge.
+
+
+## DEC-101 - a sound of its own for every weapon
+
+A mode may carry a second source sound 4 dB under its first (`layerSoundKitId`) and one where it lands (`impactSoundKitId`). `FpsAudioAssets` bakes all three for every item and upgrade. Everything comes from the player's MPQs.
+
+| Weapon | Fire | Under it | Where it lands |
+|---|---|---|---|
+| Percussion Shotgun RMB | GunRelease 1148 | ShootWandLaunchHoly 5416 | blade on metal 139 |
+| Calibrated Boomstick | 1148 over GunLoad 1147; RMB 1148 | ShootWandLaunchArcane 5414 | Arcane Explosion 6539 |
+| Houndmaster's Rifle RMB | Mortar 6266 | ShootWandLaunchFire 5415 | Molten Blast 1507 |
+| Shell Launcher | DarkIronKegShotGun 6489 | 5415 on RMB | Rain of Fire 3181 |
+| Dwarven Hand Cannon | 6489 over 1148; RMB Cannon01 1400 | Flamestrike 3077 | Dynamite 4100 |
+| Hurricane RMB | BowRelease 1146 | short Whirlwind 5674 | arrow hit 4296 |
+| Heartseeking Crossbow | 1146 | Shadow 5419, Poison 5434 on RMB | Death Coil 743 |
+| Flame Wrath | Flamestrike 3077 | 5415 on the orb | 1507, Infernal 7315 |
+| Warden Staff | ShootWandLaunchIce 5417; channel 5435 | Ice Barrier 6616 on the nova | Ice Nuke 9060 |
+| Stone of the Earth | MissWhoosh2Handed 7081 | Cleave swing 3091 on the thrust | Rockbiter 3620 |
+| Battle Axe, Wraith Scythe | 7081; spin 5674 | Ghostly Strike 6477, Shadow Form 5756 (scythe) | axe on chain 160, 6477 |
+| Torch of Austen | 5415; RMB Immolate 38 | Scorch 5755 | Molotov 8392 |
+
+ScorchImpact 5755 was tried as a firing sound. It peaked at -17 dB, below the audible floor of the fixture, and now only lies under others. `--weapon-audio-qa --items` passes for every item and upgrade. Measured, not judged by ear.
+
+## The campaign (DEC-109)
+
+Films and the Scourge city use the client's own recordings by SoundEntries kit, listed in `data/build/audio.json`. Creatures, spells and zone music come with their creature, spell and zone as before.
+
+| Where | Kits |
+| --- | --- |
+| VanCleef's last lines | 5780 to 5784 |
+| Kel'Thuzad over Stormwind | 8819 summons, 8811 doom, 8810 scream |
+| The necropolis | hum 8773, arrival 8933, damage 8929, departure 8932 |
+| The storm | thunder 3090, rain 8535, night in the Plaguelands 4188, earthquake 1485 |
+| The city | alarm bell 6594, fires 3244 and 8781, a citizen's death 1292, cheers 8571 and 8572 |
+| Music | Stormwind 5054, Naxxramas 8677, 8884 and 8889, Plaguelands 6066 |
+
+The guards' and citizens' lines have no recording in 1.12. They are subtitles only.

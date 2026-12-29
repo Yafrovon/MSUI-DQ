@@ -256,3 +256,176 @@ Supersedes the local-only distribution of the DEC-078 and DEC-090 tracks. Ship F
 ## DEC-092 - Standalone public build (Nico, PIPE-01/02)
 
 The public repository includes the required SuperUI-ARPG compiler sources and notices under `vendor/SuperUI-ARPG`. This supersedes the prototype sibling requirement. Keep the upstream checkout private and unchanged. The FPS CLI calls the spell and creature libraries directly. Players supply their own complete 1.12.1 MPQs. The launcher remembers the Godot path only in ignored local output.
+
+
+## DEC-093 - The unlock cycle, the Ring pair and the Seven (Nico, 2026-12-27)
+
+Nico: the Ring is empty; make it an event on entry with two bosses, best met with the first three weapons; make it the unlock for the next area; then up, the next fight, the key for the door near the entrance, and so on; the Seven one at a time and harder each time.
+
+- Cause of the empty Ring: it silently required all three prison bosses first and gave no sign. An unstaged East Garrison Door also let a player walk past it. The requirement is gone. Two champions enter 2.5 s apart.
+- "Two of the four" became two of six. The source script has six champions and all six are authored here. Each has 1700 health instead of one with 2100. A first pass at 1450 fell to splash in twelve seconds.
+- The three weapons stay advice and not a lock. The gate shuts only once the player is past it.
+- Every door of source lock 680 takes the Shadowforge Key: both Shadowforge Gates, the East Garrison Door, the Lyceum and the Giant Doors. The Giant Doors passage holds a closed collision object in the source and the lock beside it takes the same key. Without them the upper city led round to Bael'Gar. The authored entrance switch is removed.
+- The key drops at the Monument of Franclorn when Loregrain falls, close to where he stands. In the source it is a quest reward there.
+- New boss order after the Ring: Loregrain, Bael'Gar, Incendius, Fineous, Verek, Stilgiss, Doomgrip, Angerforge, Argelmach, Ribbly, Hurley, Plugger, Phalanx, Flamelash, Panzor, the Seven, Magmus, Moira, Dagran.
+- The Seven run from 760 to 1750 health and from 1.0 to 1.36 tempo.
+- A bite needs the same floor and a clear line. BRD stacks its halls, and the kennel's hounds below the arena were biting through its floor. Swings and tells now need less than 2.6 yd of height difference and sight.
+- Doors measure their own width and thickness at their placed scale. The Lyceum door is half again its model's size and the Giant Doors are fourteen yards thick. The source swings the Giant Doors for sixteen seconds; the motion is capped at three because the way is clear at once.
+- Doors own the navigation polygons beneath them. The rebuild runs off the main thread in play. Headless fixtures rebuild synchronously because their clock outruns it.
+
+
+## DEC-094 - Roccor asks for movement (Nico, 2026-12-27)
+
+Nico: too simple to avoid, a bit more movement, not hugely difficult. Keep his health. Lead the fire, leave a patch where it lands, repeat the tremor and the boulders once, and chase the feet with four marked eruptions from 60%. Direct damage went down where the count went up.
+
+
+## DEC-095 - The Houndmaster's own spells (Nico, 2026-12-27)
+
+Nico: disappointing; do much better with what the spell workshop taught. Dress his three source spells for a man who keeps hounds. The pounce, the closing jaws and the swung weapon come from StudioSketch's creatures and signatures. The hounds are the kennel's DarkHound, display 8180, raised with an erosion shader. Source cues: Wolf_GhostAggro 6699 and Furious Howl 8464. The old Shout volley is removed. Boss ground waves with a signature gain a standing ridge of flame lower than a jump.
+
+
+## DEC-096 - Weapon sounds (Nico, 2026-12-27)
+
+Nico: the wand has no sound; review the others. It played Fire Cast 1484, a clip that swells for 200 ms, at 3.6 shots a second, so nothing was heard before the next shot. It now fires ShootWandLaunchFire 5415. The axe played Divine Shield's three-second chime. Its primary is now the source Cleave swing 3091 and its spin is the two-handed whoosh 7081.
+
+Every weapon clip now starts just before its audible body and is levelled against the others from -4 to +9 dB. The bow lost 16 dB because the mixer ramps each new voice over its first 512 frames and the twang was over by then. Clips with an immediate attack get a 12 ms lead-in. `--weapon-audio-qa` records the live bus.
+
+
+## DEC-097 - Bow and great axe in the hand (Nico, 2026-12-27)
+
+Nico: the string is in front, which makes no sense; swing the big axe right to left. Measured on the source models, the limb tips and string lie toward local +Y. The previous cant turned that side away from the player. It now faces the archer and the back points in at the reticle. The axe cocks over the right shoulder, crosses once to the left with its edge leading, and comes up again from its own corner. Before, the same motion played forward and back. The sword is unchanged.
+
+
+## DEC-098 - Unfilled texture slots (agent, 2026-12-27)
+
+Found while photographing the Ring. The compiler marks a cloak slot nobody fills as transparent, and the loader reset it to opaque, so 60 humanoid models that wear no cloak dragged a black slab. The placeholder now stays unseen. Three bald models with a beard or a topknot (Gorosh, Ribbly, the Twilight Emissary) have no hair texture in the pack and showed the compiler's magenta. They show dark hair until the compiler binds one; that fix belongs upstream.
+
+
+## DEC-099 - Checkpoints wait for safety (Nico, 2026-12-27)
+
+Nico: checkpoints. The bot had saved with 26 health beside an awake hound pack and could never leave. Every checkpoint now waits until nothing that is awake can see the player within 45 yd, and nothing awake is within 14 yd on the same floor, for three quarters of a second. Room marks, boss deaths, pickups, keys and braziers share the rule. Death still restores the exact health that was saved (DEC-087); that is Nico's rule and it did not change. A save can therefore still be a poor one, only never a deadly one.
+
+
+## DEC-100 - A later boss forces the better weapon (Nico, 2026-12-27)
+
+Nico: "A later weapon that's simply a stronger variant of the prior should be swapped, no? That makes it cool as hell." Answers the open question of what later bosses are for. Ten later victories each carry one named item for one slot. It rises, flies to the player and replaces what is there, with its ammunition. Nothing asks and nothing goes down a tier. If the slot is still empty it fills it.
+
+- All ten are in Blackrock Depths' own loot tables. A test checks that against the snapshot.
+- Fineous Dwarven Hand Cannon, Stilgiss Warden Staff, Doomgrip Heartseeking Crossbow, Angerforge his Battle Axe, Argelmach Precisely Calibrated Boomstick, Ribbly Hurricane, Plugger Torch of Austen, Flamelash Flame Wrath, Panzor Stone of the Earth, the Chest of The Seven the Wraith Scythe.
+- Validation: same buttons and ammunition, no dearer, more output and at least the old rate in every mode.
+- First weapons that would have been the same item, or the same model, left the starting pools: Guttbuster, Glowing Brightwood Staff, Blackcrow, and the Hand Cannon and Hurricane themselves.
+- Law section 11 still closes loot. This is a fixed ladder with no choice, no bag and no roll.
+- Later bosses gained health so that the better weapons do not end them early. Ordinary enemies did not, so the player feels the difference. The Seven run from 1200 to 3100. At their first new values the last three emptied the bot's supplies before the throne, so Magmus, Moira and Dagran settled at 2600, 1600 and 4300, and four supplies stand before the throne.
+- A rewind gives the old weapon back.
+
+
+## DEC-101 - Magic bullets, and no two weapons alike (Nico, 2026-12-27)
+
+Nico: the spell workshop's magical bullet would make a great powerful right click on some guns, slightly different per gun; other weapons should have different effects and sounds too. No workshop spell has that exact name. The one meant is taken to be the Slug form, tagged "bullet slug round tracer gun rifle shot", with its neighbours Ironbolt, Scattershot and Starforge. `MagicBullet.cs` and `bullet.gdshader` draw them anew for a first-person eye. Nothing is copied from MSUIClient and nothing depends on it.
+
+| Gun | Right click |
+|---|---|
+| Percussion Shotgun | Ironbolt, gold. Straight through three. |
+| Precisely Calibrated Boomstick | Seeker, violet. Bends to the nearest enemy in sight within ten yards, up to five. |
+| Houndmaster's Rifle | Tracer, red. A fast shell with a three-yard black burst. |
+| Shell Launcher Shotgun | Scatter, amber. Sixteen burning pellets. |
+| Dwarven Hand Cannon | Starforge, molten. A slower shell with a six-yard explosion. |
+
+- `look`, `tint`, `layerSoundKitId`, `impactSoundKitId`, `iconSpellId` and `chainYards` are data on a fire mode.
+- Headshots and blood used to be decided by the sound of a gun. They now ask whether the mode is physical, so sounds can change freely. A gun's shell can find a head. Its splash cannot.
+- Every blade shows its cut in its own colour, as wide and as far as it reaches. Crossbow bolts draw a hard line.
+- Every upgrade differs from what it replaces in sound, colour or form on every button. A test holds this.
+- The Torch of Austen throws five brands because one bigger fireball looked like the wand it replaces.
+- Fire trails light up three yards out. They used to fill half the screen at the barrel.
+- The first ending run died to its own Hand Cannon at 56 damage a shot. No upgrade may now cost its owner more than the old weapon did, or twenty.
+
+
+## DEC-102 - Spells with a body (Nico, 2026-12-27)
+
+Nico: the fang effect and some of the dials look flat; work on the 3D. The cause was one material for everything. Stone, crystal and metal were drawn see-through without depth, so a far edge painted over a near one, and a ring facing the eye was a disc of paper.
+
+- Every shape is now two halves. The solid half (`relief.gdshader`) writes depth and is lit from above, from the heart of the spell and at its rim. The glow half stays as it was and lies over it.
+- Fangs are round, curved and grown from a horseshoe jaw that hinges. Rings are turned slabs with raised runes. Dials have three layers at different depths and are held leaning, never square to the eye. The eclipse is a sphere. The storm's seal is wrought. Lines are rods. Chains have links.
+- The guns' circles are the same thing in small: a rim and an iris that turn against each other, then crumble.
+- A solid cannot fade, so it burns away in grains.
+- The player's own missiles grow over their first six yards instead of breaking up against the eye.
+- Feathers, flames, silk and floor cracks stay flat on purpose.
+- `--relief-qa` turns each piece to 0, 45 and 90 degrees and fails one that has no depth.
+
+
+## DEC-103 - A title screen (Nico, 2026-12-28)
+
+Nico: let's make sure we have a proper title screen. HUD-08 had asked for the glue look since M8; what existed was a panel over the dungeon, shown only after the whole dungeon had loaded behind a black window.
+
+- The title is the 1.12 login scene: UI_MainMenu with its own camera, lights, fire and theme, the logo where AccountLogin.xml puts it, glue buttons over the steps. Race and voice sit bottom left and answer when chosen.
+- The world loads when the player enters it, behind the client's own Blackrock Depths loading screen. Every dungeon and raid has such a screen, so a second world needs no second front door.
+- Options work at the title and carry into the world. Escape leaves them. Restart episode goes straight back in; Return to title is new, on the pause page.
+- The login scene's particles are added in gamma space, as the client does. In linear light the wisps at the statues' eyes became solid pink shapes.
+- The name on screen stays AZEROTH FPS until Nico picks one. It is one constant, `FpsShell.GameName`.
+
+
+## DEC-104 - A patrol goes round a wide creature (agent, 2026-12-28, ENEMY-06)
+
+Found while looking for DEC-105. In 1.12 Roccor walks a loop of 48 points. DEC-085 holds him at his start until Gerstahn is dead, and a patrol of three hounds has its own route 0.7 yd from that spot, so they walked through him: creatures only met at a capsule a third as wide as what is drawn.
+
+- A creature drawn wider than 0.9 yd needs that room from others that walk their rounds, up to 2.4 yd. Its capsule against walls and doors is unchanged, so it still fits its halls.
+- Walkers go round. A waypoint or path corner under somebody's feet counts as passed.
+- A patrol keeps its own shape.
+- **Fights are left as they were.** The rule was tried there too and it worked, but the bot died a little more often with it: 16 against 12 over five pairs in the cavern. That is too few to be sure, and nobody had asked for harder fights. Golems can therefore still overlap while they attack.
+- Damage, speed, health and spawns are untouched.
+
+
+## DEC-105 - Roccor has two arms (Nico, 2026-12-28, PRES-01)
+
+Nico: he has mini-hims inside him, four arms instead of two, and other elementals suffer the same. He was right about all of them.
+
+An M2 batch can carry a colour track and a transparency track, and the client uses them to swap pieces by clip. The rock elemental's file holds a second body, the heap he falls into, invisible until 0.92 s into his death. The fire elemental's holds the two bracers it drops, invisible until 1.1 s. The creature compiler bakes shape and bones but not these tracks, so everything was drawn all the time.
+
+- `CreaturePartsBake.cs` reads both tracks for every creature in the pack and writes `fps-creature-parts`. It runs with the `creatures` stage. 3 of 30 models hide something: the rock elemental, the fire elemental and the human woman's eyes.
+- `CreatureVisual` keys the parts into the clips, so death, rewind and frozen corpses all carry them.
+- The same gap is in SuperUI-ARPG's compiler. It belongs upstream as a PR; nothing there was changed.
+
+
+## DEC-106 - The campaign: Northshire to Stormwind (Nico, 2026-12-28, SCOPE)
+
+Nico: start as Horde or Alliance, clear objectives to open the next zone, enemies charge on sight up to 100 yards, the same upgrades and limited slots, "BRD pacing is correct". Then: "at least up to something like deadmines", and Stormwind as an attack of the Scourge after it. Built: the Alliance side's first five chapters. Not built: the Horde, and everything after Stormwind.
+
+- **Places.** Terrain, buildings, water, sky and light are compiled from the player's own MPQs, 81 tiles of Azeroth shared by four chapters and one instance. The spawns are read-only exports in `data/vmangos/<place>`.
+- **Counts.** Outdoor zones hold about half the enemies per minute of Blackrock Depths. The missing ones are more of the same kinds, placed between the source's own spawns by `tools/author-campaign.py`.
+- **Upgrades.** Nine slots, filled by the end of Westfall. Every reward is stronger than what its slot held; a test holds that.
+- **Sight** is 100 yards in the campaign. Blackrock Depths keeps its own numbers.
+- **Stormwind** has no Scourge in the source data for a standing attack, so its enemies are authored: real Scourge creatures of 1.12 at real places in the city. The necropolis, the fires and the storm sky are dressing.
+- **Some buildings have two bodies.** The client shows a coarse one from afar and the real one up close. Both were drawn, and a cathedral floated over the Trade District. The coarse one is left out.
+
+
+## DEC-107 - Paths, water and hitches outdoors (agent, 2026-12-29, ENG-02, ENG-04, MOVE-08)
+
+Playing Elwynn alone, 164 frames in a minute took longer than 25 ms, and the worst 128.
+
+- **The engine's navigation reads every polygon of the map for each question.** 3 ms to find the floor under a creature in Elwynn's 160,000, and a wandering creature may ask sixteen times in a frame. `NavGraph` keeps the polygons in a grid: 0.01 ms for the floor, 0.05 ms for a short way. Compared over 59 ways in each chapter, no way is missing and the lengths are 1 to 5% shorter on average. Blackrock Depths keeps the engine's.
+- **The first creature of each kind was read from disk when it came near.** All kinds, weapons and shots are now made while the chapter loads, in 0.6 s.
+- **Water.** A player who fell into Stormwind's canals could not get out. Swimming is Quake's, and any canal wall can be climbed from the surface, not only the docks. The heave is as high as the ledge needs. Enemies stop at the edge instead of walking in after a swimmer.
+- **Floors for a tall body.** They were baked for Blackrock Depths' 1.6 yards while the player stands 2.4, so ways and the guide led under boardwalks nobody fits through. Outdoor floors now use 2.5, and a climb of 0.6 instead of 0.8, which had made a heap of crates into stairs. A guide may lead down off a ledge, never up one.
+- **Nobody out of reach.** 50 of the 326 Scourge stood in cellars and upper floors without a way in. 44 were moved to the nearest place within reach, 6 left out. Six spawns of the world itself are left out, two each in Elwynn, Westfall and the Deadmines.
+- **Nobody over an edge.** Outdoors an enemy takes no step without floor within two and a half yards under it, in a chase, a charge or a crowd. One knocked into a canal goes back to its post unseen; the models carry no swimming clips.
+
+
+## DEC-108 - Saves on disk (agent under Nico's "campaign", 2026-12-28, ENC-08)
+
+`_work/profiles/campaign-alliance.json`. It holds what a checkpoint holds, plus who is dead. The calm rule of DEC-099 is unchanged. Blackrock Depths from the title is still a single sitting.
+
+- **The road saves every 220 yards.** From the Jasperlode Mine to Hogger is a mile without a boss or a room, and one death cost two and a half minutes of walking.
+- **At least 50 health on coming back.** The bot beat Mother Fang with 3 health left, and every retry began from there. This is the question that has been open since DEC-099. It is answered here for the campaign only, by the agent; Blackrock Depths waits for Nico.
+- No save within 18 yards of a boss who still sleeps. One beside VanCleef started every retry with him already swinging.
+- Supplies lie before the Cathedral, the Keep and VanCleef's door.
+- A hill is not a fall. The rule that drops a save 8 yards below where it was asked for is for lava halls; out of doors the place must lead back to the chapter's start.
+
+
+## DEC-109 - Two films and a city under attack (Nico, 2026-12-28, P4)
+
+Nico: "in-game cinematics after DM killing VC, and then we rush to save SW", do it better than SuperUI-War, and "make it dark and brooding and put some fake sky".
+
+- SuperUI-War has no Scourge attack on Stormwind to copy. What was taken is its method: one clock, timed shots, cues for each actor, a letterbox, a skip. The code here is new.
+- `VanCleefFalls` ends the Deadmines (28 s). `TheScourgeComes` opens Stormwind (32 s), and its last shot settles into the player's own eyes.
+- The voices are the client's: VanCleef, Kel'Thuzad. The guards' and citizens' lines have no recording in 1.12 and stay subtitles.
+- The storm is a sky shader of our own (`ZoneSky`), the one thing in the city that no file of 1.12 contains. Nico asked for it.

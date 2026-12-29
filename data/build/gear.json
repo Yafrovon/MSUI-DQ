@@ -892,6 +892,435 @@
         "weaponClass": "Axe",
         "inventoryType": 17
       }
+    },
+    {
+      "id": "gun-2100",
+      "displayName": "Precisely Calibrated Boomstick",
+      "slot": "Ranged",
+      "visual": {
+        "displayId": 8258,
+        "sourceEra": "vanilla",
+        "weaponClass": "Gun",
+        "inventoryType": 26
+      }
+    },
+    {
+      "id": "staff-11809",
+      "displayName": "Flame Wrath",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 22031,
+        "sourceEra": "vanilla",
+        "weaponClass": "Polearm",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "staff-943",
+      "displayName": "Warden Staff",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 20256,
+        "sourceEra": "vanilla",
+        "weaponClass": "Staff",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "sword-11786",
+      "displayName": "Stone of the Earth",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 21775,
+        "sourceEra": "vanilla",
+        "weaponClass": "Sword",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "wand-13004",
+      "displayName": "Torch of Austen",
+      "slot": "Ranged",
+      "visual": {
+        "displayId": 28631,
+        "sourceEra": "vanilla",
+        "weaponClass": "Wand",
+        "inventoryType": 26
+      }
+    },
+    {
+      "id": "crossbow-13039",
+      "displayName": "Skull Splitting Crossbow",
+      "slot": "Ranged",
+      "visual": {
+        "displayId": 25608,
+        "sourceEra": "vanilla",
+        "weaponClass": "Crossbow",
+        "inventoryType": 26
+      }
+    },
+    {
+      "id": "crossbow-13040",
+      "displayName": "Heartseeking Crossbow",
+      "slot": "Ranged",
+      "visual": {
+        "displayId": 22929,
+        "sourceEra": "vanilla",
+        "weaponClass": "Crossbow",
+        "inventoryType": 26
+      }
+    },
+    {
+      "id": "axe-13018",
+      "displayName": "Executioner's Cleaver",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 23228,
+        "sourceEra": "vanilla",
+        "weaponClass": "Axe",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "axe-11920",
+      "displayName": "Wraith Scythe",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 28679,
+        "sourceEra": "vanilla",
+        "weaponClass": "Axe",
+        "inventoryType": 21
+      }
+    },
+    {
+      "id": "npc-5276",
+      "displayName": "Monster - Staff, 3 Piece Taped Staff",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 5010,
+        "sourceEra": "vanilla",
+        "weaponClass": "Staff",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "npc-1910",
+      "displayName": "Monster - Item, Pick",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7493,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-1897",
+      "displayName": "Monster - Sword, Scimitar Basic",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7485,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-1899",
+      "displayName": "Monster - Sword, Long Basic",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7483,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-143",
+      "displayName": "Monster - Shield, Stormwind Guard",
+      "slot": "OffHand",
+      "visual": {
+        "displayId": 2080,
+        "sourceEra": "vanilla",
+        "weaponClass": "Shield",
+        "inventoryType": 14
+      }
+    },
+    {
+      "id": "npc-2551",
+      "displayName": "Monster - Crossbow",
+      "slot": "Ranged",
+      "visual": {
+        "displayId": 10671,
+        "sourceEra": "vanilla",
+        "weaponClass": "Crossbow",
+        "inventoryType": 26
+      }
+    },
+    {
+      "id": "npc-5281",
+      "displayName": "Monster - Dagger, Broad/Flat Blade",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 6443,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-2051",
+      "displayName": "Monster - Shield, Small Wooden Damaged",
+      "slot": "OffHand",
+      "visual": {
+        "displayId": 1755,
+        "sourceEra": "vanilla",
+        "weaponClass": "Shield",
+        "inventoryType": 14
+      }
+    },
+    {
+      "id": "npc-1900",
+      "displayName": "Monster - Thieves Blade",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7492,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-2711",
+      "displayName": "Monster - Dagger Badass",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7433,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-1905",
+      "displayName": "Monster - Axe, Metal Basic",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7428,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-2023",
+      "displayName": "Monster - Spear, Rusty",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7481,
+        "sourceEra": "vanilla",
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "npc-1901",
+      "displayName": "Monster - Mace, Basic Stone Hammer",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7440,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-3368",
+      "displayName": "Monster - Item, Harpoon",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7459,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-1907",
+      "displayName": "Monster - Staff, Basic",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 10654,
+        "sourceEra": "vanilla",
+        "weaponClass": "Staff",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "npc-5870",
+      "displayName": "Monster - Throwing Spear",
+      "slot": "Ranged",
+      "visual": {
+        "displayId": 22671,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 25
+      }
+    },
+    {
+      "id": "npc-5278",
+      "displayName": "Monster - Dagger, Bowie Knife",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 6434,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-1906",
+      "displayName": "Monster - Torch",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 12236,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-2183",
+      "displayName": "Monster - Axe, Metal Badass",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7427,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-2147",
+      "displayName": "Monster - Sword, Falchion",
+      "slot": "OffHand",
+      "visual": {
+        "displayId": 7419,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-5856",
+      "displayName": "Monster - Throwing Axe",
+      "slot": "Ranged",
+      "visual": {
+        "displayId": 16751,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 25
+      }
+    },
+    {
+      "id": "npc-5187",
+      "displayName": "Rhahk'Zor's Hammer",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 8600,
+        "sourceEra": "vanilla",
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "npc-2200",
+      "displayName": "Monster - Item, Potion Green",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7466,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-10756",
+      "displayName": "Monster - Mace2H, Smite's Mighty Hammer",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 19766,
+        "sourceEra": "vanilla",
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "npc-2695",
+      "displayName": "Monster - Mace, Spiked Club",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7432,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-1908",
+      "displayName": "Monster - Staff, Crooked",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 1600,
+        "sourceEra": "vanilla",
+        "weaponClass": "Staff",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "npc-3361",
+      "displayName": "Monster - Mace, Spiked Heavy",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7477,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-2715",
+      "displayName": "Monster - Item, Lantern - Round",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 7460,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
+    },
+    {
+      "id": "npc-5292",
+      "displayName": "Monster - Mace2H, Basic Wooden Hammer",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 2777,
+        "sourceEra": "vanilla",
+        "weaponClass": "TwoHanded",
+        "inventoryType": 17
+      }
+    },
+    {
+      "id": "npc-12748",
+      "displayName": "Monster - Item, Scepter - Gold",
+      "slot": "MainHand",
+      "visual": {
+        "displayId": 23174,
+        "sourceEra": "vanilla",
+        "weaponClass": "OneHand",
+        "inventoryType": 13
+      }
     }
   ]
 }

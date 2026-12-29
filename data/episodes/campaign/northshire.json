@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "id": "northshire",
+  "name": "Northshire",
+  "map": 0,
+  "startTrigger": 0,
+  "objectives": [
+    {
+      "id": "echo-ridge",
+      "kind": "Kill",
+      "text": "Clear the kobolds out of Echo Ridge",
+      "entries": [
+        6,
+        257,
+        80
+      ],
+      "count": 60,
+      "at": [
+        -8690.0,
+        -130.0,
+        89.0
+      ],
+      "after": []
+    },
+    {
+      "id": "vineyards",
+      "kind": "Kill",
+      "text": "Break the Brotherhood in the vineyards",
+      "entries": [
+        38
+      ],
+      "count": 45,
+      "at": [
+        -9060.0,
+        -330.0,
+        73.0
+      ],
+      "after": []
+    },
+    {
+      "id": "garrick",
+      "kind": "Boss",
+      "text": "Kill Garrick Padfoot",
+      "encounter": "garrick-padfoot",
+      "at": [
+        -9056.48,
+        -460.9,
+        72.83
+      ],
+      "after": [
+        "echo-ridge",
+        "vineyards"
+      ]
+    }
+  ],
+  "rewards": {
+    "echo-ridge": "blunderbuss",
+    "vineyards": "bow",
+    "garrick-padfoot": "sword"
+  },
+  "rooms": [
+    {
+      "id": "abbey",
+      "name": "Northshire Abbey",
+      "waypoint": [
+        -8949.95,
+        -132.49,
+        83.53
+      ],
+      "stream": true,
+      "checkpoint": true,
+      "fill": [
+        {
+          "entries": [
+            299,
+            69
+          ],
+          "at": [
+            -8900,
+            -60
+          ],
+          "radius": 260,
+          "every": 1
+        },
+        {
+          "entries": [
+            299,
+            69
+          ],
+          "at": [
+            -8850,
+            -300
+          ],
+          "radius": 260,
+          "every": 1
+        },
+        {
+          "entries": [
+            299,
+            69
+          ],
+          "at": [
+            -9080,
+            -120
+          ],
+          "radius": 200,
+          "every": 1
+        }
+      ],
+      "pickups": [
+        {
+          "id": "shot-small",
+          "at": [
+            -9159.07,
+            91.16,
+            76.51
+          ]
+        },
+        {
+          "id": "armor-bonus",
+          "at": [
+            -9140.58,
+            -282.03,
+            72.19
+          ]
+        },
+        {
+          "id": "arrows-small",
+          "at": [
+            -8593.03,
+            -169.74,
+            87.42
+          ]
+        },
+        {
+          "id": "mana-small",
+          "at": [
+            -9038.98,
+            -303.64,
+            74.66
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            -9060.95,
+            -463.42,
+            72.88
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            -8955.38,
+            -439.22,
+            65.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo-ridge",
+      "name": "Echo Ridge Mine",
+      "waypoint": [
+        -8690.0,
+        -130.0,
+        89.0
+      ],
+      "stream": true,
+      "checkpoint": false,
+      "fill": [
+        {
+          "entries": [
+            6,
+            257,
+            80
+          ],
+          "at": [
+            -8750,
+            -170
+          ],
+          "radius": 260,
+          "every": 1
+        }
+      ]
+    },
+    {
+      "id": "vineyards",
+      "name": "Northshire Vineyards",
+      "waypoint": [
+        -9060.0,
+        -330.0,
+        73.0
+      ],
+      "stream": true,
+      "checkpoint": false,
+      "fill": [
+        {
+          "entries": [
+            38
+          ],
+          "at": [
+            -9050,
+            -350
+          ],
+          "radius": 260,
+          "every": 1
+        }
+      ]
+    },
+    {
+      "id": "padfoot",
+      "name": "Garrick's Shack",
+      "waypoint": [
+        -9056.48,
+        -460.9,
+        72.83
+      ],
+      "stream": true,
+      "checkpoint": false,
+      "fill": [],
+      "encounter": "garrick-padfoot",
+      "encounterGuid": 80247
+    }
+  ]
+}

@@ -19,7 +19,11 @@ public static class UiPackBake
     {
         string fullData = Path.GetFullPath(clientData);
         JsonObject recipe = JsonNode.Parse(await File.ReadAllTextAsync(recipePath, ct))!.AsObject();
-        JsonArray items = JsonNode.Parse(await File.ReadAllTextAsync(itemsPath, ct))!.AsArray();
+        // Several snapshots may be named; the first to know an item wins (DEC-106).
+        var items = new JsonArray(); var known = new HashSet<int>();
+        foreach (string snapshot in itemsPath.Split(';'))
+            foreach (JsonNode? item in JsonNode.Parse(await File.ReadAllTextAsync(snapshot, ct))!.AsArray())
+                if (known.Add(item!["entry"]!.GetValue<int>())) items.Add(item.DeepClone());
         string fullOutput = Path.GetFullPath(outputRoot);
         string? parent = Path.GetDirectoryName(fullOutput) ?? throw new InvalidDataException("output needs a parent directory");
         Directory.CreateDirectory(parent);
@@ -104,6 +108,7 @@ public static class UiPackBake
                 }
             }
 
+            LoginSceneBake.Append(mount, temporaryRoot, assets, consumed);
             var audioFingerprints = new List<string>();
             FpsAudioAssets.Append(mount, temporaryRoot, assets, audioFingerprints);
             consumed["fps-audio-sources"] = ContentHash.Sha256Hex(Encoding.UTF8.GetBytes(string.Join("\n",audioFingerprints)));

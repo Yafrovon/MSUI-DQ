@@ -33,6 +33,7 @@ public partial class RouteQa : Node
     private readonly List<JsonObject> _rooms = new();
     private Room[] _route = Array.Empty<Room>();
     private int _roomIndex = -1;
+    private bool _rewound;
     private Vector3[] _path = Array.Empty<Vector3>();
     private int _pathIndex;
     private Vector3 _target;
@@ -143,10 +144,10 @@ public partial class RouteQa : Node
         return wp;
     }
 
-    private void NextRoom()
+    private void NextRoom(int? to = null)
     {
         if (_roomIndex >= 0) CloseRoom();
-        _roomIndex++;
+        _roomIndex = to ?? _roomIndex + 1;
         if (_roomIndex >= _route.Length) { Finish(); return; }
         Room room = _route[_roomIndex];
         _bossReport = new(); _deathReport = new(); _phaseCaptures.Clear();
@@ -241,11 +242,19 @@ public partial class RouteQa : Node
         _wasDead = dead;
         if (dead)
         {
+            _rewound = true;
             if (_stage == Stage.DeathWait && _deathReport["diedAt"] is null) _deathReport["diedAt"] = Math.Round(_t, 1);
             _body.ScriptedInput = new PlayerBody.ScriptedMove(0f, 0f, false); _rig.ScriptedInput = ArsenalInput.None; return;
         }
         if (_body.GlobalPosition.DistanceTo(_lastFeet) > 5f) Repath();
         _lastFeet = _body.GlobalPosition;
+        // DEC-099. A death can rewind past a victory that was never saved. Go back to that boss, as the objective does for a player.
+        if (_rewound && !dead)
+        {
+            _rewound = false;
+            int undone = Array.FindIndex(_route, r => r.Encounter is { } key && !_game.Run!.Defeated(key));
+            if (undone >= 0 && (undone < _roomIndex || (undone == _roomIndex && _stage is Stage.Collect or Stage.ExitSwitch or Stage.Leave))) { GD.Print($"[m4-qa] victory over {_route[undone].Encounter} was rewound; going back"); NextRoom(undone); return; }
+        }
         Room room = _route[_roomIndex];
         // Open source chambers can wake during the last approach pack. Fight the
         // attacking boss instead of ignoring it to finish a waypoint behind us.
@@ -399,7 +408,7 @@ public partial class RouteQa : Node
                 if(room.Encounter=="ring-of-law" && _game.Ring?.State!=Fps.Core.Encounters.RingState.Complete)
                 { _stage=Stage.ToBoss;_target=_game.Stage!.WorldToRegion(room.Waypoint);Repath();break; }
                 if (Engage(30f)) return;
-                Pickup? next = _game.Pickups.FirstOrDefault(p => !p.Collected && p.Definition.Kind is Fps.Core.Loot.PickupKind.Weapon or Fps.Core.Loot.PickupKind.Key && p.GlobalPosition.DistanceTo(_body.GlobalPosition) < 25f);
+                Pickup? next = _game.Pickups.FirstOrDefault(p => !p.Collected && (p.Definition.Kind == Fps.Core.Loot.PickupKind.Key || p.Definition.Kind == Fps.Core.Loot.PickupKind.Weapon && p.GlobalPosition.DistanceTo(_body.GlobalPosition) < 25f));
                 if (next == null && _game.Vitals.Health < 100 && _t - _collectStart < 8)
                     next = _game.Pickups.Where(p => !p.Collected && p.Definition.Kind == Fps.Core.Loot.PickupKind.Health &&
                         p.GlobalPosition.DistanceTo(_body.GlobalPosition)<22).MinBy(p=>p.GlobalPosition.DistanceTo(_body.GlobalPosition));

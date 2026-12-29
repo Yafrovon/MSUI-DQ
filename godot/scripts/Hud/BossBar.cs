@@ -13,7 +13,8 @@ public partial class BossBar : Control
     private float _fillWidth;
     private Func<(string name, float fraction, bool invulnerable, bool alive)>? _source;
 
-    public BossBar(UiArt art) => _art = art;
+    private readonly int _row;
+    public BossBar(UiArt art, int row = 0) { _art = art; _row = row; }
 
     public override void _Ready()
     {
@@ -22,7 +23,7 @@ public partial class BossBar : Control
         Vector2 viewport = GetViewportRect().Size;
         float width = MathF.Round(viewport.X * 0.34f);
         float height = MathF.Round(viewport.Y * 0.05f);
-        var frame = new Control { Position = new Vector2((viewport.X - width) * 0.5f, viewport.Y * 0.06f), Size = new Vector2(width, height), MouseFilter = MouseFilterEnum.Ignore };
+        var frame = new Control { Position = new Vector2((viewport.X - width) * 0.5f, viewport.Y * 0.06f + _row * height * 1.5f), Size = new Vector2(width, height), MouseFilter = MouseFilterEnum.Ignore };
         AddChild(frame);
         var back = new TextureRect { Texture = _art.Texture("status-bar"), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, Modulate = new Color(0.25f, 0.1f, 0.1f), MouseFilter = MouseFilterEnum.Ignore };
         back.SetAnchorsPreset(LayoutPreset.FullRect);

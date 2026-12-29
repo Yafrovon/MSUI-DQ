@@ -1,0 +1,329 @@
+{
+ "source": "vMaNGOS world database, read-only SELECT only (DEC-019, DEC-106)",
+ "route": "ssh (world host), tools/brd-snapshot/remote-mysql.sh -> mysql -B on the box; connection string from mangosd.conf WorldDatabase.Info",
+ "database": "mangos",
+ "server_version": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+ "map": 0,
+ "box_wow_x0_x1_y0_y1": [
+  -9180,
+  -8250,
+  230,
+  1250
+ ],
+ "actors_by_name": [
+  "Pallid Horror",
+  "Patchwork Terror",
+  "Shadow of Doom",
+  "Flameshocker",
+  "Skeletal Shocktrooper",
+  "Skeletal Trooper",
+  "Ghoul Berserker",
+  "Spectral Soldier",
+  "Spectral Spirit",
+  "Spectral Apparition",
+  "Lumbering Horror",
+  "Bone Witch",
+  "Spirit of the Damned",
+  "Necrotic Shard",
+  "Damaged Necrotic Shard",
+  "Necropolis",
+  "Cultist Engineer",
+  "Faint Necrotic Crystal",
+  "Cracked Necrotic Crystal",
+  "Kel'Thuzad",
+  "Sapphiron",
+  "Gothik the Harvester",
+  "Noth the Plaguebringer",
+  "Anub'Rekhan",
+  "Patchwerk",
+  "Grobbulus",
+  "Gluth",
+  "Thaddius",
+  "Highlord Mograine",
+  "Baron Rivendare",
+  "Death Knight",
+  "Death Knight Captain",
+  "Death Knight Cavalier",
+  "Crypt Fiend",
+  "Crypt Guard",
+  "Necro Knight",
+  "Necro Stalker",
+  "Stitched Giant",
+  "Stitched Spewer",
+  "Living Monstrosity",
+  "Bile Retcher",
+  "Plague Ghoul",
+  "Unrelenting Trainee",
+  "Unrelenting Rider",
+  "Unrelenting Death Knight",
+  "Naxxramas Cultist",
+  "Naxxramas Acolyte",
+  "Carrion Spinner",
+  "Dread Creeper",
+  "Infectious Ghoul",
+  "Doom Touched Warrior",
+  "Deathknight Understudy",
+  "Highlord Bolvar Fordragon",
+  "Lady Katrana Prestor",
+  "Stormwind City Guard",
+  "Stormwind City Patroller",
+  "Stormwind Royal Guard",
+  "Field Marshal Afrasiabi",
+  "Major Samuelson",
+  "Archbishop Benedictus",
+  "Marcus Jonathan",
+  "General Marcus Jonathan"
+ ],
+ "patch_policy": "highest patch <= 10 per entry; spawn rows kept when patch_min <= 10 <= patch_max",
+ "exported_utc": "2026-12-28T22:32:22+00:00",
+ "queries": {
+  "probe": {
+   "sql_template": "SELECT DATABASE() AS db, VERSION() AS version, (SELECT COUNT(*) FROM creature WHERE map=0) AS brd_spawns, (SELECT COUNT(*) FROM gameobject WHERE map=0) AS brd_objects",
+   "rows": 1,
+   "tsv_sha256": "0bf37852e4579d18ccf1e2a35ae8dd7b494a88f18247e7936668b3d26b367762",
+   "seconds": 0.3
+  },
+  "creature": {
+   "sql_template": "SELECT * FROM creature WHERE map=0 AND position_x BETWEEN -9180 AND -8250 AND position_y BETWEEN 230 AND 1250 ORDER BY guid",
+   "rows": 481,
+   "tsv_sha256": "5c960c491ab0d4133b15178e347440d7bef667226852058916b581ccb182dc70",
+   "seconds": 0.4
+  },
+  "gameobject": {
+   "sql_template": "SELECT * FROM gameobject WHERE map=0 AND position_x BETWEEN -9180 AND -8250 AND position_y BETWEEN 230 AND 1250 ORDER BY guid",
+   "rows": 1763,
+   "tsv_sha256": "639f957c87dff3b04feb7c9aad0a768180e6ee1d8267e10b7686123b02b8411b",
+   "seconds": 0.4
+  },
+  "areatrigger_teleport": {
+   "sql_template": "SELECT * FROM areatrigger_teleport WHERE target_map=0 ORDER BY id, patch",
+   "rows": 43,
+   "tsv_sha256": "524ace811aca1ac381c685d0d2cdbe965e0110ed8e1322664a485a7249e77e78",
+   "seconds": 0.3
+  },
+  "script_texts": {
+   "sql_template": "SELECT entry,content_default,sound,type,language,emote,comment FROM script_texts WHERE 1=0",
+   "rows": 0,
+   "tsv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 0.3
+  },
+  "creature_template": {
+   "sql_template": "SELECT * FROM creature_template WHERE entry IN {ids} ORDER BY entry, patch",
+   "rows": 311,
+   "tsv_sha256": "141bb3b012c820e3972a06514f1d6e9885cb3c919da221709a15374fc2647064",
+   "seconds": 0.3,
+   "entries": 297
+  },
+  "creature_template_scripted": {
+   "sql_template": "SELECT * FROM creature_template WHERE name IN ('Pallid Horror','Patchwork Terror','Shadow of Doom','Flameshocker','Skeletal Shocktrooper','Skeletal Trooper','Ghoul Berserker','Spectral Soldier','Spectral Spirit','Spectral Apparition','Lumbering Horror','Bone Witch','Spirit of the Damned','Necrotic Shard','Damaged Necrotic Shard','Necropolis','Cultist Engineer','Faint Necrotic Crystal','Cracked Necrotic Crystal','Kel''Thuzad','Sapphiron','Gothik the Harvester','Noth the Plaguebringer','Anub''Rekhan','Patchwerk','Grobbulus','Gluth','Thaddius','Highlord Mograine','Baron Rivendare','Death Knight','Death Knight Captain','Death Knight Cavalier','Crypt Fiend','Crypt Guard','Necro Knight','Necro Stalker','Stitched Giant','Stitched Spewer','Living Monstrosity','Bile Retcher','Plague Ghoul','Unrelenting Trainee','Unrelenting Rider','Unrelenting Death Knight','Naxxramas Cultist','Naxxramas Acolyte','Carrion Spinner','Dread Creeper','Infectious Ghoul','Doom Touched Warrior','Deathknight Understudy','Highlord Bolvar Fordragon','Lady Katrana Prestor','Stormwind City Guard','Stormwind City Patroller','Stormwind Royal Guard','Field Marshal Afrasiabi','Major Samuelson','Archbishop Benedictus','Marcus Jonathan','General Marcus Jonathan') ORDER BY entry, patch",
+   "rows": 58,
+   "tsv_sha256": "bb63cd9ad852fe38af57c9ec257ba8d1b00ee72ff8e17bd8070c09998fb653d0",
+   "seconds": 0.3
+  },
+  "gameobject_template": {
+   "sql_template": "SELECT * FROM gameobject_template WHERE entry IN {ids} ORDER BY entry, patch",
+   "rows": 773,
+   "tsv_sha256": "21817f485e43a040feef0ee6668474fc6b59fb0ec07f35c8931bf4331b4c4694",
+   "seconds": 0.4,
+   "entries": 772
+  },
+  "creature_addon": {
+   "sql_template": "SELECT * FROM creature_addon WHERE guid IN {ids} ORDER BY guid, patch",
+   "rows": 46,
+   "tsv_sha256": "61333946f97531ca15ec87dbaf753e7508bc96ef9dd1d1e1684f6fd95f6fc639",
+   "seconds": 0.4,
+   "guids": 481
+  },
+  "creature_movement": {
+   "sql_template": "SELECT * FROM creature_movement WHERE id IN {ids} ORDER BY id, point",
+   "rows": 1176,
+   "tsv_sha256": "cc93b9dca6e234a3826ee462383fe8200087bbc5ac3f8f388f864cec02b910d1",
+   "seconds": 0.3,
+   "guids": 481
+  },
+  "creature_movement_template": {
+   "sql_template": "SELECT * FROM creature_movement_template WHERE entry IN {ids} ORDER BY entry, point",
+   "rows": 1134,
+   "tsv_sha256": "999e15710887d2f9165a8ae297124d1c37ab0b4e7dc63739d9ad46e2fb1180dc",
+   "seconds": 0.4,
+   "entries": 343
+  },
+  "creature_groups": {
+   "sql_template": "SELECT * FROM creature_groups WHERE leader_guid IN {ids} OR member_guid IN {ids}",
+   "rows": 33,
+   "tsv_sha256": "88d0a942116e139a1a9b33e95aa8bcd49763740ecb7403da4e2539745a4e00d0",
+   "seconds": 0.4,
+   "guids": 481
+  },
+  "pool_creature": {
+   "sql_template": "SELECT * FROM pool_creature WHERE guid IN {ids}",
+   "rows": 0,
+   "tsv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 0.3,
+   "guids": 481
+  },
+  "game_event_creature": {
+   "sql_template": "SELECT * FROM game_event_creature WHERE guid IN {ids}",
+   "rows": 155,
+   "tsv_sha256": "57a9871c19f10e98861b34d17ee3c0489f86ca02d74751748c9c28297a625186",
+   "seconds": 0.4,
+   "guids": 481
+  },
+  "creature_spells": {
+   "sql_template": "SELECT * FROM creature_spells WHERE entry IN {ids} ORDER BY entry",
+   "rows": 29,
+   "tsv_sha256": "f93f1455966851c39705a9f3dc2c582797d72aca90271483f1aa96993a322c62",
+   "seconds": 0.3,
+   "lists": 29
+  },
+  "creature_equip_template": {
+   "sql_template": "SELECT * FROM creature_equip_template WHERE entry IN {ids} ORDER BY entry",
+   "rows": 164,
+   "tsv_sha256": "dd54e3402707c43afeadfd0e28cd3c342c40286bb25a468baceb740e7e6433f4",
+   "seconds": 0.3,
+   "entries": 163
+  },
+  "creature_display_info_addon": {
+   "sql_template": "SELECT * FROM creature_display_info_addon WHERE display_id IN {ids} ORDER BY display_id",
+   "rows": 353,
+   "tsv_sha256": "080d329469358480ba215584c50c06f83f1f218c142abb40d6c0187c561dedb6",
+   "seconds": 0.4,
+   "displays": 353
+  },
+  "creature_loot_template": {
+   "sql_template": "SELECT * FROM creature_loot_template WHERE entry IN {ids} ORDER BY entry, item",
+   "rows": 746,
+   "tsv_sha256": "183c9a0250c21f3045611e5ad688c47a8a2c2c88fc34b781faf528c0cedc5e0f",
+   "seconds": 0.3,
+   "loot_ids": 42
+  },
+  "gameobject_loot_template": {
+   "sql_template": "SELECT * FROM gameobject_loot_template WHERE entry IN {ids} ORDER BY entry, item",
+   "rows": 29,
+   "tsv_sha256": "a59c73d5116c98e9ee1be0ff846ee0b55d74416ec4cde34159da24bcb2cddbf6",
+   "seconds": 0.3,
+   "loot_ids": 9
+  },
+  "reference_loot_template": {
+   "sql_template": "SELECT * FROM reference_loot_template WHERE entry IN {ids} ORDER BY entry, item",
+   "rows": 1557,
+   "tsv_sha256": "5e1f5e62a85f8dee1e4cc94d4f3febd1ab68aa3fe0a991f561675fb33f944f06",
+   "seconds": 0.5,
+   "refs": 57
+  },
+  "reference_loot_template_l2": {
+   "sql_template": "SELECT * FROM reference_loot_template WHERE entry IN {ids} ORDER BY entry, item",
+   "refs": 0,
+   "rows": 0,
+   "skipped": "empty id list"
+  },
+  "item_template_pickups": {
+   "sql_template": "SELECT entry,patch,class,subclass,name,description,display_id,quality,flags,inventory_type,item_level,required_level,delay,range_mod,ammo_type,dmg_min1,dmg_max1,dmg_type1,sheath,material,bonding,max_durability,allowable_class,sell_price FROM item_template WHERE name IN ('Minor Healing Potion','Lesser Healing Potion','Healing Potion','Greater Healing Potion','Superior Healing Potion','Major Healing Potion','Minor Mana Potion','Lesser Mana Potion','Mana Potion','Greater Mana Potion','Superior Mana Potion','Major Mana Potion','Scroll of Protection','Scroll of Protection II','Scroll of Protection III','Scroll of Protection IV','Light Armor Kit','Medium Armor Kit','Heavy Armor Kit','Thick Armor Kit','Rugged Armor Kit','Rough Arrow','Sharp Arrow','Jagged Arrow','Razor Arrow','Wicked Arrow','Thorium Headed Arrow','Light Shot','Heavy Shot','Solid Shot','Accurate Slugs','Thorium Shells','Prison Cell Key','Shadowforge Key','Dark Iron Scraps') ORDER BY entry, patch",
+   "rows": 35,
+   "tsv_sha256": "bfc09de71325759866031ba26a091c692d3db6cdbc01ed2b2c866c67ec640cd0",
+   "seconds": 0.4
+  },
+  "item_template": {
+   "sql_template": "SELECT entry,patch,class,subclass,name,description,display_id,quality,flags,inventory_type,item_level,required_level,delay,range_mod,ammo_type,dmg_min1,dmg_max1,dmg_type1,sheath,material,bonding,max_durability,allowable_class,sell_price FROM item_template WHERE entry IN {ids} OR (class=2 AND subclass IN (2,3,10,18,19) AND required_level BETWEEN 1000 AND 1001) ORDER BY entry, patch",
+   "rows": 1787,
+   "tsv_sha256": "5b7ee9d02bba62bbe8f9330f2a9ee3bf095d51de4ca57befc8eaa1a69c518a4f",
+   "seconds": 0.4,
+   "loot_items": 1688
+  },
+  "creature_ai_events": {
+   "sql_template": "SELECT * FROM creature_ai_events WHERE creature_id IN {ids} ORDER BY creature_id, id",
+   "rows": 177,
+   "tsv_sha256": "4eaf065d2c9877c704e99c9a14a394bf577a18a397df3f6d1fde583a5894f0cf",
+   "seconds": 0.3,
+   "entries": 343
+  },
+  "creature_ai_scripts": {
+   "sql_template": "SELECT * FROM creature_ai_scripts WHERE id IN {ids} ORDER BY id, delay, priority",
+   "rows": 217,
+   "tsv_sha256": "d2c319beed708f230876a61148bd6999e2f469a95c1927813058aff94e930807",
+   "seconds": 0.3,
+   "actions": 176
+  },
+  "creature_spells_scripts": {
+   "sql_template": "SELECT * FROM creature_spells_scripts WHERE id IN {ids} ORDER BY id, delay, priority",
+   "rows": 8,
+   "tsv_sha256": "05467fb6680bedaec912b8014dbbb1b960ec747e6c4cc7088e833f66e6bc032b",
+   "seconds": 0.3,
+   "scripts": 1
+  },
+  "gameobject_scripts": {
+   "sql_template": "SELECT * FROM gameobject_scripts WHERE id IN {ids} ORDER BY id, delay, priority",
+   "rows": 0,
+   "tsv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 0.4,
+   "ids": 2515
+  },
+  "event_scripts": {
+   "sql_template": "SELECT * FROM event_scripts WHERE id IN {ids} ORDER BY id, delay, priority",
+   "events": 0,
+   "rows": 0,
+   "skipped": "empty id list"
+  },
+  "areatrigger_scripts": {
+   "sql_template": "SELECT * FROM areatrigger_scripts LIMIT 0",
+   "rows": 0,
+   "tsv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 0.4
+  },
+  "scripted_event_id": {
+   "sql_template": "SELECT * FROM scripted_event_id LIMIT 0",
+   "rows": 0,
+   "tsv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "seconds": 0.3
+  },
+  "broadcast_text": {
+   "sql_template": "SELECT * FROM broadcast_text WHERE entry IN {ids} ORDER BY entry",
+   "rows": 74,
+   "tsv_sha256": "b84a7602a9a0bee62da9ab30e8c3be4c2cf9577ab02dcc04fb0668c9e081cdc4",
+   "seconds": 0.4,
+   "texts": 74
+  }
+ },
+ "files": {
+  "spawns.json": {
+   "rows": 478,
+   "sha256": "d4e25f86adc10ffdc852d6451e4b4e3e7c8231e2f8b378ef56668e5eebf9f1af"
+  },
+  "creatures.json": {
+   "rows": 343,
+   "sha256": "43c6596c7001af96b886b548424247eb346f8a320ccae990fcb23d73eb1b4b13"
+  },
+  "creature-spells.json": {
+   "rows": 29,
+   "sha256": "faa951487a646ed4199ecd3269446bad7beefa9d61c31e385261cc70dd797af3"
+  },
+  "movement.json": {
+   "rows": 3,
+   "sha256": "c52f513dcfa10c786f9a33cfcaa4d3102603dd660b76876be6c9ec41c8829538"
+  },
+  "objects.json": {
+   "rows": 1763,
+   "sha256": "71e6c62b742a0a7bd072eac3bfe134cd594651e528b027fa048e67e9f8a7ab6a"
+  },
+  "teleports.json": {
+   "rows": 43,
+   "sha256": "6792027fbcbc6761d6824384ac6a9b49250020fd3d5572e141d3e7e1865b2706"
+  },
+  "scripts.json": {
+   "rows": 7,
+   "sha256": "395095a0e23168e0ab831f0dcdabbf90aa1875b0d0b8aefde590132543586f8d"
+  },
+  "texts.json": {
+   "rows": 74,
+   "sha256": "d0f660f156d14334c0da7d6218789fd5dad929701ab5eecaf755bb83b60f976b"
+  },
+  "items.json": {
+   "rows": 98,
+   "sha256": "3d66ef2a22cc5a4177e39b66661220a289b30958bd8da313660e47581d2ba506"
+  },
+  "equipment.json": {
+   "rows": 164,
+   "sha256": "30c5f8b18744034fb7dcb2f81ec05ce6c6543bc5e6dbd57469073d824c90c5dd"
+  }
+ }
+}

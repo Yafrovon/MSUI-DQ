@@ -23,9 +23,22 @@
     "action-endcap": "Interface\\MainMenuBar\\UI-MainMenuBar-EndCap-Dwarf.blp",
     "action-bar": "Interface\\MainMenuBar\\UI-MainMenuBar-Dwarf.blp",
     "wow-logo": "Interface\\Glues\\Common\\Glues-WoW-Logo.blp",
+    "glue-button-up": "Interface\\Glues\\Common\\Glue-Panel-Button-Up.blp",
+    "glue-button-down": "Interface\\Glues\\Common\\Glue-Panel-Button-Down.blp",
+    "glue-button-highlight": "Interface\\Glues\\Common\\Glue-Panel-Button-Highlight.blp",
+    "glue-left-up": "Interface\\Glues\\Common\\Glue-LeftArrow-Button-Up.blp",
+    "glue-left-down": "Interface\\Glues\\Common\\Glue-LeftArrow-Button-Down.blp",
+    "glue-right-up": "Interface\\Glues\\Common\\Glue-RightArrow-Button-Up.blp",
+    "glue-right-down": "Interface\\Glues\\Common\\Glue-RightArrow-Button-Down.blp",
+    "loading-brd": "Interface\\Glues\\LoadingScreens\\LoadScreenBlackrockDepths.blp",
+    "loading-border": "Interface\\Glues\\LoadingBar\\Loading-BarBorder.blp",
+    "loading-fill": "Interface\\Glues\\LoadingBar\\Loading-BarFill.blp",
     "gun-smoke": "Spells\\SmokeToon01.blp",
     "blood-red": "Spells\\BLOODSPURTSMALL01.blp",
-    "blood-green": "Particles\\BloodSpurts\\BloodSpurtGreenSmall01.blp"
+    "blood-green": "Particles\\BloodSpurts\\BloodSpurtGreenSmall01.blp",
+    "loading-azeroth": "Interface\\Glues\\LoadingScreens\\LoadScreenEasternKingdom.blp",
+    "loading-deadmines": "Interface\\Glues\\LoadingScreens\\LoadScreenDeadmines.blp",
+    "loading-scourge": "Interface\\Glues\\LoadingScreens\\LoadScreenNaxxramas.blp"
   },
   "fonts": {
     "friz": "Fonts\\FRIZQT__.TTF",
@@ -61,7 +74,20 @@
     11748,
     12651,
     11816,
-    11885
+    11885,
+    2100,
+    2099,
+    2824,
+    943,
+    13039,
+    13040,
+    13004,
+    11809,
+    11786,
+    13018,
+    11920,
+    11932,
+    5397
   ],
   "iconSpells": [
     116,
@@ -82,6 +108,7 @@
     15580,
     11366,
     19434,
-    15589
+    15589,
+    3044
   ]
 }

@@ -14,6 +14,8 @@ namespace Fps.Client.Player;
 public partial class PlayerBody : CharacterBody3D
 {
     public const uint PlayerLayer = 1u << 3;
+    /// <summary>DEC-106: the edge of a chapter. Nothing but the player touches it; shots and sight pass.</summary>
+    public const uint ZoneEdgeLayer = 1u << 20;
 
     private MovementTuning _tuning = MovementTuning.Default;
     public void SetSpeedBoost(int percent) => _tuning = MovementTuning.Default.WithSpeedBoost(percent);
@@ -53,7 +55,7 @@ public partial class PlayerBody : CharacterBody3D
     public override void _Ready()
     {
         CollisionLayer = PlayerLayer;
-        CollisionMask = RegionScene.WorldLayer | RegionScene.TerrainLayer;
+        CollisionMask = RegionScene.WorldLayer | RegionScene.TerrainLayer | ZoneEdgeLayer;
         FloorSnapLength = _tuning.StepHeight;
         FloorMaxAngle = Mathf.DegToRad(50f);
         FloorStopOnSlope = true;
@@ -155,6 +157,7 @@ public partial class PlayerBody : CharacterBody3D
             if (Input.IsPhysicalKeyPressed(Key.D)) strafe += 1f;
             if (Input.IsPhysicalKeyPressed(Key.A)) strafe -= 1f;
         }
+        if (SwimTick(forward, strafe, dt)) return;
         bool onGround = IsOnFloor();
         bool jump = _jumpQueued && onGround;
         _jumpQueued = false;
@@ -168,6 +171,65 @@ public partial class PlayerBody : CharacterBody3D
 
         // Feed the swept result back so wall slides and floor contact are what the core sees next tick.
         _state = new MovementState(FromGodot(Velocity), IsOnFloor());
+    }
+
+    /// <summary>MOVE-08: the water surface over a pair of feet, or null on dry ground. Unset in Blackrock Depths.</summary>
+    public Func<Vector3, float?>? Water { get; set; }
+    public bool Swimming { get; private set; }
+    /// <summary>The eye is under the surface.</summary>
+    public bool Submerged { get; private set; }
+
+    private bool SwimTick(float forward, float strafe, float dt)
+    {
+        float depth = Water?.Invoke(GlobalPosition) is { } surface ? surface - GlobalPosition.Y : 0f;
+        Submerged = depth > _tuning.EyeHeight;
+        bool was = Swimming; Swimming = depth > _tuning.SwimDepth;
+        if (!Swimming) return false;
+        bool rise = Scripted ? _jumpQueued : InputEnabled && Input.MouseMode == Input.MouseModeEnum.Captured && Input.IsPhysicalKeyPressed(Key.Space);
+        _jumpQueued = false;
+        if (!was) _state = _state with { Velocity = _state.Velocity * .6f }; // the plunge takes the edge off a fall
+        _state = QuakeMovement.Swim(_state, new MovementInput(forward, strafe, _yaw, false), _pitch, rise, dt, _tuning);
+        if (depth < _tuning.SurfaceDepth && (forward > 0f || rise) && LedgeAhead() is { } height)
+        {
+            Vector3 over = new Vector3(-Mathf.Sin(_yaw), 0, -Mathf.Cos(_yaw)) * 3f;
+            _state = _state with { Velocity = new(over.X, _tuning.ClimbOut(height), over.Z) };
+        }
+        // Rising alone stops at the surface: the head comes out, the body does not fly.
+        else if (depth < _tuning.SwimDepth + .15f && _state.Velocity.Y > 0f) _state = _state with { Velocity = _state.Velocity with { Y = 0f } };
+        Velocity = ToGodot(_state.Velocity);
+        MoveAndSlide();
+        _state = new MovementState(FromGodot(Velocity), false);
+        return true;
+    }
+
+    /// <summary>What stands around the body, for the swimming fixture: sixteen headings, and how far up it is free.</summary>
+    public string Around()
+    {
+        var hit = new KinematicCollision3D(); string text = "";
+        for (int i = 0; i < 16; i++) { Vector3 d = Vector3.Forward.Rotated(Vector3.Up, i * Mathf.Tau / 16) * .7f; text += TestMove(GlobalTransform, d, hit) ? $"{i}:{hit.GetNormal().Y:F1} " : $"{i}:free "; }
+        float up = 0; while (up < 4 && !TestMove(GlobalTransform, Vector3.Up * (up + .2f))) up += .2f;
+        return text + $"up {up:F1}, heading {Mathf.PosMod(_yaw / Mathf.Tau * 16, 16):F1}, ledge {LedgeAhead():F1}";
+    }
+
+    /// <summary>Quake SV_CheckWaterJump: something solid in front that cannot be walked up, and room to stand above it. How far up.</summary>
+    private float? LedgeAhead()
+    {
+        Vector3 ahead = new Vector3(-Mathf.Sin(_yaw), 0, -Mathf.Cos(_yaw)) * .7f;
+        var hit = new KinematicCollision3D();
+        if (!TestMove(GlobalTransform, ahead, hit)) return null;
+        // A beach is walked, not leapt; but the round foot of the body can also catch on a low rim, and then it needs a small hop.
+        if (hit.GetNormal().Y > .64f) return new Vector2(Velocity.X, Velocity.Z).Length() < 1f ? .8f : null;
+        // A parapet is often a step with a second one behind it: clear a yard and a half if that can be done at all.
+        float? near = null;
+        for (float up = .8f; up <= _tuning.ClimbOutReach + .01f; up += .4f)
+        {
+            if (TestMove(GlobalTransform, Vector3.Up * up)) break;
+            Transform3D raised = GlobalTransform.Translated(Vector3.Up * up);
+            if (TestMove(raised, ahead)) continue;
+            near ??= up;
+            if (!TestMove(raised, ahead * 2.2f)) return up;
+        }
+        return near;
     }
 
     /// <summary>

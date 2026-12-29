@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "key": "foe-reaper-4000",
+  "name": "Foe Reaper 4000",
+  "primaryEntry": 573,
+  "displayIds": [
+    548
+  ],
+  "health": 1500,
+  "speedFactor": 0.5,
+  "detectionRange": 0,
+  "capsuleRadius": 0.8,
+  "capsuleHeight": 2.6,
+  "eyeHeight": 2.0,
+  "source": {
+    "script": "spell list 5730: Trample 5568",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 5568,
+    "clip": "Attack1H",
+    "tellSeconds": 0.75,
+    "damage": 24,
+    "range": 2.8,
+    "arcDegrees": 120,
+    "cadenceSeconds": 1.8
+  },
+  "patterns": [
+    {
+      "id": "reap",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 5568,
+        "clip": "Attack1H",
+        "tellSeconds": 0.9,
+        "damage": 9,
+        "range": 5.4,
+        "arcDegrees": 360,
+        "burstCount": 7,
+        "burstInterval": 0.35,
+        "spinSpeedFactor": 0.4,
+        "accentColor": "#ff9a4a",
+        "signature": "Lash"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 2.5
+    },
+    {
+      "id": "trample",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 5568,
+        "clip": "Attack1H",
+        "tellSeconds": 1.0,
+        "damage": 18,
+        "range": 22,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 11,
+        "burstCount": 2,
+        "burstInterval": 0.95,
+        "accentColor": "#ffce7a",
+        "signature": "Hammer"
+      },
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 4.5
+    },
+    {
+      "id": "furrows",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 5568,
+        "clip": "Attack1H",
+        "tellSeconds": 1.1,
+        "damage": 16,
+        "range": 44,
+        "projectileSpeed": 14,
+        "laneSpacing": 3.4,
+        "projectileRadius": 0.75,
+        "groundHugging": true,
+        "groundOnly": true,
+        "burstCount": 3,
+        "burstInterval": 0.95,
+        "accentColor": "#ffd060",
+        "signature": "Pack"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 6
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "reap",
+        "furrows"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.6,
+      "patterns": [
+        "reap",
+        "furrows",
+        "trample"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.3,
+      "patterns": [
+        "reap",
+        "furrows",
+        "trample"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1.3
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "shot-large"
+  ]
+}

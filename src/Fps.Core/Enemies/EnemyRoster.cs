@@ -15,7 +15,9 @@ public enum PlayerEffect { None, Push }
 public enum SpellForm
 {
     None, Shackles, Eclipse, Glacier, Orrery, Hammer, Cleaver, Fangs, Solar,
-    Seraph, Rift, Kiln, Storm, Knives, Pinion, Vortex, Mirror, Serpent
+    Seraph, Rift, Kiln, Storm, Knives, Pinion, Vortex, Mirror, Serpent,
+    // DEC-095. The Houndmaster's own forms.
+    Pack, Maw, Lash, Howl
 }
 
 /// <summary>An enemy's one attack (FPS-LAW §5 grammar). The archetype is a §4 shot archetype (melee is a
@@ -53,6 +55,21 @@ public sealed record EnemyAttack
     public float FanDegrees { get; init; }
     // DEC-087. Successive salvos sweep a locked line. Zero retains tracking shots.
     public float SweepDegrees { get; init; }
+    /// <summary>DEC-094. 0 aims where the player stands, 1 where the current run will put them at impact.
+    /// A steady circle strafe no longer answers a led shot; a change of direction does.</summary>
+    public float LeadFactor { get; init; }
+    /// <summary>DEC-095. Yards between parallel lanes. The fan runs abreast instead of spreading, and each
+    /// following rank shifts half a lane into the last one's gaps.</summary>
+    public float LaneSpacing { get; init; }
+    /// <summary>DEC-095. A body rather than a point: it sweeps this radius, passes through the player once and keeps running.</summary>
+    public float ProjectileRadius { get; init; }
+    public bool GroundHugging { get; init; }
+    /// <summary>DEC-094. Each shot marks the floor and lands there this many seconds later, inside MarkRadius.</summary>
+    public float MarkSeconds { get; init; }
+    public float MarkRadius { get; init; }
+    public bool IsMark => MarkSeconds > 0f;
+    /// <summary>DEC-095. A source SoundEntries cue layered over the kit's own tell.</summary>
+    public int CueSoundKitId { get; init; }
     public bool AffectsGroundState(bool grounded) => !GroundOnly || grounded;
     /// <summary>Casters and Gunners hold this band from the target (ENEMY-06: 10–20 yd).</summary>
     public float HoldMin { get; init; }
@@ -80,7 +97,7 @@ public sealed record EnemyAttack
 
     public bool IsHeal => Archetype == Heal;
     public ShotArchetype Shot => IsHeal ? ShotArchetype.Burst : Enum.Parse<ShotArchetype>(Archetype);
-    public bool IsMelee => !IsHeal && Shot == ShotArchetype.Burst && WaveSpeed<=0 && ArcDegrees < 360f;
+    public bool IsMelee => !IsHeal && Shot == ShotArchetype.Burst && WaveSpeed<=0 && !IsMark && ArcDegrees < 360f;
     public bool IsProjectile => !IsHeal && Shot is ShotArchetype.Bolt or ShotArchetype.Rocket or ShotArchetype.Lob;
 }
 

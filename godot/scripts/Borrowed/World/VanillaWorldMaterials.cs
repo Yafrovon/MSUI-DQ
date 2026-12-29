@@ -16,6 +16,7 @@ public static class VanillaWorldMaterials
         if (_initialized) return; _initialized = true;
         foreach (string name in new[] { "wow_ambient", "wow_diffuse", "wow_sun", "wow_fog" })
             RenderingServer.GlobalShaderParameterAdd(name, RenderingServer.GlobalShaderParameterType.Vec3, new Vector3(.5f,.5f,.5f));
+        RenderingServer.GlobalShaderParameterAdd("wow_baked",RenderingServer.GlobalShaderParameterType.Float,1f); // FPS fork (DEC-109): indoor light under the storm
         RenderingServer.GlobalShaderParameterAdd("wow_stream_time",RenderingServer.GlobalShaderParameterType.Float,0f);
         RenderingServer.GlobalShaderParameterAdd("wow_cut_feet",RenderingServer.GlobalShaderParameterType.Vec4,new Vector4(0,0,0,-1));
         RenderingServer.GlobalShaderParameterAdd("wow_cut_floor",RenderingServer.GlobalShaderParameterType.Vec4,new Vector4(0,1,0,0));

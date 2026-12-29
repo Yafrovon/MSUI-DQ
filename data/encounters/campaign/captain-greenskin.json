@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "key": "captain-greenskin",
+  "name": "Captain Greenskin",
+  "primaryEntry": 647,
+  "displayIds": [
+    7113
+  ],
+  "health": 2200,
+  "speedFactor": 0.76,
+  "detectionRange": 0,
+  "capsuleRadius": 0.5,
+  "capsuleHeight": 1.8,
+  "eyeHeight": 1.4,
+  "source": {
+    "script": "spell list 6470: Poisoned Harpoon 5208, Cleave 5532",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 5532,
+    "clip": "Attack1H",
+    "tellSeconds": 0.6,
+    "damage": 22,
+    "range": 2.4,
+    "arcDegrees": 120,
+    "cadenceSeconds": 1.2
+  },
+  "patterns": [
+    {
+      "id": "harpoon",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 5208,
+        "clip": "AttackThrown",
+        "tellSeconds": 0.8,
+        "damage": 24,
+        "range": 60,
+        "projectileSpeed": 27,
+        "burstCount": 3,
+        "burstInterval": 0.4,
+        "leadFactor": 0.5,
+        "accent": "bolt",
+        "accentColor": "#b8e07a",
+        "accentRank": 1,
+        "signature": "Pinion"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 1.5
+    },
+    {
+      "id": "cleave",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 5532,
+        "clip": "Attack1H",
+        "tellSeconds": 0.9,
+        "damage": 9,
+        "range": 4.6,
+        "arcDegrees": 360,
+        "burstCount": 6,
+        "burstInterval": 0.35,
+        "spinSpeedFactor": 0.4,
+        "accentColor": "#ff9a4a",
+        "signature": "Lash"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 4
+    },
+    {
+      "id": "broadside",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 5208,
+        "clip": "AttackThrown",
+        "tellSeconds": 0.75,
+        "damage": 22,
+        "range": 60,
+        "arcDegrees": 360,
+        "burstCount": 5,
+        "burstInterval": 0.55,
+        "markSeconds": 0.95,
+        "markRadius": 3,
+        "leadFactor": 0.45,
+        "accentColor": "#ffb04a",
+        "signature": "Kiln"
+      },
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 6
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "harpoon"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "harpoon",
+        "cleave"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "harpoon",
+        "cleave",
+        "broadside"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1.2
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "arrows-large"
+  ]
+}

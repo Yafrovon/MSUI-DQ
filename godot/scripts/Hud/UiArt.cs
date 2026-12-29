@@ -11,6 +11,7 @@ namespace Fps.Client.Hud;
 public sealed class UiArt
 {
     private readonly RegionPack _pack;
+    public RegionPack Pack => _pack;
     private readonly JsonObject _index;
     private readonly Dictionary<string, Texture2D> _textures = new();
     private readonly Dictionary<string, FontFile> _fonts = new();

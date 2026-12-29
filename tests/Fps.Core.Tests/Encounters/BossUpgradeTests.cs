@@ -66,7 +66,7 @@ public class BossUpgradeTests
         {
             var events=brain.Step(view,Tick.Seconds);
             if(events.Contains(BrainEvent.Fired))fired.Add(i*Tick.Seconds);
-            if(brain.State==BrainState.Fire){Assert.False(brain.BeginAttack(e.Pattern("shout-volley")!.Attack));moved|=brain.Intent.Move==MoveMode.Toward;}
+            if(brain.State==BrainState.Fire){Assert.False(brain.BeginAttack(e.Pattern("loose-the-pack")!.Attack));moved|=brain.Intent.Move==MoveMode.Toward;}
         }
         Assert.Equal(6,fired.Count);Assert.InRange(fired[0],1f,1.04f);Assert.True(moved);
         Assert.InRange(fired[^1]-fired[0],1.74f,1.86f);

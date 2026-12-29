@@ -1,6 +1,18 @@
+# The Alliance campaign
+
+Choose **Begin: Alliance** on the title. Five chapters, each opened by finishing the one before: Northshire, Elwynn Forest, Westfall, the Deadmines, Stormwind.
+
+- The upper right lists what is left to do here, with its direction and distance. Out of doors, take the objectives in any order; the last one shows once the others are done.
+- An enemy that sees you comes for you from up to 100 yards away. Trees and walls hide you.
+- Bosses and objectives give weapons. You keep nine slots; a better weapon takes its slot by itself.
+- The game saves when things are calm. **Continue** on the title goes on from there. **Chapters** plays a finished one again without losing your place.
+- In water you swim where you look. Space rises. Push against a bank or a dock at the surface to climb out.
+- In the Deadmines a door does not open by hand: the cannon opens it, and the cannon wants powder.
+- Any key skips a film.
+
 # Blackrock Depths
 
-[Build from your own client data](BUILD.md) and choose **Enter Blackrock Depths**. A run begins at the Detention Block and ends at the Imperial Seat. The upper right shows the encounter count, the next objective and the direction of the next turn along the navigation mesh. Distance follows the walking route. Follow the passages on the current floor, especially in the stacked halls around the vault.
+[Build from your own client data](BUILD.md) and choose **Blackrock Depths**. The title offers race, voice and options first. A run begins at the Detention Block and ends at the Imperial Seat. The upper right shows the encounter count, the next objective and the direction of the next turn along the navigation mesh. Distance follows the walking route. Follow the passages on the current floor, especially in the stacked halls around the vault.
 
 ## Controls
 
@@ -20,19 +32,38 @@ Move with WASD, turn with the mouse and jump with Space. Use E at a switch. Sele
 
 Climb the entrance ramp and cross to the center of the large hall for the blade. Enemies can spot you across the hall, so use cover. The first seven boss victories each drop a different weapon, including the wand. The first is always a staff. Weapon order and some item appearances vary with the seed.
 
+From Fineous onward, ten bosses carry something better. It flies to you and takes the place of the weapon in its slot, loaded. There is nothing to choose.
+
+| Boss | Slot | You now hold | What changes |
+| --- | --- | --- | --- |
+| Fineous | 2 | Dwarven Hand Cannon | Ten pellets. RMB fires a molten shell with a six-yard blast. |
+| Stilgiss | 5 | Warden Staff | Colder bolts, a stronger channel, a nine-yard nova. |
+| Doomgrip | 8 | Heartseeking Crossbow | Bolts pass through four, the heavy one through nine. |
+| Angerforge | 9 | Angerforge’s Battle Axe | A heavier sweep and a wider spin. |
+| Argelmach | 1 | Precisely Calibrated Boomstick | Still unlimited. RMB bends from enemy to enemy, up to five. |
+| Ribbly | 3 | Hurricane | Eight arrows a second. RMB looses nine at once. |
+| Plugger | 7 | Torch of Austen | Hotter sparks. RMB throws five brands. |
+| Flamelash | 4 | Flame Wrath | Fireballs leave the ground burning. |
+| Panzor | 6 | Stone of the Earth | Longer reach, three at a cut. |
+| Chest of The Seven | 9 | Wraith Scythe | Every enemy it cuts gives back three health. |
+
+Every gun has its own right click. The Percussion Shotgun’s goes straight through three. The Houndmaster’s Rifle fires a shell that bursts. The Shell Launcher throws sixteen burning pellets, so get close. Shells that burst can hurt you too.
+
 ## Route
 
-1. Kill High Interrogator Gerstahn. Take the Prison Cell Key and the staff. Roccor waits for you to claim the staff. Kill him and Grebmar to start the Ring of Law.
-2. Survive the waves and one of six champions. The gates open automatically. The Ring counts once.
-3. Explore Shadowforge. Clear Loregrain and the vault, where Verek comes before Stilgiss and Doomgrip. Defeat Fineous, Incendius, Bael’Gar, Angerforge and Argelmach. Watch your footing around the Black Anvil.
-4. Fight Ribbly, Hurley, Plugger and Phalanx. Phalanx opens the bar door. Defeat Flamelash and Panzor.
-5. Defeat each of the Seven in sequence. In the Lyceum, take a Shadowforge Torch from a Flame Keeper and use E at both braziers. One torch is enough. Either order works.
-6. Defeat Magmus to open the throne room. Defeat Moira. The Emperor checks all 28 previous victories, even if you took a different route. His death brings up kills, secrets and time.
+1. Kill High Interrogator Gerstahn. Take the Prison Cell Key and the staff. Roccor waits for you to claim the staff. He and Grebmar each hold another weapon. The big doors by the entrance are locked and need the Shadowforge Key.
+2. Step into the Ring of Law whenever you feel ready. The gate falls behind you. Survive the waves, then two of six champions at once. You may go in early, but three boss weapons make it a fair fight. When both are dead the way up opens.
+3. Climb to Pyromancer Loregrain. The Shadowforge Key appears at the Monument of Franclorn Forgewright.
+4. Take the key back to the doors by the entrance. Follow the highway to Bael’Gar and Incendius, then Fineous at the Black Anvil. Watch your footing there. In the vault Verek comes before Stilgiss and Doomgrip. Angerforge and Argelmach follow.
+5. Fight Ribbly, Hurley, Plugger and Phalanx. Phalanx opens the bar door. Defeat Flamelash and Panzor.
+6. Enter the Summoners’ Tomb. The door shuts and the Seven step forward one at a time, each stronger and faster than the last. You get a few seconds between them. The Chest of The Seven appears when Doom’rel falls.
+7. In the Lyceum, take a Shadowforge Torch from a Flame Keeper and use E at both braziers. One torch is enough. Either order works.
+8. Defeat Magmus to open the throne room. Defeat Moira. The Emperor checks all 28 previous victories, even if you took a different route. His death brings up kills, secrets and time.
 
 ## Reading the attacks
 
-- **Roccor** locks his charge direction. Sidestep, then move clear of the seven-yard blast around his landing point. Jump the expanding ground tremor. Step between the boulders as the ring spreads out.
-- **Grebmar** can keep moving through six whirlwind hits. Give him room until the spin ends. His shout sends a low wave across the floor.
+- **Roccor** throws fire at where you are heading. Change direction after he lets go, and stay off the burning patch. He locks his charge direction. Sidestep, then move clear of the seven-yard blast around his landing point. The ground tremor comes twice, so jump twice. The boulders come twice as well, and the second ring fills the first one’s gaps. Below 60% the floor erupts under your feet four times. Keep running.
+- **Grebmar** raises a row of ghost hounds that show you their lanes before they run. Stand in a gap, then move or jump for the second row. Leave the iron jaws as soon as a ring closes under you. Back away from the swinging chains. When the great hound howls, jump both waves.
 - **Stilgiss** opens with a wide fan of ice. The second volley of Shatter rotates into the first volley’s gaps. Keep strafing.
 - **Incendius** covers most of the space in front of him with magma. Make your turn toward the interior of the platform while you still have room. The objective guide leads around the hole in the approach catwalk.
 - **Argelmach** sweeps six bolts across an arc. Cross behind the moving line of fire. **Flamelash** rotates four volleys all the way around the room.
@@ -40,6 +71,6 @@ Climb the entrance ramp and cross to the center of the large hall for the blade.
 
 ## Checkpoints
 
-A checkpoint message marks the state you will return to. The game takes checkpoints at the entrance, at marked approaches and after victories, weapon or key pickups and brazier use. Pending checkpoints wait for stable footing outside active encounters.
+A checkpoint message marks the state you will return to. The game takes checkpoints at the entrance, at marked approaches and after victories, weapon or key pickups and brazier use. A pending checkpoint waits for stable footing outside active encounters, and until nothing that is awake can see you or stands close by. If you want it sooner, finish the fight.
 
 Death restores the latest checkpoint after two seconds. **F9** restores it on demand. Your health, armor, weapons, equipped slot and ammunition return to their saved values. Enemies, doors, items, switches, secrets and boss progress rewind too. The timer keeps counting. Shots in flight, temporary fields and corpses clear on restore. Restarting or closing the game discards the run.

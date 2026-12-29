@@ -80,25 +80,31 @@
           ]
         }
       ],
-      "note": "The MMO's entrance hall: two Anvilrage Overseers over the Slaves (friendly, not staged) and two Wardens (DEC-042). DEC-089: the sword is in the center of the main hall beyond the ramp. DEC-071: restored omitted main-hall source spawns; standing at source coordinates, never relocated to the waypoint. Completeness audit covers X440..555/Y-165..0/Z-70..-58.",
-      "switches": [
-        {
-          "id": "entrance-lock",
-          "sourceGuid": 15351,
-          "at": [
-            491,
-            12,
-            -70.25
-          ],
-          "facing": 3.14159
-        }
-      ],
+      "note": "The MMO's entrance hall: two Anvilrage Overseers over the Slaves (friendly, not staged) and two Wardens (DEC-042). DEC-089: the sword is in the center of the main hall beyond the ramp. DEC-071: restored omitted main-hall source spawns; standing at source coordinates, never relocated to the waypoint. Completeness audit covers X440..555/Y-165..0/Z-70..-58. DEC-093: the three doors with source lock 680 around this hall need the Shadowforge Key. The Ring is the way out of the prison.",
       "doors": [
         {
           "guid": 15617,
-          "opens": "switch",
-          "switch": "entrance-lock",
+          "opens": "key",
+          "key": "shadowforge-key",
           "name": "Shadowforge Gate"
+        },
+        {
+          "guid": 35821,
+          "opens": "key",
+          "key": "shadowforge-key",
+          "name": "Shadowforge Gate"
+        },
+        {
+          "guid": 15664,
+          "opens": "key",
+          "key": "shadowforge-key",
+          "name": "East Garrison Door"
+        },
+        {
+          "guid": 15576,
+          "opens": "key",
+          "key": "shadowforge-key",
+          "name": "Giant Doors"
         }
       ],
       "ammoBudget": {
@@ -2918,417 +2924,158 @@
         588,
         -126.5,
         -49.3
-      ]
+      ],
+      "keyAt": [
+        528.4,
+        -241.9,
+        -43.0
+      ],
+      "scenery": [
+        15307,
+        39923
+      ],
+      "note": " DEC-093: Loregrain keeps the shrine. His Shadowforge Key lies at the Monument of Franclorn Forgewright, where the source quest gives it."
     },
     {
-      "id": "verek-court",
+      "id": "baelgar-court",
       "musicSection": "foundry",
-      "name": "Verek",
+      "name": "Bael'Gar",
       "waypoint": [
-        821.706,
-        -340.384,
-        -50.1076
+        702.416,
+        184.462,
+        -71.988
       ],
-      "encounter": "verek",
+      "encounter": "baelgar",
       "spawns": [
         {
-          "guid": 46608
+          "guid": 45867
         },
         {
-          "guid": 47743
+          "guid": 45868
         },
         {
-          "guid": 47745
+          "guid": 45880
         },
         {
-          "guid": 47746
+          "guid": 45881
         },
         {
-          "guid": 47747
+          "guid": 45882
         },
         {
-          "guid": 47748
+          "guid": 45883
         },
         {
-          "guid": 47749
+          "guid": 45884
         },
         {
-          "guid": 47750
+          "guid": 47781
         },
         {
-          "guid": 47751
+          "guid": 47782
         },
         {
-          "guid": 47754
+          "guid": 47783
         },
         {
-          "guid": 47762
+          "guid": 47784
         },
         {
-          "guid": 47764
+          "guid": 47785
         },
         {
-          "guid": 90623
+          "guid": 47786
         },
         {
-          "guid": 90630
+          "guid": 47787
         },
         {
-          "guid": 90637
+          "guid": 47788
         },
         {
-          "guid": 90642
+          "guid": 47789
         },
         {
-          "guid": 90643
+          "guid": 47790
         },
         {
-          "guid": 90644
+          "guid": 47791
         },
         {
-          "guid": 90646
+          "guid": 90658
         },
         {
-          "guid": 90824
+          "guid": 90659
         },
         {
-          "guid": 90825
+          "guid": 90660
         },
         {
-          "guid": 90826
+          "guid": 90661
         },
         {
-          "guid": 90827
+          "guid": 90662
         },
         {
-          "guid": 90835
-        },
-        {
-          "guid": 90836
-        },
-        {
-          "guid": 91107
+          "guid": 90668
         }
       ],
       "pickups": [
         {
           "id": "health-large",
           "at": [
-            813.64,
-            -341.803,
-            -50.4947
+            649.059,
+            144.845,
+            -73.8695
           ]
         },
         {
           "id": "mana-large",
           "at": [
-            792.948,
-            -309.464,
-            -43.2108
+            728.826,
+            155.449,
+            -72.2943
           ]
         },
         {
           "id": "shot-large",
           "at": [
-            840.412,
-            -316.446,
-            -50.201
+            664.806,
+            195.915,
+            -72.1177
           ]
         },
         {
-          "id": "armor-heavy",
+          "id": "health-large",
           "at": [
-            765.0,
-            -271,
-            -43
+            692.16,
+            161.46,
+            -72.33
           ]
         },
         {
-          "id": "health-mega",
+          "id": "armor-light",
           "at": [
-            765.2,
-            -271,
-            -43
-          ]
-        },
-        {
-          "id": "mana-large",
-          "at": [
-            765.4,
-            -271,
-            -43
+            692.16,
+            161.46,
+            -72.33
           ]
         },
         {
           "id": "arrows-large",
           "at": [
-            765.6,
-            -271,
-            -43
+            658.43,
+            168.54,
+            -72.74
           ]
         }
       ],
       "stream": true,
       "checkpoint": true,
       "checkpointAt": [
-        765,
-        -271,
-        -43
-      ]
-    },
-    {
-      "id": "stilgiss-court",
-      "musicSection": "foundry",
-      "name": "Warder Stilgiss",
-      "waypoint": [
-        823.387,
-        -342.278,
-        -50.1077
-      ],
-      "encounter": "stilgiss",
-      "spawns": [
-        {
-          "guid": 90641
-        },
-        {
-          "guid": 90645
-        }
-      ],
-      "pickups": [
-        {
-          "id": "health-large",
-          "at": [
-            844.938,
-            -332.622,
-            -50.1994
-          ]
-        }
-      ],
-      "stream": true
-    },
-    {
-      "id": "doomgrip-court",
-      "musicSection": "foundry",
-      "name": "Watchman Doomgrip",
-      "waypoint": [
-        814,
-        -351,
-        -49
-      ],
-      "encounter": "doomgrip",
-      "spawns": [
-        {
-          "guid": 46610
-        },
-        {
-          "guid": 46611
-        },
-        {
-          "guid": 46612
-        },
-        {
-          "guid": 47738
-        },
-        {
-          "guid": 47744
-        },
-        {
-          "guid": 90837
-        },
-        {
-          "guid": 90838
-        }
-      ],
-      "pickups": [
-        {
-          "id": "health-large",
-          "at": [
-            819.453,
-            -348.958,
-            -50.4947
-          ]
-        }
-      ],
-      "stream": true
-    },
-    {
-      "id": "fineous-court",
-      "musicSection": "foundry",
-      "name": "Fineous Darkvire",
-      "waypoint": [
-        963.267,
-        -343.735,
-        -71.7394
-      ],
-      "encounter": "fineous",
-      "spawns": [
-        {
-          "guid": 45850
-        },
-        {
-          "guid": 45851
-        },
-        {
-          "guid": 46236
-        },
-        {
-          "guid": 46266
-        },
-        {
-          "guid": 47704
-        },
-        {
-          "guid": 47705
-        },
-        {
-          "guid": 47706
-        },
-        {
-          "guid": 47707
-        },
-        {
-          "guid": 47708
-        },
-        {
-          "guid": 47709
-        },
-        {
-          "guid": 47710
-        },
-        {
-          "guid": 47711
-        },
-        {
-          "guid": 47712
-        },
-        {
-          "guid": 47713
-        },
-        {
-          "guid": 47714
-        },
-        {
-          "guid": 47715
-        },
-        {
-          "guid": 47716
-        },
-        {
-          "guid": 47717
-        },
-        {
-          "guid": 47718
-        },
-        {
-          "guid": 47719
-        },
-        {
-          "guid": 47720
-        },
-        {
-          "guid": 47721
-        },
-        {
-          "guid": 47722
-        },
-        {
-          "guid": 47723
-        },
-        {
-          "guid": 47724
-        },
-        {
-          "guid": 47725
-        },
-        {
-          "guid": 47726
-        },
-        {
-          "guid": 47727
-        },
-        {
-          "guid": 47728
-        },
-        {
-          "guid": 47729
-        },
-        {
-          "guid": 47730
-        },
-        {
-          "guid": 47731
-        },
-        {
-          "guid": 47732
-        },
-        {
-          "guid": 90734
-        }
-      ],
-      "pickups": [
-        {
-          "id": "health-large",
-          "at": [
-            940.976,
-            -305.621,
-            -71.6783
-          ]
-        },
-        {
-          "id": "mana-large",
-          "at": [
-            955.358,
-            -430.303,
-            -54.8118
-          ]
-        },
-        {
-          "id": "shot-large",
-          "at": [
-            969.065,
-            -333.381,
-            -70.9416
-          ]
-        },
-        {
-          "id": "armor-light",
-          "at": [
-            1005.06,
-            -386.346,
-            -65.2483
-          ]
-        },
-        {
-          "id": "health-large",
-          "at": [
-            940.82,
-            -409.57,
-            -54.75
-          ]
-        },
-        {
-          "id": "armor-light",
-          "at": [
-            940.82,
-            -409.57,
-            -54.75
-          ]
-        },
-        {
-          "id": "arrows-large",
-          "at": [
-            933.16,
-            -404.16,
-            -53.85
-          ]
-        }
-      ],
-      "stream": true,
-      "checkpoint": true,
-      "checkpointAt": [
-        933.16,
-        -404.16,
-        -53.85
+        658.43,
+        168.54,
+        -72.74
       ]
     },
     {
@@ -3500,59 +3247,360 @@
         {
           "id": "arrows-large",
           "at": [
-            937.92,
-            -311.85,
-            -71.76
+            859.92,
+            -242.01,
+            -71.32
           ]
         }
       ],
       "stream": true,
       "checkpoint": true,
       "checkpointAt": [
-        937.92,
-        -311.85,
-        -71.76
+        859.92,
+        -242.01,
+        -71.32
+      ]
+    },
+    {
+      "id": "fineous-court",
+      "musicSection": "foundry",
+      "name": "Fineous Darkvire",
+      "waypoint": [
+        963.267,
+        -343.735,
+        -71.7394
+      ],
+      "encounter": "fineous",
+      "spawns": [
+        {
+          "guid": 45850
+        },
+        {
+          "guid": 45851
+        },
+        {
+          "guid": 46236
+        },
+        {
+          "guid": 46266
+        },
+        {
+          "guid": 47704
+        },
+        {
+          "guid": 47705
+        },
+        {
+          "guid": 47706
+        },
+        {
+          "guid": 47707
+        },
+        {
+          "guid": 47708
+        },
+        {
+          "guid": 47709
+        },
+        {
+          "guid": 47710
+        },
+        {
+          "guid": 47711
+        },
+        {
+          "guid": 47712
+        },
+        {
+          "guid": 47713
+        },
+        {
+          "guid": 47714
+        },
+        {
+          "guid": 47715
+        },
+        {
+          "guid": 47716
+        },
+        {
+          "guid": 47717
+        },
+        {
+          "guid": 47718
+        },
+        {
+          "guid": 47719
+        },
+        {
+          "guid": 47720
+        },
+        {
+          "guid": 47721
+        },
+        {
+          "guid": 47722
+        },
+        {
+          "guid": 47723
+        },
+        {
+          "guid": 47724
+        },
+        {
+          "guid": 47725
+        },
+        {
+          "guid": 47726
+        },
+        {
+          "guid": 47727
+        },
+        {
+          "guid": 47728
+        },
+        {
+          "guid": 47729
+        },
+        {
+          "guid": 47730
+        },
+        {
+          "guid": 47731
+        },
+        {
+          "guid": 47732
+        },
+        {
+          "guid": 90734
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            940.976,
+            -305.621,
+            -71.6783
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            955.358,
+            -430.303,
+            -54.8118
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            969.065,
+            -333.381,
+            -70.9416
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            1005.06,
+            -386.346,
+            -65.2483
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            940.82,
+            -409.57,
+            -54.75
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            940.82,
+            -409.57,
+            -54.75
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            927.58,
+            -302.56,
+            -71.32
+          ]
+        }
+      ],
+      "stream": true,
+      "checkpoint": true,
+      "checkpointAt": [
+        927.58,
+        -302.56,
+        -71.32
+      ]
+    },
+    {
+      "id": "verek-court",
+      "musicSection": "foundry",
+      "name": "Verek",
+      "waypoint": [
+        821.706,
+        -340.384,
+        -50.1076
+      ],
+      "encounter": "verek",
+      "spawns": [
+        {
+          "guid": 46608
+        },
+        {
+          "guid": 47743
+        },
+        {
+          "guid": 47745
+        },
+        {
+          "guid": 47746
+        },
+        {
+          "guid": 47747
+        },
+        {
+          "guid": 47748
+        },
+        {
+          "guid": 47749
+        },
+        {
+          "guid": 47750
+        },
+        {
+          "guid": 47751
+        },
+        {
+          "guid": 47754
+        },
+        {
+          "guid": 47762
+        },
+        {
+          "guid": 47764
+        },
+        {
+          "guid": 90623
+        },
+        {
+          "guid": 90630
+        },
+        {
+          "guid": 90637
+        },
+        {
+          "guid": 90642
+        },
+        {
+          "guid": 90643
+        },
+        {
+          "guid": 90644
+        },
+        {
+          "guid": 90646
+        },
+        {
+          "guid": 90824
+        },
+        {
+          "guid": 90825
+        },
+        {
+          "guid": 90826
+        },
+        {
+          "guid": 90827
+        },
+        {
+          "guid": 90835
+        },
+        {
+          "guid": 90836
+        },
+        {
+          "guid": 91107
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            813.64,
+            -341.803,
+            -50.4947
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            792.948,
+            -309.464,
+            -43.2108
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            840.412,
+            -316.446,
+            -50.201
+          ]
+        },
+        {
+          "id": "armor-heavy",
+          "at": [
+            862.83,
+            -304.07,
+            -49.66
+          ]
+        },
+        {
+          "id": "health-mega",
+          "at": [
+            863.03,
+            -304.07,
+            -49.66
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            863.23,
+            -304.07,
+            -49.66
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            863.43,
+            -304.07,
+            -49.66
+          ]
+        }
+      ],
+      "stream": true,
+      "checkpoint": true,
+      "checkpointAt": [
+        862.83,
+        -304.07,
+        -49.66
       ],
       "approach": [
         [
-          930.9,
-          -401.9,
-          -50.13
-        ],
-        [
-          933.16,
-          -404.16,
-          -53.85
-        ],
-        [
-          940.82,
-          -409.57,
-          -54.75
-        ],
-        [
-          947,
-          -414,
-          -54.85
-        ],
-        [
-          953.25,
-          -417.83,
-          -54.89
-        ],
-        [
-          955.47,
-          -414.56,
-          -56.49
-        ],
-        [
-          960.14,
-          -408.85,
-          -59.33
-        ],
-        [
-          956.8,
-          -402,
-          -60.16
+          964.7,
+          -394.22,
+          -60.84
         ],
         [
           959.25,
@@ -3560,153 +3608,121 @@
           -60.84
         ],
         [
-          964.7,
-          -394.22,
-          -60.84
+          956.8,
+          -402,
+          -60.16
+        ],
+        [
+          960.14,
+          -408.85,
+          -59.33
+        ],
+        [
+          955.47,
+          -414.56,
+          -56.49
+        ],
+        [
+          953.25,
+          -417.83,
+          -54.89
+        ],
+        [
+          947,
+          -414,
+          -54.85
+        ],
+        [
+          940.82,
+          -409.57,
+          -54.75
+        ],
+        [
+          933.16,
+          -404.16,
+          -53.85
+        ],
+        [
+          930.9,
+          -401.9,
+          -50.13
         ]
       ]
     },
     {
-      "id": "baelgar-court",
+      "id": "stilgiss-court",
       "musicSection": "foundry",
-      "name": "Bael'Gar",
+      "name": "Warder Stilgiss",
       "waypoint": [
-        702.416,
-        184.462,
-        -71.988
+        823.387,
+        -342.278,
+        -50.1077
       ],
-      "encounter": "baelgar",
+      "encounter": "stilgiss",
       "spawns": [
         {
-          "guid": 45867
+          "guid": 90641
         },
         {
-          "guid": 45868
-        },
-        {
-          "guid": 45880
-        },
-        {
-          "guid": 45881
-        },
-        {
-          "guid": 45882
-        },
-        {
-          "guid": 45883
-        },
-        {
-          "guid": 45884
-        },
-        {
-          "guid": 47781
-        },
-        {
-          "guid": 47782
-        },
-        {
-          "guid": 47783
-        },
-        {
-          "guid": 47784
-        },
-        {
-          "guid": 47785
-        },
-        {
-          "guid": 47786
-        },
-        {
-          "guid": 47787
-        },
-        {
-          "guid": 47788
-        },
-        {
-          "guid": 47789
-        },
-        {
-          "guid": 47790
-        },
-        {
-          "guid": 47791
-        },
-        {
-          "guid": 90658
-        },
-        {
-          "guid": 90659
-        },
-        {
-          "guid": 90660
-        },
-        {
-          "guid": 90661
-        },
-        {
-          "guid": 90662
-        },
-        {
-          "guid": 90668
+          "guid": 90645
         }
       ],
       "pickups": [
         {
           "id": "health-large",
           "at": [
-            649.059,
-            144.845,
-            -73.8695
-          ]
-        },
-        {
-          "id": "mana-large",
-          "at": [
-            728.826,
-            155.449,
-            -72.2943
-          ]
-        },
-        {
-          "id": "shot-large",
-          "at": [
-            664.806,
-            195.915,
-            -72.1177
-          ]
-        },
-        {
-          "id": "health-large",
-          "at": [
-            692.16,
-            161.46,
-            -72.33
-          ]
-        },
-        {
-          "id": "armor-light",
-          "at": [
-            692.16,
-            161.46,
-            -72.33
-          ]
-        },
-        {
-          "id": "arrows-large",
-          "at": [
-            680.68,
-            155.14,
-            -71.61
+            844.938,
+            -332.622,
+            -50.1994
           ]
         }
       ],
-      "stream": true,
-      "checkpoint": true,
-      "checkpointAt": [
-        680.68,
-        155.14,
-        -71.61
-      ]
+      "stream": true
+    },
+    {
+      "id": "doomgrip-court",
+      "musicSection": "foundry",
+      "name": "Watchman Doomgrip",
+      "waypoint": [
+        814,
+        -351,
+        -49
+      ],
+      "encounter": "doomgrip",
+      "spawns": [
+        {
+          "guid": 46610
+        },
+        {
+          "guid": 46611
+        },
+        {
+          "guid": 46612
+        },
+        {
+          "guid": 47738
+        },
+        {
+          "guid": 47744
+        },
+        {
+          "guid": 90837
+        },
+        {
+          "guid": 90838
+        }
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            819.453,
+            -348.958,
+            -50.4947
+          ]
+        }
+      ],
+      "stream": true
     },
     {
       "id": "angerforge-court",
@@ -4818,7 +4834,18 @@
       "encounter": "hate",
       "spawns": [],
       "pickups": [],
-      "stream": true
+      "stream": true,
+      "checkpoint": true,
+      "doors": [
+        {
+          "guid": 15551,
+          "opens": "encounter",
+          "encounter": "hate",
+          "until": "doom",
+          "startsOpen": true,
+          "name": "Summoners' Tomb"
+        }
+      ]
     },
     {
       "id": "anger-court",
@@ -5636,7 +5663,16 @@
           ]
         }
       ],
-      "stream": true
+      "stream": true,
+      "doors": [
+        {
+          "guid": 15334,
+          "opens": "defeat",
+          "encounter": "doom",
+          "name": "Summoners' Tomb"
+        }
+      ],
+      "chest": 399065
     },
     {
       "id": "magmus-court",
@@ -6119,6 +6155,12 @@
       ],
       "doors": [
         {
+          "guid": 17906,
+          "opens": "key",
+          "key": "shadowforge-key",
+          "name": "The Lyceum"
+        },
+        {
           "guid": 15540,
           "opens": "switch",
           "switch": "brazier-east",
@@ -6219,6 +6261,22 @@
             -816.533,
             -91.8983
           ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            1405.9,
+            -769.7,
+            -92.6389
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            1411.0,
+            -769.7,
+            -92.6389
+          ]
         }
       ],
       "stream": true
@@ -6314,6 +6372,22 @@
           "at": [
             1349.8,
             -806.159,
+            -85.0689
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            1356.4,
+            -750.3,
+            -85.0639
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            1352.3,
+            -806.2,
             -85.0689
           ]
         }

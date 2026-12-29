@@ -10,7 +10,8 @@ public partial class FpsLiquidWorld : Node3D
     public int QuadCount { get; private set; }
     private readonly Dictionary<Vector2I,List<Vector3[]>> _cells = new();
     private static Vector2I Cell(Vector3 p) => new(Mathf.FloorToInt(p.X/8), Mathf.FloorToInt(p.Z/8));
-    public Vector3? FirstLava => _lava.Count > 0 ? (_lava[0][0]+_lava[0][2])*.5f : null;
+    /// <summary>For the lava fixture: a pool beside a floor. The deep lake lies under the fall line (y -150), which kills before the lava can.</summary>
+    public Vector3? FirstLava => _lava.FirstOrDefault(q => q[0].Y > -140) is { } q ? (q[0]+q[2])*.5f : null;
     public void Load(RegionPack pack)
     {
         if (!pack.Has("data/vanilla/liquids")) return;
@@ -53,6 +54,66 @@ public partial class FpsLiquidWorld : Node3D
             AddChild(new MeshInstance3D { Mesh=mesh,MaterialOverride=materials[group.Key],CastShadow=GeometryInstance3D.ShadowCastingSetting.Off });
         }
         GD.Print($"[liquid] {QuadCount} source MLIQ quads, {_lava.Count} lava");
+    }
+    /// <summary>DEC-106: a terrain world's water, one file per tile in map space (TiledWorldBake).</summary>
+    public void Load(string root, IReadOnlySet<(int Col, int Row)> tiles, float originX, float originZ)
+    {
+        var index = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "index.json")))!;
+        var materials = new Dictionary<int, ShaderMaterial>();
+        foreach (var info in index["textures"]!.AsArray())
+        {
+            var image = Image.LoadFromFile(Path.Combine(root, info!["file"]!.GetValue<string>()));
+            var material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/liquid.gdshader") };
+            material.SetShaderParameter("kind", info["kind"]!.GetValue<int>());
+            material.SetShaderParameter("frames", info["frames"]!.GetValue<int>());
+            material.SetShaderParameter("animation_atlas", ImageTexture.CreateFromImage(image));
+            materials.Add(info["kind"]!.GetValue<int>(), material);
+        }
+        foreach (var tile in index["tiles"]!.AsArray())
+        {
+            if (!tiles.Contains((tile!["col"]!.GetValue<int>(), tile["row"]!.GetValue<int>()))) continue;
+            foreach (var surface in JsonNode.Parse(File.ReadAllText(Path.Combine(root, tile["file"]!.GetValue<string>())))!.AsArray())
+            {
+                int kind = surface!["Kind"]!.GetValue<int>();
+                float[] v = surface["Vertices"]!.AsArray().Select(n => n!.GetValue<float>()).ToArray(), d = surface["Depth"]!.AsArray().Select(n => n!.GetValue<float>()).ToArray();
+                var vertices = new List<Vector3>(); var uv = new List<Vector2>(); var depth = new List<Vector2>();
+                for (int q = 0; q < d.Length / 4; q++)
+                {
+                    var p = Enumerable.Range(0, 4).Select(i => new Vector3(v[(q * 4 + i) * 3] - originX, v[(q * 4 + i) * 3 + 1], v[(q * 4 + i) * 3 + 2] - originZ)).ToArray();
+                    var key = Cell((p[0] + p[2]) * .5f);
+                    if (!_water.TryGetValue(key, out var bucket)) _water[key] = bucket = [];
+                    bucket.Add(p);
+                    foreach (int i in new[] { 0, 1, 2, 0, 2, 3 }) { vertices.Add(p[i]); uv.Add(new Vector2(p[i].X, p[i].Z) / 12); depth.Add(new Vector2(d[q * 4 + i], 0)); }
+                    QuadCount++;
+                }
+                var arrays = new Godot.Collections.Array(); arrays.Resize((int)Mesh.ArrayType.Max);
+                arrays[(int)Mesh.ArrayType.Vertex] = vertices.ToArray(); arrays[(int)Mesh.ArrayType.Normal] = Enumerable.Repeat(Vector3.Up, vertices.Count).ToArray();
+                arrays[(int)Mesh.ArrayType.TexUV] = uv.ToArray(); arrays[(int)Mesh.ArrayType.TexUV2] = depth.ToArray();
+                var mesh = new ArrayMesh(); mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
+                AddChild(new MeshInstance3D { Mesh = mesh, MaterialOverride = materials[kind], CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            }
+        }
+        GD.Print($"[liquid] {QuadCount} source water quads");
+    }
+    private readonly Dictionary<Vector2I, List<Vector3[]>> _water = new();
+    /// <summary>MOVE-08: the surface of the water a body at these feet is standing or floating in, or null.</summary>
+    public float? WaterOver(Vector3 feet)
+    {
+        float? best = null;
+        var home = Cell(feet); var p = new Vector2(feet.X, feet.Z);
+        // Quads are filed under their middle, so the neighbours can reach in.
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++)
+        {
+            if (!_water.TryGetValue(home + new Vector2I(x, z), out var quads)) continue;
+            foreach (var q in quads)
+            {
+                float height = (q[0].Y + q[1].Y + q[2].Y + q[3].Y) * .25f;
+                // Within a deep lake below the surface; water in a cave under a hill is not over anybody on the hill.
+                if (height < feet.Y || height - feet.Y > 60 || height <= best) continue;
+                if (InTriangle(p, q[0], q[1], q[2]) || InTriangle(p, q[0], q[2], q[3])) best = height;
+            }
+        }
+        return best;
     }
     public bool InLava(Vector3 feet, bool submerged=false)
     {

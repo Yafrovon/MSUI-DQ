@@ -24,9 +24,11 @@ public static class FpsAudioAssets
         var soundRows = Enumerable.Range(0, sounds.RecordCount).ToDictionary(r => sounds.GetUInt(r, 0));
         var areaRows = Enumerable.Range(0, areas.RecordCount).ToDictionary(r => areas.GetUInt(r, 0));
         var kits = new JsonObject(); var sets = new JsonObject(); var zones = new JsonObject(); var cues = new JsonObject();
+        // PRES-04: many displays share a kit. Report a missing kit once per bake.
+        var attempted = new HashSet<uint>();
         void Kit(uint id)
         {
-            if (id == 0 || kits.ContainsKey(id.ToString())) return;
+            if (id == 0 || !attempted.Add(id)) return;
             if (!soundRows.TryGetValue(id, out int row)) { Console.WriteLine("[audio] unavailable client kit " + id); return; }
             var variants = new JsonArray();
             for (int i = 3; i < 13; i++)
@@ -74,7 +76,7 @@ public static class FpsAudioAssets
         }
         foreach (var (cue, name) in new[] { ("click", "igMainMenuOption"), ("open", "igMainMenuOpen"),
             ("close", "igMainMenuClose"), ("shop-open", "igCharacterInfoOpen"), ("shop-close", "igCharacterInfoClose"),
-            ("menu-switch", "igSpellBookSpellIconDrop") })
+            ("menu-switch", "igSpellBookSpellIconDrop"), ("enter-world", "gsCharacterSelectionEnterWorld") })
         {
             int row = Enumerable.Range(0, sounds.RecordCount).FirstOrDefault(r => sounds.GetString(r, 2).Equals(name, StringComparison.OrdinalIgnoreCase), -1);
             if (row < 0) throw new InvalidDataException("Missing UI sound " + name);
@@ -86,15 +88,37 @@ public static class FpsAudioAssets
         var weaponRows = JsonNode.Parse(File.ReadAllText("data/game/weapons.json"))!["weapons"]!.AsArray();
         foreach (var weapon in weaponRows)
         {
-            var modes = weapon!["modes"]!.AsArray().Concat(weapon["itemProfiles"]!.AsArray().SelectMany(p => p!["modes"]!.AsArray()));
+            var modes = weapon!["modes"]!.AsArray().Concat(weapon["itemProfiles"]!.AsArray().SelectMany(p => p!["modes"]!.AsArray()))
+                .Concat(weapon["upgrades"]?.AsArray().SelectMany(p => p!["modes"]!.AsArray()) ?? []);
             foreach (var mode in modes)
             {
                 uint id = mode!["fireSoundKitId"]?.GetValue<uint>() ?? 0;
                 if (id == 0) throw new InvalidDataException("Every weapon mode needs a source firing sound.");
                 Kit(id);
                 if (!kits.ContainsKey(id.ToString())) throw new InvalidDataException($"Missing required weapon firing sound {id}");
+                foreach (string more in new[] { "layerSoundKitId", "impactSoundKitId" })
+                {
+                    uint extra = mode![more]?.GetValue<uint>() ?? 0;
+                    if (extra == 0) continue;
+                    Kit(extra);
+                    if (!kits.ContainsKey(extra.ToString())) throw new InvalidDataException($"Missing weapon {more} {extra}");
+                }
             }
         }
+        // DEC-095: boss patterns may layer a source cue over their spell kit (a spectral pack's howl).
+        foreach (string file in Directory.GetFiles("data/encounters", "*.json", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+            foreach (System.Text.RegularExpressions.Match cue in System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(file), "\"cueSoundKitId\"\\s*:\\s*(\\d+)"))
+            {
+                uint id = uint.Parse(cue.Groups[1].Value); Kit(id);
+                if (!kits.ContainsKey(id.ToString())) throw new InvalidDataException($"{Path.GetFileName(file)}: missing source cue {id}");
+            }
+        // DEC-109: cues the films and the Scourge city name outright (boss yells, the necropolis, bells, storms).
+        if (File.Exists("data/build/audio.json"))
+            foreach (var named in JsonNode.Parse(File.ReadAllText("data/build/audio.json"))!["kits"]!.AsObject())
+            {
+                uint id = named.Value!.GetValue<uint>(); Kit(id);
+                if (!kits.ContainsKey(id.ToString())) throw new InvalidDataException($"audio.json {named.Key}: missing source cue {id}");
+            }
         // DBC chain inspected in MSUIClient Formats/CreatureVoiceCatalog.cs (read-only law).
         var display=Table("CreatureDisplayInfo");var model=Table("CreatureModelData");var voice=Table("CreatureSoundData");
         var vr=Enumerable.Range(0,voice.RecordCount).ToDictionary(r=>voice.GetUInt(r,0));

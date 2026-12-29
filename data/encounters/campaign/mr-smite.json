@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "key": "mr-smite",
+  "name": "Mr. Smite",
+  "primaryEntry": 646,
+  "displayIds": [
+    2026
+  ],
+  "health": 2400,
+  "speedFactor": 0.74,
+  "detectionRange": 0,
+  "capsuleRadius": 0.85,
+  "capsuleHeight": 2.9,
+  "eyeHeight": 2.2,
+  "source": {
+    "script": "EventAI 64601-64606: stomp and a new weapon at 66% and 33%; broadcast 1149, 1344, 1345, voice 5777-5779",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 6435,
+    "clip": "Attack1H",
+    "tellSeconds": 0.65,
+    "damage": 26,
+    "range": 2.7,
+    "arcDegrees": 120,
+    "cadenceSeconds": 1.5
+  },
+  "patterns": [
+    {
+      "id": "stomp",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6432,
+        "clip": "Attack1H",
+        "tellSeconds": 1.0,
+        "damage": 22,
+        "range": 30,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 12,
+        "burstCount": 2,
+        "burstInterval": 0.95,
+        "accentColor": "#ffd08a",
+        "signature": "Hammer"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 2
+    },
+    {
+      "id": "slam",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 6435,
+        "clip": "Attack1H",
+        "tellSeconds": 0.9,
+        "damage": 26,
+        "range": 40,
+        "dashSpeedFactor": 2.4,
+        "dashSeconds": 0.9,
+        "playerEffect": "Push",
+        "pushSpeed": 13,
+        "accentColor": "#ffcf7a"
+      },
+      "cadenceSeconds": 6.5,
+      "initialDelaySeconds": 4
+    },
+    {
+      "id": "flurry",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6435,
+        "clip": "Attack1H",
+        "tellSeconds": 0.9,
+        "damage": 9,
+        "range": 5,
+        "arcDegrees": 360,
+        "burstCount": 7,
+        "burstInterval": 0.35,
+        "spinSpeedFactor": 0.4,
+        "accentColor": "#ff9a4a",
+        "signature": "Lash"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 6
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "stomp",
+        "slam"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "stomp",
+        "slam",
+        "flurry"
+      ],
+      "say": "You land lubbers are tougher than I thought! I'll have to improvise!",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "stomp",
+        "slam",
+        "flurry"
+      ],
+      "say": "D'ah! Now you're making me angry!",
+      "cadenceMultiplier": 1.3
+    }
+  ],
+  "deathDrops": [
+    "health-mega",
+    "shot-large"
+  ]
+}

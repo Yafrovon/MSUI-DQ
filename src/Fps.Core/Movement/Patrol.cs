@@ -22,6 +22,8 @@ public sealed class Patrol
         if(_wait<=0) Index=(Index+1)%_points.Length;
         return _wait<=0;
     }
+    /// <summary>DEC-104. Somebody wide stands on this point: walk on to the next.</summary>
+    public void Pass() { _wait=0; Index=(Index+1)%_points.Length; Visited++; }
     public Patrol Copy() => (Patrol)MemberwiseClone();
     public void Reset() { Index=0;_wait=0;Visited=0; }
 }

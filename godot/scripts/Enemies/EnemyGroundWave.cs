@@ -11,17 +11,20 @@ public partial class EnemyGroundWave : Node3D
     private readonly Func<IEnumerable<Node3D>> _targets;private readonly Vector3 _forward;
     private readonly HashSet<ulong> _touched=new();private readonly Dictionary<ulong,float> _distances=new();
     private FpsSpellAccent _front=null!;
+    private Node3D? _crest;
     public EnemyGroundWave(Enemy owner,EnemyAttack attack,Vector3 forward,Func<IEnumerable<Node3D>> targets)
     {_owner=owner;_attack=attack;_forward=forward;_targets=targets;_wave=new RadialWave(attack.WaveSpeed,attack.Range);}
     public override void _Ready()
     {
         _front=new FpsSpellAccent{Energy=3};AddChild(_front);_front.GroundFront(_attack.ArcDegrees,new Color(_attack.AccentColor),_attack.ParticleRing);
         _front.Position=Vector3.Up*.12f;_front.Basis=Basis.LookingAt(_forward,Vector3.Up);
+        if(_attack.Signature!=SpellForm.None){_crest=Fps.Client.Weapons.Conjuration.Crest(this,new Color(_attack.AccentColor),_attack.ArcDegrees,_attack.Range/_attack.WaveSpeed);_crest.Basis=_front.Basis;_crest.Scale=new Vector3(.01f,1,.01f);}
     }
     public override void _PhysicsProcess(double delta)
     {
         if(!GodotObject.IsInstanceValid(_owner)||_owner.Dead){QueueFree();return;}
         _wave.Step((float)delta);float r=Math.Max(.01f,_wave.Radius);_front.Scale=new Vector3(r,1,r);
+        if(_crest is not null&&GodotObject.IsInstanceValid(_crest))_crest.Scale=new Vector3(r,1,r);
         foreach(var target in _targets())
         {
             if(!GodotObject.IsInstanceValid(target)||target is not PlayerBody)continue;

@@ -6,10 +6,10 @@
   "displayIds": [
     8270
   ],
-  "health": 1450,
+  "health": 2100,
   "speedFactor": 0.32,
   "detectionRange": 0,
-  "activateAfterEncounter": "ring-of-law",
+  "activateAfterEncounter": "flamelash",
   "requiresAll": false,
   "capsuleRadius": 0.95,
   "capsuleHeight": 3,

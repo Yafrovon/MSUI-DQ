@@ -11,6 +11,12 @@ public partial class GameAudio : Node
     public const string MusicBus = "Music", CombatBus = "Combat", UiBus = "UI", ActionMusicBus = "ActionMusic";
     public const string PlayerSpellBus = "PlayerSpells";
     private readonly HashSet<uint> _spellWeaponKits = new();
+    // DEC-096. What is audible of a kit: where its body starts, and the trim that puts it beside the others.
+    private readonly Dictionary<string, (float Start, float Gain)> _weaponShape = new();
+    public float LastWeaponStart { get; private set; }
+    public float LastWeaponGain { get; private set; }
+    public float CombatPeakDb => AudioServer.GetBusPeakVolumeLeftDb(AudioServer.GetBusIndex(CombatBus),0);
+    public int SourceCueCount { get; private set; }
     public int WeaponSoundCount { get; private set; }
     public uint LastWeaponKit { get; private set; }
     public string LastWeaponAsset { get; private set; } = "";
@@ -161,6 +167,24 @@ public partial class GameAudio : Node
             if(!_uiCache.ContainsKey(asset) && Load(asset) is {} stream)_uiCache[asset]=stream;
         }
     }
+    /// <summary>DEC-095. Decode boss cues before a fight asks for them.</summary>
+    public void PrepareCues(IEnumerable<int> kits)
+    {
+        foreach(int kit in kits.Where(k=>k>0).Distinct())
+        {
+            PrepareKit((uint)kit);
+            if(Pick((uint)kit).Asset.Length==0)GD.PushError($"[audio] boss cue kit {kit} is not in the fps-ui pack");
+        }
+    }
+    /// <summary>DEC-103. The chosen voice answers on the title screen, where there is no world to stand in.</summary>
+    public void Greet()
+    {
+        uint kit=PlayerKit("hello");if(kit==0)return;
+        PrepareKit(kit);var selected=Pick(kit,_lastPlayerAsset);
+        if(!_uiCache.TryGetValue(selected.Asset,out var stream))return;
+        _playerSpeech.Stream=stream;_playerSpeech.VolumeDb=-2+Mathf.LinearToDb(Math.Max(.001f,selected.Volume));
+        _playerSpeech.Play();_lastPlayerAsset=selected.Asset;
+    }
     public void PlayerVoice(string role,Vector3 position)
     {
         if(role=="attack" && _playerSpeech.Playing)return;
@@ -180,12 +204,77 @@ public partial class GameAudio : Node
             {
                 string asset = variant!["asset"]!.GetValue<string>();
                 if (!_uiCache.ContainsKey(asset)) _uiCache[asset] = Load(asset) ?? throw new InvalidDataException("Cannot decode " + asset);
+                float kitVolume = _data!["kits"]![kit.ToString()]!["volume"]!.GetValue<float>();
+                if (_weaponShape.ContainsKey(asset)) continue;
+                _weaponShape[asset] = Shape(_uiCache[asset], kitVolume, _spellWeaponKits.Contains((uint)kit) ? -15f : -13f);
+                if (_weaponShape[asset].Start <= 0f) _uiCache[asset] = LeadIn(_uiCache[asset]);
             }
         }
     }
 
+    /// <summary>DEC-096. Several source casts swell for 100-250 ms before anything is heard, which at a wand's rate is
+    /// silence. Find the first 10 ms window within 10 dB of the loudest and begin just ahead of it; then level the
+    /// loudest quarter second, bounded so nothing is crushed or lifted out of its own character.</summary>
+    internal static (float Start, float Gain) Shape(AudioStream stream, float volume, float targetDb)
+    {
+        if (stream is not AudioStreamWav { Format: AudioStreamWav.FormatEnum.Format16Bits } wav) return (0f, 0f);
+        byte[] data = wav.Data;
+        int channels = wav.Stereo ? 2 : 1, frames = data.Length / 2 / channels, window = Math.Max(1, wav.MixRate / 100);
+        int count = frames / window;
+        if (count < 3) return (0f, 0f);
+        var energy = new double[count];
+        double top = 0;
+        for (int w = 0; w < count; w++)
+        {
+            double sum = 0;
+            for (int i = w * window; i < (w + 1) * window; i++)
+            {
+                double s = BitConverter.ToInt16(data, i * channels * 2) / 32768.0;
+                if (channels == 2) s = (s + BitConverter.ToInt16(data, i * channels * 2 + 2) / 32768.0) * .5;
+                sum += s * s;
+            }
+            energy[w] = sum / window;
+            top = Math.Max(top, energy[w]);
+        }
+        if (top <= 1e-9) return (0f, 0f);
+        int onset = Array.FindIndex(energy, e => e >= top * .1);
+        float start = onset > 6 ? (onset - 2.5f) * .01f : 0f;
+        int span = Math.Min(25, count);
+        double loudest = 0, running = 0;
+        for (int w = 0; w < count; w++)
+        {
+            running += energy[w];
+            if (w >= span) running -= energy[w - span];
+            if (w >= span - 1) loudest = Math.Max(loudest, running / span);
+        }
+        float level = (float)(10 * Math.Log10(Math.Max(1e-9, loudest))) + Mathf.LinearToDb(Math.Max(.001f, volume));
+        return (start, Math.Clamp(targetDb - level, -4f, 9f)); // the bow's short twang is the quietest source kit by 9 dB.
+    }
+
+    /// <summary>DEC-096. The mixer ramps a new voice up over its first 512-frame buffer. A bowstring is over by then, and
+    /// lost 16 dB to it. Twelve silent milliseconds let the ramp finish before the attack.</summary>
+    private static AudioStream LeadIn(AudioStream stream)
+    {
+        if (stream is not AudioStreamWav { Format: AudioStreamWav.FormatEnum.Format16Bits } wav) return stream;
+        int silent = (int)(wav.MixRate * .012f) * (wav.Stereo ? 4 : 2);
+        byte[] data = wav.Data, padded = new byte[silent + data.Length];
+        data.CopyTo(padded, silent);
+        return new AudioStreamWav { Format = wav.Format, MixRate = wav.MixRate, Stereo = wav.Stereo, Data = padded };
+    }
+
+    /// <summary>DEC-096. Every prepared weapon variant's start and trim, for the ledger and the fixture.</summary>
+    public object WeaponShapes() => _weaponShape.OrderBy(s => s.Key).Select(s => new { asset = s.Key, startSeconds = MathF.Round(s.Value.Start, 3), gainDb = MathF.Round(s.Value.Gain, 1) }).ToArray();
+
+    /// <summary>DEC-095. A SoundEntries cue at a creature, layered over its own voice.</summary>
+    public void SourceCue(uint kit, Vector3 position, int instance)
+    {
+        if (Vocal(kit, position, $"cue:{instance}:{kit}", .5, instance: instance)) SourceCueCount++;
+    }
+
     // DEC-069: the player's firing cue is immediate and listener-relative, separate from impact audio.
-    public void WeaponFire(uint kit)
+    // DEC-101: a layer sits under the shot and is not counted as one.
+    public void WeaponLayer(uint kit) => WeaponFire(kit, -4f, layer: true);
+    public void WeaponFire(uint kit, float trimDb = 0, bool layer = false)
     {
         var selected = Pick(kit);
         if (selected.Asset.Length == 0 || !_uiCache.TryGetValue(selected.Asset, out var stream)) return;
@@ -193,8 +282,11 @@ public partial class GameAudio : Node
         bool spell = _spellWeaponKits.Contains(kit);
         voice.Bus = spell ? PlayerSpellBus : CombatBus;
         voice.Stream = stream;
-        voice.VolumeDb = (spell ? 0 : -3) + Mathf.LinearToDb(Math.Max(.001f, selected.Volume));
-        voice.Play();
+        var shape = _weaponShape.GetValueOrDefault(selected.Asset);
+        voice.VolumeDb = trimDb + (spell ? 0 : -3) + shape.Gain + Mathf.LinearToDb(Math.Max(.001f, selected.Volume));
+        voice.Play(shape.Start);
+        if (layer) return;
+        LastWeaponStart = shape.Start; LastWeaponGain = shape.Gain;
         WeaponSoundCount++;LastWeaponKit=kit;LastWeaponAsset=selected.Asset;
         if (_loggedWeaponKits.Add(kit)) GD.Print($"[weapon-fire] immediate source kit {kit}, {selected.Asset}");
     }
@@ -209,8 +301,10 @@ public partial class GameAudio : Node
         bool spell = _spellWeaponKits.Contains(kit);
         _weaponChannel.Bus = spell ? PlayerSpellBus : CombatBus;
         _weaponChannel.Stream = stream;
-        _weaponChannel.VolumeDb = (spell ? 0 : -3) + Mathf.LinearToDb(Math.Max(.001f, selected.Volume));
-        _weaponChannel.Play();
+        var shape = _weaponShape.GetValueOrDefault(selected.Asset);
+        _weaponChannel.VolumeDb = (spell ? 0 : -3) + shape.Gain + Mathf.LinearToDb(Math.Max(.001f, selected.Volume));
+        _weaponChannel.Play(shape.Start);
+        LastWeaponStart = shape.Start; LastWeaponGain = shape.Gain;
         WeaponSoundCount++;LastWeaponKit=kit;LastWeaponAsset=selected.Asset;
     }
     // DEC-079: two nearest pursuing hounds use the five real attack/snarl variants with short gaps.
@@ -368,11 +462,11 @@ public partial class GameAudio : Node
             }
         }
         bool active=GameplayActive();
-        foreach(var voice in _music)voice.StreamPaused=!active;
+        foreach(var voice in _music)voice.StreamPaused=!active&&!_login;
         foreach(var voice in _vocals)voice.StreamPaused=!active;
         foreach(var voice in _hounds)voice.StreamPaused=!active;
         _prison.StreamPaused=!active;_playerSpeech.StreamPaused=GetTree().Paused;
-        if(!active)return;
+        if(!active&&!_login)return;
         _prisonGain=Mathf.MoveToward(_prisonGain,PrisonMix?1:0,(float)delta*.5f);
         if(_prisonGain>0 && !_prison.Playing && _prison.Stream is not null)_prison.Play();
         _prison.VolumeDb=-5+Mathf.LinearToDb(Math.Max(.0001f,_prisonGain*_prisonSourceGain));

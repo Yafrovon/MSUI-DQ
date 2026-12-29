@@ -6,10 +6,10 @@
   "displayIds": [
     8329
   ],
-  "health": 1850,
+  "health": 2500,
   "speedFactor": 0.44,
   "detectionRange": 0,
-  "activateAfterEncounter": "ring-of-law",
+  "activateAfterEncounter": "phalanx",
   "requiresAll": false,
   "capsuleRadius": 0.52,
   "capsuleHeight": 1.85,

@@ -13,7 +13,8 @@ public partial class FpsGame
     private Room? _ringRoom;
     private Node3D? _grimstone;
     private readonly List<Enemy> _ringMobs = new();
-    private Enemy? _ringChampion;
+    private readonly List<Enemy> _ringChampions = new();
+    private bool _ringAdvised;
     private readonly Dictionary<int,string> _ringTexts = new();
     public bool EpisodeFinished { get; private set; }
     public float EpisodeSeconds { get; private set; }
@@ -43,8 +44,8 @@ public partial class FpsGame
         if (_ring is null || _ring.State == RingState.Dormant) return;
         foreach(var e in _ringMobs.ToArray()) if(GodotObject.IsInstanceValid(e)) RemoveEnemy(e);
         _ringMobs.Clear();
-        if(_ringChampion is not null && GodotObject.IsInstanceValid(_ringChampion)) RemoveEnemy(_ringChampion);
-        _ringChampion=null;_arenas.RemoveAll(a=>a.encounter.Key=="ring-of-law");_arenasLocked.Remove("ring-of-law");
+        foreach(var champion in _ringChampions) if(GodotObject.IsInstanceValid(champion)) RemoveEnemy(champion);
+        _ringChampions.Clear();_arenas.RemoveAll(a=>a.encounter.Key=="ring-of-law");_arenasLocked.Remove("ring-of-law");
         _ring.Reset();SetRingGate(15309,true);SetRingGate(18280,false);SetRingGate(15332,false);SetRingGate(15295,false);
         if(_grimstone is not null)_grimstone.Visible=true;
         GD.Print("[ring] reset all summons and champion after death");
@@ -55,12 +56,22 @@ public partial class FpsGame
         if(_ring.State==RingState.Dormant)
         {
             Vector3 center=_stage!.WorldToRegion(_ringRoom!.Waypoint);
-            if(_run!.Defeated("ring-of-law") || !_run.Defeated("gerstahn") || !_run.Defeated("roccor") || !_run.Defeated("grebmar") || Math.Abs(_body.GlobalPosition.Y-center.Y)>4 || _body.GlobalPosition.DistanceTo(center)>32)return;
+            float away=_body.GlobalPosition.DistanceTo(center);
+            if(_run!.Defeated("ring-of-law") || Math.Abs(_body.GlobalPosition.Y-center.Y)>4 || away>70)return;
+            // DEC-093. As in the source, stepping inside starts it. Nothing else gates it: the prison's three weapons are advice.
+            if(!_ringAdvised)
+            {
+                _ringAdvised=true;
+                string[] armed=new[]{"gerstahn","roccor","grebmar"}.Where(k=>!_run.Defeated(k)).Select(k=>_encounters[k].Name).ToArray();
+                if(armed.Length>0)Message($"Two champions fight together in the Ring. You could still take a weapon from {string.Join(" and ",armed)}.",HudMessages.Info);
+            }
+            // Inside means past the entrance gate that is about to fall, never merely near it.
+            if(away>32 || _stage.Doors.TryGetValue(15309,out var entrance) && GateSide(entrance,center,_body.GlobalPosition)<2.5f)return;
             _ring.Begin();SetRingGate(15309,false);
-            GD.Print($"[ring] event starts; champion {_ringDefinition!.Champions[_ring.ChampionIndex].Name}");
+            GD.Print($"[ring] event starts; champions {string.Join(" + ",_ring.Champions.Select(i=>_ringDefinition!.Champions[i].Name))}");
         }
         int living=_ringMobs.Count(e=>GodotObject.IsInstanceValid(e)&&!e.Dead);
-        foreach(var cue in _ring.Step(dt,living,_ringChampion is not null&&(!GodotObject.IsInstanceValid(_ringChampion)||_ringChampion.Dead)))
+        foreach(var cue in _ring.Step(dt,living,_ringChampions.Count(c=>!GodotObject.IsInstanceValid(c)||c.Dead)))
         {
             GD.Print($"[ring] {_ring.Elapsed:F1}: {cue.Action} {cue.Value}");
             switch(cue.Action)
@@ -78,15 +89,16 @@ public partial class FpsGame
                 case RingAction.SummonChampion:
                     SetRingGate(18280,false);SetRingGate(15332,true);
                     SpawnBoss(_ringDefinition!.Champions[cue.Value],_ringRoom!,_coords!.FromWorld(644.300f,-175.989f,-53.739f),0);
-                    _ringChampion=BossFor("ring-of-law");
-                    _ringChampion!.SpawnPoint=_stage!.WorldToRegion(_ringRoom!.Waypoint); // source script's arena home, not the summon tunnel.
-                    _ringChampion!.Brain.Alert();
+                    var champion=_boss!;
+                    _ringChampions.Add(champion);
+                    champion.SpawnPoint=_stage!.WorldToRegion(_ringRoom!.Waypoint); // source script's arena home, not the summon tunnel.
+                    champion.Brain.Alert();
                     _arenasLocked.Add("ring-of-law"); // the event already closed the entrance.
                     break;
                 case RingAction.Complete:
                     SetRingGate(15332,false);SetRingGate(15309,true);SetRingGate(15295,true);
                     _stage!.Doors[15309].Locked=false;
-                    Message("The Ring is open. Continue to Shadowforge.", HudMessages.Pickup);
+                    Message("The gates are open. Climb to the Monument of Franclorn Forgewright.", HudMessages.Pickup);
                     RequestCheckpoint();
                     break;
             }

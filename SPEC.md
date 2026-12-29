@@ -81,7 +81,7 @@ MSUI-DQ/      (DEC-092; standalone public checkout)
 
 **Map:** 230 `BlackrockDepths`, global WMO (**verified**). **Entry:** area trigger 1466 (**verified** coordinates above; the level-40 gate is ignored). **Exit:** the Imperial Seat victory tally.
 
-DEC-087. The table gives the guided order. Follow the current objective or explore unlocked branches. The 48 rooms in `data/episodes/ep1.json` include five side areas. Encounter dependencies live in the individual encounter files.
+DEC-087, DEC-093. The table gives the guided order, which the locks now enforce from the Ring onward. Before it, the three prison bosses can be fought or skipped. The 48 rooms in `data/episodes/ep1.json` include five side areas. Encounter dependencies live in the individual encounter files.
 
 | # | Leg | Rooms (intent) | Teaches | Weapon found | Boss |
 |---|---|---|---|---|---|
@@ -89,11 +89,12 @@ DEC-087. The table gives the guided order. Follow the current objective or explo
 | 2 | Detention Block | The guard post and its kennel, the cell corridors with their Torturers, the hound pen, the cell block beside the route; a locked block door; a lever. | Rushers in packs, Casters behind Grunts, Chargers; the first key. | staff, drop 1 of 6 (ENC-09) | **High Interrogator Gerstahn** → drops the **Prison Cell Key** and a weapon |
 | 3 | Lava cavern | The large cavern with lava floor and bridges. | Elementals, a Heavy, lava, jumping. | boss drop 2 of 6 | **Lord Roccor** → a weapon |
 | 4 | Kennels | The hound pens below the block. | Rushers in packs, a Charger. | boss drop 3 of 6 | **Houndmaster Grebmar** → a weapon |
-| 5 | Ring of Law | Arena and gates | Waves and a seeded champion | Drop 4 of 6 | One of six Ring champions |
-| 6 | Shadowforge and vault | Vault guards and the anvil | Control adds and watch the ledges | Final two drops in kill order | Loregrain, Verek, Stilgiss, Doomgrip, Fineous, Incendius, Bael’Gar |
-| 7 | Manufactory | Reinforcements and constructs | Dodge charges and crossing volleys | Supplies | Angerforge, Argelmach |
-| 8 | Grim Guzzler | Bar door | Fight through the bar in order | Supplies | Ribbly, Hurley, Plugger, Phalanx |
-| 9 | Beyond the bar | Foundry and tomb | Rotating volleys and successive duels | Supplies | Flamelash, Panzor and each of the Seven |
+| 5 | Ring of Law | Arena and gates; stepping in starts it | Waves, then two seeded champions at once | Drop 4 | Two of six Ring champions |
+| 6 | Monument and the key | Up from the Ring, then back to the doors by the entrance | Fetch a key, open a known door | **Shadowforge Key** at the Monument; drop 5 | Loregrain |
+| 6b | Shadowforge and vault | Behind the keyed doors: the highway, the anvil, the vault | Control adds and watch the ledges | Final two drops in kill order; forced upgrades from Fineous, Stilgiss and Doomgrip | Bael’Gar, Incendius, Fineous, Verek, Stilgiss, Doomgrip |
+| 7 | Manufactory | Reinforcements and constructs | Dodge charges and crossing volleys | Forced upgrades: great axe, unlimited shotgun | Angerforge, Argelmach |
+| 8 | Grim Guzzler | Bar door | Fight through the bar in order | Forced upgrades from Ribbly (bow) and Plugger (wand) | Ribbly, Hurley, Plugger, Phalanx |
+| 9 | Beyond the bar | Foundry and tomb | Rotating volleys, then seven duels of rising strength behind a closed door | Forced upgrades: fire staff, sword; the Wraith Scythe in the Chest of The Seven | Flamelash, Panzor and each of the Seven |
 | 10 | Lyceum and Imperial Seat | Torch, braziers, Golem Room, throne | Light both braziers and clear all remaining bosses | Torch from a Flame Keeper | Magmus, Moira, Dagran |
 
 **Verified doors (snapshot, 47 doors and 11 buttons on the map):** Cell Door 170562/170563 (`go_cell_door` script), Giant Doors 157923, The Shadowforge Lock 161460 with Giant Door Mechanism 161461 (gameobject script 15351 opens the sequence), ArenaGate01–04, Supply Room Door 170561, Shadowforge Gate 170559/170560, The Lyceum 170558, Ironfel 164688, Dark Keeper Portrait 164819 (button, `go_dark_keeper_portrait`). Entrance teleport 1466 confirmed in the database export.
@@ -108,7 +109,7 @@ ENC-06 retains the 20-minute target for entrance through Ring. Report the full r
 
 ## 5. Weapons
 
-DEC-087 supersedes the historical prototype table below. Current slots, modes and seeded item profiles live in [weapons.json](data/game/weapons.json). See [the campaign guide](docs/CAMPAIGN.md) for controls and route.
+DEC-087 supersedes the historical prototype table below. Current slots, modes, seeded item profiles and forced upgrades (DEC-100) live in [weapons.json](data/game/weapons.json). The guns' right clicks are the magic bullets of DEC-101. See [the campaign guide](docs/CAMPAIGN.md) for controls and route.
 
 **Current owner addition (DEC-049):** retain five seeded weapon drops/families; adapt a staff super to the ARPG's slow white Arcane Orb with a large impact explosion and another staff's RMB to a powerful continuous lightning channel with rapid Mana drain. These replace modes in the table below once their source presentation is inspected and their ammo/TTK fixtures pass. Enemy spells are FPS adaptations of their own kits, not literal MMO mechanics.
 
@@ -181,6 +182,8 @@ Death: drops the **Prison Cell Key** (real icon) and the run's first weapon (ENC
 
 ### 7.2 Lord Roccor — Lava cavern (M5)
 
+DEC-094 supersedes the pattern values below. Health is unchanged. Flame Shock leads the run by three quarters at 17 yd/s (26 direct, 18 splash) and leaves a 2.4 yd burning patch for 3.5 s. Ground Tremor comes twice, .95 s apart, 22 damage, every 11 s. The boulder ring returns once through its own gaps. From 60% **Magma Steps** marks the floor under the player four times, half a second apart; each erupts .85 s later inside 2.8 yd for 20. The answers are to turn, to jump twice, and to keep running.
+
 Source: entry9025, patrol guid47899 and source spells6524 Ground Tremor,13729 Flame Shock,13728 Earth Shock. DEC-073 keeps2700HP and the source patrol. Collider radius1.6yd matches the source1.59735yd bounding radius; combat spacing keeps companions distinct. Missing nearby source guids45909,90707,90812,90862 restored in place. Fireguard90862 uses its own Fireball15242,270HP (nine full30-damage starter blasts),10yd/s projectile and12–22yd firing band. All Fireguards share this Heavy roster role; their intended heavy weapon is Fire Staff, while the unlimited basic remains viable.
 
 | Phase | Trigger | Pattern | Response |
@@ -193,9 +196,20 @@ Timelines serialize attacks, so a fireball due during a committed charge waits r
 
 ### 7.3 Houndmaster Grebmar — Kennels (M6)
 
+DEC-095 supersedes the pattern values below. 1950 HP and the source hound releases are unchanged.
+
+| Attack | Source spell | What happens | Response |
+|---|---|---|---|
+| Loose the Pack | Demoralizing Shout 13730 | Five spectral DarkHounds rise in their lanes during a 1.1 s tell, then run 44 yd abreast at 15 yd/s. A second rank .95 s later covers the gaps. 20 damage. | Step into a gap, then move again or jump. |
+| Jaws of the Kennel | Pummel 15615 | Three iron jaws open under the run, .6 s apart, and shut after .9 s. 2.7 yd, 20 damage. | Leave the ring and do not stop. |
+| Chains | Whirlwind 15589 | He walks forward swinging three chains out to 5 yd for six hits of 8. | Give ground. |
+| Howl (60%) | Demoralizing Shout 13730 | The master of the pack rears behind him and two low waves of fire cross the floor. 20 damage. | Jump twice. |
+
 DEC-073 preserves source Pummel15615, Demoralizing Shout13730 and Bloodlust21049;3400HP and original source hound releases. Opens with Pummel and a committed Pummel charge with6yd/1.25s/36damage delayed slam every11s. At60%, adds a19yd grounded shout wave at10yd/s,22damage,1s tell. At30%, cadence×1.4. Hounds retain their identity and source spawn coordinates; no fireball hounds or made-up gun spell. Combat spacing applies to all moving companions. Player feel/clear time pending.
 
 ### 7.4 Ring of Law — Arena (M7)
+
+DEC-093 supersedes the entry condition and stage 3 below. Stepping through ArenaGate04 starts the event at any time. After eight source beasts, two different champions of the six enter 2.5 s apart with 1700 health each and their own patterns, each with its own bar. Killing one leaves health and mana and opens nothing. Killing both counts as one victory and one drop.
 
 Source (snapshot): High Justice Grimstone 10096 `npc_grimstone` announces; beast waves from the cage doors; one champion of six: Anub'shiah 9031 `boss_anubshiah`, Eviscerator 9029 (spell list 14331/15245/7121), Gorosh the Dervish 9027 `boss_gorosh_the_dervish`, Grizzle 9028 `boss_grizzle`, Hedrum the Creeper 9032 (Web Explosion 15474 on aggro; list 15475/3609/15474), Ok'thor the Breaker 9030 (list 15453/13323/13747/15254). Theldren 16059 `npc_theldren` and his team are the 1.10+ alternative, exported but outside Episode 1. 24 Arena Spectator spawns; gates ArenaGate01–04 (entries 161525, 161522, 161524, 161523). The event order comes from the C++ `npc_grimstone` script at M7. The FPS keeps the structure and the announcer, locks the gates (ENC-03), and re-attacks the champion with one §4 archetype per phase:
 
@@ -310,7 +324,23 @@ DEC-087 incorporates the former Episodes 2 and 3 into the same run. The Ring ope
 
 ---
 
-## 13. Decisions
+## 13. The campaign (DEC-106)
+
+One row per chapter in `data/campaign/alliance.json`. Each opens the next. `tools/author-campaign.py` writes the levels, bestiary and bosses from the source snapshots and may be run again at any time.
+
+| Chapter | Hour | Objectives | Last |
+| --- | --- | --- | --- |
+| Northshire | morning | Echo Ridge, 60 kobolds. The vineyards, 45 Defias. | Garrick Padfoot |
+| Elwynn Forest | noon | Narg in the Fargodeep Mine. Mother Fang in the Jasperlode Mine. Crystal Lake, 30 murlocs. | Hogger |
+| Westfall | evening | The Foe Reaper 4000 on the Molsen Farm. Sergeant Brashclaw at the Riverpaw camp. Old Murk-Eye on the Longshore. | Marisa du'Paige in the mine under Moonbrook |
+| The Deadmines | underground | One after the other: Rhahk'Zor, Sneed's Shredder, Gilnid, the cannon and the Iron Clad Door, Mr. Smite, Captain Greenskin | Edwin VanCleef, then a film |
+| Stormwind | 2 at night | After a film, the Pallid Horror in the Trade District. Then in any order: the Patchwork Terror at the Cathedral, the Lumbering Horror in the Dwarven District, 24 Scourge in the Mage Quarter, 20 in Old Town. | The Shadow of Doom in the Keep |
+
+Acceptance per chapter: the bot finishes it, every objective can be finished with a fifth of its enemies to spare, no reward is weaker than what it replaces, and no enemy, pickup or guide lies where the player cannot walk or swim.
+
+---
+
+## 14. Decisions
 
 All six open decisions were resolved by Nico on 2026-09-08 and are recorded in [DECISIONS.md](DECISIONS.md) as DEC-016 to DEC-021: repo `SuperUI-FPS`; Forward+; Episode 1 ends at the Ring of Law; the agent exports the map-230 snapshot read-only; weapon displays are BRD-tier, chosen at M2; the M0 walk fixes the Roccor/Grebmar order.
 

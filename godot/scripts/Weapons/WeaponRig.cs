@@ -9,7 +9,7 @@ using Godot;
 namespace Fps.Client.Weapons;
 
 /// <summary>What a shot did to something in the world (FPS-LAW WEAP-06: one damage funnel).</summary>
-public readonly record struct HitInfo(float Damage, Vector3 Point, Vector3 Normal, Vector3 Direction, ShotArchetype Archetype, FireMode? Mode, int AttackerId = 0, bool HeadContact = false);
+public readonly record struct HitInfo(float Damage, Vector3 Point, Vector3 Normal, Vector3 Direction, ShotArchetype Archetype, FireMode? Mode, int AttackerId = 0, bool HeadContact = false, bool Splash = false);
 
 public interface IHittable
 {
@@ -51,6 +51,9 @@ public partial class WeaponRig : Node3D
     public Func<Node3D, bool>? CastPresenter { get; set; }
     public Action<int>? FireSound { get; set; }
     public Action<int>? ChannelSound { get; set; }
+    /// <summary>DEC-101: a quieter layer under the shot, and the sound where it lands.</summary>
+    public Action<int>? LayerSound { get; set; }
+    public Action<int, Vector3>? ImpactSound { get; set; }
     private bool _impactSoundPlayed;
     public int HitsLanded { get; private set; }
     public int Impacts { get; private set; }
@@ -58,6 +61,7 @@ public partial class WeaponRig : Node3D
     public int ProjectilesLaunched { get; private set; }
     public float DamageDealt { get; private set; }
     public Action<float, Vector3>? DamagePlayer { get; set; }
+    public Action<int>? HealPlayer { get; set; }
     /// <summary>A shot left the muzzle (ENEMY-08 wakes the room; the HUD may react).</summary>
     public event Action<ShotEvent>? Fired;
     /// <summary>A shot damaged something hittable (HUD-05 hit confirm).</summary>
@@ -67,7 +71,14 @@ public partial class WeaponRig : Node3D
     {
         bool blocked = target is Enemy enemy && (enemy.ActivationHeld || enemy.Dead || enemy.Encounter?.Invulnerable == true);
         target.Hit(hit);
-        if (!blocked) Landed(hit.Damage);
+        if (blocked) return;
+        Landed(hit.Damage);
+        if (hit.Mode is { LifePerHit: > 0 } drain && target is Enemy)
+        {
+            // DEC-100. The Wraith Scythe takes a little life from everything it cuts.
+            HealPlayer?.Invoke(drain.LifePerHit);
+            SpellMotion.Impact(_fxRoot, hit.Point, new Color("4fe0a8"), .5f);
+        }
     }
 
     private void Landed(float damage)
@@ -165,13 +176,18 @@ public partial class WeaponRig : Node3D
         _impactSoundPlayed = false;
         Fired?.Invoke(e);
 
+        if (mode.LayerSoundKitId > 0) LayerSound?.Invoke(mode.LayerSoundKitId);
         PresentCast(mode, muzzle);
+        if (Bullet(mode)) MagicBullet.Muzzle(_fxRoot, mode.Look, Tone(mode), muzzle, dir);
         _muzzleEnergy = 6f * mode.VisualScale * mode.VisualScale;
         _muzzleLightUntil = Time.GetTicksMsec() / 1000.0 + 0.06;
         _body.Kick(e.WeaponId == "starter-blunderbuss" && e.Mode == ModeSlot.Primary ? .7f : archetype switch { ShotArchetype.Pellets => 1.5f, ShotArchetype.Rocket => 1.2f, ShotArchetype.Pierce => 1.0f, ShotArchetype.Burst => 0.8f, _ => 0.4f });
 
         switch (archetype)
         {
+            case ShotArchetype.Pierce when mode.ChainYards > 0:
+                Seek(eye, dir, muzzle, mode);
+                break;
             case ShotArchetype.Pierce when mode.InstantHit:
                 InstantPierce(eye, dir, muzzle, mode);
                 break;
@@ -181,13 +197,13 @@ public partial class WeaponRig : Node3D
             case ShotArchetype.Pellets:
                 if (mode.CenterPellets && CenteredPellets(eye, dir, muzzle, mode)) break;
                 for (int i = 0; i < mode.PelletCount; i++)
-                    Hitscan(eye, Cone(dir, mode.SpreadDegrees), muzzle, mode, mode.Damage, present: i < 3);
+                    Hitscan(eye, Cone(dir, mode.SpreadDegrees), muzzle, mode, mode.Damage, present: i < 3 || mode.Look == ShotLook.Scatter);
                 break;
             case ShotArchetype.Burst:
                 Burst(eye, mode);
                 break;
             default:
-                int count = mode.Archetype == ShotArchetype.Charge ? Math.Max(1, mode.ReleaseCount) : 1;
+                int count = Math.Max(1, mode.ReleaseCount);
                 for (int i = 0; i < count; i++)
                 {
                     Vector3 d = count == 1 ? dir : Cone(dir, 3f);
@@ -204,7 +220,7 @@ public partial class WeaponRig : Node3D
     {
         var query = PhysicsRayQueryParameters3D.Create(eye, eye + dir * HitscanRange, HitMask);
         query.Exclude = new Godot.Collections.Array<Rid> { _body.GetRid() };
-        query.CollideWithAreas = mode.FireSoundKitId is 1148 or 1146;
+        query.CollideWithAreas = mode.Physical;
         if (query.CollideWithAreas) query.CollisionMask |= EnemyHeadArea.HeadLayer;
         query.HitFromInside = true;
         var hit = GetWorld3D().DirectSpaceState.IntersectRay(query);
@@ -227,7 +243,7 @@ public partial class WeaponRig : Node3D
         var space = GetWorld3D().DirectSpaceState;
         var query = PhysicsRayQueryParameters3D.Create(eye, eye + dir * HitscanRange, HitMask);
         query.Exclude = new Godot.Collections.Array<Rid> { _body.GetRid() };
-        query.CollideWithAreas=mode.FireSoundKitId is 1148 or 1146;
+        query.CollideWithAreas=mode.Physical;
         if(query.CollideWithAreas)query.CollisionMask|=EnemyHeadArea.HeadLayer;
         query.HitFromInside = true; // an enemy pressed against the body is still hit
         var hit = space.IntersectRay(query);
@@ -241,6 +257,12 @@ public partial class WeaponRig : Node3D
         bool didHit = hit.Count > 0;
         bool impactSound = !_impactSoundPlayed;
         if (didHit) _impactSoundPlayed = true;
+        if (Bullet(mode))
+        {
+            // DEC-101. Every pellet is a small burning round of its own.
+            MagicBullet.Dart(_fxRoot, mode.Look, Tone(mode), muzzle, end, RoundSpeed, 0, () => { if (didHit) Land(mode, end, normal, .6f, impactSound); });
+            return;
+        }
         // Damage is instant; the kit's travel model streaks to the point and the impact plays there.
         Travel(mode.KitSpellId, muzzle, end, TravelVisualSpeed,
             () => { if (didHit) Impact(mode.KitSpellId, end, normal, scale: mode.VisualScale, seconds: mode.VisualSeconds, sound: impactSound); }, mode.VisualScale);
@@ -251,7 +273,7 @@ public partial class WeaponRig : Node3D
     {
         var query = PhysicsRayQueryParameters3D.Create(eye, eye + dir * HitscanRange, HitMask);
         var excluded = new Godot.Collections.Array<Rid> { _body.GetRid() };
-        query.CollideWithAreas = mode.FireSoundKitId is 1148 or 1146;
+        query.CollideWithAreas = mode.Physical;
         if (query.CollideWithAreas) query.CollisionMask |= EnemyHeadArea.HeadLayer;
         query.HitFromInside = true;
         var space = GetWorld3D().DirectSpaceState;
@@ -272,13 +294,74 @@ public partial class WeaponRig : Node3D
                 if (collider is CollisionObject3D body) excluded.Add(owner?.GetRid() ?? body.GetRid());
                 if (owner?.HeadRid is {} head) excluded.Add(head);
                 ApplyHit(target, new HitInfo(mode.Damage, end, normal, dir, ShotArchetype.Pierce, mode));
+                if (Bullet(mode)) MagicBullet.Punch(_fxRoot, mode.Look, Tone(mode), end, dir, muzzle.DistanceTo(end) / RoundSpeed);
             }
-            if (mode.FireSoundKitId == 1146)
-                SpellMotion.Impact(_fxRoot,end,SpellMotion.Element(mode.KitSpellId),.73f);
+            if (mode.Physical && !mode.Gun)
+                SpellMotion.Impact(_fxRoot,end,Tone(mode),.73f);
             Impact(mode.KitSpellId, end, normal, scale: mode.VisualScale, seconds: mode.VisualSeconds, sound: i == 0);
-            if (!canPierce) break; // World geometry always stops the shot.
+            if (i == 0 && mode.ImpactSoundKitId > 0) ImpactSound?.Invoke(mode.ImpactSoundKitId, end);
+            if (!canPierce) { if (Bullet(mode)) MagicBullet.Burst(_fxRoot, mode.Look, Tone(mode), end, normal, 1); break; } // World geometry always stops the shot.
         }
+        if (Bullet(mode)) { MagicBullet.Dart(_fxRoot, mode.Look, Tone(mode), muzzle, end, RoundSpeed); return; }
         Travel(mode.KitSpellId, muzzle, end, TravelVisualSpeed, () => { }, mode.VisualScale);
+    }
+
+    /// <summary>DEC-101. The calibrated round: it strikes what the crosshair is on, then bends to the nearest enemy it can see
+    /// from there, and on, never to the same one twice.</summary>
+    private void Seek(Vector3 eye, Vector3 dir, Vector3 muzzle, FireMode mode)
+    {
+        var space = GetWorld3D().DirectSpaceState;
+        var query = PhysicsRayQueryParameters3D.Create(eye, eye + dir * HitscanRange, HitMask | EnemyHeadArea.HeadLayer);
+        query.Exclude = new Godot.Collections.Array<Rid> { _body.GetRid() };
+        query.CollideWithAreas = query.HitFromInside = true;
+        var hit = space.IntersectRay(query);
+        Vector3 from = muzzle, at = hit.Count > 0 ? (Vector3)hit["position"] : query.To, normal = hit.Count > 0 ? (Vector3)hit["normal"] : -dir;
+        GodotObject? collider = hit.Count > 0 ? hit["collider"].As<GodotObject>() : null;
+        Enemy? struck = collider as Enemy ?? (collider as EnemyHeadArea)?.Target;
+        var done = new HashSet<Enemy>();
+        float delay = 0;
+        for (int i = 0; i < Math.Max(1, mode.PierceCount); i++)
+        {
+            Vector3 line = (at - from).Normalized();
+            float leg = from.DistanceTo(at) / RoundSpeed;
+            Vector3 landing = at, face = normal;
+            bool first = i == 0, met = hit.Count > 0;
+            MagicBullet.Dart(_fxRoot, mode.Look, Tone(mode), from, at, RoundSpeed, delay, () => { if (met) Land(mode, landing, face, 1.1f, first); });
+            delay += leg + .035f;
+            if (struck is null)
+            {
+                if (collider is IHittable other) ApplyHit(other, new HitInfo(mode.Damage, at, normal, line, ShotArchetype.Pierce, mode));
+                return;
+            }
+            done.Add(struck);
+            // Only the aimed hit can find a head. The bends go for the body.
+            if (first) ApplyHit((IHittable)collider!, new HitInfo(mode.Damage, at, normal, line, ShotArchetype.Pierce, mode));
+            else ApplyHit(struck, new HitInfo(mode.Damage, at, normal, line, ShotArchetype.Burst, mode));
+            from = struck.GlobalPosition + Vector3.Up * struck.Row.EyeHeight * .7f;
+            Enemy? next = null;
+            float nearest = mode.ChainYards;
+            var near = new PhysicsShapeQueryParameters3D { Shape = new SphereShape3D { Radius = mode.ChainYards }, Transform = new Transform3D(Basis.Identity, from), CollisionMask = Enemy.EnemyLayer };
+            foreach (var other in space.IntersectShape(near, 48).Select(r => r["collider"].As<GodotObject>()).OfType<Enemy>())
+            {
+                if (other.Dead || other.ActivationHeld || done.Contains(other)) continue;
+                Vector3 body = other.GlobalPosition + Vector3.Up * other.Row.EyeHeight * .7f;
+                float distance = body.DistanceTo(from);
+                if (distance >= nearest) continue;
+                using var sight = PhysicsRayQueryParameters3D.Create(from, body, RegionScene.WorldLayer | RegionScene.TerrainLayer);
+                if (space.IntersectRay(sight).Count > 0) continue;
+                nearest = distance; next = other;
+            }
+            if (next is null) return;
+            struck = next;
+            at = next.GlobalPosition + Vector3.Up * next.Row.EyeHeight * .7f;
+            normal = (from - at).Normalized();
+        }
+    }
+
+    private void Land(FireMode mode, Vector3 point, Vector3 normal, float radius, bool sound)
+    {
+        MagicBullet.Burst(_fxRoot, mode.Look, Tone(mode), point, normal, radius);
+        if (sound && mode.ImpactSoundKitId > 0) ImpactSound?.Invoke(mode.ImpactSoundKitId, point);
     }
 
     private void ResolveBeam(in ShotEvent e, Vector3 eye, Vector3 dir, Vector3 muzzle)
@@ -301,12 +384,12 @@ public partial class WeaponRig : Node3D
         if(now>=_beamVisualAt)
         {
             _beamVisualAt=now+.1;
-            var beam=new FpsSpellAccent();_fxRoot.AddChild(beam);beam.Lightning(muzzle,end,new Color(.55f,.75f,1f),3);
+            var beam=new FpsSpellAccent();_fxRoot.AddChild(beam);beam.Lightning(muzzle,end,mode.Tint is null ? new Color(.55f,.75f,1f) : Tone(mode),3);
         }
         if(now>=_beamCastAt)
         {
             _beamCastAt=now+.3;ShotsFired++;Fired?.Invoke(e);PresentCast(mode,muzzle);
-            if(hit.Count>0) Conjuration.Hit(_fxRoot,SpellForm.Storm,SpellMotion.Element(403),end,normal,.51f);
+            if(hit.Count>0) Conjuration.Hit(_fxRoot,SpellForm.Storm,mode.Tint is null ? SpellMotion.Element(403) : Tone(mode),end,normal,.51f);
             Impact(mode.KitSpellId,end,normal);
         }
     }
@@ -320,6 +403,9 @@ public partial class WeaponRig : Node3D
         bool melee = mode.SpreadDegrees > 0;
         int remaining = melee ? mode.PierceCount : int.MaxValue;
         var forward = -_body.Camera.GlobalBasis.Z;
+        // DEC-101. The cut itself is seen, hit or miss, in the blade's own colour and as wide as it reaches.
+        if (melee) MagicBullet.Cut(_body.Camera, Tone(mode), mode.SpreadDegrees, mode.SplashRadius, mode.SpreadDegrees >= 300 ? .46f : .3f, mode.Slot == ModeSlot.Secondary);
+        bool landed = false;
         foreach (var enemy in space.IntersectShape(query, 64)
                      .Select(result => result["collider"].As<GodotObject>()).OfType<Enemy>()
                      .Where(e => !e.Dead && !e.ActivationHeld).Distinct()
@@ -334,15 +420,17 @@ public partial class WeaponRig : Node3D
             ApplyHit(enemy, new HitInfo(mode.Damage, point, -direction, direction, ShotArchetype.Burst, mode));
             if (melee)
             {
-                Conjuration.Hit(_fxRoot,SpellForm.Knives,SpellMotion.Element(mode.KitSpellId),point,-direction,.54f);
-                SpellMotion.Impact(_fxRoot,point,SpellMotion.Element(mode.KitSpellId),.54f);
+                Conjuration.Hit(_fxRoot,SpellForm.Knives,Tone(mode),point,-direction,.54f);
+                SpellMotion.Impact(_fxRoot,point,Tone(mode),.54f);
                 Impact(mode.KitSpellId, point, -direction, scale: .68f, seconds: .45f);
+                if (!landed && mode.ImpactSoundKitId > 0) ImpactSound?.Invoke(mode.ImpactSoundKitId, point);
+                landed = true;
             }
             if (--remaining == 0) break;
         }
         if (melee) return;
         if(mode.KitSpellId==122)
-            Conjuration.Hit(_fxRoot,SpellForm.Glacier,SpellMotion.Element(122),_body.GlobalPosition,Vector3.Up,mode.SplashRadius*.47f,fromFeet:true);
+            Conjuration.Hit(_fxRoot,SpellForm.Glacier,Tone(mode),_body.GlobalPosition,Vector3.Up,mode.SplashRadius*.47f,fromFeet:true);
         // Frost Nova's source area is authored in the cast phase; it belongs at the feet.
         Node3D? burst = !mode.ShowCastVisual ? Instantiate(mode.KitSpellId,"cast",sound:false) : null;
         if (burst is not null)
@@ -351,12 +439,18 @@ public partial class WeaponRig : Node3D
             Impacts++;Expire(burst,mode.VisualSeconds);
         }
         else Impact(mode.KitSpellId, _body.GlobalPosition, Vector3.Up, preferArea: true);
+        if (mode.ImpactSoundKitId > 0) ImpactSound?.Invoke(mode.ImpactSoundKitId, _body.GlobalPosition);
     }
 
     /// <summary>MSUIClient SpellMissileLaw (PRES-05): a missile model's authored +X points down the flight path. Our projectiles
     /// and tracers look down −Z, so the travel visual turns a quarter about up; without it the Arcane Missile's streak card lay
     /// sideways as a yard-wide sheet across the path (the other "half clipping" of 2026-09-08, DEC-044).</summary>
     public static void OrientMissile(Node3D travel) => travel.Basis = new Basis(Vector3.Up, Mathf.Pi / 2f);
+
+    private const float RoundSpeed = 190f;
+    /// <summary>The colour of everything drawn over the kit (DEC-101).</summary>
+    private static Color Tone(FireMode mode) => mode.Tint is { } own ? new Color(own) : SpellMotion.Element(mode.KitSpellId);
+    private static bool Bullet(FireMode mode) => mode.Look is not (ShotLook.None or ShotLook.Gale);
 
     private static SpellForm WeaponForm(int kit) => kit switch
     {
@@ -372,10 +466,12 @@ public partial class WeaponRig : Node3D
         ProjectilesLaunched++;
         var projectile = new Projectile(this, mode, archetype, start, dir);
         _fxRoot.AddChild(projectile);
-        Conjuration.Fly(projectile,WeaponForm(mode.KitSpellId),SpellMotion.Element(mode.KitSpellId),
-            mode.SplashRadius>2?.62f:.41f,mode.SplashRadius<=2);
-        SpellMotion.Wake(projectile, SpellMotion.Element(mode.KitSpellId),
-            archetype == ShotArchetype.Rocket ? 1.05f : mode.FireSoundKitId == 1146 ? .35f : .68f);
+        MagicBullet.Ride(projectile, mode.Look, Tone(mode));
+        if (Bullet(mode)) return; // the round is its own trail and body
+        Conjuration.Fly(projectile,WeaponForm(mode.KitSpellId),Tone(mode),
+            mode.ReleaseCount>1&&!mode.Physical?.5f:mode.SplashRadius>2?.62f:.41f,mode.SplashRadius<=2||mode.ReleaseCount>1,own:true);
+        SpellMotion.Wake(projectile, Tone(mode),
+            mode.ReleaseCount > 1 && !mode.Physical ? .5f : archetype == ShotArchetype.Rocket ? 1.05f : mode.Physical ? .35f : .68f);
         Node3D? travel = Instantiate(mode.KitSpellId, "travel");
         if (travel is not null)
         {
@@ -388,6 +484,7 @@ public partial class WeaponRig : Node3D
                 {var copy=(QuadMesh)quad.Duplicate();copy.Size*=mode.TravelParticleScale;particles.Mesh=copy;}
             }
             OrientMissile(travel); projectile.AddChild(travel);
+            projectile.HoldTrail(travel);
         }
         if (mode.Accent == "arcane-orb")
         {
@@ -395,7 +492,7 @@ public partial class WeaponRig : Node3D
             // Leave room for the source stars and the gold orbit around the core.
             var accent=new FpsSpellAccent { Scale=Vector3.One*.53f, Energy=.64f };
             projectile.AddChild(accent);
-            accent.Orb(Vector3.Zero,Vector3.Zero,new Color("5d43cf"),2);
+            accent.Orb(Vector3.Zero,Vector3.Zero,mode.Tint is null ? new Color("5d43cf") : Tone(mode),2);
         }
     }
 
@@ -404,13 +501,18 @@ public partial class WeaponRig : Node3D
     public void ProjectileHit(Projectile projectile, Vector3 point, Vector3 normal, GodotObject? collider)
     {
         FireMode mode = projectile.Mode;
-        Conjuration.Hit(_fxRoot,WeaponForm(mode.KitSpellId),SpellMotion.Element(mode.KitSpellId),
+        if (Bullet(mode)) MagicBullet.Burst(_fxRoot, mode.Look, Tone(mode), point, normal, Math.Max(1.2f, mode.SplashRadius));
+        if (mode.ImpactSoundKitId > 0) ImpactSound?.Invoke(mode.ImpactSoundKitId, point);
+        if (!Bullet(mode))
+        {
+        Conjuration.Hit(_fxRoot,WeaponForm(mode.KitSpellId),Tone(mode),
             point,normal,mode.SplashRadius>2?1.12f:.39f);
-        SpellMotion.Impact(_fxRoot, point + normal * .08f, SpellMotion.Element(mode.KitSpellId),
-            mode.SplashRadius > 2 ? 1.45f : mode.FireSoundKitId == 1146 ? .39f : .8f);
+        SpellMotion.Impact(_fxRoot, point + normal * .08f, Tone(mode),
+            mode.SplashRadius > 2 ? 1.45f : mode.Physical ? .39f : .8f);
+        }
         if(mode.Accent == "arcane-orb")
         {
-            var accent=new FpsSpellAccent();_fxRoot.AddChild(accent);accent.GlobalPosition=point;accent.OrbImpact(mode.SplashRadius,new Color("6050dd"));
+            var accent=new FpsSpellAccent();_fxRoot.AddChild(accent);accent.GlobalPosition=point;accent.OrbImpact(mode.SplashRadius,mode.Tint is null ? new Color("6050dd") : Tone(mode));
         }
         if (collider is IHittable direct)
         {
@@ -424,7 +526,7 @@ public partial class WeaponRig : Node3D
             foreach (var result in space.IntersectShape(query, 32))
             {
                 var obj = result["collider"].As<GodotObject>();
-                if (obj is not Node3D node || ReferenceEquals(obj, collider)) continue;
+                if (obj is not Node3D node || ReferenceEquals(obj, collider) || ReferenceEquals(obj, (collider as EnemyHeadArea)?.Target)) continue;
                 Vector3 to = node.GlobalPosition + Vector3.Up * 0.5f - point;
                 float distance = to.Length();
                 float falloff = Mathf.Clamp(1f - distance / mode.SplashRadius, 0f, 1f);
@@ -432,17 +534,25 @@ public partial class WeaponRig : Node3D
                 var los = PhysicsRayQueryParameters3D.Create(point + normal * 0.1f, node.GlobalPosition + Vector3.Up * 0.5f, RegionScene.WorldLayer | RegionScene.TerrainLayer);
                 if (space.IntersectRay(los).Count > 0) continue;
                 float amount = mode.SplashDamage * falloff;
-                if (obj is IHittable splashed) { ApplyHit(splashed, new HitInfo(amount, node.GlobalPosition, -to.Normalized(), to.Normalized(), projectile.Archetype, mode)); }
+                if (obj is IHittable splashed) { ApplyHit(splashed, new HitInfo(amount, node.GlobalPosition, -to.Normalized(), to.Normalized(), projectile.Archetype, mode, Splash: true)); }
                 else if (obj is PlayerBody && mode.SelfDamageFraction > 0f) DamagePlayer?.Invoke(amount * mode.SelfDamageFraction, to.Normalized());
             }
         }
         Impact(mode.KitSpellId, point, normal, preferArea: mode.Archetype == ShotArchetype.Lob);
-        if (mode.Archetype == ShotArchetype.Lob && mode.FieldSeconds > 0f && mode.FieldRadius > 0f)
+        if (mode.Archetype is ShotArchetype.Lob or ShotArchetype.Rocket && mode.FieldSeconds > 0f && mode.FieldRadius > 0f)
         {
+            if (mode.Archetype == ShotArchetype.Rocket)
+            {
+                // A fireball bursts on a chest or a wall; its fire belongs on the floor below.
+                using var down = PhysicsRayQueryParameters3D.Create(point + normal * .3f, point + normal * .3f + Vector3.Down * 5f, RegionScene.WorldLayer | RegionScene.TerrainLayer);
+                var floor = GetWorld3D().DirectSpaceState.IntersectRay(down);
+                if (floor.Count == 0) return;
+                point = (Vector3)floor["position"] + Vector3.Up * .05f;
+            }
             var field = new DamageField(mode, DamagePlayer, Landed) { Name = "Field" };
             _fxRoot.AddChild(field);
             field.GlobalPosition = point;
-            SpellMotion.Ground(field, SpellMotion.Element(mode.KitSpellId),mode.FieldRadius,mode.FieldSeconds,false);
+            SpellMotion.Ground(field, Tone(mode),mode.FieldRadius,mode.FieldSeconds,false);
             Node3D? area = Instantiate(mode.KitSpellId, "area", sound: false);
             if (area is not null) { field.AddChild(area); }
         }
@@ -454,6 +564,15 @@ public partial class WeaponRig : Node3D
     {
         if (!_variants.TryGetValue(kit, out var v)) _variants[kit] = v = new SpellPresentationVariant { SourceSpellId = kit };
         return v;
+    }
+
+    /// <summary>DEC-107: one of everything these shots can show, silent, for the loading screen to put out of sight. The first
+    /// shot of a weapon then has nothing left to compile.</summary>
+    public IEnumerable<Node3D> Samples(IEnumerable<FireMode> modes)
+    {
+        foreach (int kit in modes.Select(m => m.KitSpellId).Distinct())
+            foreach (string phase in new[] { "cast", "travel", "impact", "area" })
+                if (_visuals?.HasVisual(Variant(kit), phase) == true && _visuals.Instantiate(Variant(kit), phase, playSound: false) is { } fx) yield return fx;
     }
 
     private Node3D? Instantiate(int kit, string phase, bool sound = true)

@@ -11,27 +11,41 @@ namespace Fps.Client.Weapons;
 // the mover owns travel, and only simulation events can start a release or contact.
 public partial class Conjuration : Node3D
 {
-    private enum Stage { Windup, Release, Flight, Contact }
+    private enum Stage { Windup, Release, Flight, Contact, Mark, Spin, Crest }
     private static Shader? _shader;
     private readonly List<MeshInstance3D> _pieces = new();
-    private ShaderMaterial _material = null!;
+    private ShaderMaterial _material = null!, _solid = null!;
+    private static Shader? _relief;
     private OmniLight3D? _light;
     private SpellForm _form;
     private Stage _stage;
     private float _duration, _age, _height;
     private int _index;
     private bool _small;
+    private float _reach, _strike, _full;
+    private Vector3 _from;
 
     internal static void Prepare()
     {
         _shader ??= GD.Load<Shader>("res://shaders/conjuration.gdshader");
+        _relief ??= GD.Load<Shader>("res://shaders/relief.gdshader");
         foreach (Part part in Enum.GetValues<Part>()) ConjurationMesh.Get(part);
     }
 
     internal static void ClearCache()
     {
         ConjurationMesh.Clear();
-        _shader = null;
+        _shader = _relief = null;
+    }
+
+    /// <summary>DEC-102. One set of pieces, whole and still, for the turntable.</summary>
+    internal static Conjuration Study(Node3D parent,Color tint,params (ConjurationMesh.Part Part,Transform3D At)[] pieces)
+    {
+        var fx=Create(parent,Stage.Crest,SpellForm.None,tint,float.PositiveInfinity,true);
+        foreach(var (part,at) in pieces){fx.Pose(part,at.Origin,at.Basis.Scale.X,at.Basis.Orthonormalized());}
+        foreach(var half in new[]{fx._material,fx._solid}){half.SetShaderParameter("progress",.5f);half.SetShaderParameter("opacity",1f);half.SetShaderParameter("clock",1.3f);}
+        fx.SetProcess(false);
+        return fx;
     }
 
     private static Basis Facing(Vector3 dir) => dir.X*dir.X+dir.Z*dir.Z < .001f ?
@@ -50,7 +64,7 @@ public partial class Conjuration : Node3D
     public static void Release(Node3D root, EnemyAttack a, Vector3 feet,Vector3 aim,float eye,bool boss)
     {
         if (a.Signature == SpellForm.None) return;
-        bool ground=!a.IsProjectile;
+        bool ground=!a.IsProjectile && !a.IsMark && a.Signature is not SpellForm.Lash;
         float size=boss ? Math.Clamp(.83f+eye*.2f,1.06f,2.43f) : .49f;
         var fx=Create(root,ground?Stage.Contact:Stage.Release,a.Signature,new Color(a.AccentColor),
             ground?.78f:.44f,!boss);
@@ -59,12 +73,42 @@ public partial class Conjuration : Node3D
         fx.Animate();
     }
 
-    public static void Fly(Node3D mover,SpellForm form,Color color,float size,bool small)
+    /// <summary>The player's own missile (own) starts at arm's length, so it grows over its first yards.</summary>
+    public static void Fly(Node3D mover,SpellForm form,Color color,float size,bool small,bool own=false)
     {
         if(form==SpellForm.None) return;
         var fx=Create(mover,Stage.Flight,form,color,float.PositiveInfinity,small);
         fx.Scale=One*size;
+        if(own){fx._full=size;fx._from=mover.GlobalPosition;fx._solid.SetShaderParameter("near_fade",0f);fx.Scale=One*size*.1f;}
         fx.Animate();
+    }
+
+    /// <summary>DEC-094/095. A floor mark and its strike in one continuous motion. The radius is the hit radius.</summary>
+    public static void Mark(Node3D mark,SpellForm form,Color color,float radius,float seconds,float after)
+    {
+        if(form==SpellForm.None) return;
+        var fx=Create(mark,Stage.Mark,form,color,seconds+after,false);
+        fx._reach=radius;fx._strike=seconds;
+        fx.Position=Up*.03f;
+        fx.Animate();
+    }
+
+    /// <summary>DEC-095. Chains that swing for as long as the spin hits, out to exactly its reach.</summary>
+    public static void Spin(Node3D owner,Color color,float reach,float seconds,float height)
+    {
+        var fx=Create(owner,Stage.Spin,SpellForm.Lash,color,seconds,false);
+        fx._reach=reach;fx._height=height;
+        fx.Animate();
+    }
+
+    /// <summary>A standing ridge of flame for a boss's ground wave, lower than a jump. The wave scales it.</summary>
+    public static Node3D Crest(Node3D wave,Color color,float arcDegrees,float seconds)
+    {
+        var fx=Create(wave,Stage.Crest,SpellForm.None,color,seconds,true);
+        fx.AddChild(new MeshInstance3D { Mesh=ConjurationMesh.Crest((int)arcDegrees),MaterialOverride=fx._material,
+            CastShadow=GeometryInstance3D.ShadowCastingSetting.Off,ExtraCullMargin=4 });
+        fx.Animate();
+        return fx;
     }
 
     public static void Hit(Node3D root,SpellForm form,Color color,Vector3 at,Vector3 normal,float size,bool fromFeet=false)
@@ -90,10 +134,13 @@ public partial class Conjuration : Node3D
     {
         var mat=new ShaderMaterial { Shader=_shader };
         mat.SetShaderParameter("tint",tint);
-        mat.SetShaderParameter("action",stage==Stage.Flight?2:stage==Stage.Windup?0:1);
-        var fx=new Conjuration { _material=mat, _form=form, _stage=stage, _duration=Max(.03f,duration), _small=small };
+        mat.SetShaderParameter("action",stage is Stage.Flight or Stage.Crest or Stage.Spin?2:stage is Stage.Windup or Stage.Mark?0:1);
+        var solid=new ShaderMaterial { Shader=_relief ??= GD.Load<Shader>("res://shaders/relief.gdshader") };
+        solid.SetShaderParameter("tint",tint);
+        solid.SetShaderParameter("action",stage is Stage.Flight or Stage.Crest or Stage.Spin?2:stage is Stage.Windup or Stage.Mark?0:1);
+        var fx=new Conjuration { _material=mat, _solid=solid, _form=form, _stage=stage, _duration=Max(.03f,duration), _small=small };
         parent.AddChild(fx);
-        if(!small && stage!=Stage.Flight)
+        if(!small && stage is not (Stage.Flight or Stage.Crest))
         {
             fx._light=new OmniLight3D { LightColor=tint, OmniRange=6, ShadowEnabled=false };
             fx.AddChild(fx._light);
@@ -107,9 +154,12 @@ public partial class Conjuration : Node3D
     {
         if(_index==_pieces.Count)
         {
-            var piece=new MeshInstance3D { Mesh=ConjurationMesh.Get(part), MaterialOverride=_material,
+            var mesh=ConjurationMesh.Get(part);
+            var piece=new MeshInstance3D { Mesh=mesh,
                 CastShadow=GeometryInstance3D.ShadowCastingSetting.Off, ExtraCullMargin=2 };
             AddChild(piece);
+            for(int i=0;i<mesh.GetSurfaceCount();i++)
+                piece.SetSurfaceOverrideMaterial(i,mesh.SurfaceGetName(i)==ConjurationMesh.SolidSurface?_solid:_material);
             if(motion!=0) piece.SetInstanceShaderParameter("motion",motion);
             _pieces.Add(piece);
         }
@@ -119,11 +169,14 @@ public partial class Conjuration : Node3D
     private static Basis X(float angle)=>new(Right,angle);
     private static Basis Y(float angle)=>new(Up,angle);
     private static float Ease(float t)=>Mathf.SmoothStep(0,1,t);
+    /// <summary>DEC-102. A dial square to the eye is a disc of paper. Hold it leaning, and let the lean wander.</summary>
+    private static Basis Lean(float t)=>Y(.52f*Sin(t*2.3f+.7f))*X(-.36f+.2f*Sin(t*1.7f));
 
     public override void _Process(double delta)
     {
         _age+=(float)delta;
         if (_age>=_duration) { QueueFree(); return; }
+        if(_full>0)Scale=One*_full*Math.Clamp(GlobalPosition.DistanceTo(_from)/6,.1f,1);
         Animate();
     }
     private void Animate()
@@ -134,22 +187,81 @@ public partial class Conjuration : Node3D
         {
             Stage.Windup=>Ease(p*5),
             Stage.Flight=>1,
+            Stage.Mark=>_age<_strike?Ease(_age/_strike*6):1-Ease(((_age-_strike)/(_duration-_strike)-.3f)/.7f),
+            Stage.Spin or Stage.Crest=>Ease(p*9)*(1-Ease((p-.86f)/.14f)),
             _=>1-Ease((p-.43f)/.57f)
         };
-        _material.SetShaderParameter("clock",_age);
-        _material.SetShaderParameter("progress",p);
-        _material.SetShaderParameter("opacity",opacity);
+        foreach(var half in new[]{_material,_solid})
+        {
+            half.SetShaderParameter("clock",_age);
+            half.SetShaderParameter("progress",p);
+            half.SetShaderParameter("opacity",opacity);
+        }
         if (_light!=null)
         {
-            _light.Position=Up*(_stage==Stage.Contact?.85f:_height);
-            _light.LightEnergy=_stage==Stage.Windup ? 1.7f*Ease(p*2) : 3.7f*Exp(-5*p);
+            _light.Position=Up*(_stage is Stage.Contact or Stage.Mark?.85f:_height);
+            _light.LightEnergy=_stage switch
+            {
+                Stage.Windup=>1.7f*Ease(p*2),
+                Stage.Spin=>1.9f,
+                Stage.Mark=>_age<_strike?.9f*_age/_strike:4.2f*Exp(-9*(_age-_strike)),
+                _=>3.7f*Exp(-5*p)
+            };
         }
         switch (_stage)
         {
             case Stage.Flight: Flight();break;
             case Stage.Contact: Contact(p);break;
+            case Stage.Mark: Marked();break;
+            case Stage.Spin: Spun(p);break;
+            case Stage.Crest: break;
             default: Form(p,_stage==Stage.Release);break;
         }
+    }
+
+    private static Basis Hinge(float theta)=>X(-theta);
+    private void Trap(Vector3 at,float size,float theta,Basis turn)
+    {
+        Pose(Part.Trap,at,size,turn*Hinge(theta));
+        Pose(Part.Trap,at,size,turn*Y(PI)*Hinge(theta));
+    }
+
+    private void Marked()
+    {
+        float q=Min(_age/_strike,1),after=Max(0,(_age-_strike)/(_duration-_strike));
+        float r=_reach;
+        if(_form==SpellForm.Maw)
+        {
+            // Two iron half-hoops lie open on the floor, strain, and meet above whoever stayed.
+            float strain=.1f+.2f*Ease(q*1.6f)+.018f*Sin(_age*47)*q;
+            Trap(Up*.05f,r*(.55f+.45f*Ease(q*4.5f)),Mathf.Lerp(strain,1.47f,Ease((q-.87f)/.13f)),Y(.5f));
+            Pose(Part.Fracture,Up*.045f,r*Ease(q*3.4f),X(-PI/2));
+            Pose(Part.Motes,Up*.05f,r*.63f*Ease(q*3),Y(-q));
+            Pose(Part.Cross,Up*r*.72f,after>0?r*.72f*(1-after):.001f,Basis.Identity);
+            return;
+        }
+        // Stone lifts by its tips while the floor splits, then the whole crown is thrown up.
+        float rise=after>0?Min(1,.36f+after*4.6f)*(1-Ease((after-.55f)/.45f)*.6f):.36f*q;
+        _material.SetShaderParameter("progress",rise);_solid.SetShaderParameter("progress",rise);
+        Pose(Part.Fracture,Up*.05f,r*(.35f+.75f*Ease(q*2.4f)),X(-PI/2));
+        Pose(Part.Spires,Up*.04f,r*.79f,Y(.3f),2);
+        Pose(Part.Motes,Up*.05f,r*.66f,Y(-q*.8f));
+        Pose(Part.Furnace,Up*.02f,after>0?r*(.52f+.45f*after):r*.34f*Ease((q-.45f)*2),Y(-_age*1.7f));
+        Pose(Part.Cross,Up*.7f,after>0?r*.6f*Max(0,1-after*2.4f):.001f,Basis.Identity);
+    }
+
+    private void Spun(float p)
+    {
+        float grown=Ease(p*7)*(1-.35f*Ease((p-.88f)/.12f));
+        for(int i=0;i<3;i++)
+        {
+            Basis arm=Y(_age*Tau*1.35f+i*Tau/3)*Z(.05f*Sin(_age*9+i*2.1f));
+            Vector3 root=Up*(_height+.12f*(i-1));
+            Pose(Part.Chain,root,_reach*.94f/2.35f*grown,arm,5);
+            Pose(Part.Sweep,root,_reach*grown,arm);
+            Pose(Part.Crystal,root+arm*Right*_reach*.95f*grown,.5f*grown,arm*Z(PI/2));
+        }
+        Pose(Part.Motes,Up*.08f,_reach*.72f*grown,Y(_age*3.4f));
     }
 
     private void Form(float p,bool releasing)
@@ -195,7 +307,7 @@ public partial class Conjuration : Node3D
                 Pose(Part.Orbit,high,s*1.1f,Z(t*2)*X(1.18f));break;
             case SpellForm.Orrery:
                 Pose(Part.Crystal,high,s,Y(t*4));
-                Pose(Part.Zodiac,high,s,Z(-t*.56f));
+                Pose(Part.Zodiac,high,s,Lean(t)*Z(-t*.9f));
                 for(int i=-1;i<=1;i+=2)
                     Pose(Part.Orbit,high,s*1.31f,Z(t*1.5f+i*.79f)*X(i*.95f)*Z(i*3.5f*t));
                 break;
@@ -211,11 +323,13 @@ public partial class Conjuration : Node3D
             case SpellForm.Fangs:
                 float gapY=1.04f+.19f*Sin(p*PI)-.87f*Ease((p-.72f)*3.57f);
                 var maw=focus+Up*.54f+Back*.37f;
-                Pose(Part.Jaw,maw+Up*gapY,s,Basis.Identity);
-                Pose(Part.Jaw,maw-Vector3.Up*gapY+Back*.11f,s,Z(PI));break;
+                // The skull behind the teeth swings a little, and the jaws hinge at the back instead of sliding.
+                Basis skull=Y(.34f*Sin(t*3.3f+.5f));float hinge=.1f+.34f*Min(1,gapY);
+                Pose(Part.Jaw,maw+Up*gapY,s,skull*X(-hinge));
+                Pose(Part.Jaw,maw-Vector3.Up*gapY+skull*Back*.06f,s*.94f,skull*X(hinge)*Z(PI));break;
             case SpellForm.Solar:
-                Pose(Part.Sun,high,s,Z(t*.93f));
-                Pose(Part.Halo,high,s*.77f,Z(-t*1.6f)*Y(.42f*Sin(t*4)));
+                Pose(Part.Sun,high,s,Lean(t)*Z(t*.93f));
+                Pose(Part.Halo,high,s*.5f,Lean(t+1.9f)*Y(.6f)*Z(-t*2.2f));
                 for(int i=0;i<3;i++)
                     Pose(Part.Ring,Up*(_height*(.19f+i*.55f)+t*.35f),s*(1.24f-i*.17f),X(1.47f));
                 break;
@@ -228,7 +342,7 @@ public partial class Conjuration : Node3D
                     Pose(_form==SpellForm.Seraph?Part.Wing:Part.Flame,
                         c+Right*i*.23f-Vector3.Up*.37f,s*.97f,wings,4);
                 }
-                Pose(_form==SpellForm.Seraph?Part.Sun:Part.Crystal,high,s*.61f,Z(-t*1.3f));
+                Pose(_form==SpellForm.Seraph?Part.Sun:Part.Crystal,high,s*.61f,Lean(t)*Z(-t*1.3f));
                 break;
             case SpellForm.Rift:
                 Pose(Part.Spires,Up*.06f,1.71f*bloom,Y(.3f),2);
@@ -238,10 +352,10 @@ public partial class Conjuration : Node3D
                 Pose(Part.Fracture,Up*.081f,bloom*1.96f,X(-PI/2));
                 Pose(Part.Furnace,Up*.04f,bloom*1.54f,Y(-t*1.4f));
                 Pose(Part.Coil,Up*.07f,s*1.37f,Y(-t*3.7f));
-                Pose(Part.Sun,high,s*1.15f,Z(t*1.47f));
+                Pose(Part.Sun,high,s*1.15f,Lean(t)*Z(t*1.47f));
                 Pose(Part.Vortex,high,s*1.31f,Z(-.42f)*Y(t*4));break;
             case SpellForm.Storm:
-                Pose(Part.Thunder,high,s*1.41f,Z(-.14f));
+                Pose(Part.Thunder,high,s*1.2f,Y(.5f*Sin(t*3.1f))*X(-.2f)*Z(-.14f));
                 Pose(Part.Arcs,high,s*1.27f,Z(t*2),6);
                 Pose(Part.Mirror,high,s*.77f,Z(-t*1.3f));break;
             case SpellForm.Knives:
@@ -251,11 +365,36 @@ public partial class Conjuration : Node3D
                 Pose(Part.Vortex,Up*1.48f,s*1.33f,Z(.3f)*Y(t*7));break;
             case SpellForm.Mirror:
                 Pose(Part.Mirror,high,s*1.12f,Z(t*1.92f));
-                Pose(Part.Halo,high,s*.79f,Z(-t*2));break;
+                Pose(Part.Halo,high,s*.79f,Lean(t)*Z(-t*2));break;
             case SpellForm.Serpent:
                 Pose(Part.Coil,Up*.06f,s*1.41f,Y(-t*4));
                 Pose(Part.Arcs,high,s*.95f,Z(t),6);
-                Pose(Part.Jaw,high+Up*.42f,s*.61f,Basis.Identity);break;
+                Pose(Part.Jaw,high+Up*.42f,s*.61f,Y(.4f*Sin(t*3))*X(-.25f));break;
+            case SpellForm.Pack:
+                // The kennel seal opens under him; the real hounds stand in it (SpectralHound).
+                Pose(Part.Seal,Up*.07f,bloom*1.86f,X(-PI/2)*Z(t*.6f));
+                Pose(Part.Furnace,Up*.03f,bloom*1.62f,Y(-t*1.1f));
+                Pose(Part.Claw,high,s*1.16f,Z(-.96f),3);break;
+            case SpellForm.Maw:
+                float bite=.24f+1.2f*Pow(Abs(Sin(t*PI*2.5f)),3);
+                Trap(high+Vector3.Down*.45f*s,s*.92f,releasing?1.46f:bite,Y(.25f)*X(.3f));
+                Pose(Part.Ring,Up*.08f,bloom*1.3f,X(PI/2));break;
+            case SpellForm.Lash:
+                for(int i=0;i<3;i++)
+                {
+                    Basis arm=Y(t*t*11+i*Tau/3)*Z(-1.15f*(1-Ease((p-.2f)*1.4f)));
+                    Vector3 hand=Up*_height*.8f;
+                    Pose(Part.Chain,hand,s*.86f,arm,5);
+                    Pose(Part.Crystal,hand+arm*Right*2.02f*s,.25f*s,arm*Z(PI/2));
+                }
+                break;
+            case SpellForm.Howl:
+                for(int i=0;i<4;i++)
+                {
+                    float u=(t*1.7f+i*.25f)%1;
+                    Pose(Part.Ring,high+Back*(.2f+u*1.5f),s*(.3f+u*1.55f),Z(i*.7f));
+                }
+                Pose(Part.Halo,high,s*.62f,Lean(t)*Z(-t*1.4f));break;
         }
     }
 
@@ -319,6 +458,17 @@ public partial class Conjuration : Node3D
                 Pose(Part.Arcs,Up*.74f,w*1.22f,Z(p*.4f),6);break;
             case SpellForm.Mirror:
                 Pose(Part.Mirror,Up*.77f,w*1.1f,Z(p*3));break;
+            case SpellForm.Howl:
+                for(int i=0;i<4;i++)
+                {
+                    float u=Ease(p*1.5f-i*.13f);
+                    Pose(Part.Ring,Up*(_height*.85f)+Back*u*2.4f,.25f+u*(1.1f+i*.42f),Z(i*.7f));
+                }
+                break;
+            case SpellForm.Pack:
+            case SpellForm.Maw:
+            case SpellForm.Lash:
+                break;
             case SpellForm.Vortex:
             case SpellForm.Pinion:
                 Pose(Part.Coil,c,w*1.2f,Y(-p*5));break;

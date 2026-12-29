@@ -32,7 +32,7 @@ public partial class FpsGame
             for(int i=0;i<12;i++) await Render();
             var feet=_body.GlobalPosition;
             string[] order=["gerstahn","stilgiss","angerforge","grebmar","roccor","moira","argelmach",
-                "flamelash","hurley","dagran","dope","fineous","incendius","loregrain"];
+                "flamelash","hurley","dagran","dope","fineous","incendius","loregrain","verek"];
             bool pass=DisplayServer.GetName()!="headless";
             foreach(var key in order)
             foreach(var pattern in _encounters[key].Patterns)

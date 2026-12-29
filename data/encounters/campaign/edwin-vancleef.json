@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "key": "edwin-vancleef",
+  "name": "Edwin VanCleef",
+  "primaryEntry": 639,
+  "displayIds": [
+    2029
+  ],
+  "health": 3200,
+  "speedFactor": 0.92,
+  "detectionRange": 0,
+  "capsuleRadius": 0.5,
+  "capsuleHeight": 1.9,
+  "eyeHeight": 1.5,
+  "source": {
+    "script": "EventAI 63902-63907: yells on aggro, 75%, 50% (allies), 35%, 10%; broadcast 6061-6065, voice 5780-5784",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json",
+    "note": "The source calls his allies at 50% and yells again at 35% and 10%; a boss here has three phases (ENC-02), so the allies come at 35%."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 3417,
+    "clip": "Attack1H",
+    "tellSeconds": 0.45,
+    "damage": 22,
+    "range": 2.2,
+    "arcDegrees": 120,
+    "cadenceSeconds": 1.0
+  },
+  "patterns": [
+    {
+      "id": "thrash",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 3417,
+        "clip": "Attack1H",
+        "tellSeconds": 0.7,
+        "damage": 24,
+        "range": 40,
+        "dashSpeedFactor": 2.8,
+        "dashSeconds": 0.7,
+        "playerEffect": "Push",
+        "pushSpeed": 13,
+        "accentColor": "#ffcf7a"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 1.5
+    },
+    {
+      "id": "thrown-blades",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 3391,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 18,
+        "range": 60,
+        "projectileSpeed": 22,
+        "burstCount": 2,
+        "burstInterval": 0.4,
+        "leadFactor": 0,
+        "accent": "bolt",
+        "accentColor": "#e8eaf4",
+        "accentRank": 1,
+        "signature": "Knives"
+      },
+      "cadenceSeconds": 5.5,
+      "initialDelaySeconds": 3,
+      "fanCount": 5,
+      "fanDegrees": 46
+    },
+    {
+      "id": "in-the-shadows",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 3417,
+        "clip": "Attack1H",
+        "tellSeconds": 0.75,
+        "damage": 24,
+        "range": 60,
+        "arcDegrees": 360,
+        "burstCount": 5,
+        "burstInterval": 0.55,
+        "markSeconds": 0.95,
+        "markRadius": 2.7,
+        "leadFactor": 0.6,
+        "accentColor": "#a04a5a",
+        "signature": "Eclipse"
+      },
+      "cadenceSeconds": 7.5,
+      "initialDelaySeconds": 5
+    },
+    {
+      "id": "whirl",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 3417,
+        "clip": "Attack1H",
+        "tellSeconds": 0.9,
+        "damage": 9,
+        "range": 5,
+        "arcDegrees": 360,
+        "burstCount": 8,
+        "burstInterval": 0.35,
+        "spinSpeedFactor": 0.4,
+        "accentColor": "#ff9a4a",
+        "signature": "Lash"
+      },
+      "cadenceSeconds": 10,
+      "initialDelaySeconds": 7
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "thrash",
+        "thrown-blades"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.75,
+      "patterns": [
+        "thrash",
+        "thrown-blades",
+        "in-the-shadows"
+      ],
+      "say": "Lapdogs, all of you!",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.35,
+      "patterns": [
+        "thrash",
+        "thrown-blades",
+        "in-the-shadows",
+        "whirl"
+      ],
+      "say": "The Brotherhood shall prevail!",
+      "cadenceMultiplier": 1.25,
+      "releasesCloset": "out-of-the-shadows"
+    }
+  ],
+  "deathDrops": [
+    "health-mega",
+    "armor-heavy",
+    "shot-large",
+    "mana-large"
+  ],
+  "requiresAll": false
+}

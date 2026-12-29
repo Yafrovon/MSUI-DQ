@@ -69,13 +69,19 @@ public partial class ViewModelQa : Node
             _fireRecorded = true;
         }
         _pendingCapture = null;
+        if (!_swingAdvance || _game.ViewModel is not { } vm) return;
+        _swingAdvance = false;
+        if (++_moment >= Moments.Length * 2) return;
+        if (_moment == Moments.Length) vm.Kick(0f, true);
+        vm.HeldSwing = Moments[_moment % Moments.Length];
+        _phaseAt = _t;
     }
 
     public override void _PhysicsProcess(double delta)
     {
         _t += delta;
         var weapons = _table.Weapons.OrderBy(w => w.Slot).ToList();
-        if (_index >= weapons.Count) { if (_pendingCapture is null) Finish(); return; }
+        if (_index >= weapons.Count) { if (_pendingCapture is null && !SwingFrames(weapons)) Finish(); return; }
         var w = weapons[_index];
         switch (_phase)
         {
@@ -109,6 +115,25 @@ public partial class ViewModelQa : Node
                 break;
         }
     }
+
+    // DEC-097. The cut held at eight moments per mode, so its direction and the leading edge can be read from stills.
+    private static readonly float[] Moments = { .06f, .11f, .2f, .28f, .36f, .46f, .56f, .8f };
+    private int _moment = -1;
+    private bool SwingFrames(List<WeaponDefinition> weapons)
+    {
+        if (_game.ViewModel is not { } vm || weapons.FirstOrDefault(w => w.Family == "axe") is not { } axe) return false;
+        if (_moment >= Moments.Length * 2) { vm.HeldSwing = null; return false; }
+        if (_moment < 0) { _rig.ScriptedInput = new ArsenalInput(false, false, false, SelectSlot: axe.Slot); _moment = 0; _phaseAt = _t; return true; }
+        _rig.ScriptedInput = ArsenalInput.None;
+        if (_t - _phaseAt < .5 && vm.HeldSwing is null) return true;
+        if (vm.HeldSwing is null) { vm.Kick(0f, false); vm.HeldSwing = Moments[0]; _phaseAt = _t; return true; }
+        if (_t - _phaseAt < .08) return true;
+        bool heavy = _moment >= Moments.Length;
+        _pendingCapture = $"axe-{(heavy ? "secondary" : "primary")}-{(int)(Moments[_moment % Moments.Length] * 100):D2}-{_size}.png"; _framesSincePending = 0;
+        _swingAdvance = true;
+        return true;
+    }
+    private bool _swingAdvance;
 
     private void Record(WeaponDefinition w)
     {

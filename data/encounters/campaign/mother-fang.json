@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "key": "mother-fang",
+  "name": "Mother Fang",
+  "primaryEntry": 471,
+  "displayIds": [
+    2541
+  ],
+  "health": 900,
+  "speedFactor": 0.78,
+  "detectionRange": 0,
+  "capsuleRadius": 0.95,
+  "capsuleHeight": 1.4,
+  "eyeHeight": 0.9,
+  "source": {
+    "script": "spell list 4710: Web 12023, Poison 16400",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 16400,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.55,
+    "damage": 14,
+    "range": 2.6,
+    "arcDegrees": 150,
+    "cadenceSeconds": 1.0
+  },
+  "patterns": [
+    {
+      "id": "web",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 12023,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 10,
+        "range": 60,
+        "projectileSpeed": 16,
+        "burstCount": 1,
+        "burstInterval": 0.3,
+        "leadFactor": 0,
+        "accent": "bolt",
+        "accentColor": "#e8f0ff",
+        "accentRank": 1,
+        "signature": "Shackles"
+      },
+      "cadenceSeconds": 5,
+      "initialDelaySeconds": 2,
+      "fanCount": 5,
+      "fanDegrees": 60
+    },
+    {
+      "id": "ambush",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 16400,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.9,
+        "damage": 16,
+        "range": 40,
+        "dashSpeedFactor": 2.4,
+        "dashSeconds": 0.8,
+        "playerEffect": "Push",
+        "pushSpeed": 13,
+        "accentColor": "#ffcf7a"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 4
+    },
+    {
+      "id": "brood",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 16400,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.75,
+        "damage": 12,
+        "range": 60,
+        "arcDegrees": 360,
+        "burstCount": 4,
+        "burstInterval": 0.55,
+        "markSeconds": 0.95,
+        "markRadius": 2.2,
+        "leadFactor": 0.45,
+        "accentColor": "#9ad860",
+        "signature": "Fangs"
+      },
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 6
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "web"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "web",
+        "ambush"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "web",
+        "ambush",
+        "brood"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1.2
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large"
+  ]
+}

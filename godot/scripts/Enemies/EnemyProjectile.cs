@@ -27,6 +27,10 @@ public partial class EnemyProjectile : Node3D
 
     public EnemyAttack Attack => _attack;
     public Vector3 FlightVelocity => _velocity;
+    private SpectralHound? _hound;
+    private float _travelled;
+    private bool _touched, _cleared;
+    public void Carry(SpectralHound hound) { _hound = hound; AddChild(hound); }
 
     public EnemyProjectile(Enemy owner, EnemyAttack attack, Vector3 start, Vector3 velocity)
     {
@@ -42,11 +46,13 @@ public partial class EnemyProjectile : Node3D
     public override void _PhysicsProcess(double delta)
     {
         _life += delta;
-        if (_life > MaxLifeSeconds) { QueueFree(); return; }
+        // A corpse still owns its shots. A caster taken away by a reset does not (DEC-093: the Ring can reset mid-flight).
+        if (_life > MaxLifeSeconds || !GodotObject.IsInstanceValid(_owner)) { QueueFree(); return; }
         float dt = (float)delta;
         if (_attack.Shot == ShotArchetype.Lob) _velocity.Y -= LobGravity * dt;
         Vector3 from = GlobalPosition;
         Vector3 to = from + _velocity * dt;
+        if (_attack.ProjectileRadius > 0f) { Run(from, to); return; }
         var space = GetWorld3D().DirectSpaceState;
         _query.From=from;_query.To=to;
         using var hit = space.IntersectRay(_query);
@@ -61,6 +67,48 @@ public partial class EnemyProjectile : Node3D
     }
 
     public override void _ExitTree()=>_query.Dispose();
+
+    /// <summary>DEC-095. A runner is a body: it follows the floor, passes through the player once, ends at a wall, a drop or
+    /// its range. A jump clears a GroundOnly runner (ENEMY-03).</summary>
+    private void Run(Vector3 from, Vector3 to)
+    {
+        var space = GetWorld3D().DirectSpaceState;
+        const uint solid = RegionScene.WorldLayer | RegionScene.TerrainLayer;
+        Vector3 shoulder = Vector3.Up * (_attack.GroundHugging ? .8f : 0f);
+        using var ahead = PhysicsRayQueryParameters3D.Create(from + shoulder, to + shoulder + _velocity.Normalized() * .45f, solid);
+        bool stopped = space.IntersectRay(ahead).Count > 0;
+        if (!stopped && _attack.GroundHugging)
+        {
+            using var down = PhysicsRayQueryParameters3D.Create(to + Vector3.Up * .8f, to + Vector3.Down * 1.6f, solid);
+            var floor = space.IntersectRay(down);
+            if (floor.Count == 0) stopped = true; else to.Y = ((Vector3)floor["position"]).Y;
+        }
+        _travelled += from.DistanceTo(to);
+        if (stopped || _travelled > _attack.Range)
+        {
+            if (_hound is not null) _hound.Dissolve(GetParent<Node3D>(), .35f);
+            SpellMotion.Impact(GetParent<Node3D>(), from + Vector3.Up * .5f, new Color(_attack.AccentColor), .55f);
+            QueueFree();
+            return;
+        }
+        if (!_touched && GodotObject.IsInstanceValid(_owner) && _owner.Target is { } player)
+        {
+            Vector3 feet = player.GlobalPosition;
+            Vector2 a = new(from.X, from.Z), b = new(to.X, to.Z), p = new(feet.X, feet.Z);
+            float along = Mathf.Clamp((p - a).Dot(b - a) / Math.Max(1e-5f, (b - a).LengthSquared()), 0f, 1f);
+            bool over = a.Lerp(b, along).DistanceTo(p) <= _attack.ProjectileRadius + .4f && feet.Y - to.Y is > -1.4f and < 2f;
+            if (over && _attack.AffectsGroundState(player.IsOnFloor()))
+            {
+                _touched = true;
+                if (_attack.GroundOnly) _owner.RecordGroundWave(true);
+                _owner.Deliver(_attack, player, (_velocity with { Y = 0 }).Normalized(), feet + Vector3.Up * .6f);
+                _owner.PresentImpact(_attack.SpellId, feet + Vector3.Up * .8f, -_velocity.Normalized(), directPlayer: true);
+            }
+            else if (over) _cleared = true;
+            else if (_cleared) { _touched = true; _owner.RecordGroundWave(false); }
+        }
+        GlobalPosition = to;
+    }
 
     private void Land(Vector3 point, Vector3 normal, GodotObject? collider)
     {

@@ -1,3 +1,4 @@
+using Fps.Core.Campaign;
 using Fps.Client.Enemies;
 using Fps.Client.Hud;
 using Fps.Client.World;
@@ -24,6 +25,7 @@ public partial class FpsGame
     private Vector3? _checkpointOrigin;
     private void RequestCheckpoint()
     {
+        if (!_checkpointPending) { _calm.Reset(); _calmLook = 0; }
         _checkpointPending = true;
         _checkpointOrigin = _body!.GlobalPosition;
     }
@@ -40,12 +42,30 @@ public partial class FpsGame
         if (_stableFooting < .3f) return false;
         return true;
     }
+    // DEC-099. Asked only while a save is waiting. Four looks a second are plenty and cost at most one ray per awake enemy.
+    private readonly CheckpointCalm _calm = new();
+    private float _calmLook;
+    private bool _threatened = true;
+    private bool Calm()
+    {
+        _calmLook -= Fps.Core.Tick.Seconds;
+        if (_calmLook <= 0)
+        {
+            _calmLook = .25f;
+            Vector3 me = _body!.GlobalPosition;
+            _threatened = Combatants().Any(e => GodotObject.IsInstanceValid(e) && !e.Dead && !e.ActivationHeld && e.Awake
+                && e.GlobalPosition.DistanceTo(me) is var d && d <= CheckpointCalm.SightYards
+                && CheckpointCalm.Threatens(true, d, e.GlobalPosition.Y - me.Y, e.CanSee(_body)));
+        }
+        _calm.Tick(_threatened, Fps.Core.Tick.Seconds);
+        return _calm.Settled;
+    }
     private float _campaignClock;
     private readonly List<Enemy> _nearby = new();
     private IReadOnlyList<Enemy> Combatants() => _stage == null ? _enemies : _nearby;
     private Label? _objective;
     private bool HasStaff => _rig!.Arsenal.Held.Any(id => _table!.Find(id)?.Family == "staff");
-    private bool ReadyFor(Encounter e) => (e.Key != "magmus" || (_stage!.ActivatedSwitches.Contains("brazier-east") && _stage.ActivatedSwitches.Contains("brazier-west"))) && e.Unlocked(_run!.Defeated, _encounters.Keys, !e.RequiresStaff || HasStaff);
+    private bool ReadyFor(Encounter e) => _board is not null ? _board.Ready(e.Key) : TombReady(e.Key) && (e.Key != "magmus" || (_stage!.ActivatedSwitches.Contains("brazier-east") && _stage.ActivatedSwitches.Contains("brazier-west"))) && e.Unlocked(_run!.Defeated, _encounters.Keys, !e.RequiresStaff || HasStaff);
     private ulong _nextLockMessage;
     private void ExplainLock(Encounter encounter)
     {
@@ -53,15 +73,18 @@ public partial class FpsGame
         if (now < _nextLockMessage) return;
         _nextLockMessage = now + 1500;
         string? prerequisite = encounter.ActivateAfterEncounter;
+        if (_board is not null) { ExplainObjective(encounter); return; }
         string hint = encounter.RequiresAll ? "Defeat every other boss first" :
             prerequisite != null && !_run!.Defeated(prerequisite) ? $"Defeat {_encounters[prerequisite].Name} first" :
-            encounter.RequiresStaff ? "Claim the staff from Gerstahn" : "Light both Lyceum braziers";
+            encounter.RequiresStaff && !HasStaff ? "Claim the staff from Gerstahn" :
+            _tomb.Contains(encounter.Key) ? "The Seven fight one at a time" : "Light both Lyceum braziers";
         Message(hint, HudMessages.Info);
     }
 
     private bool SafeCheckpoint() => !_dead && !EpisodeFinished && SupportedCheckpoint()
         && _ring?.State is not (RingState.Waves or RingState.Champion)
-        && !_arenas.Any(a => GodotObject.IsInstanceValid(a.boss) && a.boss.Encounter is { Woke:true, Dead:false });
+        && !_arenas.Any(a => GodotObject.IsInstanceValid(a.boss) && a.boss.Encounter is { Dead: false } e && (e.Woke
+            || _board is not null && a.boss.GlobalPosition.DistanceTo(_body!.GlobalPosition) < RoadSave.BossYards));
 
     internal void SaveCheckpoint()
     {
@@ -78,14 +101,16 @@ public partial class FpsGame
             _stage?.Doors.Values.Concat(_stage.Switches.Values).Select(d => new Gate(d, d.Open, d.Locked)).ToArray() ?? [],
             _stage?.ActivatedSwitches.ToArray() ?? [], _stage?.Released ?? [], _checkpointsTaken.ToArray(),
             _stage?.SourceEnemies.Keys.ToArray() ?? []);
+        if (_board is not null) { _boardSaved = _board.Save(); WriteSave(); }
     }
 
     private void RestoreCheckpoint()
     {
         if (_checkpoint is not {} cp || _worldState is not {} world || _body is null || _rig is null) return;
         _run!.Restore(world.Run);
+        if (_board is not null && _boardSaved is not null) _board.Restore(_boardSaved);
         _rig.Arsenal.Restore(cp.Arsenal);
-        _vitals.ResetToCheckpoint(cp.Health, cp.Armor, cp.Tier);
+        _vitals.ResetToCheckpoint(_board is null ? cp.Health : RoadSave.Health(cp.Health), cp.Armor, cp.Tier);
         _body.Place(cp.Feet, cp.Yaw, world.Pitch);
         _body.InputEnabled = true;
         _stableFooting = 0;
@@ -114,8 +139,8 @@ public partial class FpsGame
             foreach (var gate in world.Doors) gate.Door.Restore(gate.Open, gate.Locked);
         }
         _arenasLocked.Clear();
-        _bossBar?.Hide();
-        _displayedBoss = null;
+        HideBossBars();
+        _tombRest = TombRestSeconds;
         var keep = world.Actors.Select(s => s.Actor).Where(GodotObject.IsInstanceValid).Where(e => !e.Dead).ToHashSet();
         foreach (var enemy in _enemies.Where(e => !keep.Contains(e)).ToArray()) RemoveEnemy(enemy);
         _arenas.RemoveAll(a => !keep.Contains(a.boss));
@@ -129,7 +154,7 @@ public partial class FpsGame
                 {
                     var encounter = _encounters[s.Row.Id];
                     var room = _episode!.Rooms.Single(r => r.Encounter == encounter.Key);
-                    SpawnBoss(encounter, room, s.Home, s.Yaw, _stage!.SpawnOfEntry(encounter.PrimaryEntry));
+                    SpawnBoss(encounter, room, s.Home, s.Yaw, room.EncounterGuid != 0 ? _stage!.Spawn(room.EncounterGuid) : _stage!.SpawnOfEntry(encounter.PrimaryEntry));
                     enemy = _boss!;
                 }
                 else
@@ -150,13 +175,15 @@ public partial class FpsGame
         if ((_campaignClock -= dt) > 0 || EpisodeFinished) return;
         _campaignClock = .25f;
         var from = _body!.GlobalPosition;
-        _stage!.Populate(from, SpawnEnemyAt);
+        if (!_duelFixture) _stage!.Populate(from, SpawnEnemyAt);
+        if (_doorways?.Refresh(_run!.HasKey) == true) _doorsChanged = true;
+        if (_chest is not null) _chest.Visible = _run!.Defeated(_chestOwner);
         if (_actionMusic != null) _actionMusic.RequestedSection = MusicSectionAt(from);
         _nearby.Clear();
         foreach (var enemy in _enemies)
         {
             if (!GodotObject.IsInstanceValid(enemy) || enemy.Dead) continue;
-            bool nearby = enemy.GlobalPosition.DistanceSquaredTo(from) < 105 * 105;
+            bool nearby = enemy.GlobalPosition.DistanceSquaredTo(from) < (_board is null ? 105 * 105 : 125 * 125);
             if (nearby) _nearby.Add(enemy);
             if (enemy.Visible != nearby)
             {
@@ -170,22 +197,27 @@ public partial class FpsGame
             _objective = new Label { HorizontalAlignment = HorizontalAlignment.Right,
                 MouseFilter = Control.MouseFilterEnum.Ignore, Modulate = new Color(1,.84f,.47f) };
             _objective.AddThemeFontOverride("font",font);
-            _objective.AddThemeConstantOverride("outline_size",5);
+            _objective.AddThemeConstantOverride("outline_size",_board is null ? 5 : 8);
+            if (_board is not null) _objective.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, .92f)); // read against a noon sky, not a cellar
             _statusBar.GetParent().AddChild(_objective);
         }
         var screen = GetViewport().GetVisibleRect().Size;
         _objective.AddThemeFontSizeOverride("font_size", (int)Math.Clamp(screen.Y*.021,14,32));
         _objective.Position = new Vector2(screen.X * .55f, screen.Y * .026f);
         _objective.Size = new Vector2(screen.X * .43f, 70);
+        if (_board is not null) { ShowObjectives(from); return; }
         var next = _episode!.Rooms.FirstOrDefault(r => r.Encounter != null && !_run!.Defeated(r.Encounter));
         if (next == null) { _objective.Hide(); return; }
         string key = next.Encounter!;
         string title = _encounters[key].Name;
-        Vector3 to = _stage.WorldToRegion(next.Waypoint);
+        Vector3 to = _stage!.WorldToRegion(next.Waypoint);
         if (BossFor(key) is {} boss && GodotObject.IsInstanceValid(boss)) to = boss.GlobalPosition;
         if (key == "roccor" && !HasStaff && Pickups.FirstOrDefault(p => !p.Collected && p.Definition.WeaponId is "fire-staff" or "frost-staff") is {} staff)
         { to = staff.GlobalPosition; title = "Claim the staff"; }
         if (_ring?.State is RingState.Waves or RingState.Champion) title = "Survive the Ring";
+        if (_tomb.Contains(key)) title = $"{title}   {Array.IndexOf(_tomb, key) + 1} / {_tomb.Length}";
+        if (Pickups.FirstOrDefault(p => !p.Collected && p.Definition.KeyId == "shadowforge-key" && !_run!.HasKey("shadowforge-key")) is { } dropped)
+        { to = dropped.GlobalPosition; title = $"Take the {dropped.Definition.Label}"; }
         if (key == "magmus" && LyceumTarget(from) is {} objective)
         {
             title = objective.action;
@@ -194,6 +226,7 @@ public partial class FpsGame
         Vector3[] path = GuidedRoute(next, from, to);
         float distance = 0;
         for (int i=1; i<path.Length; i++) distance += path[i-1].DistanceTo(path[i]);
+        if (_doorways?.FirstShut(path) is { } shut) { title = $"Unlock the {shut.door.DisplayName}"; distance = shut.distance; to = shut.door.GlobalPosition; }
         Vector3 ahead = path.FirstOrDefault(p => p.DistanceTo(from) > 5, to);
         Vector3 local = _body.Camera.GlobalBasis.Inverse() * (ahead - from);
         string turn = local.Z > Math.Abs(local.X) ? "Turn around" :
@@ -237,22 +270,12 @@ public partial class FpsGame
     internal Vector3[] Route(Vector3 from,Vector3 to)
     {
         Rid map = GetWorld3D().NavigationMap;
-        if (NavigationServer3D.MapGetIterationId(map) == 0) return [];
+        if (!NavQuery.Ready(map)) return [];
         // LEVEL-01. Long detours through stacked floors can exhaust the default polygon search.
-        using var query = new NavigationPathQueryParameters3D
-        {
-            Map = map, StartPosition = from, TargetPosition = to,
-            PathSearchMaxPolygons = 0, PathSearchMaxDistance = 0
-        };
-        using var result = new NavigationPathQueryResult3D();
-        NavigationServer3D.QueryPath(query, result);
-        var path = result.Path;
+        var path = NavQuery.Path(map, from, to, tireless: true);
         if (path.Length > 0 && path[^1].DistanceTo(to) < 3) return path;
         // A point on the bar can snap to an isolated tabletop. Approach from the adjacent floor.
-        query.StartPosition = to;
-        query.TargetPosition = from;
-        NavigationServer3D.QueryPath(query, result);
-        var reverse = result.Path;
+        var reverse = NavQuery.Path(map, to, from, tireless: true);
         if (reverse.Length == 0 || reverse[^1].DistanceTo(from) >= 3 || reverse[0].DistanceTo(to) >= 3) return path;
         Array.Reverse(reverse);
         return reverse;

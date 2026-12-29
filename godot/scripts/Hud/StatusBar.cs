@@ -51,6 +51,8 @@ public partial class StatusBar : Control
     private Label _weaponName = null!;
     private readonly List<ModeCell> _modeCells = new();
     private string? _modesFor;
+    private readonly int[] _slotItems = new int[9];
+    private readonly float[] _slotPulse = new float[9];
     private float _modeSize;
     private Control _portraitRoot = null!, _arsenalRoot = null!;
     private float _layoutHeight, _modeBottomOffset;
@@ -197,12 +199,16 @@ public partial class StatusBar : Control
 
     public override void _ExitTree() => GetViewport().SizeChanged -= ApplyLayout;
 
+    private const float SwapFlare = 1.8f;
+    private int ItemOf(string weaponId) => _arsenal().UpgradeOf(weaponId) ?? _run().DisplayFor(weaponId);
+
     private void BuildModes(WeaponDefinition weapon, FontFile? friz, FontFile? skurri, int small)
     {
         foreach (ModeCell old in _modeCells) old.Root.QueueFree();
         _modeCells.Clear();
-        _modesFor = weapon.Id;
-        _weaponName.Text = _art.ItemName(_run().DisplayFor(weapon.Id)) is { Length: > 0 } named && named != _run().DisplayFor(weapon.Id).ToString() ? named : weapon.Name;
+        _modesFor = weapon.Id + ItemOf(weapon.Id);
+        int item = ItemOf(weapon.Id);
+        _weaponName.Text = _art.ItemName(item) is { Length: > 0 } named && named != item.ToString() ? named : weapon.Name;
         float gap = 10f;
         float total = weapon.Modes.Length * _modeSize + (weapon.Modes.Length - 1) * gap;
         float x = -total * 0.5f;
@@ -217,7 +223,7 @@ public partial class StatusBar : Control
             cell.Root = new Control { Position = new Vector2(x, 0), Size = new Vector2(_modeSize, _modeSize), MouseFilter = MouseFilterEnum.Ignore };
             cell.Face = new TextureRect { Texture = _faceHeld, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, Size = new Vector2(_modeSize, _modeSize), MouseFilter = MouseFilterEnum.Ignore };
             cell.Root.AddChild(cell.Face);
-            cell.Icon = new TextureRect { Texture = _art.SpellIcon(mode.KitSpellId), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, Position = Vector2.One*_modeSize*.10f, Size = Vector2.One*_modeSize*.80f, MouseFilter = MouseFilterEnum.Ignore };
+            cell.Icon = new TextureRect { Texture = _art.SpellIcon(mode.IconSpellId > 0 ? mode.IconSpellId : mode.KitSpellId), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, Position = Vector2.One*_modeSize*.10f, Size = Vector2.One*_modeSize*.80f, MouseFilter = MouseFilterEnum.Ignore };
             cell.Root.AddChild(cell.Icon);
             // A charge fills the button from the bottom as it charges (the kit fires on release, WEAP §4 Charge).
             cell.Charge = new TextureRect { Texture = _art.Texture("status-bar"), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, Position = new Vector2(3, _modeSize - 3), Size = new Vector2(_modeSize - 6, 0), Modulate = new Color(1f, 0.85f, 0.3f, 0.6f), MouseFilter = MouseFilterEnum.Ignore, Visible = false };
@@ -316,15 +322,25 @@ public partial class StatusBar : Control
             bool held = a.Held.Contains(w.Id);
             _slotFaces[i].Texture = held ? _faceHeld : _faceEmpty ?? _faceHeld;
             _slotIcons[i].Visible = held;
-            if (held) _slotIcons[i].Texture ??= _art.ItemIcon(run.DisplayFor(w.Id)) ?? _art.ItemIcon(w.DisplayCandidates.FirstOrDefault());
-            _slotHighlights[i].Visible = active?.Id == w.Id;
+            int item = held ? ItemOf(w.Id) : 0;
+            if (item != _slotItems[i])
+            {
+                // DEC-100. A forced swap flares in its slot, so the hand and the bar tell the same story.
+                if (_slotItems[i] != 0 && a.UpgradeOf(w.Id) == item) _slotPulse[i] = SwapFlare;
+                _slotItems[i] = item;
+                _slotIcons[i].Texture = held ? _art.ItemIcon(item) ?? _art.ItemIcon(w.DisplayCandidates.FirstOrDefault()) : null;
+            }
+            _slotPulse[i] = Math.Max(0, _slotPulse[i] - (float)delta);
+            float flare = _slotPulse[i] / SwapFlare;
+            _slotHighlights[i].Visible = active?.Id == w.Id || flare > 0;
+            _slotHighlights[i].Modulate = Colors.White.Lerp(new Color(3.2f, 2.1f, .5f), flare * (.6f + .4f * Mathf.Sin(flare * 22f)));
             _slotCounts[i].Text = held ? (w.Ammo == AmmoKind.None ? "∞" : a.Ammo(w.Ammo).ToString()) : "";
         }
 
         // Attacks.
         if (active is null) { _modesRoot.Visible = false; return; }
         _modesRoot.Visible = true;
-        if (_modesFor != active.Id)
+        if (_modesFor != active.Id + ItemOf(active.Id))
         {
             FontFile? friz = _art.Font("friz");
             BuildModes(active, friz, _art.Font("skurri") ?? friz, (int)MathF.Round(_layoutHeight * 0.016f));

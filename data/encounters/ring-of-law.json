@@ -6,7 +6,7 @@
   "displayIds": [
     8760
   ],
-  "health": 2100,
+  "health": 1700,
   "speedFactor": 0.55,
   "detectionRange": 100,
   "capsuleRadius": 0.65,
@@ -19,7 +19,7 @@
       "8 mobs: 1,2,1 then 1,2,1; source waits 3/4/12/3/4 seconds; 10 s after all mobs die before boss stage"
     ],
     "scriptSha256": "cba7cf0c99b07fd39702d228214c9d1fab1d693c306a3fbe1d632afecbd14bfe",
-    "note": "MAX_MOB_AMOUNT=8; exact six RingMob and six RingBoss entries; DEC-055."
+    "note": "MAX_MOB_AMOUNT=8; exact six RingMob and six RingBoss entries; DEC-055. DEC-093: two different champions enter together, 1700 health each."
   },
   "melee": {
     "archetype": "Burst",
@@ -112,7 +112,7 @@
       "displayIds": [
         8760
       ],
-      "health": 2100,
+      "health": 1700,
       "speedFactor": 0.55,
       "detectionRange": 100,
       "capsuleRadius": 0.65,
@@ -249,7 +249,7 @@
       "displayIds": [
         7873
       ],
-      "health": 2100,
+      "health": 1700,
       "speedFactor": 0.55,
       "detectionRange": 100,
       "capsuleRadius": 0.65,
@@ -372,7 +372,7 @@
       "displayIds": [
         523
       ],
-      "health": 2100,
+      "health": 1700,
       "speedFactor": 0.55,
       "detectionRange": 100,
       "capsuleRadius": 0.65,
@@ -510,7 +510,7 @@
       "displayIds": [
         11538
       ],
-      "health": 2100,
+      "health": 1700,
       "speedFactor": 0.55,
       "detectionRange": 100,
       "capsuleRadius": 0.65,
@@ -626,7 +626,7 @@
       "displayIds": [
         3004
       ],
-      "health": 2100,
+      "health": 1700,
       "speedFactor": 0.55,
       "detectionRange": 100,
       "capsuleRadius": 0.65,
@@ -741,7 +741,7 @@
       "displayIds": [
         8271
       ],
-      "health": 2100,
+      "health": 1700,
       "speedFactor": 0.55,
       "detectionRange": 100,
       "capsuleRadius": 0.65,

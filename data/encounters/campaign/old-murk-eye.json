@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "key": "old-murk-eye",
+  "name": "Old Murk-Eye",
+  "primaryEntry": 391,
+  "displayIds": [
+    5243
+  ],
+  "health": 1600,
+  "speedFactor": 0.8,
+  "detectionRange": 0,
+  "capsuleRadius": 0.5,
+  "capsuleHeight": 1.7,
+  "eyeHeight": 1.3,
+  "source": {
+    "script": "spell list 3910: Volatile Infection 3584",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 3584,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.55,
+    "damage": 20,
+    "range": 2.2,
+    "arcDegrees": 150,
+    "cadenceSeconds": 1.0
+  },
+  "patterns": [
+    {
+      "id": "infection",
+      "attack": {
+        "archetype": "Lob",
+        "spellId": 3584,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.9,
+        "damage": 18,
+        "range": 55,
+        "projectileSpeed": 15,
+        "splashRadius": 2.6,
+        "splashDamage": 13,
+        "burstCount": 3,
+        "burstInterval": 0.45,
+        "accent": "orb",
+        "accentColor": "#8fd84a",
+        "accentRank": 1,
+        "signature": "Serpent",
+        "fieldRadius": 2.6,
+        "fieldSeconds": 4,
+        "fieldDamagePerSecond": 9
+      },
+      "cadenceSeconds": 6.5,
+      "initialDelaySeconds": 2
+    },
+    {
+      "id": "tide",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 3584,
+        "clip": "Attack1H",
+        "tellSeconds": 1.0,
+        "damage": 16,
+        "range": 24,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 11,
+        "burstCount": 3,
+        "burstInterval": 0.95,
+        "accentColor": "#6ac8e8",
+        "signature": "Howl"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 4.5
+    },
+    {
+      "id": "leap",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 3584,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.9,
+        "damage": 20,
+        "range": 40,
+        "dashSpeedFactor": 2.4,
+        "dashSeconds": 0.8,
+        "playerEffect": "Push",
+        "pushSpeed": 13,
+        "accentColor": "#ffcf7a"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 6
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "infection"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "infection",
+        "tide"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "infection",
+        "tide",
+        "leap"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1.2
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large"
+  ]
+}

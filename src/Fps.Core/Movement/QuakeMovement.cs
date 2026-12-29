@@ -31,6 +31,18 @@ public sealed record MovementTuning
     public float CapsuleHeight { get; init; } = 2.4f;
     public float EyeHeight { get; init; } = 2.2f;
 
+    /// <summary>MOVE-08, Quake SV_WaterMove: seven tenths of the ground speed, and a slow sink with no keys held (60 of 320 ups).</summary>
+    public float SwimFactor { get; init; } = .7f;
+    public float SinkFactor { get; init; } = .19f;
+    /// <summary>Water over the feet at which the body swims instead of wading, and above which it can no longer climb out.</summary>
+    public float SwimDepth { get; init; } = 1.35f;
+    public float SurfaceDepth { get; init; } = 2.1f;
+    /// <summary>Quake SV_CheckWaterJump: how high a ledge can be climbed from the surface. 3.2 yd is the parapet of Stormwind's canals,
+    /// so any wall there is a way out, not only a dock.</summary>
+    public float ClimbOutReach { get; init; } = 3.2f;
+    /// <summary>The heave for a ledge: just enough to clear it.</summary>
+    public float ClimbOut(float height) => MathF.Sqrt(2f * Gravity * (MathF.Min(height, ClimbOutReach) + .2f));
+
     public static readonly MovementTuning Default = new();
 
     // DEC-072: horizontal feel changes together, without changing jump height or clocks.
@@ -96,6 +108,24 @@ public static class QuakeMovement
         }
 
         return new MovementState(vel, state.OnGround);
+    }
+
+    /// <summary>MOVE-08: one tick under water. The wish follows the eye up and down, friction works on all three axes and there is
+    /// no gravity, only a slow sink when nothing is pressed. <paramref name="rise"/> is Space held.</summary>
+    public static MovementState Swim(in MovementState state, in MovementInput input, float pitchRadians, bool rise, float dt, MovementTuning t)
+    {
+        float top = t.GroundSpeed * t.SwimFactor;
+        float sin = MathF.Sin(input.YawRadians), cos = MathF.Cos(input.YawRadians), flat = MathF.Cos(pitchRadians);
+        Vector3 wish = new Vector3(-sin * flat, MathF.Sin(pitchRadians), -cos * flat) * Math.Clamp(input.Forward, -1f, 1f) + new Vector3(cos, 0f, -sin) * Math.Clamp(input.Strafe, -1f, 1f);
+        if (rise) wish += Vector3.UnitY;
+        float length = wish.Length(), speed = top;
+        if (length < 1e-4f) { wish = -Vector3.UnitY; speed = t.GroundSpeed * t.SinkFactor; } else wish /= length;
+        Vector3 vel = state.Velocity;
+        float now = vel.Length();
+        if (now > 0f) vel *= MathF.Max(0f, now - dt * MathF.Max(now, t.StopSpeed) * t.Friction) / now;
+        float add = speed - Vector3.Dot(vel, wish);
+        if (add > 0f) vel += wish * MathF.Min(t.GroundAccel * speed * dt, add);
+        return new MovementState(vel, false);
     }
 
     /// <summary>Wish direction in the XZ plane from the look yaw and the move axes; wish speed is

@@ -1,0 +1,3000 @@
+{
+  "schemaVersion": 1,
+  "_law": "DEC-108, ENEMY-01: the Alliance chapters. Written by tools/author-campaign.py from data/vmangos/{elwynn,westfall,deadmines,stormwind}.",
+  "rows": [
+    {
+      "id": "kobold-vermin",
+      "name": "Kobold Vermin",
+      "entry": 6,
+      "displayIds": [
+        10913
+      ],
+      "archetype": "Fodder",
+      "health": 20,
+      "speedFactor": 0.55,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 5,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 1.0,
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "kobold-worker",
+      "name": "Kobold Worker",
+      "entry": 257,
+      "displayIds": [
+        10912
+      ],
+      "archetype": "Fodder",
+      "health": 24,
+      "speedFactor": 0.58,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 6,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 1.0,
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "kobold-laborer",
+      "name": "Kobold Laborer",
+      "entry": 80,
+      "displayIds": [
+        365
+      ],
+      "archetype": "Fodder",
+      "health": 24,
+      "speedFactor": 0.58,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 6,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 1.0,
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "young-wolf",
+      "name": "Young Wolf",
+      "entry": 299,
+      "displayIds": [
+        447
+      ],
+      "archetype": "Rusher",
+      "health": 22,
+      "speedFactor": 0.95,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 6,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.5,
+      "capsuleHeight": 1.0,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "timber-wolf",
+      "name": "Timber Wolf",
+      "entry": 69,
+      "displayIds": [
+        604
+      ],
+      "archetype": "Rusher",
+      "health": 30,
+      "speedFactor": 1.0,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 8,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.5,
+      "capsuleHeight": 1.0,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "defias-thug",
+      "name": "Defias Thug",
+      "entry": 38,
+      "displayIds": [
+        5035,
+        5036
+      ],
+      "archetype": "Grunt",
+      "health": 30,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 9,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "kobold-tunneler",
+      "name": "Kobold Tunneler",
+      "entry": 475,
+      "displayIds": [
+        139
+      ],
+      "archetype": "Fodder",
+      "health": 28,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 7,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 1.0,
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "kobold-miner",
+      "name": "Kobold Miner",
+      "entry": 40,
+      "displayIds": [
+        373
+      ],
+      "archetype": "Grunt",
+      "health": 40,
+      "speedFactor": 0.65,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6016,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 10,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 1.0,
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "kobold-geomancer",
+      "name": "Kobold Geomancer",
+      "entry": 476,
+      "displayIds": [
+        163
+      ],
+      "archetype": "Caster",
+      "health": 32,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 20793,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 14,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 3.2,
+        "projectileSpeed": 17,
+        "accent": "bolt",
+        "accentColor": "#ff8a3c",
+        "accentRank": 0,
+        "signature": "Kiln"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 1.0,
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "mine-spider",
+      "name": "Mine Spider",
+      "entry": 43,
+      "displayIds": [
+        368
+      ],
+      "archetype": "Rusher",
+      "health": 34,
+      "speedFactor": 0.95,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 744,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 9,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.6,
+      "capsuleHeight": 1.0,
+      "eyeHeight": 0.6
+    },
+    {
+      "id": "forest-spider",
+      "name": "Forest Spider",
+      "entry": 30,
+      "displayIds": [
+        382
+      ],
+      "archetype": "Rusher",
+      "health": 30,
+      "speedFactor": 0.9,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 744,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 8,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.6,
+      "capsuleHeight": 1.0,
+      "eyeHeight": 0.6
+    },
+    {
+      "id": "mangy-wolf",
+      "name": "Mangy Wolf",
+      "entry": 525,
+      "displayIds": [
+        903
+      ],
+      "archetype": "Rusher",
+      "health": 30,
+      "speedFactor": 1.0,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 9,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.5,
+      "capsuleHeight": 1.0,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "prowler",
+      "name": "Prowler",
+      "entry": 118,
+      "displayIds": [
+        11415
+      ],
+      "archetype": "Rusher",
+      "health": 40,
+      "speedFactor": 1.05,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 11,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.5,
+      "capsuleHeight": 1.0,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "gray-forest-wolf",
+      "name": "Gray Forest Wolf",
+      "entry": 1922,
+      "displayIds": [
+        380
+      ],
+      "archetype": "Rusher",
+      "health": 36,
+      "speedFactor": 1.0,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 10,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.5,
+      "capsuleHeight": 1.0,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "young-forest-bear",
+      "name": "Young Forest Bear",
+      "entry": 822,
+      "displayIds": [
+        1006
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "speedFactor": 0.75,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.6,
+        "damage": 14,
+        "range": 2.1,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.4
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.7,
+      "capsuleHeight": 1.5,
+      "eyeHeight": 1.0,
+      "headRadius": 0.45,
+      "headAttachment": 17
+    },
+    {
+      "id": "rockhide-boar",
+      "name": "Rockhide Boar",
+      "entry": 524,
+      "displayIds": [
+        389
+      ],
+      "archetype": "Charger",
+      "health": 60,
+      "speedFactor": 0.8,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6268,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.7,
+        "damage": 12,
+        "range": 2.0,
+        "arcDegrees": 130,
+        "cadenceSeconds": 2,
+        "playerEffect": "Push",
+        "pushSpeed": 10,
+        "dashSpeedFactor": 2.2,
+        "dashSeconds": 0.55
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.55,
+      "capsuleHeight": 1.1,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "stonetusk-boar",
+      "name": "Stonetusk Boar",
+      "entry": 113,
+      "displayIds": [
+        503
+      ],
+      "archetype": "Charger",
+      "health": 60,
+      "speedFactor": 0.8,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6268,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.7,
+        "damage": 10,
+        "range": 2.0,
+        "arcDegrees": 130,
+        "cadenceSeconds": 2,
+        "playerEffect": "Push",
+        "pushSpeed": 10,
+        "dashSpeedFactor": 2.2,
+        "dashSeconds": 0.55
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.55,
+      "capsuleHeight": 1.1,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "defias-bandit",
+      "name": "Defias Bandit",
+      "entry": 116,
+      "displayIds": [
+        2357,
+        2358
+      ],
+      "archetype": "Grunt",
+      "health": 44,
+      "speedFactor": 0.72,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 8646,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 13,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 8646,
+        "clip": "Attack1H",
+        "tellSeconds": 0.85,
+        "damage": 10,
+        "range": 20,
+        "arcDegrees": 45,
+        "groundOnly": true,
+        "waveSpeed": 13,
+        "cadenceSeconds": 7,
+        "accentColor": "#dcaa6a"
+      }
+    },
+    {
+      "id": "defias-cutpurse",
+      "name": "Defias Cutpurse",
+      "entry": 94,
+      "displayIds": [
+        2361,
+        2362
+      ],
+      "archetype": "Rusher",
+      "health": 32,
+      "speedFactor": 0.95,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 53,
+        "clip": "Attack1H",
+        "tellSeconds": 0.45,
+        "damage": 12,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-rogue-wizard",
+      "name": "Defias Rogue Wizard",
+      "entry": 474,
+      "displayIds": [
+        2359,
+        2360
+      ],
+      "archetype": "Caster",
+      "health": 36,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 13322,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 16,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 3.2,
+        "projectileSpeed": 18,
+        "accent": "bolt",
+        "accentColor": "#8fd2ff",
+        "accentRank": 0,
+        "signature": "Glacier"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "riverpaw-runt",
+      "name": "Riverpaw Runt",
+      "entry": 97,
+      "displayIds": [
+        10791
+      ],
+      "archetype": "Fodder",
+      "health": 34,
+      "speedFactor": 0.62,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 9,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "riverpaw-outrunner",
+      "name": "Riverpaw Outrunner",
+      "entry": 478,
+      "displayIds": [
+        512
+      ],
+      "archetype": "Rusher",
+      "health": 42,
+      "speedFactor": 0.95,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 3417,
+        "clip": "Attack1H",
+        "tellSeconds": 0.45,
+        "damage": 12,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "murloc",
+      "name": "Murloc",
+      "entry": 285,
+      "displayIds": [
+        617
+      ],
+      "archetype": "Fodder",
+      "health": 28,
+      "speedFactor": 0.62,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 8,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "murloc-streamrunner",
+      "name": "Murloc Streamrunner",
+      "entry": 735,
+      "displayIds": [
+        527
+      ],
+      "archetype": "Rusher",
+      "health": 34,
+      "speedFactor": 0.95,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 10,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "murloc-forager",
+      "name": "Murloc Forager",
+      "entry": 46,
+      "displayIds": [
+        441
+      ],
+      "archetype": "Grunt",
+      "health": 46,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 3368,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.55,
+        "damage": 12,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "murloc-lurker",
+      "name": "Murloc Lurker",
+      "entry": 732,
+      "displayIds": [
+        983
+      ],
+      "archetype": "Rusher",
+      "health": 46,
+      "speedFactor": 0.95,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 7159,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 13,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "defias-smuggler",
+      "name": "Defias Smuggler",
+      "entry": 95,
+      "displayIds": [
+        4418,
+        4419
+      ],
+      "archetype": "Gunner",
+      "health": 36,
+      "speedFactor": 0.65,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Hitscan",
+        "spellId": 10277,
+        "clip": "AttackThrown",
+        "tellSeconds": 0.55,
+        "damage": 11,
+        "range": 40,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 2.2,
+        "burstCount": 1,
+        "burstInterval": 0.18,
+        "spreadDegrees": 2
+      },
+      "drops": [
+        "arrows-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-trapper",
+      "name": "Defias Trapper",
+      "entry": 504,
+      "displayIds": [
+        2331,
+        2332
+      ],
+      "archetype": "Grunt",
+      "health": 46,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 12024,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 13,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-footpad",
+      "name": "Defias Footpad",
+      "entry": 481,
+      "displayIds": [
+        2333,
+        2335
+      ],
+      "archetype": "Rusher",
+      "health": 40,
+      "speedFactor": 0.95,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 7159,
+        "clip": "Attack1H",
+        "tellSeconds": 0.45,
+        "damage": 12,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-pillager",
+      "name": "Defias Pillager",
+      "entry": 589,
+      "displayIds": [
+        2338,
+        2339
+      ],
+      "archetype": "Caster",
+      "health": 38,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 19816,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 18,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 3.2,
+        "projectileSpeed": 18,
+        "accent": "bolt",
+        "accentColor": "#ff8a3c",
+        "accentRank": 0,
+        "fanCount": 3,
+        "fanDegrees": 26,
+        "signature": "Kiln"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-highwayman",
+      "name": "Defias Highwayman",
+      "entry": 122,
+      "displayIds": [
+        2342,
+        2343
+      ],
+      "archetype": "Rusher",
+      "health": 48,
+      "speedFactor": 0.98,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 53,
+        "clip": "Attack1H",
+        "tellSeconds": 0.45,
+        "damage": 15,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-pathstalker",
+      "name": "Defias Pathstalker",
+      "entry": 121,
+      "displayIds": [
+        2336,
+        2337
+      ],
+      "archetype": "Grunt",
+      "health": 48,
+      "speedFactor": 0.72,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 11972,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 14,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 11972,
+        "clip": "Attack1H",
+        "tellSeconds": 0.85,
+        "damage": 12,
+        "range": 20,
+        "arcDegrees": 45,
+        "groundOnly": true,
+        "waveSpeed": 13,
+        "cadenceSeconds": 7,
+        "accentColor": "#dcaa6a"
+      }
+    },
+    {
+      "id": "defias-knuckleduster",
+      "name": "Defias Knuckleduster",
+      "entry": 449,
+      "displayIds": [
+        2344,
+        2345
+      ],
+      "archetype": "Grunt",
+      "health": 58,
+      "speedFactor": 0.74,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 12555,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 16,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 12555,
+        "clip": "Attack1H",
+        "tellSeconds": 0.85,
+        "damage": 14,
+        "range": 20,
+        "arcDegrees": 45,
+        "groundOnly": true,
+        "waveSpeed": 13,
+        "cadenceSeconds": 7,
+        "accentColor": "#dcaa6a"
+      }
+    },
+    {
+      "id": "defias-digger",
+      "name": "Defias Digger",
+      "entry": 824,
+      "displayIds": [
+        2441,
+        556
+      ],
+      "archetype": "Fodder",
+      "health": 38,
+      "speedFactor": 0.62,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 10,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "defias-worker",
+      "name": "Defias Worker",
+      "entry": 1727,
+      "displayIds": [
+        341,
+        2528
+      ],
+      "archetype": "Fodder",
+      "health": 40,
+      "speedFactor": 0.62,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 731,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 10,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "defias-henchman",
+      "name": "Defias Henchman",
+      "entry": 594,
+      "displayIds": [
+        2323,
+        2324
+      ],
+      "archetype": "Grunt",
+      "health": 56,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 8242,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 15,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-watchman",
+      "name": "Defias Watchman",
+      "entry": 1725,
+      "displayIds": [
+        184
+      ],
+      "archetype": "Gunner",
+      "health": 40,
+      "speedFactor": 0.62,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Hitscan",
+        "spellId": 6660,
+        "clip": "ReadyThrown",
+        "tellSeconds": 0.55,
+        "damage": 13,
+        "range": 40,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 2.2,
+        "burstCount": 1,
+        "burstInterval": 0.18,
+        "spreadDegrees": 2
+      },
+      "drops": [
+        "arrows-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "defias-conjurer",
+      "name": "Defias Conjurer",
+      "entry": 619,
+      "displayIds": [
+        2329,
+        2330
+      ],
+      "archetype": "Caster",
+      "health": 40,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 9053,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 18,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 3.2,
+        "projectileSpeed": 19,
+        "accent": "bolt",
+        "accentColor": "#ff8a3c",
+        "accentRank": 0,
+        "fanCount": 3,
+        "fanDegrees": 24,
+        "signature": "Kiln"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-magician",
+      "name": "Defias Magician",
+      "entry": 1726,
+      "displayIds": [
+        2321,
+        2322
+      ],
+      "archetype": "Caster",
+      "health": 40,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 9053,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 20,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 2.8,
+        "projectileSpeed": 20,
+        "accent": "bolt",
+        "accentColor": "#ff8a3c",
+        "accentRank": 0,
+        "signature": "Kiln"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "riverpaw-gnoll",
+      "name": "Riverpaw Gnoll",
+      "entry": 117,
+      "displayIds": [
+        175
+      ],
+      "archetype": "Fodder",
+      "health": 38,
+      "speedFactor": 0.64,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 10,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "riverpaw-scout",
+      "name": "Riverpaw Scout",
+      "entry": 500,
+      "displayIds": [
+        374
+      ],
+      "archetype": "Gunner",
+      "health": 38,
+      "speedFactor": 0.65,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Hitscan",
+        "spellId": 6660,
+        "clip": "ReadyThrown",
+        "tellSeconds": 0.55,
+        "damage": 12,
+        "range": 40,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 2.2,
+        "burstCount": 1,
+        "burstInterval": 0.18,
+        "spreadDegrees": 2
+      },
+      "drops": [
+        "arrows-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "riverpaw-mongrel",
+      "name": "Riverpaw Mongrel",
+      "entry": 123,
+      "displayIds": [
+        383
+      ],
+      "archetype": "Rusher",
+      "health": 46,
+      "speedFactor": 0.98,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 8016,
+        "clip": "Attack1H",
+        "tellSeconds": 0.45,
+        "damage": 13,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "riverpaw-brute",
+      "name": "Riverpaw Brute",
+      "entry": 124,
+      "displayIds": [
+        384
+      ],
+      "archetype": "Brute",
+      "health": 190,
+      "speedFactor": 0.75,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 13730,
+        "clip": "Attack1H",
+        "tellSeconds": 0.75,
+        "damage": 24,
+        "range": 2.3,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.8
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.55,
+      "capsuleHeight": 1.9,
+      "eyeHeight": 1.5,
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ],
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 13730,
+        "clip": "Attack1H",
+        "tellSeconds": 0.85,
+        "damage": 16,
+        "range": 20,
+        "arcDegrees": 45,
+        "groundOnly": true,
+        "waveSpeed": 13,
+        "cadenceSeconds": 7,
+        "accentColor": "#dcaa6a"
+      }
+    },
+    {
+      "id": "riverpaw-taskmaster",
+      "name": "Riverpaw Taskmaster",
+      "entry": 98,
+      "displayIds": [
+        376
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "speedFactor": 0.74,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 3229,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 16,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ],
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 3229,
+        "clip": "Attack1H",
+        "tellSeconds": 0.85,
+        "damage": 14,
+        "range": 20,
+        "arcDegrees": 45,
+        "groundOnly": true,
+        "waveSpeed": 13,
+        "cadenceSeconds": 7,
+        "accentColor": "#dcaa6a"
+      }
+    },
+    {
+      "id": "riverpaw-bandit",
+      "name": "Riverpaw Bandit",
+      "entry": 452,
+      "displayIds": [
+        383
+      ],
+      "archetype": "Rusher",
+      "health": 48,
+      "speedFactor": 0.96,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 53,
+        "clip": "Attack1H",
+        "tellSeconds": 0.45,
+        "damage": 14,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "riverpaw-miner",
+      "name": "Riverpaw Miner",
+      "entry": 1426,
+      "displayIds": [
+        374
+      ],
+      "archetype": "Grunt",
+      "health": 48,
+      "speedFactor": 0.68,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 11971,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 13,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "rusty-harvest-golem",
+      "name": "Rusty Harvest Golem",
+      "entry": 480,
+      "displayIds": [
+        514
+      ],
+      "archetype": "Grunt",
+      "health": 56,
+      "speedFactor": 0.5,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 8014,
+        "clip": "Attack1H",
+        "tellSeconds": 0.7,
+        "damage": 14,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "harvest-golem",
+      "name": "Harvest Golem",
+      "entry": 36,
+      "displayIds": [
+        367
+      ],
+      "archetype": "Grunt",
+      "health": 60,
+      "speedFactor": 0.52,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.7,
+        "damage": 15,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.6,
+      "capsuleHeight": 2.0,
+      "eyeHeight": 1.6,
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "harvest-watcher",
+      "name": "Harvest Watcher",
+      "entry": 114,
+      "displayIds": [
+        378
+      ],
+      "archetype": "Brute",
+      "health": 200,
+      "speedFactor": 0.5,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 22,
+        "range": 2.4,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.9
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.7,
+      "capsuleHeight": 2.3,
+      "eyeHeight": 1.8,
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "harvest-reaper",
+      "name": "Harvest Reaper",
+      "entry": 115,
+      "displayIds": [
+        379
+      ],
+      "archetype": "Brute",
+      "health": 240,
+      "speedFactor": 0.55,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 7342,
+        "clip": "Attack1H",
+        "tellSeconds": 0.8,
+        "damage": 26,
+        "range": 2.6,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.9
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.7,
+      "capsuleHeight": 2.3,
+      "eyeHeight": 1.8,
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "goretusk",
+      "name": "Goretusk",
+      "entry": 157,
+      "displayIds": [
+        3027
+      ],
+      "archetype": "Charger",
+      "health": 60,
+      "speedFactor": 0.82,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.7,
+        "damage": 15,
+        "range": 2.0,
+        "arcDegrees": 130,
+        "cadenceSeconds": 2,
+        "playerEffect": "Push",
+        "pushSpeed": 10,
+        "dashSpeedFactor": 2.2,
+        "dashSeconds": 0.55
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.55,
+      "capsuleHeight": 1.1,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "young-goretusk",
+      "name": "Young Goretusk",
+      "entry": 454,
+      "displayIds": [
+        8871
+      ],
+      "archetype": "Charger",
+      "health": 60,
+      "speedFactor": 0.8,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6268,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.7,
+        "damage": 13,
+        "range": 2.0,
+        "arcDegrees": 130,
+        "cadenceSeconds": 2,
+        "playerEffect": "Push",
+        "pushSpeed": 10,
+        "dashSpeedFactor": 2.2,
+        "dashSeconds": 0.55
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.55,
+      "capsuleHeight": 1.1,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "great-goretusk",
+      "name": "Great Goretusk",
+      "entry": 547,
+      "displayIds": [
+        3035
+      ],
+      "archetype": "Charger",
+      "health": 60,
+      "speedFactor": 0.85,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6268,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.7,
+        "damage": 17,
+        "range": 2.0,
+        "arcDegrees": 130,
+        "cadenceSeconds": 2,
+        "playerEffect": "Push",
+        "pushSpeed": 10,
+        "dashSpeedFactor": 2.2,
+        "dashSeconds": 0.55
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.65,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 0.8,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "fleshripper",
+      "name": "Fleshripper",
+      "entry": 1109,
+      "displayIds": [
+        2305
+      ],
+      "archetype": "Rusher",
+      "health": 34,
+      "speedFactor": 1.05,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 12166,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 11,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.2,
+      "eyeHeight": 0.8,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "young-fleshripper",
+      "name": "Young Fleshripper",
+      "entry": 199,
+      "displayIds": [
+        410
+      ],
+      "archetype": "Rusher",
+      "health": 30,
+      "speedFactor": 1.05,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 10,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.2,
+      "eyeHeight": 0.8,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "greater-fleshripper",
+      "name": "Greater Fleshripper",
+      "entry": 154,
+      "displayIds": [
+        1105
+      ],
+      "archetype": "Rusher",
+      "health": 40,
+      "speedFactor": 1.05,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 12166,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 12,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.2,
+      "eyeHeight": 0.8,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "coyote",
+      "name": "Coyote",
+      "entry": 834,
+      "displayIds": [
+        643
+      ],
+      "archetype": "Rusher",
+      "health": 32,
+      "speedFactor": 1.05,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 10,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.5,
+      "capsuleHeight": 1.0,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "coyote-packleader",
+      "name": "Coyote Packleader",
+      "entry": 833,
+      "displayIds": [
+        161
+      ],
+      "archetype": "Rusher",
+      "health": 42,
+      "speedFactor": 1.05,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 3149,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 12,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.5,
+      "capsuleHeight": 1.0,
+      "eyeHeight": 0.7,
+      "headRadius": 0.4,
+      "headAttachment": 17
+    },
+    {
+      "id": "murloc-warrior",
+      "name": "Murloc Warrior",
+      "entry": 171,
+      "displayIds": [
+        1305
+      ],
+      "archetype": "Grunt",
+      "health": 52,
+      "speedFactor": 0.72,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.55,
+        "damage": 15,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "murloc-minor-oracle",
+      "name": "Murloc Minor Oracle",
+      "entry": 456,
+      "displayIds": [
+        486
+      ],
+      "archetype": "Caster",
+      "health": 40,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 9532,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 17,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 3.2,
+        "projectileSpeed": 22,
+        "accent": "bolt",
+        "accentColor": "#8db8ff",
+        "accentRank": 0,
+        "signature": "Storm"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "murloc-tidehunter",
+      "name": "Murloc Tidehunter",
+      "entry": 127,
+      "displayIds": [
+        1995
+      ],
+      "archetype": "Elemental",
+      "health": 80,
+      "speedFactor": 0.65,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 11831,
+        "clip": "SpellCastOmni",
+        "tellSeconds": 0.9,
+        "damage": 20,
+        "range": 6,
+        "arcDegrees": 360,
+        "cadenceSeconds": 3
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "murloc-hunter",
+      "name": "Murloc Hunter",
+      "entry": 458,
+      "displayIds": [
+        757
+      ],
+      "archetype": "Gunner",
+      "health": 42,
+      "speedFactor": 0.65,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Hitscan",
+        "spellId": 10277,
+        "clip": "AttackThrown",
+        "tellSeconds": 0.55,
+        "damage": 13,
+        "range": 40,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 2.2,
+        "burstCount": 1,
+        "burstInterval": 0.18,
+        "spreadDegrees": 2
+      },
+      "drops": [
+        "arrows-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "murloc-coastrunner",
+      "name": "Murloc Coastrunner",
+      "entry": 126,
+      "displayIds": [
+        983
+      ],
+      "archetype": "Rusher",
+      "health": 38,
+      "speedFactor": 0.95,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 7357,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 12,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "skeletal-miner",
+      "name": "Skeletal Miner",
+      "entry": 623,
+      "displayIds": [
+        11402
+      ],
+      "archetype": "Grunt",
+      "health": 56,
+      "speedFactor": 0.65,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 11976,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 15,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "undead-excavator",
+      "name": "Undead Excavator",
+      "entry": 624,
+      "displayIds": [
+        10630
+      ],
+      "archetype": "Grunt",
+      "health": 56,
+      "speedFactor": 0.65,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 15,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "ghoul",
+      "name": "Ghoul",
+      "entry": 846,
+      "displayIds": [
+        646
+      ],
+      "archetype": "Rusher",
+      "health": 46,
+      "speedFactor": 0.9,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 14,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "defias-miner",
+      "name": "Defias Miner",
+      "entry": 598,
+      "displayIds": [
+        308,
+        2444
+      ],
+      "archetype": "Fodder",
+      "health": 40,
+      "speedFactor": 0.62,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6016,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 11,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "defias-strip-miner",
+      "name": "Defias Strip Miner",
+      "entry": 4416,
+      "displayIds": [
+        2438,
+        341
+      ],
+      "archetype": "Grunt",
+      "health": 52,
+      "speedFactor": 0.66,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 6016,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 14,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "defias-overseer",
+      "name": "Defias Overseer",
+      "entry": 634,
+      "displayIds": [
+        2316,
+        2317
+      ],
+      "archetype": "Brute",
+      "health": 180,
+      "speedFactor": 0.8,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 5115,
+        "clip": "Attack1H",
+        "tellSeconds": 0.7,
+        "damage": 22,
+        "range": 2.1,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.6
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 5115,
+        "clip": "Attack1H",
+        "tellSeconds": 0.85,
+        "damage": 16,
+        "range": 20,
+        "arcDegrees": 45,
+        "groundOnly": true,
+        "waveSpeed": 13,
+        "cadenceSeconds": 7,
+        "accentColor": "#dcaa6a"
+      }
+    },
+    {
+      "id": "defias-evoker",
+      "name": "Defias Evoker",
+      "entry": 1729,
+      "displayIds": [
+        2318,
+        2319
+      ],
+      "archetype": "Caster",
+      "health": 44,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 4979,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 20,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 3.2,
+        "projectileSpeed": 19,
+        "accent": "bolt",
+        "accentColor": "#ff8a3c",
+        "accentRank": 0,
+        "fanCount": 3,
+        "fanDegrees": 24,
+        "signature": "Kiln"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-taskmaster",
+      "name": "Defias Taskmaster",
+      "entry": 4417,
+      "displayIds": [
+        2440,
+        2443
+      ],
+      "archetype": "Gunner",
+      "health": 48,
+      "speedFactor": 0.65,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Hitscan",
+        "spellId": 6660,
+        "clip": "ReadyThrown",
+        "tellSeconds": 0.55,
+        "damage": 14,
+        "range": 40,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 2.2,
+        "burstCount": 2,
+        "burstInterval": 0.18,
+        "spreadDegrees": 2
+      },
+      "drops": [
+        "arrows-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-wizard",
+      "name": "Defias Wizard",
+      "entry": 4418,
+      "displayIds": [
+        2447,
+        2448
+      ],
+      "archetype": "Caster",
+      "health": 46,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 9053,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 20,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 3.2,
+        "projectileSpeed": 19,
+        "accent": "bolt",
+        "accentColor": "#ff8a3c",
+        "accentRank": 0,
+        "fanCount": 3,
+        "fanDegrees": 30,
+        "signature": "Kiln"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "secondaryAttack": {
+        "archetype": "Bolt",
+        "spellId": 113,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 16,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 7,
+        "projectileSpeed": 14,
+        "accent": "bolt",
+        "accentColor": "#9fd8ff",
+        "accentRank": 0,
+        "fanCount": 5,
+        "fanDegrees": 70,
+        "signature": "Glacier"
+      }
+    },
+    {
+      "id": "goblin-craftsman",
+      "name": "Goblin Craftsman",
+      "entry": 1731,
+      "displayIds": [
+        7110
+      ],
+      "archetype": "Fodder",
+      "health": 40,
+      "speedFactor": 0.66,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 12,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 1.0,
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "goblin-woodcarver",
+      "name": "Goblin Woodcarver",
+      "entry": 641,
+      "displayIds": [
+        7111
+      ],
+      "archetype": "Grunt",
+      "health": 50,
+      "speedFactor": 0.72,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 14,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 1.0,
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "goblin-engineer",
+      "name": "Goblin Engineer",
+      "entry": 622,
+      "displayIds": [
+        7109
+      ],
+      "archetype": "Fodder",
+      "health": 40,
+      "speedFactor": 0.66,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 12,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 1.0,
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "goblin-shipbuilder",
+      "name": "Goblin Shipbuilder",
+      "entry": 3947,
+      "displayIds": [
+        7112
+      ],
+      "archetype": "Fodder",
+      "health": 40,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 12,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.45,
+      "capsuleHeight": 1.3,
+      "eyeHeight": 1.0,
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-pirate",
+      "name": "Defias Pirate",
+      "entry": 657,
+      "displayIds": [
+        2347,
+        2348
+      ],
+      "archetype": "Rusher",
+      "health": 52,
+      "speedFactor": 0.95,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 5172,
+        "clip": "Attack1H",
+        "tellSeconds": 0.45,
+        "damage": 15,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "defias-squallshaper",
+      "name": "Defias Squallshaper",
+      "entry": 1732,
+      "displayIds": [
+        2349,
+        2350
+      ],
+      "archetype": "Caster",
+      "health": 46,
+      "speedFactor": 0.6,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 2138,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 20,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 2.8,
+        "projectileSpeed": 20,
+        "accent": "bolt",
+        "accentColor": "#ffb060",
+        "accentRank": 0,
+        "signature": "Kiln"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 122,
+        "clip": "SpellCastOmni",
+        "tellSeconds": 1,
+        "damage": 16,
+        "range": 9,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 10,
+        "cadenceSeconds": 8,
+        "accentColor": "#9fd8ff"
+      }
+    },
+    {
+      "id": "defias-blackguard",
+      "name": "Defias Blackguard",
+      "entry": 636,
+      "displayIds": [
+        2314,
+        2315
+      ],
+      "archetype": "Rusher",
+      "health": 60,
+      "speedFactor": 1.0,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 0,
+        "clip": "Attack1H",
+        "tellSeconds": 0.45,
+        "damage": 17,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11
+    },
+    {
+      "id": "skeletal-trooper",
+      "name": "Skeletal Trooper",
+      "entry": 16438,
+      "displayIds": [
+        12074
+      ],
+      "archetype": "Fodder",
+      "health": 40,
+      "speedFactor": 0.62,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 589,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 12,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "spectral-soldier",
+      "name": "Spectral Soldier",
+      "entry": 16298,
+      "displayIds": [
+        16169
+      ],
+      "archetype": "Grunt",
+      "health": 56,
+      "speedFactor": 0.72,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 16244,
+        "clip": "Attack1H",
+        "tellSeconds": 0.55,
+        "damage": 16,
+        "range": 1.9,
+        "arcDegrees": 120,
+        "cadenceSeconds": 1.2
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ],
+      "secondaryAttack": {
+        "archetype": "Burst",
+        "spellId": 21081,
+        "clip": "Attack1H",
+        "tellSeconds": 0.85,
+        "damage": 14,
+        "range": 20,
+        "arcDegrees": 45,
+        "groundOnly": true,
+        "waveSpeed": 13,
+        "cadenceSeconds": 7,
+        "accentColor": "#8fe0ff"
+      }
+    },
+    {
+      "id": "skeletal-shocktrooper",
+      "name": "Skeletal Shocktrooper",
+      "entry": 16299,
+      "displayIds": [
+        12074
+      ],
+      "archetype": "Caster",
+      "health": 48,
+      "speedFactor": 0.62,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 17014,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 18,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 3.2,
+        "projectileSpeed": 20,
+        "accent": "bolt",
+        "accentColor": "#cfe8d8",
+        "accentRank": 0,
+        "fanCount": 3,
+        "fanDegrees": 22,
+        "signature": "Knives"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "ghoul-berserker",
+      "name": "Ghoul Berserker",
+      "entry": 16141,
+      "displayIds": [
+        10627
+      ],
+      "archetype": "Rusher",
+      "health": 56,
+      "speedFactor": 1.05,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 7367,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 16,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "infectious-ghoul",
+      "name": "Infectious Ghoul",
+      "entry": 16244,
+      "displayIds": [
+        10627
+      ],
+      "archetype": "Rusher",
+      "health": 48,
+      "speedFactor": 0.98,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 13738,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.42,
+        "damage": 14,
+        "range": 1.7,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.0
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 17,
+      "headOffset": [
+        0,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "flameshocker",
+      "name": "Flameshocker",
+      "entry": 16383,
+      "displayIds": [
+        7555
+      ],
+      "archetype": "Caster",
+      "health": 50,
+      "speedFactor": 0.7,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 28314,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.7,
+        "damage": 20,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 2.6,
+        "projectileSpeed": 17,
+        "accent": "bolt",
+        "accentColor": "#7dff6a",
+        "accentRank": 0,
+        "signature": "Kiln"
+      },
+      "drops": [
+        "mana-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "headRadius": 0.28,
+      "headAttachment": 11,
+      "note": "Its touch 28314 is cast by the vmangos script scourge_invasion.cpp, not by its template."
+    },
+    {
+      "id": "crypt-fiend",
+      "name": "Crypt Fiend",
+      "entry": 8555,
+      "displayIds": [
+        3004
+      ],
+      "archetype": "Heavy",
+      "health": 220,
+      "speedFactor": 0.55,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Rocket",
+        "spellId": 16594,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.9,
+        "damage": 18,
+        "range": 50,
+        "holdMin": 12,
+        "holdMax": 22,
+        "cadenceSeconds": 3.6,
+        "projectileSpeed": 13,
+        "splashRadius": 2.2,
+        "splashDamage": 12,
+        "accent": "orb",
+        "accentColor": "#9be36a",
+        "accentRank": 1,
+        "signature": "Serpent"
+      },
+      "drops": [
+        "shot-small"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 0.9,
+      "capsuleHeight": 1.8,
+      "eyeHeight": 1.2
+    },
+    {
+      "id": "stitched-spewer",
+      "name": "Stitched Spewer",
+      "entry": 16025,
+      "displayIds": [
+        15961
+      ],
+      "archetype": "Heavy",
+      "health": 300,
+      "speedFactor": 0.5,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Lob",
+        "spellId": 28311,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 1,
+        "damage": 26,
+        "range": 45,
+        "holdMin": 10,
+        "holdMax": 20,
+        "cadenceSeconds": 4,
+        "projectileSpeed": 14,
+        "splashRadius": 3,
+        "splashDamage": 18,
+        "fieldRadius": 2.6,
+        "fieldSeconds": 5,
+        "fieldDamagePerSecond": 8,
+        "accent": "orb",
+        "accentColor": "#8fdc45",
+        "accentRank": 1
+      },
+      "drops": [
+        "armor-light"
+      ],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 1.0,
+      "capsuleHeight": 2.8,
+      "eyeHeight": 2.0
+    },
+    {
+      "id": "crypt-guard",
+      "name": "Crypt Guard",
+      "entry": 16573,
+      "displayIds": [
+        14698
+      ],
+      "archetype": "Brute",
+      "health": 300,
+      "speedFactor": 0.8,
+      "detectionRange": 0,
+      "painChance": 0.5,
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15284,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.8,
+        "damage": 30,
+        "range": 2.8,
+        "arcDegrees": 150,
+        "cadenceSeconds": 1.7
+      },
+      "drops": [],
+      "intendedWeapon": "starter-blunderbuss",
+      "capsuleRadius": 1.0,
+      "capsuleHeight": 2.0,
+      "eyeHeight": 1.4
+    }
+  ]
+}

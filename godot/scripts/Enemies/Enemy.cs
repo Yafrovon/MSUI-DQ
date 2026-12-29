@@ -4,7 +4,9 @@ using Fps.Client.Player;
 using Fps.Client.Weapons;
 using Fps.Core.Encounters;
 using Fps.Core.Enemies;
+using Fps.Core.Movement;
 using Fps.Core.Weapons;
+using Fps.Client.World;
 using Godot;
 
 namespace Fps.Client.Enemies;
@@ -24,6 +26,7 @@ public partial class Enemy : CharacterBody3D, IHittable
     public const uint EnemyLayer = 1u << 4;
     private const float Gravity = 22f;
     private const float CorpseSeconds = 30f;
+    private const float OtherFloor = 2.6f;
     private float PlayerGroundSpeed => _player.Tuning.GroundSpeed;
 
     private readonly EnemyRow _row;
@@ -71,6 +74,7 @@ public partial class Enemy : CharacterBody3D, IHittable
 
     public EnemyRow Row => _row;
     public EnemyBrain Brain => _brain;
+    internal PlayerBody Target => _player;
     /// <summary>Boss mode (ENC-01/02): the runner owns the health and the pattern timeline; the brain moves and melees.</summary>
     public EncounterRunner? Encounter { get; init; }
     public Func<bool>? ActivationReady { get; init; }
@@ -122,6 +126,9 @@ public partial class Enemy : CharacterBody3D, IHittable
     public event Action<Enemy>? Died;
     public event Action<Enemy>? TellStarted;
     public event Action<Enemy>? Fired;
+    /// <summary>DEC-095. A source sound layered over the kit's own tell.</summary>
+    public event Action<Enemy, int>? Cue;
+    public int MarksPlaced { get; private set; }
 
     private static int _nextId = 1;
 
@@ -166,6 +173,8 @@ public partial class Enemy : CharacterBody3D, IHittable
                 .Select(m => m.GetAabb().End.Y * _modelScale).DefaultIfEmpty().Max();
             CastHeight = Math.Clamp(crown * .69f, _row.EyeHeight, Math.Max(8f,_row.EyeHeight));
         }
+        Girth = Crowd.Girth(PackGltf.FindNodes<MeshInstance3D>(_model).Where(m => m.Visible && !m.Name.ToString().StartsWith("Equipped_"))
+            .Select(m => m.GetAabb()).Aggregate((Aabb?)null, (all, box) => all?.Merge(box) ?? box) is { } drawn ? (drawn.Size.X + drawn.Size.Z) * .25f * _modelScale : 0, _row.CapsuleRadius);
         // The turn that brings the model's own forward axis onto −Z, so LookingAt(dir) points its face at dir.
         Vector3 forward = _visuals.Forward(display);
         _modelTurn = forward == Vector3.Back ? new Basis(Vector3.Up, Mathf.Pi) : forward == Vector3.Left ? new Basis(Vector3.Up, -Mathf.Pi / 2f) : forward == Vector3.Right ? new Basis(Vector3.Up, Mathf.Pi / 2f) : Basis.Identity;
@@ -208,11 +217,15 @@ public partial class Enemy : CharacterBody3D, IHittable
 
         if (ActivationHeld) { Velocity=new Vector3(0,velocity.Y,0); if(!IsOnFloor())MoveAndSlide(); return; }
 
+        if (Stranded(dt)) return;
+
         InfightTarget = null; // DEC-074: source factions never create NPC combat teams.
         Node3D target = _player;
         Vector3 targetFeet = target.GlobalPosition;
         Vector3 toTarget = targetFeet - GlobalPosition;
         float distance = new Vector2(toTarget.X, toTarget.Z).Length();
+        // DEC-093. BRD stacks its halls. A hound on the floor below stands at zero planar distance and bit through the arena.
+        if (Math.Abs(toTarget.Y) > OtherFloor) distance = toTarget.Length();
         bool idleSight = _brain.State == BrainState.Idle;
         bool inSightRange = _row.DetectionRange <= 0 || distance <= _row.DetectionRange;
         bool canSee;
@@ -268,7 +281,9 @@ public partial class Enemy : CharacterBody3D, IHittable
         // bodies still block one another; keep world and player collision in both modes.
         bool idle=_brain.State==BrainState.Idle;
         if(idle!=_idleCollision){SetCollisionMaskValue(5,!idle);_idleCollision=idle;}
-        if (_brain.State == BrainState.Idle)planar=SourceIdleMovement(dt);
+        if (_brain.State == BrainState.Idle)planar=KeepOutOfBodies(SourceIdleMovement(dt),SourceWalkSpeed*(PlayerGroundSpeed/9f)); // patrols only: a fight keeps the movement it was tuned with
+        if (NavQuery.Graph is not null && planar.LengthSquared() > .1f && IsOnFloor() && OverTheEdge(planar.Normalized()))
+        { planar = Vector3.Zero; if (_brain.State == BrainState.Dash) _dashBlocked = true; }
         if(IsOnFloor()&&_stepRetry<=0&&planar.LengthSquared()>.1f&&new Vector2(Velocity.X,Velocity.Z).LengthSquared()<planar.LengthSquared()*.25f)
         {TrySourceStep(planar*dt);_stepRetry=.2f;}
         Velocity = new Vector3(planar.X, velocity.Y, planar.Z);
@@ -300,6 +315,7 @@ public partial class Enemy : CharacterBody3D, IHittable
                     TellStarted?.Invoke(this);
                     break;
                 case BrainEvent.Fired:
+                    if (_salvo > 0 && Encounter is not null && _brain.CurrentAttack is { SpinSpeedFactor: <= 0f, BurstInterval: >= .7f } again) Play(again.Clip, loop: false, restart: true);
                     Resolve(target);
                     Fired?.Invoke(this);
                     break;
@@ -339,7 +355,7 @@ public partial class Enemy : CharacterBody3D, IHittable
                     if (runner.Definition.Pattern(cue.Pattern ?? "") is { } pattern)
                     {
                         if (_brain.BeginAttack(pattern.Attack)) { _fanCount = Math.Max(1, pattern.FanCount); _fanDegrees = pattern.FanDegrees; }
-                        else _queuedCasts.Enqueue(pattern);
+                        else if (!_queuedCasts.Any(q => q.Id == pattern.Id)) _queuedCasts.Enqueue(pattern); // a long cast never banks two of the same.
                     }
                     break;
                 case EncounterEvent.ClosetReleased: if (cue.Closet is not null) BossCloset?.Invoke(this, cue.Closet); break;
@@ -368,17 +384,20 @@ public partial class Enemy : CharacterBody3D, IHittable
         if(!_hasPathTarget || _pathRefresh<=0 && (_pathGoal.DistanceSquaredTo(target)>1 || _routePoints.Length==0))
         {
             var map=GetWorld3D().NavigationMap;
-            _routePoints=NavigationServer3D.MapGetPath(map,NavigationServer3D.MapGetClosestPoint(map,GlobalPosition),NavigationServer3D.MapGetClosestPoint(map,target),true);
+            _routePoints=NavQuery.Path(map,NavQuery.Floor(map,GlobalPosition),NavQuery.Floor(map,target));
             _routePoint=0;_pathGoal=target;_hasPathTarget=true;_pathRefresh=.25f;
         }
         while(_routePoint<_routePoints.Length && new Vector2(_routePoints[_routePoint].X-GlobalPosition.X,_routePoints[_routePoint].Z-GlobalPosition.Z).Length()<.7f && Math.Abs(_routePoints[_routePoint].Y-GlobalPosition.Y)<2.5f)_routePoint++;
-        if(_routePoint>=_routePoints.Length)return direct;
+        // The way is walked and the goal is still elsewhere: somebody in the water, or up on something. Wait at the edge (DEC-107).
+        if(_routePoint>=_routePoints.Length)return NavQuery.Graph is not null && _routePoints.Length>0 && _routePoints[^1].DistanceTo(target)>3 ? Vector3.Zero : direct;
         Vector3 next=_routePoints[_routePoint];
         Vector3 step=new(next.X-GlobalPosition.X,0,next.Z-GlobalPosition.Z);
         return step.LengthSquared()>.01f?step.Normalized():direct;
     }
 
     private static bool _navmeshReady;
+    /// <summary>A new world has a new map; what was known of the last one is forgotten.</summary>
+    public static void ForgetNavigation() { Water = null; _navmeshReady = false; _navmeshCheckedAt = 0; }
     private static double _navmeshCheckedAt;
 
     /// <summary>The navigation map is queryable once a closest-point query lands near an enemy (a large region uploads
@@ -390,9 +409,34 @@ public partial class Enemy : CharacterBody3D, IHittable
         if (now - _navmeshCheckedAt < 0.5) return false;
         _navmeshCheckedAt = now;
         Rid map = GetWorld3D().NavigationMap;
-        if (NavigationServer3D.MapGetIterationId(map) == 0) return false;
-        _navmeshReady = NavigationServer3D.MapGetClosestPoint(map, GlobalPosition).DistanceTo(GlobalPosition) < 3f;
+        if (!NavQuery.Ready(map)) return false;
+        _navmeshReady = NavQuery.Floor(map, GlobalPosition).DistanceTo(GlobalPosition) < 3f;
         return _navmeshReady;
+    }
+
+    /// <summary>The surface of the water over a pair of feet (a campaign chapter sets it).</summary>
+    public static Func<Vector3, float?>? Water { get; set; }
+    private float _wet, _wetLook;
+
+    /// <summary>DEC-107. Out of doors nobody is chased, pushed or charges off a quay, a deck or a cliff: no floor within two and a half
+    /// yards under the next step means no step. Their ways never need one.</summary>
+    private bool OverTheEdge(Vector3 way)
+    {
+        Vector3 at = GlobalPosition + way * (_row.CapsuleRadius + .5f) + Vector3.Up * .8f;
+        return GetWorld3D().DirectSpaceState.IntersectRay(PhysicsRayQueryParameters3D.Create(at, at + Vector3.Down * 3.3f, Arpg.Client.World.RegionScene.WorldLayer | Arpg.Client.World.RegionScene.TerrainLayer)).Count == 0;
+    }
+
+    /// <summary>Knocked into water that leads nowhere: it cannot fight from there and nobody could reach it, so it is back at its post
+    /// as soon as the player does not see it go.</summary>
+    private bool Stranded(float dt)
+    {
+        if (Water is null || NavQuery.Graph is null || (_wetLook -= dt) > 0) return false;
+        _wetLook = .5f;
+        bool wet = Water(GlobalPosition) is { } surface && surface - GlobalPosition.Y > 1.8f && !NavQuery.Joined(GlobalPosition, SpawnPoint);
+        _wet = wet ? _wet + .5f : 0;
+        if (_wet < 3 || GlobalPosition.DistanceTo(_player.GlobalPosition) < 25 && CanSee(_player)) return false;
+        GlobalPosition = SpawnPoint; Velocity = Vector3.Zero; _wet = 0; _hasPathTarget = false; ResetPhysicsInterpolation();
+        return true;
     }
 
     private void Play(string clip, bool loop, bool restart = false)
@@ -424,7 +468,8 @@ public partial class Enemy : CharacterBody3D, IHittable
     private Vector3 Eye() => GlobalPosition + Vector3.Up * _row.EyeHeight;
     private static Vector3 Chest(Node3D target) => target.GlobalPosition + Vector3.Up * (target is PlayerBody ? 1.0f : 0.8f);
 
-    private bool CanSee(Node3D target)
+    internal bool Awake => !Dead && _brain.State != BrainState.Idle;
+    internal bool CanSee(Node3D target)
     {long start=ProfileStart();try{return CanSeeTimed(target);}finally{ProfileEnd("sight",start);}}
     private bool CanSeeTimed(Node3D target)
     {
@@ -458,6 +503,40 @@ public partial class Enemy : CharacterBody3D, IHittable
         _model.Transform = new Transform3D(look.Scaled(Vector3.One * _modelScale), _model.Position);
     }
 
+    // ── room for wide bodies (ENEMY-06, DEC-104) ─────────────────────────────
+
+    /// <summary>The visible half width of an elemental, golem or giant; zero for a creature that fits its capsule.</summary>
+    public float Girth { get; private set; }
+    /// <summary>Off only for a comparison: the control half of --crowd-qa, or --no-room in a bot run.</summary>
+    public static bool GiveRoom { get; set; } = true;
+    private float Room => Girth > 0 ? Girth : _row.CapsuleRadius;
+    public float ClearanceTo(Enemy other) => Girth > 0 || other.Girth > 0 ? Room + other.Room : 0;
+    private bool Walks(Enemy other) => other.FormationLeader?.Invoke() is { } l && (ReferenceEquals(l, this) || ReferenceEquals(l, FormationLeader?.Invoke()))
+        || ReferenceEquals(FormationLeader?.Invoke(), other);
+
+    private Vector3 KeepOutOfBodies(Vector3 planar, float speed)
+    {
+        if (!GiveRoom || planar.LengthSquared() < .0001f) return planar;
+        Span<Neighbour> near = stackalloc Neighbour[8]; int n = 0;
+        foreach (Enemy other in _enemies())
+        {
+            if (n == near.Length) break;
+            if (ReferenceEquals(this, other) || !GodotObject.IsInstanceValid(other) || other.Dead || (Girth <= 0 && other.Girth <= 0)) continue;
+            Vector3 gap = other.GlobalPosition - GlobalPosition;
+            float clearance = ClearanceTo(other);
+            if (Math.Abs(gap.Y) > 3 || new Vector2(gap.X, gap.Z).LengthSquared() >= clearance * clearance) continue;
+            if (Walks(other)) continue; // a patrol keeps its own shape
+            near[n++] = new(new(other.GlobalPosition.X, 0, other.GlobalPosition.Z), clearance);
+            // A waypoint or a corner of the path under somebody's feet cannot be reached. Go on to the one after it.
+            bool Under(Vector3 at) => new Vector2(at.X - other.GlobalPosition.X, at.Z - other.GlobalPosition.Z).Length() < clearance;
+            while (_routePoint < _routePoints.Length - 1 && Under(_routePoints[_routePoint])) _routePoint++;
+            if (Patrol is { } patrol && Under(new Vector3(patrol.Target.X, 0, patrol.Target.Z))) patrol.Pass();
+        }
+        if (n == 0) return planar;
+        var v = Crowd.Around(new(GlobalPosition.X, 0, GlobalPosition.Z), new(planar.X, 0, planar.Z), speed, near[..n]);
+        return new Vector3(v.X, planar.Y, v.Z);
+    }
+
     private Vector3 SourceIdleMovement(float dt)
     {long start=ProfileStart();try{return SourceIdleMovementTimed(dt);}finally{ProfileEnd("source-idle",start);}}
     private Vector3 SourceIdleMovementTimed(float dt)
@@ -481,12 +560,12 @@ public partial class Enemy : CharacterBody3D, IHittable
             {
                 var home=new System.Numerics.Vector3(SpawnPoint.X,SpawnPoint.Y,SpawnPoint.Z);bool accepted=false;
                 Rid map=GetWorld3D().NavigationMap;
-                if(NavigationServer3D.MapGetIterationId(map)>0)
+                if(NavQuery.Ready(map))
                     for(int i=0;i<8;i++)
                     {
                         var candidate=wander.Candidate(home);var point=new Vector3(candidate.X,candidate.Y,candidate.Z);
-                        var nav=NavigationServer3D.MapGetClosestPoint(map,point);
-                        var path=NavigationServer3D.MapGetPath(map,NavigationServer3D.MapGetClosestPoint(map,GlobalPosition),nav,true);
+                        var nav=NavQuery.Floor(map,point);
+                        var path=NavQuery.Path(map,NavQuery.Floor(map,GlobalPosition),nav);
                         if(Math.Abs(nav.Y-SpawnPoint.Y)>2 || new Vector2(nav.X-SpawnPoint.X,nav.Z-SpawnPoint.Z).Length()>wander.Radius+.1f || path.Length==0 || path[^1].DistanceTo(nav)>1)continue;
                         wander.Accept(new System.Numerics.Vector3(nav.X,nav.Y,nav.Z));accepted=true;break;
                     }
@@ -505,16 +584,21 @@ public partial class Enemy : CharacterBody3D, IHittable
     {
         EnemyAttack a = _brain.CurrentAttack;
         if (_castFx != null)
+        {
             Conjuration.Release(_fxRoot,a,GlobalPosition,_lockedAim,CastHeight,Encounter!=null);
+            if (a.Signature == SpellForm.Lash && a.SpinSpeedFactor > 0)
+                Conjuration.Spin(this, new Color(a.AccentColor), a.Range, a.BurstCount * a.BurstInterval, _row.EyeHeight * .72f);
+        }
         CastsBySpell[a.SpellId]=CastsBySpell.GetValueOrDefault(a.SpellId)+1;
         ExpireCast();
+        if (a.IsMark) { PlaceMark(a, target); _salvo++; return; }
         if (Encounter != null && (a.WaveSpeed > 0 || a.ArcDegrees >= 360 && a.Shot == ShotArchetype.Burst))
             SpellMotion.Impact(_fxRoot, GlobalPosition + Vector3.Up*.15f, new Color(a.AccentColor), Math.Min(a.Range*.43f, 2.3f));
         if (a.IsHeal) { Heal(); return; }
         switch (a.Shot)
         {
             case ShotArchetype.Burst when a.WaveSpeed>0:
-                var wave=new EnemyGroundWave(this,a,_facing,()=>new Node3D[] { _player });_fxRoot.AddChild(wave);wave.GlobalPosition=GlobalPosition;PresentImpact(a.SpellId,GlobalPosition,Vector3.Up,true);break;
+                _salvo++;var wave=new EnemyGroundWave(this,a,_facing,()=>new Node3D[] { _player });_fxRoot.AddChild(wave);wave.GlobalPosition=GlobalPosition;PresentImpact(a.SpellId,GlobalPosition,Vector3.Up,true);break;
             case ShotArchetype.Burst when a.ArcDegrees >= 360f: Nova(a); break;
             case ShotArchetype.Burst: Swing(a, target); break;
             case ShotArchetype.Hitscan: Hitscan(a); break;
@@ -542,7 +626,7 @@ public partial class Enemy : CharacterBody3D, IHittable
         Vector3 flat = new(to.X, 0f, to.Z);
         float distance = flat.Length();
         float reach = a.Range + (target is PlayerBody ? 0.45f : 0.5f);
-        if (distance > reach) return;
+        if (distance > reach || Math.Abs(to.Y) > OtherFloor || !CanSee(target)) return;
         float angle = distance > 1e-3f ? Mathf.RadToDeg(_facing.AngleTo(flat / distance)) : 0f;
         if (angle > a.ArcDegrees * 0.5f) return;
         Vector3 dir = distance > 1e-3f ? flat / distance : _facing;
@@ -552,7 +636,7 @@ public partial class Enemy : CharacterBody3D, IHittable
 
     private void Nova(EnemyAttack a)
     {
-        if(a.Accent=="whirlwind" || a.SpinSpeedFactor>0)
+        if(a.Signature!=SpellForm.Lash && (a.Accent=="whirlwind" || a.SpinSpeedFactor>0))
         {
             var slash=new FpsSpellAccent{Energy=2};AddChild(slash);slash.Whirlwind(a.Range,new Color(a.AccentColor),a.BurstInterval);
             var source=Instantiate(a.SpellId,"impact",sound:false);if(source is not null){AddChild(source);source.Scale=Vector3.One*.7f;Expire(source,a.BurstInterval);}
@@ -599,10 +683,18 @@ public partial class Enemy : CharacterBody3D, IHittable
     {
         Vector3 start = Eye() + _facing * 0.5f - Vector3.Up * 0.2f;
         Vector3 aim = a.SweepDegrees == 0 ? Chest(target) : Eye() + _lockedAim;
+        if (a.LeadFactor > 0f && target is PlayerBody runner)
+        {
+            // DEC-094. A shot that leaves fire behind goes for the feet, so the miss burns the ground it denied.
+            Vector3 at = a.FieldSeconds > 0f ? target.GlobalPosition + Vector3.Up * .15f : Chest(target);
+            aim = ToGodot(Aim.Lead(ToCore(start), ToCore(at), runner.State.Velocity, a.ProjectileSpeed, a.LeadFactor));
+        }
+        int salvo = _salvo;
         float sweep = ProjectileFan.SweepRadians(_salvo++, a.BurstCount, a.SweepDegrees);
         int count = Math.Max(_fanCount,a.FanCount);
         float fan = _fanCount>1?_fanDegrees:a.FanDegrees;
-        _fanCount = 1; _fanDegrees = 0f;
+        if (_salvo >= Math.Max(1, a.BurstCount)) { _fanCount = 1; _fanDegrees = 0f; } // every salvo of a burst keeps the pattern's fan.
+        if (a.LaneSpacing > 0f) { LoosePack(a, count, salvo); return; }
         for (int i = 0; i < count; i++)
         {
             float yaw = ProjectileFan.YawRadians(i,count,fan) + sweep;
@@ -622,6 +714,59 @@ public partial class Enemy : CharacterBody3D, IHittable
                 Conjuration.Fly(projectile,a.Signature,new Color(a.AccentColor),needle?.55f:.38f+a.AccentRank*.19f,needle);
             if(a.Accent=="orb" && a.Signature!=SpellForm.Eclipse) {var accent=new FpsSpellAccent{Energy=1.55f};projectile.AddChild(accent);accent.Orb(Vector3.Zero,Vector3.Zero,new Color(a.AccentColor),a.AccentRank);}
             if(a.Accent=="bolt" && a.Signature==SpellForm.None) {var accent=new FpsSpellAccent{Energy=1.55f};projectile.AddChild(accent);accent.Bolt(new Color(a.AccentColor));}
+            ProjectilesLaunched++;
+        }
+    }
+
+    private static System.Numerics.Vector3 ToCore(Vector3 v) => new(v.X, v.Y, v.Z);
+    private static Vector3 ToGodot(System.Numerics.Vector3 v) => new(v.X, v.Y, v.Z);
+
+    /// <summary>The floor under a point, or null over a drop or behind a wall from here.</summary>
+    private Vector3? Footing(Vector3 from, Vector3 at)
+    {
+        var space = GetWorld3D().DirectSpaceState;
+        using var across = PhysicsRayQueryParameters3D.Create(from + Vector3.Up * .8f, at + Vector3.Up * .8f, RegionScene.WorldLayer | RegionScene.TerrainLayer);
+        if (space.IntersectRay(across).Count > 0) return null;
+        using var down = PhysicsRayQueryParameters3D.Create(at + Vector3.Up * .8f, at + Vector3.Down * 3f, RegionScene.WorldLayer | RegionScene.TerrainLayer);
+        var floor = space.IntersectRay(down);
+        return floor.Count > 0 ? (Vector3)floor["position"] : null;
+    }
+
+    private void PlaceMark(EnemyAttack a, Node3D target)
+    {
+        Vector3 feet = target.GlobalPosition;
+        Vector3 at = target is PlayerBody runner ? ToGodot(Aim.Mark(ToCore(feet), runner.State.Velocity, a.MarkSeconds, a.LeadFactor)) : feet;
+        // A lead that would leave the room falls back to the feet, and an airborne player is marked on the floor below.
+        Vector3 floor = Footing(feet, at) ?? Footing(feet, feet) ?? feet;
+        var mark = new EnemyMark(this, a, _player);
+        _fxRoot.AddChild(mark);
+        mark.GlobalPosition = floor;
+        mark.ResetPhysicsInterpolation();
+        MarksPlaced++;
+    }
+
+    // DEC-095. The rank is anchored on the line locked at the tell. Hounds never start inside a wall.
+    private Vector3 PackHeading => _lockedAim with { Y = 0 } is var flat && flat.LengthSquared() > .01f ? flat.Normalized() : _facing;
+    private IEnumerable<Vector3> Lanes(EnemyAttack a, int count, int rank)
+    {
+        Vector3 ahead = PackHeading, side = ahead.Cross(Vector3.Up);
+        for (int i = 0; i < count; i++)
+            if (Footing(GlobalPosition, GlobalPosition + ahead * 1.3f + side * ProjectileFan.LaneOffset(i, count, a.LaneSpacing, rank)) is { } start)
+                yield return start;
+    }
+
+    private void LoosePack(EnemyAttack a, int count, int rank)
+    {
+        var tint = new Color(a.AccentColor);
+        foreach (Vector3 start in Lanes(a, count, rank))
+        {
+            var runner = new EnemyProjectile(this, a, start, PackHeading * a.ProjectileSpeed) { Name = $"{_row.Id}_hound" };
+            _fxRoot.AddChild(runner);
+            // The first rank has already risen during the tell. The second forms on the run.
+            if (SpectralHound.Raise(_visuals, tint, 1.2f, rank == 0 ? .02f : .22f, "Run", 1.35f, stream: .36f) is { } hound) runner.Carry(hound);
+            var wake = new Node3D { Position = Vector3.Up * .55f };
+            runner.AddChild(wake);
+            SpellMotion.Wake(wake, tint, 1.05f);
             ProjectilesLaunched++;
         }
     }
@@ -674,7 +819,7 @@ public partial class Enemy : CharacterBody3D, IHittable
         }
         bool wasIdle = _brain.State == BrainState.Idle;
         static System.Numerics.Vector3 V(Vector3 v)=>new(v.X,v.Y,v.Z);
-        bool physical=hit.Mode?.FireSoundKitId is 1148 or 1146 && hit.Archetype is ShotArchetype.Hitscan or ShotArchetype.Bolt or ShotArchetype.Pierce;
+        bool physical=hit.Mode?.Physical==true && !hit.Splash && hit.Archetype is ShotArchetype.Hitscan or ShotArchetype.Bolt or ShotArchetype.Pierce or ShotArchetype.Rocket;
         float damage=Headshot.Damage(hit.Damage,V(hit.Point),V(hit.Direction),V(HeadCenter),_row.HeadRadius,physical,hit.HeadContact);
         if(damage>hit.Damage && hit.Damage>0){HeadshotHits++;HeadshotLanded?.Invoke(this);}
         bool died = _brain.Hit(damage, hit.Archetype, hit.AttackerId);
@@ -792,13 +937,15 @@ public partial class Enemy : CharacterBody3D, IHittable
         if (cast is null && attack.Signature==SpellForm.None && attack.Accent is null && attack.WaveSpeed<=0 && Encounter == null) return;
         cast??=new Node3D();
         cast.Scale = Vector3.One * 0.6f;
+        if (attack.CueSoundKitId > 0) Cue?.Invoke(this, attack.CueSoundKitId);
+        if (attack.Signature is SpellForm.Pack or SpellForm.Howl) RaiseKennel(attack);
         AddChild(cast);
         cast.Position = Vector3.Up * (_row.EyeHeight - 0.3f) + _facing * 0.3f;
         _castFx = cast;
         Conjuration.Cast(cast,attack,GlobalPosition,_lockedAim,CastHeight,Encounter != null);
         if (attack.Signature==SpellForm.None && (Encounter != null || attack.IsProjectile))
             SpellMotion.Gather(cast, Vector3.Zero, new Color(attack.AccentColor), attack.TellSeconds, Encounter == null ? .72f : 1.6f);
-        if (Encounter != null && attack.ArcDegrees >= 360 && attack.WaveSpeed <= 0 &&
+        if (Encounter != null && attack.ArcDegrees >= 360 && attack.WaveSpeed <= 0 && !attack.IsMark &&
             attack.Shot == ShotArchetype.Burst && attack.Range > 2)
         {
             var footprint=SpellMotion.Ground(cast,new Color(attack.AccentColor),attack.Range/.6f,attack.TellSeconds,true);
@@ -808,8 +955,31 @@ public partial class Enemy : CharacterBody3D, IHittable
         if(attack.WaveSpeed>0) {var front=new FpsSpellAccent{Energy=3};cast.AddChild(front);front.GroundFront(attack.ArcDegrees,new Color(attack.AccentColor),attack.ParticleRing);front.Position=Vector3.Down*(_row.EyeHeight-.3f)/.6f;front.Rotation=new Vector3(0,MathF.Atan2(-_facing.X,-_facing.Z),0);front.Scale=Vector3.One*3;}
     }
 
+    /// <summary>The master of the pack rears behind him, and the first rank rises in the very lanes it will run.</summary>
+    private void RaiseKennel(EnemyAttack a)
+    {
+        var tint = new Color(a.AccentColor);
+        var kennel = new Node3D { Name = "Kennel" };
+        _fxRoot.AddChild(kennel);
+        _compositionFx = kennel;
+        Basis heading = Basis.LookingAt(PackHeading, Vector3.Up);
+        if (SpectralHound.Raise(_visuals, tint, 3.1f, a.TellSeconds * .6f, "Stand") is { } alpha)
+        {
+            kennel.AddChild(alpha);
+            alpha.GlobalTransform = new Transform3D(heading, GlobalPosition - PackHeading * 1.7f + Vector3.Up * .25f);
+            var strike = GetTree().CreateTimer(Math.Max(.05f, a.TellSeconds - .42f));
+            strike.Timeout += () => { if (GodotObject.IsInstanceValid(alpha)) alpha.Act("AttackUnarmed"); };
+        }
+        if (a.LaneSpacing <= 0f) return;
+        foreach (Vector3 start in Lanes(a, Math.Max(_fanCount, a.FanCount), 0))
+            if (SpectralHound.Raise(_visuals, tint, 1.2f, a.TellSeconds * .7f, "Stand") is { } hound)
+            { kennel.AddChild(hound); hound.GlobalTransform = new Transform3D(heading, start); }
+    }
+
     private void ExpireCast()
     {
+        if (_compositionFx is not null && GodotObject.IsInstanceValid(_compositionFx) && _compositionFx.IsInsideTree() && !_compositionFx.IsQueuedForDeletion())
+            foreach (SpectralHound alpha in _compositionFx.GetChildren().OfType<SpectralHound>().Take(1)) alpha.Dissolve(_fxRoot, .45f);
         if(_compositionFx is not null && GodotObject.IsInstanceValid(_compositionFx))_compositionFx.QueueFree();
         _compositionFx=null;
         if (_castFx is not null && GodotObject.IsInstanceValid(_castFx)) _castFx.QueueFree();

@@ -15,7 +15,7 @@ namespace Fps.Client.World;
 /// </summary>
 public sealed class EpisodeStage
 {
-    private readonly Episode _episode;
+    private Episode _episode;
     private readonly EnemyRoster _roster;
     private readonly RegionCoords _coords;
     private readonly Dictionary<int, JsonObject> _spawns = new();
@@ -29,12 +29,19 @@ public sealed class EpisodeStage
     private readonly Dictionary<string, List<(Room room, RoomSpawn spawn)>> _closets = new();
     private readonly Dictionary<string, List<(Room room, RoomSpawn spawn)>> _released = new();
 
-    public EpisodeStage(Episode episode, EnemyRoster roster, RegionCoords coords, string repo)
+    /// <summary>DEC-106. Spawns come forward at this distance, and no more than a few in one look so a camp never arrives in one frame.</summary>
+    public float PopulateYards { get; init; } = 85;
+    public int PopulateAtOnce { get; init; } = int.MaxValue;
+    /// <summary>Source spawns already killed in this run; they are not staged again.</summary>
+    public Func<int, bool>? Gone { get; init; }
+
+    public EpisodeStage(Episode episode, EnemyRoster roster, RegionCoords coords, string repo, string snapshot = "vmangos/brd", string extra = "game/summons.json")
     {
         _episode = episode;
         _roster = roster;
         _coords = coords;
-        foreach (string path in new[] { "vmangos/brd/spawns.json", "game/summons.json" })
+        foreach (string path in new[] { $"{snapshot}/spawns.json", extra })
+        if (File.Exists(Path.Combine(repo, "data", path)))
         foreach (JsonNode? n in JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "data", path)))!.AsArray())
         {
             var o = n!.AsObject();
@@ -42,8 +49,9 @@ public sealed class EpisodeStage
             _spawns[guid] = o;
             _entries[guid] = o["entry"]?.GetValue<int>() ?? 0;
         }
-        foreach (JsonNode? n in JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "data", "vmangos", "brd", "objects.json")))!.AsArray()) _objects[n!["guid"]!.GetValue<int>()] = n.AsObject();
-        _movement=JsonNode.Parse(File.ReadAllText(Path.Combine(repo,"data","vmangos","brd","movement.json")))!.AsObject();
+        foreach (JsonNode? n in JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "data", snapshot, "objects.json")))!.AsArray()) _objects[n!["guid"]!.GetValue<int>()] = n.AsObject();
+        _movement=JsonNode.Parse(File.ReadAllText(Path.Combine(repo,"data",snapshot,"movement.json")))!.AsObject();
+        _episode = episode.Filled(_spawns.Values.Select(o => new Episode.SpawnPoint(o["guid"]!.GetValue<int>(), o["entry"]?.GetValue<int>() ?? 0, (float)o["x"]!.GetValue<double>(), (float)o["y"]!.GetValue<double>())));
     }
 
     /// <summary>DEC-063: source idle motion, never a roster-wide invented patrol.</summary>
@@ -96,6 +104,9 @@ public sealed class EpisodeStage
     public Vector3 SpawnPosition(int guid) => Position(_spawns[guid]);
     public Vector3 WorldToRegion(float[] wow) => _coords.FromWorld(wow[0], wow[1], wow[2]);
 
+    /// <summary>Every source standing place of the snapshot, in region space.</summary>
+    public IEnumerable<Vector3> SpawnPlaces() => _spawns.Values.Select(Position);
+    public JsonObject? Spawn(int guid) => _spawns.GetValueOrDefault(guid);
     public JsonObject? SpawnOfEntry(int entry) => _spawns.Values.FirstOrDefault(o => o["entry"]?.GetValue<int>() == entry);
 
     /// <summary>The roster row a room spawn stands as (ENEMY-01: the spawn's own creature), or null with a printed reason.</summary>
@@ -116,6 +127,7 @@ public sealed class EpisodeStage
             foreach (RoomSpawn s in room.Spawns)
             {
                 if (s.Closet is not null) { if (!_closets.TryGetValue(s.Closet, out var list)) _closets[s.Closet] = list = new(); list.Add((room, s)); continue; }
+                if (Gone?.Invoke(s.Guid) == true) { seed++; continue; }
                 if (!_spawns.TryGetValue(s.Guid, out JsonObject? o) || RowOf(room, s) is not { } row) continue;
                 row = row with { DisplayIds = new[] { o["model"]!.GetValue<int>() }, SourceEquipmentId = o["equipment_id"]?.GetValue<int>() };
                 Vector3 feet = Position(o) + Vector3.Up * .2f;
@@ -155,11 +167,41 @@ public sealed class EpisodeStage
     private readonly Dictionary<int, (EnemyRow row, Vector3 feet, float yaw, int seed)> _distant = new();
     public void Populate(Vector3 player, Func<EnemyRow, Vector3, float, int, Enemy> spawn)
     {
-        foreach (var (guid, actor) in _distant)
+        var near = _distant.Where(d => !SourceEnemies.ContainsKey(d.Key) && player.DistanceSquaredTo(d.Value.feet) <= PopulateYards * PopulateYards);
+        if (PopulateAtOnce != int.MaxValue) near = near.OrderBy(d => player.DistanceSquaredTo(d.Value.feet)).Take(PopulateAtOnce);
+        foreach (var (guid, actor) in near.ToArray()) TrackSource(guid, spawn(actor.row, actor.feet, actor.yaw, actor.seed));
+    }
+
+    /// <summary>Spawns this project placed itself (data/campaign/*-spawns.json) are numbered from here; everything below is the world's own.</summary>
+    private const int Authored = 9_000_000;
+    /// <summary>DEC-107. Who stands where nobody can walk to, on roofs, upper floors and in cellars, would draw the guide to a wall and
+    /// could leave a count short. The world's own are left out (ENEMY-01: they are never moved); our own go to the nearest place within
+    /// reach. Returns both numbers.</summary>
+    public (int Left, int Moved) SettleStranded(Func<Vector3, bool> reached, Func<Vector3, Vector3> nearest)
+    {
+        int left = 0, moved = 0;
+        foreach (var (guid, d) in _distant.Where(d => !reached(d.Value.feet)).ToArray())
         {
-            if (SourceEnemies.ContainsKey(guid) || player.DistanceSquaredTo(actor.feet) > 85 * 85) continue;
-            TrackSource(guid, spawn(actor.row, actor.feet, actor.yaw, actor.seed));
+            Vector3 at = nearest(d.feet);
+            if (guid >= Authored && at.DistanceTo(d.feet) < 30) { _distant[guid] = d with { feet = at + Vector3.Up * .2f }; moved++; }
+            else { _distant.Remove(guid); left++; GD.Print($"[zone] nobody can walk to {d.row.Id} {guid} at {_coords.ToWorld(d.feet)}; left out"); }
         }
+        return (left, moved);
+    }
+
+    /// <summary>One of every kind still to come forward: each look with each set of arms.</summary>
+    public IEnumerable<EnemyRow> Kinds() => _distant.Values.Select(d => d.row).DistinctBy(r => (r.DisplayIds[0], r.SourceEquipmentId, r.Entry));
+
+    /// <summary>The nearest spawn of these creatures still to be fought, standing or yet to come forward (the objective's guide).</summary>
+    public Vector3? Nearest(int[] entries, Vector3 from, Func<int, bool> dead, Vector3 place = default, float within = 0)
+    {
+        Vector3? best = null; float least = float.MaxValue;
+        void Try(Vector3 at, Vector3 post) { if (within > 0 && new Vector2(post.X - place.X, post.Z - place.Z).Length() > within) return; float d = at.DistanceSquaredTo(from); if (d < least) { least = d; best = at; } }
+        foreach (var enemy in SourceEnemies.Values)
+            if (GodotObject.IsInstanceValid(enemy) && !enemy.Dead && entries.Contains(enemy.Row.Entry)) Try(enemy.GlobalPosition, enemy.SpawnPoint);
+        foreach (var (guid, actor) in _distant)
+            if (!SourceEnemies.ContainsKey(guid) && !dead(guid) && entries.Contains(actor.row.Entry)) Try(actor.feet, actor.feet);
+        return best;
     }
 
     public string[] Released => _released.Keys.ToArray();

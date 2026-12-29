@@ -87,7 +87,9 @@ public partial class RegionScene : Node3D, IWorldGround
         Bounds = new Aabb(new Vector3(minX, minY, minZ), new Vector3(maxX - minX, maxY - minY, maxZ - minZ));
 
         // FPS fork: a global-WMO region has no terrain block; the WMO's collision is the floor.
+        long at = System.Diagnostics.Stopwatch.GetTimestamp();
         if (region["terrain"]?.AsObject() is { } terrain) LoadTerrain(pack, terrain);
+        TerrainMs += System.Diagnostics.Stopwatch.GetElapsedTime(at).TotalMilliseconds;
         IsGlobalWmo = region["globalWmo"]?.GetValue<bool>() ?? false;
         if (region["spawn"]?.AsObject() is { } spawn)
         {
@@ -191,7 +193,10 @@ public partial class RegionScene : Node3D, IWorldGround
     {
         string terrainAssetId = terrain["assetId"]?.GetValue<string>()
             ?? throw new InvalidDataException("Terrain block has no assetId.");
-        Node3D terrainScene = PackGltf.LoadScene(pack.PathOf(terrainAssetId), pack.Root,cache:false);
+        long read = System.Diagnostics.Stopwatch.GetTimestamp();
+        var direct = Prototypes is null ? null : TerrainMeshes.Read(pack.PathOf(terrainAssetId), (terrain["materials"]?.AsArray() ?? new JsonArray()).Select(m => m!["name"]!.GetValue<string>()).ToHashSet());
+        Node3D terrainScene = direct is not null ? new Node3D { Name = "Ground" } : PackGltf.LoadScene(pack.PathOf(terrainAssetId), pack.Root,cache:false);
+        GltfMs += System.Diagnostics.Stopwatch.GetElapsedTime(read).TotalMilliseconds;
         Terrain.AddChild(terrainScene);
 
         _splatShader ??= GD.Load<Shader>(TerrainShaderPath)
@@ -239,6 +244,20 @@ public partial class RegionScene : Node3D, IWorldGround
         }
 
         int chunks = 0;
+        if (direct is not null)
+        {
+            foreach (var chunk in direct)
+            {
+                var node = new MeshInstance3D { Mesh = chunk.Mesh, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+                node.SetSurfaceOverrideMaterial(0, materials[chunk.Material]);
+                var body = new StaticBody3D { CollisionLayer = TerrainLayer, CollisionMask = 0 };
+                body.AddChild(new CollisionShape3D { Shape = new ConcavePolygonShape3D { Data = chunk.Faces } });
+                node.AddChild(body);
+                terrainScene.AddChild(node);
+            }
+            ChunkCount = direct.Count;
+            return;
+        }
         foreach (MeshInstance3D meshInstance in PackGltf.FindNodes<MeshInstance3D>(terrainScene))
         {
             Mesh? mesh = meshInstance.Mesh;
@@ -250,22 +269,43 @@ public partial class RegionScene : Node3D, IWorldGround
                     meshInstance.SetSurfaceOverrideMaterial(surface, splat);
             }
 
-            var transform=Transform3D.Identity;for(Node3D? n=meshInstance;n is not null&&n!=this;n=n.GetParent() as Node3D)transform=n.Transform*transform;
-            var faces=mesh.GetFaces().Select(v=>transform*v).ToArray();if(faces.Length>0){var bounds=new Aabb(faces[0],Vector3.Zero);foreach(var v in faces)bounds=bounds.Expand(v);SurfaceChunks.Add((bounds,faces));}
+            long collide = System.Diagnostics.Stopwatch.GetTimestamp();
+            if(Prototypes is null){var transform=Transform3D.Identity;for(Node3D? n=meshInstance;n is not null&&n!=this;n=n.GetParent() as Node3D)transform=n.Transform*transform;
+            var faces=mesh.GetFaces().Select(v=>transform*v).ToArray();if(faces.Length>0){var bounds=new Aabb(faces[0],Vector3.Zero);foreach(var v in faces)bounds=bounds.Expand(v);SurfaceChunks.Add((bounds,faces));}}
             meshInstance.CreateTrimeshCollision();
             foreach (StaticBody3D body in meshInstance.GetChildren().OfType<StaticBody3D>())
             {
                 body.CollisionLayer = TerrainLayer;
                 body.CollisionMask = 0;
             }
+            CollideMs += System.Diagnostics.Stopwatch.GetElapsedTime(collide).TotalMilliseconds;
             chunks++;
         }
         ChunkCount = chunks;
     }
 
+    /// <summary>FPS fork (DEC-106): placements already standing in a neighbouring tile. A map object on a seam is listed by
+    /// every tile it touches; the first tile loaded keeps it.</summary>
+    public HashSet<string>? Resident { get; init; }
+    /// <summary>FPS fork: models (by the end of their asset id) this chapter leaves out, with everything standing in them.</summary>
+    public string[] Without { get; init; } = [];
+    /// <summary>FPS fork: models imported once for every tile of a zone; the owner frees them.</summary>
+    public Dictionary<string, Node3D>? Prototypes { get; init; }
+    /// <summary>FPS fork: where a zone's load time goes.</summary>
+    public static double TerrainMs, GltfMs, ImportMs, CollideMs;
     private void LoadPlacements(RegionPack pack, JsonArray placements)
     {
         int placed = 0;
+        var mine = new HashSet<string>();
+        bool Elsewhere(string kind, long? id, long? parent)
+        {
+            if (Resident is null || id is null) return false;
+            string key = parent is null ? $"{kind}:{id}" : $"wmo:{parent}";
+            if (mine.Contains(key)) return parent is null && kind != "wmo";
+            lock (Resident) if (!Resident.Add(key)) return true;
+            mine.Add(key);
+            return false;
+        }
         foreach (JsonNode? node in placements)
         {
             _loadCancellation.ThrowIfCancellationRequested();
@@ -273,6 +313,9 @@ public partial class RegionScene : Node3D, IWorldGround
             string kind = placement["kind"]?.GetValue<string>() ?? "doodad";
             string assetId = placement["assetId"]?.GetValue<string>() ?? string.Empty;
             if (assetId.Length == 0 || !pack.Has(assetId)) continue;
+            if (Without.Any(w => assetId.EndsWith(w, StringComparison.OrdinalIgnoreCase))) { if (placement["uniqueId"] is not null) mine.Add($"left:{placement["uniqueId"]}"); continue; }
+            if (placement["parentUniqueId"] is { } leftWith && mine.Contains($"left:{leftWith}")) continue;
+            if (Elsewhere(kind, placement["uniqueId"]?.GetValue<long>(), placement["parentUniqueId"]?.GetValue<long>())) continue;
 
             Node3D instance = Instantiate(pack, assetId);
             Vector3 position = ReadVector3(placement["position"]);
@@ -333,22 +376,25 @@ public partial class RegionScene : Node3D, IWorldGround
         if (!pack.Has(collisionAssetId)) return null;
 
         string key=pack.ObjectRoot+"/"+pack.Find(collisionAssetId)!.Sha256;
-        if(SharedShapes.TryGetValue(key,out var reference)&&reference.TryGetTarget(out var cached)&&GodotObject.IsInstanceValid(cached))return cached;
+        lock(SharedShapes)if(SharedShapes.TryGetValue(key,out var reference)&&reference.TryGetTarget(out var cached)&&GodotObject.IsInstanceValid(cached))return cached;
         var faces=CollisionMeshReader.Read(pack.PathOf(collisionAssetId));
         if(faces.Length<3)return null;
         var shape = new ConcavePolygonShape3D();
-        shape.SetFaces(faces);SharedShapes[key]=new WeakReference<ConcavePolygonShape3D>(shape);
-        if(SharedShapes.Count>256)foreach(var old in SharedShapes.Where(p=>!p.Value.TryGetTarget(out _)).Select(p=>p.Key).ToArray())SharedShapes.Remove(old);
+        shape.SetFaces(faces);lock(SharedShapes){SharedShapes[key]=new WeakReference<ConcavePolygonShape3D>(shape);
+        if(SharedShapes.Count>256)foreach(var old in SharedShapes.Where(p=>!p.Value.TryGetTarget(out _)).Select(p=>p.Key).ToArray())SharedShapes.Remove(old);}
         return shape;
     }
 
     private Node3D Instantiate(RegionPack pack, string assetId)
     {
-        if (!_prototypes.TryGetValue(assetId, out Node3D? prototype))
+        var known = Prototypes ?? _prototypes;
+        if (!known.TryGetValue(assetId, out Node3D? prototype))
         {
-            prototype = PackGltf.LoadScene(pack.PathOf(assetId), pack.ObjectRoot);
+            long at = System.Diagnostics.Stopwatch.GetTimestamp();
+            prototype = PackGltf.LoadScene(pack.PathOf(assetId), pack.ObjectRoot, cache: Prototypes is null);
             BindExternalTextures(pack, prototype);
-            _prototypes[assetId] = prototype;
+            ImportMs += System.Diagnostics.Stopwatch.GetElapsedTime(at).TotalMilliseconds;
+            known[assetId] = prototype;
         }
         return (Node3D)prototype.Duplicate();
     }

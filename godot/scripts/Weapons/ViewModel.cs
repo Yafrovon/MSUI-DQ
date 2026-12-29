@@ -25,6 +25,7 @@ public partial class ViewModel : SubViewportContainer
     private SubViewport _viewport = null!;
     private Camera3D _camera = null!;
     private Node3D _pivot = null!;
+    private Node3D? _flame;
     private Node3D? _model;
     private Vector3 _restOffset = new(0.36f, -0.30f, -0.62f);
     private Vector3 _swayOffset;
@@ -37,6 +38,8 @@ public partial class ViewModel : SubViewportContainer
     private float _bobAmount;
     private float _kick, _swing;
     private bool _heavySwing;
+    /// <summary>A fixture holds one moment of a swing (0 start, 1 end) so the arc can be judged frame by frame.</summary>
+    public float? HeldSwing { get; set; }
     private float _raise;
     private string? _weaponId;
     private string _family = "";
@@ -101,9 +104,11 @@ public partial class ViewModel : SubViewportContainer
 
     /// <summary>Swap the held model. Family decides the pose: bows stand, guns and wands point forward, staves lean.
     /// Offsets are in camera space at the 60° view FOV: +X right, +Y up, −Z forward (WEAP-09: lower-right, oversized).</summary>
-    public void SetWeapon(string weaponId, string family, Node3D? model, float scale)
+    public void SetWeapon(string weaponId, string family, Node3D? model, float scale, Color? glow = null)
     {
         _model?.QueueFree();
+        _flame?.QueueFree();
+        _flame = null;
         _string = null;
         _quarrel = null;
         _releaseAge = 1;
@@ -142,6 +147,13 @@ public partial class ViewModel : SubViewportContainer
         // The baked item GLBs lie along +X with the business end at +X (see the class note); the bow's tip is its top.
         Vector3 tip = any ? new Vector3(bounds.End.X, family == "bow" ? bounds.GetCenter().Y : bounds.GetCenter().Y, bounds.GetCenter().Z) : new Vector3(0.6f, 0f, 0f);
         _muzzleLocal = model.Transform * tip;
+        if (glow is { } tint)
+        {
+            // DEC-100. The source torch and Flame Wrath burn. The wake's strands trail along +Z, so turn +Z up.
+            _flame = new Node3D { Name = "Flame", Position = model.Transform * (tip - Vector3.Right * bounds.Size.X * .07f), Rotation = new Vector3(-Mathf.Pi / 2f, 0f, 0f) };
+            _pivot.AddChild(_flame);
+            SpellMotion.Wake(_flame, tint, .11f);
+        }
         if (limbPoints.Count > 0)
         {
             // WEAP-09/11. Endpoints follow the actual limb tips of the seeded source item.
@@ -164,10 +176,11 @@ public partial class ViewModel : SubViewportContainer
     {
         if (family == "bow")
         {
-            // The bow's plane is its local XY (string toward +Y, back toward −Y). Stand it up (+X → +Y), turn its
-            // back into the scene with a 25° cant so the limbs' profile still reads, then lean the top toward the centre.
+            // DEC-097. Measured on the source models: limb tips at local Y +.28, grip near 0, so the string side is +Y and
+            // the back is −Y. Stand it up (+X → +Y), then turn it until the string is on the archer's side and the back
+            // points into the scene. 90° would be dead ahead; a little past it aims in at the reticle and shows the profile.
             Basis upright = new(Vector3.Back, Mathf.DegToRad(90f));
-            Basis cant = new(Vector3.Up, Mathf.DegToRad(-54f)); // mirrored after Nico's third note: the back faces the other way
+            Basis cant = new(Vector3.Up, Mathf.DegToRad(108f));
             Basis lean = new(Vector3.Back, Mathf.DegToRad(14f));
             return (lean * cant * upright, new Vector3(0.48f, -0.53f, -1.07f)); // dropped so the grip sits off the bottom edge
         }
@@ -217,6 +230,38 @@ public partial class ViewModel : SubViewportContainer
             _string.SurfaceAddVertex(point+width);
         }
         _string.SurfaceEnd();
+    }
+
+    /// <summary>DEC-097. The great axe cuts right to left: a short cock over the right shoulder, one level sweep with the
+    /// edge leading, out past the left of the view, and back up from its own corner. It never plays the cut in reverse.</summary>
+    private void AxeSwing(float u)
+    {
+        const float cocked = .11f, through = .5f, gone = .62f;
+        // Offsets from the rest pose: position (camera space), then pitch, yaw and roll.
+        Vector3 cockAt = new(.10f, _heavySwing ? .30f : .18f, .10f), cockTurn = new(-.10f, -.62f, -.30f);
+        Vector3 endAt = new(-1.02f, _heavySwing ? -.12f : .17f, -.02f), endTurn = new(_heavySwing ? -.72f : -.46f, 1.62f, .30f);
+        Vector3 at, turn;
+        if (u < cocked)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, u / cocked);
+            at = cockAt * k; turn = cockTurn * k;
+        }
+        else if (u < gone)
+        {
+            float k = Mathf.Clamp((u - cocked) / (through - cocked), 0f, 1.25f);
+            float cut = k * k * (3f - 2f * Math.Min(1f, k)); // fast through the middle
+            at = cockAt.Lerp(endAt, cut);
+            at.Z -= .30f * Mathf.Sin(Mathf.Pi * Math.Min(1f, k)); // the arms reach out at the centre of the arc
+            at.Y += .10f * Mathf.Sin(Mathf.Pi * Math.Min(1f, k));
+            turn = cockTurn.Lerp(endTurn, cut);
+        }
+        else
+        {
+            float k = Mathf.SmoothStep(0f, 1f, (u - gone) / (1f - gone));
+            at = new Vector3(.12f, -.85f, .05f) * (1f - k); turn = new Vector3(.25f, -.15f, 0f) * (1f - k);
+        }
+        _pivot.Position += at;
+        _pivot.Rotation += turn;
     }
 
     public void Kick(float strength, bool secondary = false)
@@ -275,9 +320,15 @@ public partial class ViewModel : SubViewportContainer
         float tilt = _family switch { "bow" => -.18f, "staff" => .14f, "wand" => -.1f, _ => 0 };
         _pivot.Rotation = new Vector3(_swayPitch + _kick * .25f, _swayYaw,
             MathF.Sin(_bobPhase) * .01f * _bobAmount + tilt * _kick);
-        if (_swing > 0)
+        if (HeldSwing is { } held) _swing = Mathf.Clamp(1f - held, .0001f, 1f);
+        if (_swing > 0 && _family == "axe")
         {
-            _swing = Math.Max(0, _swing - dt / (_family == "axe" ? .61f : .36f));
+            if (HeldSwing is null) _swing = Math.Max(0, _swing - dt / (_heavySwing ? .74f : .61f));
+            AxeSwing(1f - _swing);
+        }
+        else if (_swing > 0)
+        {
+            _swing = Math.Max(0, _swing - dt / .36f);
             float arc = Mathf.Sin(Mathf.Pi * (1 - _swing)) * Mathf.Sqrt(_swing) * 1.34f;
             bool thrust = _heavySwing && _family == "sword";
             _pivot.Position += new Vector3(thrust ? -.25f : -.75f, .07f, thrust ? -.55f : -.16f) * arc;

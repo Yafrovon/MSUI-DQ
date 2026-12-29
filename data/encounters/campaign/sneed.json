@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "key": "sneed",
+  "name": "Sneed's Shredder",
+  "primaryEntry": 642,
+  "displayIds": [
+    1269
+  ],
+  "health": 2000,
+  "speedFactor": 0.58,
+  "detectionRange": 0,
+  "capsuleRadius": 0.9,
+  "capsuleHeight": 2.8,
+  "eyeHeight": 2.1,
+  "source": {
+    "script": "spell list 6420: Terrify 7399, Distracting Pain 3603",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 3603,
+    "clip": "Attack1H",
+    "tellSeconds": 0.7,
+    "damage": 26,
+    "range": 2.9,
+    "arcDegrees": 120,
+    "cadenceSeconds": 1.6
+  },
+  "patterns": [
+    {
+      "id": "saw",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 3603,
+        "clip": "Attack1H",
+        "tellSeconds": 0.9,
+        "damage": 9,
+        "range": 5.2,
+        "arcDegrees": 360,
+        "burstCount": 8,
+        "burstInterval": 0.35,
+        "spinSpeedFactor": 0.4,
+        "accentColor": "#ffe08a",
+        "signature": "Lash"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 3
+    },
+    {
+      "id": "timber",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 3603,
+        "clip": "Attack1H",
+        "tellSeconds": 1.1,
+        "damage": 18,
+        "range": 44,
+        "projectileSpeed": 16,
+        "laneSpacing": 3.4,
+        "projectileRadius": 0.75,
+        "groundHugging": true,
+        "groundOnly": true,
+        "burstCount": 3,
+        "burstInterval": 0.95,
+        "accentColor": "#d8a060",
+        "signature": "Pack"
+      },
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 1.5
+    },
+    {
+      "id": "terrify",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 7399,
+        "clip": "Attack1H",
+        "tellSeconds": 1.0,
+        "damage": 18,
+        "range": 24,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 11,
+        "burstCount": 2,
+        "burstInterval": 0.95,
+        "accentColor": "#ff8a4a",
+        "signature": "Howl"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 5
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "timber"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "timber",
+        "saw"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "timber",
+        "saw",
+        "terrify"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1.25
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "arrows-large"
+  ]
+}

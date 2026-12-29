@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "key": "patchwork-terror",
+  "name": "Patchwork Terror",
+  "primaryEntry": 16382,
+  "displayIds": [
+    14701
+  ],
+  "health": 3000,
+  "speedFactor": 0.66,
+  "detectionRange": 0,
+  "capsuleRadius": 1.1,
+  "capsuleHeight": 3.4,
+  "eyeHeight": 2.5,
+  "source": {
+    "script": "vmangos scourge_invasion.cpp (1.11 Scourge Invasion)",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 28315,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.75,
+    "damage": 32,
+    "range": 3.2,
+    "arcDegrees": 150,
+    "cadenceSeconds": 1.6
+  },
+  "patterns": [
+    {
+      "id": "hook",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 28315,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.9,
+        "damage": 28,
+        "range": 40,
+        "dashSpeedFactor": 2.6,
+        "dashSeconds": 1.0,
+        "playerEffect": "Push",
+        "pushSpeed": 13,
+        "accentColor": "#ffcf7a"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 2
+    },
+    {
+      "id": "bile",
+      "attack": {
+        "archetype": "Lob",
+        "spellId": 28311,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.9,
+        "damage": 24,
+        "range": 55,
+        "projectileSpeed": 15,
+        "splashRadius": 3.2,
+        "splashDamage": 17,
+        "burstCount": 4,
+        "burstInterval": 0.45,
+        "accent": "orb",
+        "accentColor": "#9ade3a",
+        "accentRank": 1,
+        "signature": "Serpent",
+        "fieldRadius": 3.2,
+        "fieldSeconds": 6,
+        "fieldDamagePerSecond": 9
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 4
+    },
+    {
+      "id": "stitches",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 28315,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 1.0,
+        "damage": 22,
+        "range": 28,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 11,
+        "burstCount": 3,
+        "burstInterval": 0.95,
+        "accentColor": "#b8e86a",
+        "signature": "Hammer"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 6
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "hook"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "hook",
+        "bile"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "hook",
+        "bile",
+        "stitches"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1.2
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "shot-large"
+  ]
+}

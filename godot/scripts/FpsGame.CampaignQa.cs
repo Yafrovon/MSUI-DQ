@@ -7,6 +7,7 @@ namespace Fps.Client;
 
 public partial class FpsGame
 {
+    private bool _doorsChanged;
     private async void StartCampaignQa()
     {
         string root = QaRoot("campaign-qa");
@@ -19,6 +20,21 @@ public partial class FpsGame
             for (int retry=0; retry<600 && NavigationServer3D.MapGetClosestPoint(GetWorld3D().NavigationMap,_body.GlobalPosition).DistanceTo(_body.GlobalPosition)>3; retry++)
                 await ToSignal(GetTree(),SceneTree.SignalName.PhysicsFrame);
             var start = _body.GlobalPosition;
+            // DEC-093. Measure the building first with every door ignored; the locks are proven boss by boss below.
+            async Task Doorways(bool ignore)
+            {
+                _doorways!.IgnoreDoors = ignore;
+                var map = GetWorld3D().NavigationMap;
+                uint before = NavigationServer3D.MapGetIterationId(map);
+                ulong began = Time.GetTicksMsec();
+                _doorsChanged |= _doorways.Refresh(_run!.HasKey);
+                if (_doorsChanged)
+                    for (int i=0;i<600 && NavigationServer3D.MapGetIterationId(map)==before;i++) await ToSignal(GetTree(),SceneTree.SignalName.PhysicsFrame);
+                if (_doorsChanged) GD.Print($"[campaign-qa] navigation rebuilt in {Time.GetTicksMsec()-began} ms");
+                _doorsChanged = false;
+                for (int i=0;i<3;i++) await ToSignal(GetTree(),SceneTree.SignalName.PhysicsFrame);
+            }
+            await Doorways(true);
             var nodes = new List<object>();
             var from = start;
             bool connected = true;
@@ -42,6 +58,16 @@ public partial class FpsGame
                 GetTree().Quit();
                 return;
             }
+            await Doorways(false);
+            bool Reaches(string key)
+            {
+                var goal = BossFor(key)?.SpawnPoint ?? _stage!.WorldToRegion(_episode!.Rooms.Single(r=>r.Encounter==key).Waypoint);
+                var path = Route(start,goal);
+                return path.Length > 0 && path[^1].DistanceTo(goal) < 3;
+            }
+            var openAtStart = _episode.Rooms.Where(r=>r.Encounter!=null && Reaches(r.Encounter)).Select(r=>r.Encounter!).ToArray();
+            bool gated = openAtStart.OrderBy(k=>k).SequenceEqual(new[]{"gerstahn","grebmar","ring-of-law","roccor"});
+            GD.Print($"[campaign-qa] {_doorways!.Count} doorways; reachable at the start: {string.Join(", ",openAtStart)}");
             var floor = Pickups.Count();
             _vitals.ResetToCheckpoint(47,37,Fps.Core.Player.ArmorTier.Heavy);
             _rig.Arsenal.Give("sword");
@@ -111,14 +137,22 @@ public partial class FpsGame
                 rewind &= _run.BossesDefeated==0 && _run.Kills==0 && !HasStaff && BossFor("roccor")!.ActivationHeld
                     && BossFor("gerstahn") is { Dead:false } && Pickups.Count()==floor;
             }
-            bool locked = true;
+            bool locked = true, solvable = true, chest = false;
+            var unreachable = new List<string>();
+            void Check(string at,bool ok,[System.Runtime.CompilerServices.CallerArgumentExpression(nameof(ok))] string what="")
+            {
+                locked &= ok;
+                if (!ok) GD.PrintErr($"[campaign-qa] lock check failed at {at}: {what}");
+            }
             foreach (var room in _episode.Rooms.Where(r=>r.Encounter != null))
             {
                 string key = room.Encounter!;
+                await Doorways(false);
+                if (key != "magmus" && !Reaches(key)) { unreachable.Add(key); solvable = false; }
                 if (key != "dagran")
                 {
                     Kill(BossFor("dagran")!);
-                    locked &= !_run.Defeated("dagran");
+                    Check(key,!_run.Defeated("dagran"));
                 }
                 if (key == "ring-of-law")
                 {
@@ -126,39 +160,78 @@ public partial class FpsGame
                     TickRing(31);
                     foreach (var mob in _ringMobs) Kill(mob);
                     TickRing(9);
+                    TickRing(3);
+                    Check(key,_ringChampions.Count==2 && _ringChampions[0].Row.Entry!=_ringChampions[1].Row.Entry && !_stage.Doors[15295].Open);
+                    Kill(BossFor(key)!);
+                    TickRing(.1f);
+                    Check(key,!_run.Defeated(key) && !_stage.Doors[15295].Open && BossFor(key) is { Dead:false });
+                }
+                if (_tomb.Contains(key))
+                {
+                    if (key == _tomb[0])
+                    {
+                        TickTomb(TombRestSeconds+1);
+                        Check(key,BossFor(key)!.ActivationHeld); // outside, they stay spirits
+                        _body.Place(_tombInside,0);
+                    }
+                    else Check(key,BossFor(key)!.ActivationHeld); // the rest between two fights
+                    foreach (string later in _tomb.Skip(Array.IndexOf(_tomb,key)+1)) Check(key,BossFor(later)!.ActivationHeld);
+                    TickTomb(TombRestSeconds+1);
                 }
                 if (key == "magmus")
                 {
-                    locked &= BossFor(key)!.ActivationHeld;
+                    Check(key,BossFor(key)!.ActivationHeld);
                     _run.GiveKey("shadowforge-torch");
                     _stage.ActivateSwitch("brazier-east");
-                    locked &= !_stage.Doors[15540].Open && !_stage.Doors[15651].Open;
+                    Check(key,!_stage.Doors[15540].Open && !_stage.Doors[15651].Open);
                     _stage.ActivateSwitch("brazier-west");
-                    locked &= _stage.Doors[15540].Open && _stage.Doors[15651].Open;
+                    Check(key,_stage.Doors[15540].Open && _stage.Doors[15651].Open);
+                }
+                if (key == "magmus")
+                {
+                    await Doorways(false); // the two braziers open the way in
+                    if (!Reaches(key)) { unreachable.Add(key); solvable = false; }
                 }
                 var boss=BossFor(key) ?? throw new InvalidOperationException("Absent " + key);
                 if (boss.ActivationHeld) throw new InvalidOperationException("Locked " + key);
                 Kill(boss);
                 if (!_run.Defeated(key)) throw new InvalidOperationException("Still alive " + key);
-                if (key=="magmus") locked &= _stage.Doors[35820].Open;
-                if (key=="phalanx") locked &= _stage.Doors[15298].Open;
+                if (key=="magmus") Check(key,_stage.Doors[35820].Open);
+                if (key=="loregrain")
+                {
+                    var iron = Pickups.Single(p=>p.Definition.KeyId=="shadowforge-key");
+                    Check(key,iron.GlobalPosition.DistanceTo(_stage.WorldToRegion(room.KeyAt)) < 3 && !_run.HasKey("shadowforge-key"));
+                    await Doorways(false);
+                    Check(key,!Reaches("baelgar"));
+                    if (Reaches("baelgar"))
+                        GD.PrintErr("[campaign-qa] way round: "+string.Join(" ",Route(start,BossFor("baelgar")!.SpawnPoint).Select(p=>$"{-p.Z:F0},{-p.X:F0},{p.Y:F0}")));
+                    if (!Collect(iron).Consumed) throw new InvalidOperationException("Key pickup failed");
+                }
+                if (key=="doom")
+                {
+                    chest = _chest is { Visible:true } && Pickups.Count(p=>p.GlobalPosition.DistanceTo(_chestFront)<3) >= 3;
+                    Check(key,_stage.Doors[15334].Open && _stage.Doors[15551].Open);
+                }
+                else if (_tomb.Contains(key)) Check(key,_chest is { Visible:false } && !_stage.Doors[15334].Open);
+                if (key=="phalanx") Check(key,_stage.Doors[15298].Open);
                 if (key == "gerstahn")
                 {
-                    locked &= BossFor("roccor")!.ActivationHeld;
+                    Check(key,BossFor("roccor")!.ActivationHeld);
                     var staff = Pickups.Single(p => p.Definition.WeaponId == _run.DropOrder[0]);
                     if (!Collect(staff).Consumed) throw new InvalidOperationException("Staff pickup failed");
                 }
                 if (key == "ring-of-law")
                 {
                     TickRing(.1f);
-                    locked &= !EpisodeFinished && _ring?.State == Fps.Core.Encounters.RingState.Complete;
+                    Check(key,!EpisodeFinished && _ring?.State == Fps.Core.Encounters.RingState.Complete);
                 }
                 completed.Add(key);
             }
-            bool progression = locked && EpisodeFinished && completed.Count==29 && _run.BossesDefeated==29;
+            GD.Print($"[campaign-qa] gated={gated} solvable={solvable} {string.Join(", ",unreachable)} locked={locked} chest={chest}");
+            bool progression = locked && gated && solvable && chest && EpisodeFinished && completed.Count==29 && _run.BossesDefeated==29;
             var report=new { build=GetType().Assembly.ManifestModule.ModuleVersionId,seed=_run.Seed,
                 input="scripted fire, direct kills, accelerated Ring timer and lethal damage, navmesh queries",profile="isolated QA",
-                held, rewind, melee, connected, progression, completed, floor, shots=_rig.ShotsFired, nodes };
+                held, rewind, melee, connected, gated, openAtStart, solvable, unreachable, chest, progression, completed, floor, shots=_rig.ShotsFired, nodes };
             File.WriteAllText(Path.Combine(root,"results.json"),JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}));
             GD.Print($"[campaign-qa] held={held} rewind={rewind} connected={connected} progression={progression} {root}");
             GetTree().Quit(held && rewind && melee && connected && progression ? 0 : 1);

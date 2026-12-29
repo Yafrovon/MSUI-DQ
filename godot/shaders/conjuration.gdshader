@@ -13,65 +13,12 @@ varying float phase;
 varying float stagger;
 varying vec3 pos;
 
-float hash(vec2 p) {
-    vec3 q = fract(p.xyx*vec3(.1031,.103,.0973));
-    q += dot(q,q.yzx+33.33);
-    return fract((q.x+q.y)*q.z);
-}
-float noise2(vec2 p) {
-    vec2 i = floor(p), u=fract(p);
-    u=u*u*(3.-2.*u);
-    return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),
-               mix(hash(i+vec2(0,1)),hash(i+vec2(1)),u.x),u.y);
-}
-float cloud(vec2 p) {
-    return .5*noise2(p)+.27*noise2(p*2.+vec2(-p.y,p.x))
-        +.15*noise2(4.*p+vec2(2.*p.y,-2.*p.x))+.08*noise2(11.*p);
-}
-
-float bell(float x) {return exp(-x*x);}
+#include "res://shaders/conjuration_motion.gdshaderinc"
 void vertex() {
     art=int(UV2.x+.5);
     phase=UV2.y;
     pos=VERTEX;
-    float p=progress;
-    stagger=1.;
-    if (art==10) {
-        float seed=hash(vec2(phase,15.));
-        float q=fract(clock*(.56+.58*seed)+phase);
-        VERTEX.y+=2.73*q+.2*seed;
-        VERTEX.xz*=1.+.34*sin(q*4.+seed*5.);
-        VERTEX.x+=.16*(UV.y-.5)*sin(seed*17.+clock*3.);
-        VERTEX.x+=.14*sin(q*6.+seed*21.);
-        stagger=smoothstep(.0,.24,q)*(1.-smoothstep(.54,1.,q));
-    } else if (motion==1) {
-        float u=max(0.,p-.16*phase);
-        VERTEX.xz*=.35+u*(1.3+phase);
-        VERTEX.y=VERTEX.y*.23+u*(3.+phase*4.)-6.7*u*u;
-        stagger=smoothstep(.0,.09,u);
-    } else if (motion==2) {
-        float q=action==0?p:1.-p;
-        if(action!=0)q*=1.38;
-        VERTEX.y*=smoothstep(.0,.65,q-.27*phase);
-        VERTEX.xz*=1.+.11*sin(phase*36.)*(1.-q);
-        stagger=smoothstep(.0,.25,q-.18*phase);
-    } else if (motion==3) {
-        float u=clamp((p-phase)*2.3,.0,1.);
-        stagger=smoothstep(.0,.28,u)*(1.-smoothstep(.5,1.,u));
-        VERTEX.x+=.48*(u-.5);
-    } else if(motion==4) {
-        float q=action==0?p:1.-p;
-        VERTEX.z+=.21*sin(phase*5.+clock*7.)*VERTEX.x;
-        VERTEX.y+=.29*VERTEX.x*(q-1.);
-        stagger=smoothstep(.0,.47,q-.2*phase);
-    } else if(motion==5) {
-        VERTEX.y+=.14*sin(phase*6.-clock*7.);
-        stagger=action==0?smoothstep(.0,.35,p-.42*(1.-phase)):1.;
-    } else if(motion==6) {
-        float k=floor(clock*20.);
-        VERTEX.xy+=.087*vec2(hash(VERTEX.xy+k),hash(VERTEX.yx-k));
-        stagger=.55+.45*hash(vec2(phase,k));
-    }
+    stagger=spell_motion(VERTEX,UV,art,phase,motion,action,progress,clock);
 }
 void fragment() {
     vec2 p=UV*2.-1.;
@@ -103,11 +50,11 @@ void fragment() {
                 +vec3(.03,.09,.18)*stripe;
             a=.95;
         }
-    } else if (art==1 || art==3) {
+    } else if (art==1 || art==3 || art==17) {
         float inner=bell(y*3.);
         vec3 dye=art==3?gold:c;
         col=dye*(.69+1.18*inner)+mix(dye,vec3(1.),.52)*inner*.91;
-        a=art==1?1.-smoothstep(.5,1.,abs(y)):.98;
+        a=art!=3?1.-smoothstep(.5,1.,abs(y)):.98;
     } else if (art==4) {
         // Alternating carved strokes and diamonds, bounded by two fine fillets.
         float s=UV.x*32.;

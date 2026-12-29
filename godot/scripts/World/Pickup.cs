@@ -27,6 +27,10 @@ public partial class Pickup : Area3D
 
     public bool HasCard => _card is not null;
     public Func<bool>? CanAppear { get; init; }
+    /// <summary>DEC-100: a forced upgrade shows itself for a moment, then comes to the player through anything. Null while it has nobody to go to.</summary>
+    public Func<Vector3?>? Seeks { get; init; }
+    private const int ShowTicks = 80;
+    private float _seekSpeed = 4f;
     public bool Available { get; private set; } = true;
     public Vector3 CardAnchor => _cardGroup is null ? GlobalPosition : _cardAnchor;
 
@@ -109,6 +113,13 @@ public partial class Pickup : Area3D
     public override void _PhysicsProcess(double delta)
     {
         _ticks++;
+        if (Seeks is not null && _ticks > ShowTicks && !Collected && Seeks() is { } hands)
+        {
+            _seekSpeed = MathF.Min(46f, _seekSpeed + 40f * (float)delta);
+            Vector3 to = hands - GlobalPosition;
+            if (to.Length() <= MathF.Max(.7f, _seekSpeed * (float)delta)) { Take(); return; }
+            GlobalPosition += to.Normalized() * _seekSpeed * (float)delta;
+        }
         bool available = CanAppear?.Invoke() ?? true;
         if (available == Available) return;
         Available = available;
@@ -136,6 +147,11 @@ public partial class Pickup : Area3D
     private void OnBodyEntered(Node3D body)
     {
         if (Collected || !Available || body is not PlayerBody || _ticks == 0) return; // first-tick grace: a pickup placed by a checkpoint restore must not read a stale body transform
+        Take();
+    }
+
+    private void Take()
+    {
         PickupResult result = _collect(this);
         if (!result.Consumed) return;
         Collected = true;

@@ -51,7 +51,7 @@ public partial class FpsGame
             bool headshot=dwarf.Dead && _messages.HeadshotVisible && _messages.HeadshotFlashes>flashes;
             SaveScreenshot(Path.Combine(root,"headshot.png"));RemoveEnemy(dwarf);await Wait(1.2f);
             bool headExpired=!_messages.HeadshotVisible;
-            var attacks=new List<object>();var volleyTimes=new List<float>();bool radial=true;int whirlPulses=0,shoutShots=0;
+            var attacks=new List<object>();var volleyTimes=new List<float>();var counted=new HashSet<ulong>();bool radial=true;int whirlPulses=0,shoutShots=0;
             foreach(string key in new[]{"grebmar","roccor"})
             {
                 var def=_encounters[key];
@@ -65,18 +65,18 @@ public partial class FpsGame
                 boss.Fired+=b=>
                 {
                     var a=b.Brain.CurrentAttack;float at=b.Encounter!.Elapsed;
-                    var projectiles=_fxRoot!.GetChildren().OfType<EnemyProjectile>().Where(p=>ReferenceEquals(p.Attack,a)).ToArray();
+                    var projectiles=_fxRoot!.GetChildren().OfType<EnemyProjectile>().Where(p=>ReferenceEquals(p.Attack,a) && counted.Add(p.GetInstanceId())).ToArray();
                     attacks.Add(new{key,at,a.SpellId,a.Accent,a.WaveSpeed,projectiles=projectiles.Length});
-                    if(a.Accent=="whirlwind")whirlPulses++;
-                    if(a.Accent=="bolt" && key=="grebmar")shoutShots+=projectiles.Length;
+                    if(a.SpinSpeedFactor>0)whirlPulses++;
+                    if(a.Signature==Fps.Core.Enemies.SpellForm.Pack)shoutShots+=projectiles.Length;
                     if(a.Accent=="boulder")
                     {
-                        volleyTimes.Add(at);
+                        if(volleyTimes.Count==0||at-volleyTimes[^1]>5)volleyTimes.Add(at); // two salvos, one volley
                         radial&=projectiles.Length==24 && projectiles.Select(p=>p.FlightVelocity.Normalized()).Distinct().Count()==24;
                         radial&=projectiles.All(p=>p.GetChildCount()>0 && Math.Abs(p.FlightVelocity.Y)<.001f);
                     }
-                    string name=a.Accent=="boulder"?"boulders":a.Accent=="whirlwind"?"whirlwind":a.Accent=="bolt"?"shout-volley":a.Accent=="detonation"?"detonation":a.WaveSpeed>0?"ground-wave":"";
-                    if(name.Length>0 && captured.Add(key+name))captures.Enqueue((key+"-"+name,at+(a.Accent=="boulder"?.55f:a.WaveSpeed>0?.5f:.12f)));
+                    string name=a.Accent=="boulder"?"boulders":a.SpinSpeedFactor>0?"whirlwind":a.LaneSpacing>0?"pack":a.IsMark?"marks":a.Accent=="detonation"?"detonation":a.WaveSpeed>0?"ground-wave":"";
+                    if(name.Length>0 && captured.Add(key+name))captures.Enqueue((key+"-"+name,at+(a.Accent=="boulder"?.55f:a.WaveSpeed>0||a.LaneSpacing>0?.5f:a.IsMark?a.MarkSeconds+.05f:.12f)));
                 };
                 _camera!.Current=true;
                 for(int i=0;i<(key=="roccor"?720:280);i++)

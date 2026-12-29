@@ -41,15 +41,19 @@
         "spellId": 13729,
         "clip": "AttackUnarmed",
         "tellSeconds": 0.65,
-        "damage": 32,
+        "damage": 26,
         "range": 80,
-        "projectileSpeed": 15,
+        "projectileSpeed": 17,
         "splashRadius": 4,
-        "splashDamage": 22,
+        "splashDamage": 18,
         "accent": "orb",
         "accentColor": "#ff6b16",
         "accentRank": 3,
-        "signature": "Kiln"
+        "signature": "Kiln",
+        "leadFactor": 0.75,
+        "fieldRadius": 2.4,
+        "fieldSeconds": 3.5,
+        "fieldDamagePerSecond": 8
       },
       "cadenceSeconds": 3,
       "initialDelaySeconds": 1.5
@@ -91,16 +95,18 @@
         "spellId": 6524,
         "clip": "AttackUnarmed",
         "tellSeconds": 1,
-        "damage": 26,
+        "damage": 22,
         "range": 22,
         "arcDegrees": 360,
         "groundOnly": true,
         "waveSpeed": 12,
         "accentColor": "#f69e37",
         "particleRing": true,
-        "signature": "Rift"
+        "signature": "Rift",
+        "burstCount": 2,
+        "burstInterval": 0.95
       },
-      "cadenceSeconds": 10,
+      "cadenceSeconds": 11,
       "initialDelaySeconds": 3
     },
     {
@@ -119,13 +125,37 @@
         "splashDamage": 8,
         "accent": "boulder",
         "accentColor": "#edb875",
-        "signature": "Orrery"
+        "signature": "Orrery",
+        "burstCount": 2,
+        "burstInterval": 0.8,
+        "sweepDegrees": 7.5
       },
       "fanCount": 24,
       "fanDegrees": 360,
       "cadenceSeconds": 15,
       "initialDelaySeconds": 15,
       "fixedCadence": true
+    },
+    {
+      "id": "magma-steps",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 13728,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.7,
+        "damage": 20,
+        "range": 60,
+        "arcDegrees": 360,
+        "burstCount": 4,
+        "burstInterval": 0.5,
+        "markSeconds": 0.85,
+        "markRadius": 2.8,
+        "leadFactor": 0.45,
+        "accentColor": "#ff7b24",
+        "signature": "Rift"
+      },
+      "cadenceSeconds": 10,
+      "initialDelaySeconds": 1.5
     }
   ],
   "phases": [
@@ -146,7 +176,8 @@
         "flame-shock",
         "charge-detonation",
         "ground-tremor",
-        "boulder-burst"
+        "boulder-burst",
+        "magma-steps"
       ],
       "say": "Ground Tremor",
       "saySpellKit": 6524,
@@ -160,7 +191,8 @@
         "flame-shock",
         "charge-detonation",
         "ground-tremor",
-        "boulder-burst"
+        "boulder-burst",
+        "magma-steps"
       ],
       "say": "Earth Shock",
       "saySpellKit": 13728,
@@ -175,7 +207,7 @@
     "shot-large",
     "armor-light"
   ],
-  "note": "DEC-085: source spawn/patrol held until Gerstahn engagement; original three attacks plus24 radial small source Boulder missiles every15s, independent of phase cadence. Direct player damage still engages. No health change.",
+  "note": "DEC-094: fire is led and leaves a burning patch, the tremor comes twice, the boulder ring returns through its own gaps. From 60% four eruptions chase the player's feet. DEC-085 boulder count and 15 s cadence kept. No health change.",
   "activateAfterEncounter": "gerstahn",
   "requiresStaff": true
 }

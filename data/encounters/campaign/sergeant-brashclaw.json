@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "key": "sergeant-brashclaw",
+  "name": "Sergeant Brashclaw",
+  "primaryEntry": 506,
+  "displayIds": [
+    383
+  ],
+  "health": 1500,
+  "speedFactor": 0.84,
+  "detectionRange": 0,
+  "capsuleRadius": 0.6,
+  "capsuleHeight": 2.0,
+  "eyeHeight": 1.6,
+  "source": {
+    "script": "spell list 5060: 3136, Knockdown 5164",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 5164,
+    "clip": "Attack1H",
+    "tellSeconds": 0.6,
+    "damage": 20,
+    "range": 2.3,
+    "arcDegrees": 120,
+    "cadenceSeconds": 1.2
+  },
+  "patterns": [
+    {
+      "id": "knockdown",
+      "attack": {
+        "archetype": "Charge",
+        "spellId": 5164,
+        "clip": "Attack1H",
+        "tellSeconds": 0.9,
+        "damage": 20,
+        "range": 40,
+        "dashSpeedFactor": 2.4,
+        "dashSeconds": 0.8,
+        "playerEffect": "Push",
+        "pushSpeed": 13,
+        "accentColor": "#ffcf7a"
+      },
+      "cadenceSeconds": 6,
+      "initialDelaySeconds": 2
+    },
+    {
+      "id": "screech",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 3136,
+        "clip": "Attack1H",
+        "tellSeconds": 1.0,
+        "damage": 16,
+        "range": 20,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 11,
+        "burstCount": 2,
+        "burstInterval": 0.95,
+        "accentColor": "#ff8a4a",
+        "signature": "Howl"
+      },
+      "cadenceSeconds": 9,
+      "initialDelaySeconds": 4
+    },
+    {
+      "id": "orders",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 3136,
+        "clip": "Attack1H",
+        "tellSeconds": 1.1,
+        "damage": 15,
+        "range": 44,
+        "projectileSpeed": 15,
+        "laneSpacing": 3.6,
+        "projectileRadius": 0.75,
+        "groundHugging": true,
+        "groundOnly": true,
+        "burstCount": 2,
+        "burstInterval": 0.95,
+        "accentColor": "#ff6a2a",
+        "signature": "Pack"
+      },
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 5.5
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "knockdown"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "knockdown",
+        "orders"
+      ],
+      "say": "More bones to gnaw on...",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "knockdown",
+        "orders",
+        "screech"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1.2
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "arrows-large"
+  ]
+}

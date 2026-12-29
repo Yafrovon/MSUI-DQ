@@ -6,7 +6,7 @@
   "displayIds": [
     8686
   ],
-  "health": 1050,
+  "health": 1450,
   "speedFactor": 0.44,
   "detectionRange": 0,
   "activateAfterEncounter": "hate",
@@ -90,7 +90,8 @@
       "id": "opening",
       "patterns": [
         "sunder"
-      ]
+      ],
+      "cadenceMultiplier": 1.06
     },
     {
       "id": "reversal",
@@ -101,7 +102,7 @@
       "healthBelow": 0.57,
       "say": "Step across the strike",
       "saySpellKit": 15580,
-      "cadenceMultiplier": 1.12
+      "cadenceMultiplier": 1.18
     }
   ],
   "deathDrops": [

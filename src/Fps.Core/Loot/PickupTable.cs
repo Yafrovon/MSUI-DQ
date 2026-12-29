@@ -22,6 +22,8 @@ public sealed record PickupDefinition
     public string Label { get; init; } = "";
     public string? KeyId { get; init; }
     public string? WeaponId { get; init; }
+    /// <summary>DEC-100: a later boss's weapon. ItemEntry names the tier; it comes to the player and takes the slot.</summary>
+    public bool Upgrade { get; init; }
 }
 
 /// <summary>What collecting did, for the HUD line (HUD-07) and the fixtures.</summary>
@@ -59,9 +61,13 @@ public sealed class PickupTable
         return new PickupTable(weapons, doc.Pickups);
     }
 
+    /// <summary>The name of the item a slot holds now. The run draws it, so the presentation supplies it.</summary>
+    public Func<string, string>? ItemName { get; set; }
     public IReadOnlyCollection<PickupDefinition> All => _byId.Values;
     public PickupDefinition? Find(string id) => _byId.GetValueOrDefault(id);
     public PickupDefinition Weapon(string weaponId) => _byId[$"weapon-{weaponId}"];
+    public static PickupDefinition Upgrade(WeaponDefinition weapon, WeaponUpgrade upgrade) => new()
+    { Id = $"upgrade-{weapon.Id}-{upgrade.ItemEntry}", Kind = PickupKind.Weapon, WeaponId = weapon.Id, ItemEntry = upgrade.ItemEntry, Label = upgrade.Name, Upgrade = true };
 
     public PickupResult Collect(PickupDefinition p, Vitals vitals, Arsenal arsenal, RunState run)
     {
@@ -84,6 +90,12 @@ public sealed class PickupTable
             case PickupKind.Weapon:
             {
                 if (p.WeaponId is null || _weapons.Find(p.WeaponId) is not { } w) return new(false, "");
+                if (p.Upgrade)
+                {
+                    string? before = arsenal.Held.Contains(p.WeaponId) ? ItemName?.Invoke(p.WeaponId) ?? arsenal.Definition(p.WeaponId)!.Name : null;
+                    if (!arsenal.Upgrade(p.WeaponId, p.ItemEntry)) return new(true, $"{p.Label}: ammo");
+                    return new(true, before is null ? $"You got the {p.Label}!" : $"{p.Label} replaces {before}!");
+                }
                 bool isNew = arsenal.Give(p.WeaponId);
                 return new(true, isNew ? $"You got the {w.Name}!" : $"{w.Name}: ammo");
             }

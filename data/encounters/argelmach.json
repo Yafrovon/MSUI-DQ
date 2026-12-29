@@ -6,10 +6,10 @@
   "displayIds": [
     8759
   ],
-  "health": 1900,
+  "health": 2400,
   "speedFactor": 0.44,
   "detectionRange": 0,
-  "activateAfterEncounter": "ring-of-law",
+  "activateAfterEncounter": "angerforge",
   "requiresAll": false,
   "capsuleRadius": 0.52,
   "capsuleHeight": 1.85,

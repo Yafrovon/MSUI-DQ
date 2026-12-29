@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "key": "marisa-dupaige",
+  "name": "Marisa du'Paige",
+  "primaryEntry": 599,
+  "displayIds": [
+    2355
+  ],
+  "health": 1700,
+  "speedFactor": 0.7,
+  "detectionRange": 0,
+  "capsuleRadius": 0.45,
+  "capsuleHeight": 1.8,
+  "eyeHeight": 1.5,
+  "source": {
+    "script": "spell list 5990: Sleep 700, Polymorph 228, Chains of Ice 512, Fireball 9053",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json",
+    "note": "Polymorph takes the player out of play, which MOVE-04 forbids; it is left out."
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 9053,
+    "clip": "Attack1H",
+    "tellSeconds": 0.6,
+    "damage": 14,
+    "range": 1.9,
+    "arcDegrees": 120,
+    "cadenceSeconds": 1.2
+  },
+  "patterns": [
+    {
+      "id": "fireball",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 9053,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.8,
+        "damage": 22,
+        "range": 60,
+        "projectileSpeed": 21,
+        "burstCount": 3,
+        "burstInterval": 0.35,
+        "leadFactor": 0.4,
+        "accent": "bolt",
+        "accentColor": "#ff8a3c",
+        "accentRank": 1,
+        "signature": "Kiln"
+      },
+      "cadenceSeconds": 4.5,
+      "initialDelaySeconds": 1.5
+    },
+    {
+      "id": "chains",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 512,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.8,
+        "damage": 14,
+        "range": 60,
+        "projectileSpeed": 15,
+        "burstCount": 1,
+        "burstInterval": 0.3,
+        "leadFactor": 0,
+        "accent": "bolt",
+        "accentColor": "#a8e0ff",
+        "accentRank": 1,
+        "signature": "Shackles"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 4,
+      "fanCount": 7,
+      "fanDegrees": 80
+    },
+    {
+      "id": "sleep",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 700,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.75,
+        "damage": 18,
+        "range": 60,
+        "arcDegrees": 360,
+        "burstCount": 5,
+        "burstInterval": 0.55,
+        "markSeconds": 0.95,
+        "markRadius": 2.6,
+        "leadFactor": 0.45,
+        "accentColor": "#b487ff",
+        "signature": "Eclipse"
+      },
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 6
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "fireball"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "fireball",
+        "chains"
+      ],
+      "say": "The Brotherhood will not tolerate your actions.",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "fireball",
+        "chains",
+        "sleep"
+      ],
+      "say": "Feel the power of the Brotherhood!",
+      "cadenceMultiplier": 1.2
+    }
+  ],
+  "deathDrops": [
+    "health-mega",
+    "mana-large",
+    "armor-light"
+  ]
+}

@@ -52,7 +52,7 @@ public partial class FpsGame : Node3D
     private Episode? _episode;
     private EpisodeStage? _stage;
     private GameObjectVisual? _gameObjects;
-    private BossBar? _bossBar;
+    private BossBar? _bossBar, _secondBar;
     private Enemy? _boss;
     private readonly Dictionary<string, Encounter> _encounters = new();
     private readonly HashSet<string> _checkpointsTaken = new();
@@ -76,7 +76,8 @@ public partial class FpsGame : Node3D
     private int _creatureQa;
     private bool _qaInteractions;
     private bool _fixture;
-    public bool IsFixture=>_fixture;
+    /// <summary>True when injected input drives the game; the title fixture keeps the player's own keys.</summary>
+    public bool IsFixture=>_fixture&&!_titleQa;
     private string? _itemQa;
     private string? _doodadQa;
     private string? _qaRoot;
@@ -92,7 +93,18 @@ public partial class FpsGame : Node3D
     public Episode? Episode => _episode;
     public EpisodeStage? Stage => _stage;
     public Enemy? Boss => _boss;
-    public Enemy? BossFor(string? key) => _arenas.FirstOrDefault(a => a.encounter.Key == key).boss;
+    /// <summary>The living boss of an encounter first: the Ring sends two under one key (DEC-093).</summary>
+    public Enemy? BossFor(string? key)
+    {
+        Enemy? last = null;
+        foreach (var arena in _arenas)
+        {
+            if (arena.encounter.Key != key) continue;
+            last = arena.boss;
+            if (GodotObject.IsInstanceValid(last) && !last.Dead) return last;
+        }
+        return last;
+    }
     public IEnumerable<Door> DoorsFor(string? key) => _arenas.Where(a => a.encounter.Key == key).SelectMany(a => ArenaDoors(a.room));
     private string _routeEnd = "gerstahn";
     public RegionCoords? Coords => _coords;
@@ -124,6 +136,7 @@ public partial class FpsGame : Node3D
         if (userArgs.Contains("--m6-qa")) { _qaM4 = true; _routeEnd = "grebmar"; }
         if (userArgs.Contains("--episode-qa")) { _qaM4 = true; _routeEnd = "dagran"; }
         if (userArgs.Contains("--m7-qa")) { _qaM4 = true; _routeEnd = "ring-of-law"; }
+        if (_qaM4 && userArgs.FirstOrDefault(a => a.StartsWith("--until=")) is { } until) _routeEnd = until["--until=".Length..]; // stop a leg at one boss
         _qaInteractions = userArgs.Contains("--interactions-qa");
         _debugVisible = userArgs.Contains("--debug");
         _creatureQa = userArgs.Select(a => a.StartsWith("--creature-qa=") && int.TryParse(a["--creature-qa=".Length..], out int id) ? id : 0).FirstOrDefault(id => id > 0);
@@ -131,13 +144,16 @@ public partial class FpsGame : Node3D
         _itemQa = userArgs.FirstOrDefault(a => a.StartsWith("--item-qa="))?["--item-qa=".Length..];
         _doodadQa = userArgs.FirstOrDefault(a => a.StartsWith("--doodad-qa="))?["--doodad-qa=".Length..];
         bool fixture = userArgs.Contains("--encounter-qa") || userArgs.Contains("--campaign-qa") || userArgs.Contains("--hound-head-qa") || userArgs.Contains("--boss-upgrade-qa") || userArgs.Contains("--staff-qa") || userArgs.Contains("--shot-damage-qa") || userArgs.Contains("--loadout-qa") || userArgs.Contains("--pursuit-qa") || userArgs.Contains("--combat-feel-qa") || userArgs.Contains("--intensity-qa") || userArgs.Contains("--spell-art-qa") || userArgs.Contains("--boss-art-qa") || _qaM0 || _qaM1 || _qaShoot || _qaM2 || _qaViewModel || _qaDeath || _qaM3 || _qaNav || _qaInfight || _bakeNavmesh || _routeProbe || _qaM4 || _creatureQa > 0 || _itemQa is not null || _doodadQa is not null;
-        fixture |= _qaInteractions || userArgs.Contains("--signature-qa");
+        fixture |= _qaInteractions || userArgs.Contains("--signature-qa") || userArgs.Contains("--weapon-audio-qa") || userArgs.Contains("--unlock-qa") || userArgs.Contains("--upgrade-qa") || userArgs.Contains("--arsenal-qa") || userArgs.Contains("--relief-qa");
         fixture |= userArgs.Contains("--presentation-qa");
         fixture |= userArgs.Contains("--chamber-qa");
         fixture |= userArgs.Contains("--performance-qa");
         fixture |= userArgs.Contains("--movement-qa");
         fixture |= userArgs.Contains("--profile-qa");
-        fixture |= userArgs.Contains("--music-qa");
+        fixture |= userArgs.Contains("--music-qa") || userArgs.Contains("--zone-qa") || userArgs.Contains("--chapter-qa") || userArgs.Contains("--film-qa") || userArgs.Contains("--swim-qa");
+        _flowQa = userArgs.Contains("--flow-qa"); _titleQa = userArgs.Contains("--title-qa") || _flowQa;
+        fixture |= _titleQa || userArgs.Contains("--crowd-qa");
+        Enemy.GiveRoom = !(fixture && userArgs.Contains("--no-room")); // DEC-104: the control for comparing bot runs.
         _fixture=fixture;
         if (seed == 0) seed = fixture ? 1UL : (ulong)DateTime.UtcNow.Ticks;
         // DEC-027: fixtures measure, so they never cap; play never tears (Nico saw tearing, 2026-09-08; DEC-045), so the swap
@@ -148,7 +164,8 @@ public partial class FpsGame : Node3D
         GD.Print($"[fps] vsync {DisplayServer.WindowGetVsyncMode()} ({(fixture ? "fixture" : "play")})");
 
         VanillaWorldMaterials.Initialize();
-        Conjuration.Prepare();
+        Conjuration.Prepare();MagicBullet.Prepare();
+        RenderingServer.GlobalShaderParameterSet("wow_baked", 1f);
         RenderingServer.GlobalShaderParameterSet("wow_ambient", new Vector3(0.55f, 0.55f, 0.55f));
         RenderingServer.GlobalShaderParameterSet("wow_diffuse", new Vector3(0.45f, 0.45f, 0.45f));
         RenderingServer.GlobalShaderParameterSet("wow_sun", new Vector3(0f, 1f, 0f));
@@ -174,19 +191,24 @@ public partial class FpsGame : Node3D
         string repo = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), ".."));
         _table = WeaponTable.Load(File.ReadAllText(Path.Combine(repo, "data", "game", "weapons.json")));
         _pickups = PickupTable.Load(File.ReadAllText(Path.Combine(repo, "data", "game", "pickups.json")), _table);
-        _roster = EnemyRoster.Load(File.ReadAllText(Path.Combine(repo, "data", "game", "roster.json")));
-        string episodePath = Path.Combine(repo, "data", "episodes", "ep1.json");
+        ChooseChapter(repo, userArgs);
+        _roster = EnemyRoster.Load(File.ReadAllText(Path.Combine(repo, "data", "game", _chapter is null ? "roster.json" : "roster-alliance.json")));
+        string episodePath = Path.Combine(repo, "data", "episodes", (_chapter?.Level ?? "ep1") + ".json");
         if (File.Exists(episodePath)) _episode = Episode.Load(File.ReadAllText(episodePath));
-        foreach (string file in Directory.Exists(Path.Combine(repo, "data", "encounters")) ? Directory.GetFiles(Path.Combine(repo, "data", "encounters"), "*.json") : Array.Empty<string>())
+        string encounters = _chapter is null ? Path.Combine(repo, "data", "encounters") : Path.Combine(repo, "data", "encounters", "campaign");
+        foreach (string file in Directory.Exists(encounters) ? Directory.GetFiles(encounters, "*.json") : Array.Empty<string>())
         {
             Encounter e = Encounter.Load(File.ReadAllText(file));
-            _encounters[e.Key] = e;
+            if (_chapter is null || _episode?.Rooms.Any(r => r.Encounter == e.Key) == true) _encounters[e.Key] = e;
         }
         _run = new RunState(seed, _table);
         _table = _table.ForItems(_run.DisplayFor);
         LoadItemInfo(Path.Combine(repo, "data", "vmangos", "brd", "items.json"));
+        if (_chapter is not null) LoadItemInfo(Path.Combine(repo, "data", "vmangos", _chapter.Snapshot, "items.json"));
+        _pickups.ItemName = id => _itemInfo.TryGetValue(ItemOf(id), out var item) ? item.name : _table.Find(id)?.Name ?? id;
 
-        string worldPath = ResolveWorldPath();
+        string worldPath = _chapter is null ? ResolveWorldPath() : ZonePath(repo, _chapter);
+        if (!fixture || _titleQa) { OpenTitle(worldPath); return; }
         if (!File.Exists(worldPath))
         {
             Fail($"World index not found: {worldPath}\nBake it: dotnet run --project src/Fps.PackBuilder -c Release -- global-wmo --client-data <Data> --output _work/world/brd --map BlackrockDepths");
@@ -218,7 +240,9 @@ public partial class FpsGame : Node3D
     private void LoadWorld(string worldPath)
     {
         _worldPath = worldPath;
+        NavQuery.Use(null); Fps.Client.Enemies.Enemy.ForgetNavigation();
         string worldRoot = Path.GetDirectoryName(worldPath)!;
+        if (_chapter is not null) { LoadZone(_chapter); return; }
         JsonObject world = JsonNode.Parse(File.ReadAllText(worldPath))!.AsObject();
         JsonObject tile = world["tiles"]!.AsArray()[0]!.AsObject();
         string tileId = tile["id"]!.GetValue<string>();
@@ -239,16 +263,22 @@ public partial class FpsGame : Node3D
         _liquids = new FpsLiquidWorld(); AddChild(_liquids); _liquids.Load(pack);
         if (!_bakeNavmesh && NavmeshBake.Load(worldPath, GetWorld3D().NavigationMap) is { } nav) { _navmesh = nav; AddChild(nav); }
         double loadMs = clock.Elapsed.TotalMilliseconds;
+        LoadStep(.3);
+        BuildPlay(worldRoot, region, world["map"]!.GetValue<string>(), region.SpawnPosition ?? region.Bounds.GetCenter(), region.SpawnFacing, loadMs, world);
+    }
 
+    /// <summary>Everything that stands in a loaded world whatever its shape: packs, the player, weapons, HUD, then play or a fixture.</summary>
+    private void BuildPlay(string worldRoot, RegionScene region, string mapName, Vector3 spawn, float facing, double loadMs, JsonObject world)
+    {
         _fxRoot = new Node3D { Name = "Effects" };
         _pickupRoot = new Node3D { Name = "Pickups" };
         AddChild(_fxRoot);
         AddChild(_pickupRoot);
         OpenPresentationPacks(worldRoot);
+        LoadStep(.39);
         _spellVisuals?.PrepareAll(); // ENG-04: source assets resident before gameplay can fire a new kit.
+        LoadStep(.44);
 
-        Vector3 spawn = region.SpawnPosition ?? region.Bounds.GetCenter();
-        float facing = region.SpawnFacing;
         _body = new PlayerBody { Name = "Player" };
         AddChild(_body);
         _body.Place(spawn + new Vector3(0f, 0.2f, 0f), facing);
@@ -257,18 +287,25 @@ public partial class FpsGame : Node3D
         _camera.SetProcess(false);
         _camera.SetProcessUnhandledInput(false);
 
-        _rig = new WeaponRig(_body, _table!, _spellVisuals, _fxRoot) { Name = "WeaponRig", DamagePlayer = DamagePlayer };
+        _rig = new WeaponRig(_body, _table!, _spellVisuals, _fxRoot) { Name = "WeaponRig", DamagePlayer = DamagePlayer, HealPlayer = life => _vitals.Heal(life, overheal: false) };
         _body.AddChild(_rig);
         _run!.EquipStartingLoadout(_rig.Arsenal);
         _rig.Fired += OnShotFired;
         _rig.FireSound = id => _audio?.WeaponFire((uint)id);
         _rig.ChannelSound = id => _audio?.WeaponChannel((uint)id);
+        _rig.LayerSound = id => _audio?.WeaponLayer((uint)id);
+        _rig.ImpactSound = (id, at) => _audio?.SourceCue((uint)id, at, -1);
         _rig.HitLanded += () => _crosshair?.HitConfirm();
 
         BuildHud();
+        LoadStep(.46);
         CallDeferred(nameof(SettleOnFloor));
-        GD.Print($"[fps] {world["map"]} loaded in {loadMs:F0} ms: {region.PlacementCount} placement(s), {region.CollisionBodyCount} collision bodies, {region.BoundTextureCount} textures; navmesh {(_navmesh is null ? "none" : $"{_navmesh.NavigationMesh?.GetPolygonCount()} polygons")}; spawn {spawn} facing {facing:F2}; seed {_run.Seed}; drop order {string.Join(" > ", _run.DropOrder)}");
+        GD.Print($"[fps] {mapName} loaded in {loadMs:F0} ms: {region.PlacementCount} placement(s), {region.CollisionBodyCount} collision bodies, {region.BoundTextureCount} textures; navmesh {(_navmesh is null ? "none" : $"{_navmesh.NavigationMesh?.GetPolygonCount()} polygons")}; spawn {spawn} facing {facing:F2}; seed {_run.Seed}; drop order {string.Join(" > ", _run.DropOrder)}");
 
+        if (OS.GetCmdlineUserArgs().Contains("--zone-qa")) CallDeferred(nameof(StartZoneQa));
+        else if (OS.GetCmdlineUserArgs().Contains("--chapter-qa")) CallDeferred(nameof(StartChapterQa));
+        else if (OS.GetCmdlineUserArgs().Contains("--film-qa")) CallDeferred(nameof(StartFilmQa));
+        else if (OS.GetCmdlineUserArgs().Contains("--swim-qa")) CallDeferred(nameof(StartSwimQa));
         if (_qaM0) StartM0Qa(world, region, loadMs, spawn, facing);
         if (_qaM1) CallDeferred(nameof(StartMovementQa));
         if (OS.GetCmdlineUserArgs().Contains("--signature-qa")) CallDeferred(nameof(StartSignatureQa));
@@ -287,7 +324,13 @@ public partial class FpsGame : Node3D
         else if (_itemQa is not null) CallDeferred(nameof(StartItemQa));
         else if (_doodadQa is not null) CallDeferred(nameof(StartDoodadQa));
         else if(OS.GetCmdlineUserArgs().Contains("--hound-head-qa"))CallDeferred(nameof(StartHoundHeadQa));
+        else if(OS.GetCmdlineUserArgs().Contains("--crowd-qa")){CallDeferred(nameof(StageEpisode));CallDeferred(nameof(StartCrowdQa));}
         else if(OS.GetCmdlineUserArgs().Contains("--boss-upgrade-qa"))CallDeferred(nameof(StartBossUpgradeQa));
+        else if(OS.GetCmdlineUserArgs().Contains("--upgrade-qa"))CallDeferred(nameof(StartUpgradeQa));
+        else if(OS.GetCmdlineUserArgs().Contains("--arsenal-qa"))CallDeferred(nameof(StartArsenalQa));
+        else if(OS.GetCmdlineUserArgs().Contains("--relief-qa"))CallDeferred(nameof(StartReliefQa));
+        else if(OS.GetCmdlineUserArgs().Contains("--unlock-qa"))CallDeferred(nameof(StartUnlockQa));
+        else if(OS.GetCmdlineUserArgs().Contains("--weapon-audio-qa"))CallDeferred(nameof(StartWeaponAudioQa));
         else if(OS.GetCmdlineUserArgs().Contains("--staff-qa"))CallDeferred(nameof(StartStaffQa));
         else if(OS.GetCmdlineUserArgs().Contains("--shot-damage-qa"))CallDeferred(nameof(StartShotDamageQa));
         else if(OS.GetCmdlineUserArgs().Contains("--loadout-qa"))CallDeferred(nameof(StartLoadoutQa));
@@ -298,14 +341,13 @@ public partial class FpsGame : Node3D
         else if(OS.GetCmdlineUserArgs().Contains("--boss-art-qa"))CallDeferred(nameof(StartBossArtQa));
         else if (_qaM4) CallDeferred(nameof(StartRouteQa));
         else if (_qaInteractions) CallDeferred(nameof(StartInteractionQa));
-        else if (_creatures is not null && !_qaM1) CallDeferred(nameof(StageEpisode));
+        else if (_creatures is not null && !_qaM1 && !OS.GetCmdlineUserArgs().Any(a => a is "--zone-qa" or "--chapter-qa" or "--film-qa" or "--swim-qa")) CallDeferred(nameof(StageEpisode));
         InitializeShell();
         if(OS.GetCmdlineUserArgs().Contains("--presentation-qa"))CallDeferred(nameof(StartPresentationQa));
         else if(OS.GetCmdlineUserArgs().Contains("--chamber-qa"))CallDeferred(nameof(StartChamberQa));
         else if(OS.GetCmdlineUserArgs().Contains("--performance-qa"))CallDeferred(nameof(StartPerformanceQa));
         else if(OS.GetCmdlineUserArgs().Contains("--movement-qa"))CallDeferred(nameof(StartSourceMovementQa));
         else if(OS.GetCmdlineUserArgs().Contains("--profile-qa"))CallDeferred(nameof(StartFrameProfileQa));
-        else if(!_fixture)CallDeferred(nameof(OpenMainMenu));
     }
 
     /// <summary>Preview one baked item model (models/vanilla/item/&lt;gearId&gt;) 2.5 yd ahead at eye height, screenshot, quit.</summary>
@@ -378,10 +420,10 @@ public partial class FpsGame : Node3D
         string creatures = Path.Combine(packs, "brd-creatures");
         if (Directory.Exists(creatures) && (_creatures = CreatureVisual.Open(creatures, out string? e2)) is null) GD.PrintErr($"[fps] creature pack unavailable: {e2}");
         string ui = Path.Combine(packs, "fps-ui");
-        if (Directory.Exists(ui) && (_ui = UiArt.Open(ui, out string? e3)) is null) GD.PrintErr($"[fps] ui pack unavailable: {e3}");
+        if (_ui is null && Directory.Exists(ui) && (_ui = UiArt.Open(ui, out string? e3)) is null) GD.PrintErr($"[fps] ui pack unavailable: {e3}");
         string items = Path.Combine(packs, "fps-items");
         if (Directory.Exists(items) && (_items = RegionPack.Open(items, out string? e4, verifyHashes: false)) is null) GD.PrintErr($"[fps] item pack unavailable: {e4}");
-        _creatures?.ConfigureEquipment(_items,Path.Combine(ProjectSettings.GlobalizePath("res://"),"..","data","game","equipment.json"));
+        _creatures?.ConfigureEquipment(_items,Path.Combine(ProjectSettings.GlobalizePath("res://"),"..","data","game",_chapter is null?"equipment.json":"equipment-alliance.json"));
         string gameObjects = Path.Combine(packs, "fps-gameobjects");
         if (Directory.Exists(gameObjects) && (_gameObjects = GameObjectVisual.Open(gameObjects, out string? e5)) is null) GD.PrintErr($"[fps] gameobject pack unavailable: {e5}");
         GD.Print($"[fps] packs: spells {(_spellVisuals is null ? "no" : "yes")}, creatures {(_creatures is null ? "no" : "yes")}, ui {(_ui is null ? "no" : "yes")}, items {(_items is null ? "no" : "yes")}");
@@ -411,15 +453,29 @@ public partial class FpsGame : Node3D
     {
         if (_episode is null || _roster is null || _coords is null || _creatures is null || _pickups is null) { SpawnEntranceHounds(); return; }
         string repo = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), ".."));
-        _stage = new EpisodeStage(_episode, _roster, _coords, repo);
+        _stage = _chapter is null ? new EpisodeStage(_episode, _roster, _coords, repo) : ZoneStage(repo);
+        _episode = _stage.Episode;
         _stage.Stage(SpawnEnemyAt, PlaceDoor, (id, at, secret) => { if (_pickups.Find(id) is { } def) { var p = SpawnPickup(def, at, ceremony: def.Kind == PickupKind.Weapon); if (secret) _secretPickups[p] = $"pickup:{id}:{at}"; } });
+        LoadStep(.6);
         foreach (Room room in _episode.Rooms)
         {
             if (room.Encounter is null || !_encounters.TryGetValue(room.Encounter, out Encounter? encounter)) continue;
             if (encounter.Champions.Length > 0) { StageRing(encounter, room); continue; }
-            JsonObject? spawn = _stage.SpawnOfEntry(encounter.PrimaryEntry);
+            if (_run!.Defeated(encounter.Key)) continue;
+            JsonObject? spawn = room.EncounterGuid != 0 ? _stage.Spawn(room.EncounterGuid) : _stage.SpawnOfEntry(encounter.PrimaryEntry);
             if (spawn is null) { GD.PrintErr($"[fps] {encounter.Key}: entry {encounter.PrimaryEntry} has no spawn in the snapshot"); continue; }
             SpawnBoss(encounter, room, _stage.Position(spawn) + Vector3.Up * 0.2f, _stage.Yaw(spawn), spawn);
+        }
+        LoadStep(.75);
+        PrepareDistrict();
+        LoadStep(.85);
+        if (_chapter is not null) { DressCity(); ResumeSaved(); }
+        if (_chapter is not null)
+        {
+            Vector3 start = _coords.FromWorld(_chapter.Start[0], _chapter.Start[1], _chapter.Start[2]);
+            var (left, moved) = _stage.SettleStranded(at => NavQuery.Joined(start, at), at => NavQuery.FloorOf(at, start));
+            if (left + moved > 0) GD.Print($"[zone] out of reach: {left} left out, {moved} moved to where the player can come");
+            PrepareKinds();
         }
         _stage.Populate(_body!.GlobalPosition, SpawnEnemyAt);
         SaveCheckpoint();
@@ -448,7 +504,7 @@ public partial class FpsGame : Node3D
         {
             Id = encounter.Key, Name = encounter.Name, Entry = encounter.PrimaryEntry, DisplayIds = source is null ? encounter.DisplayIds : new[]{source["model"]!.GetValue<int>()}, Archetype = EnemyArchetype.Boss,
             SourceEquipmentId=source?["equipment_id"]?.GetValue<int>(),
-            Health = encounter.Health, SpeedFactor = encounter.SpeedFactor, DetectionRange = encounter.DetectionRange, PainChance = 0f,
+            Health = encounter.Health, SpeedFactor = encounter.SpeedFactor, DetectionRange = _board is null ? encounter.DetectionRange : _campaign!.SightYards, PainChance = 0f,
             CapsuleRadius = encounter.CapsuleRadius, CapsuleHeight = encounter.CapsuleHeight, EyeHeight = encounter.EyeHeight, Attack = encounter.Melee, Drops = Array.Empty<string>(),
         };
         var runner = new EncounterRunner(encounter);
@@ -468,7 +524,7 @@ public partial class FpsGame : Node3D
             GD.Print($"[fps] {encounter.Key} woke at {(_body is null ? 0 : _body.GlobalPosition.DistanceTo(b.GlobalPosition)):F1} yd");
         };
         _arenas.Add((encounter, room, boss));
-        boss.BossPhase += (b, phase, say) => { if (say is not null) Message($"{encounter.Name}: {say}", HudMessages.Error); GD.Print($"[fps] {encounter.Key} phase {phase} at {runner.Elapsed:F1} s"); };
+        boss.BossPhase += (b, phase, say) => { if (say is not null) Message(char.IsLower(say[0]) ? $"{encounter.Name} {say}" : $"{encounter.Name}: {say}", HudMessages.Error); GD.Print($"[fps] {encounter.Key} phase {phase} at {runner.Elapsed:F1} s"); };
         boss.BossCloset += (b, closet) =>
         {
             List<Enemy> released = _stage?.ReleaseCloset(closet, SpawnEnemyAt) ?? new List<Enemy>();
@@ -516,40 +572,52 @@ public partial class FpsGame : Node3D
     private void OnBossDied(Encounter encounter, Room room, Enemy boss)
     {
         if (_run is null || _pickups is null) return;
-        _run.CountKill("boss:"+encounter.Key);
         Vector3 feet = boss.GlobalPosition;
         Vector3 toward = (_body!.GlobalPosition - feet) with { Y = 0f };
         toward = toward.LengthSquared() > 1e-3f ? toward.Normalized() : Vector3.Forward;
+        if (room == _ringRoom && _ringChampions.Count(c => !GodotObject.IsInstanceValid(c) || c.Dead) < RingEvent.ChampionCount)
+        {
+            // DEC-093. The pair is one victory. The first to fall leaves ammunition for the second.
+            foreach (string supply in new[] { "health-large", "mana-large" })
+                if (_pickups.Find(supply) is { } refill) SpawnPickup(refill, feet + toward * .65f, ceremony: false);
+            Message($"{encounter.Name} is dead. One champion remains.", HudMessages.Pickup);
+            GD.Print($"[ring] {encounter.Name} fell first at {boss.Encounter?.Elapsed:F1} s");
+            return;
+        }
+        _run.CountKill("boss:"+encounter.Key);
         string? weapon = _run.BossDefeated();
+        var upgrade = _table!.UpgradeFrom(encounter.Key);
+        if (_board is not null) { weapon = null; upgrade = null; Reward(encounter.Key, feet + toward * 1.5f); }
+        // DEC-100. A first weapon still owed to a slot that a later one has taken would be a step back.
+        if (weapon is not null && (_rig!.Arsenal.UpgradeOf(weapon) is not null || upgrade?.Weapon.Id == weapon)) weapon = null;
         if (weapon is not null) SpawnPickup(_pickups.Weapon(weapon), feet + toward * 1.5f, ceremony: true);
+        if (upgrade is { } better)
+            SpawnPickup(PickupTable.Upgrade(better.Weapon, better.Upgrade), room.Chest != 0 && _chest is not null ? _chest.GlobalPosition + Vector3.Up * .5f : feet + toward * 1.2f, ceremony: true);
         // Keep the supply cache on the death site even against a wall or a balcony edge.
         foreach (string drop in encounter.DeathDrops)
             if (_pickups.Find(drop) is { } def)
             {
                 Vector3 at = feet + toward * .65f;
-                if (def.Kind == PickupKind.Key) at += toward.Cross(Vector3.Up) * .85f;
+                if (def.Kind == PickupKind.Key) at = room.KeyAt.Length == 3 ? OnFloor(_stage!.WorldToRegion(room.KeyAt)) : at + toward.Cross(Vector3.Up) * .85f;
                 SpawnPickup(def, at, ceremony: def.Kind == PickupKind.Key);
             }
-        foreach (Door door in ArenaDoors(room)) { door.Locked = false; door.OpenDoor(); }
+        foreach (var rule in _episode!.Rooms.SelectMany(r => r.Doors).Where(d => d.Opens == "encounter" && (d.Until ?? d.Encounter) == encounter.Key))
+            if (_stage!.Doors.TryGetValue(rule.Guid, out var arena)) { arena.Locked = false; arena.OpenDoor(); }
+        AfterVictory(encounter, room);
         foreach (var rule in room.Doors.Where(d => d.Opens == "defeat" && d.Encounter == encounter.Key))
             if (_stage!.Doors.TryGetValue(rule.Guid, out var gate)) { gate.Locked = false; gate.OpenDoor(); }
-        _bossBar?.Hide();
+        HideBossBars();
         Message($"{encounter.Name} is dead.", HudMessages.Pickup);
         RequestCheckpoint();
-        if (encounter.RequiresAll) FinishEpisode();
-        GD.Print($"[fps] {encounter.Key} died at {boss.Encounter?.Elapsed:F1} s; drops {weapon} + {string.Join(",", encounter.DeathDrops)}; phases {string.Join(" ", boss.Encounter?.PhaseLog.Select(p => $"{p.phase}@{p.at:F1}") ?? Array.Empty<string>())}");
+        if (_board is not null) { if (_board.Beaten(encounter.Key) is { } won) ObjectiveDone(won); }
+        else if (encounter.RequiresAll) FinishEpisode();
+        GD.Print($"[fps] {encounter.Key} died at {boss.Encounter?.Elapsed:F1} s; drops {weapon} upgrade {upgrade?.Upgrade.Name} + {string.Join(",", encounter.DeathDrops)}; phases {string.Join(" ", boss.Encounter?.PhaseLog.Select(p => $"{p.phase}@{p.at:F1}") ?? Array.Empty<string>())}");
     }
 
-    /// <summary>ENC-08: a room flagged checkpoint saves once when the body reaches its door (boss rooms) or its waypoint.</summary>
+    /// <summary>ENC-08: a room flagged checkpoint asks for one save when the body reaches its door (boss rooms) or its waypoint. DEC-099: it is kept until the fight is over.</summary>
     private void TakeCheckpoints()
     {
         if (_episode is null || _stage is null || _body is null || !SafeCheckpoint()) return;
-        if (_checkpointPending && (_checkpointOrigin == null || _body.GlobalPosition.Y >= _checkpointOrigin.Value.Y-8)
-            && _body.GlobalPosition.DistanceTo(NavigationServer3D.MapGetClosestPoint(GetWorld3D().NavigationMap,_body.GlobalPosition)) < 1.6f)
-        {
-            SaveCheckpoint();
-            Message("Checkpoint", HudMessages.Info);
-        }
         foreach (Room room in _episode.Rooms)
         {
             if (!room.Checkpoint || _checkpointsTaken.Contains(room.Id)) continue;
@@ -558,8 +626,15 @@ public partial class FpsGame : Node3D
             foreach (Door door in ArenaDoors(room)) at = door.GlobalPosition;
             if (_body.GlobalPosition.DistanceTo(at) > (room.Encounter is null ? 6f : 3.5f)) continue;
             _checkpointsTaken.Add(room.Id);
+            RequestCheckpoint();
+        }
+        // Out of doors a hill is not a fall: there the place must only lead back to the chapter's start (DEC-108).
+        if (_checkpointPending && Calm() && (_chapter is not null ? NavQuery.Joined(_body.GlobalPosition, _coords!.FromWorld(_chapter.Start[0], _chapter.Start[1], _chapter.Start[2]))
+                : _checkpointOrigin == null || _body.GlobalPosition.Y >= _checkpointOrigin.Value.Y-8)
+            && _body.GlobalPosition.DistanceTo(NavQuery.Floor(GetWorld3D().NavigationMap,_body.GlobalPosition)) < 1.6f)
+        {
             SaveCheckpoint();
-            Message("Checkpoint.", HudMessages.Info);
+            _messages?.Show("Checkpoint", HudMessages.Info, quiet: true);
         }
     }
 
@@ -582,24 +657,31 @@ public partial class FpsGame : Node3D
             layer.AddChild(_messages);
             _bossBar = new BossBar(_ui) { Name = "BossBar" };
             layer.AddChild(_bossBar);
+            _secondBar = new BossBar(_ui, 1) { Name = "SecondBossBar" };
+            layer.AddChild(_secondBar);
         }
         _crosshair = new Crosshair { Name = "Crosshair" };
         layer.AddChild(_crosshair);
         _debug = new Label { Position = new Vector2(12, 12), Modulate = new Color(1f, 0.9f, 0.6f), Visible = _debugVisible };
         layer.AddChild(_debug);
         InitializeSound();
+        MagicBullet.Smoke = _ui?.Texture("gun-smoke");
     }
 
     private void Message(string text, Color color) => _messages?.Show(text, color);
 
+    /// <summary>The real item a slot shows: its upgrade once a later boss has forced one in (DEC-100), else what the run drew.</summary>
+    internal int ItemOf(string weaponId) => _rig?.Arsenal.UpgradeOf(weaponId) ?? _run?.DisplayFor(weaponId) ?? 0;
+    private int _viewItem;
+
     /// <summary>Keep the view model on the active weapon (WEAP-09) and feed it sway, bob and kicks (WEAP-11).</summary>
     private void UpdateViewModel(double delta)
     {
-        if (_viewModel is null || _rig is null || _body is null || _run is null || _table is null) return;
+        if (_viewModel is null || _rig is null || _body is null || _run is null || _table is null || _filming) return;
         string? active = _rig.Arsenal.ActiveId;
-        if (active is not null && active != _viewModel.WeaponId && _table.Find(active) is { } w)
+        if (active is not null && (active != _viewModel.WeaponId || ItemOf(active) != _viewItem) && _table.Find(active) is { } w)
         {
-            int entry = _run.DisplayFor(active);
+            int entry = _viewItem = ItemOf(active);
             string assetId = $"models/vanilla/item/{w.Family}-{entry}";
             Node3D? model = null;
             if (_items is not null && _items.Has(assetId))
@@ -607,8 +689,8 @@ public partial class FpsGame : Node3D
                 model = PackGltf.LoadScene(_items.PathOf(assetId), _items.Root);
                 foreach (MeshInstance3D mesh in PackGltf.FindNodes<MeshInstance3D>(model)) mesh.Layers = 1; // its own world; layers are moot
             }
-            float scale = ViewModel.ScaleFor(w.Family);
-            _viewModel.SetWeapon(active, w.Family, model, scale);
+            var better = Array.Find(w.Upgrades, u => u.ItemEntry == entry);
+            _viewModel.SetWeapon(active, w.Family, model, ViewModel.ScaleFor(w.Family) * (better?.ViewScale ?? 1f), better?.Glow is { } glow ? new Color(glow) : null);
         }
         _viewModel.Update(_flying ? Vector2.Zero : _body.ConsumedLookDelta, _body.State.HorizontalSpeed, _body.State.OnGround, delta);
         _viewModel.Visible = !_flying;
@@ -667,7 +749,10 @@ public partial class FpsGame : Node3D
     /// <summary>ENEMY-05: the kill is counted and the row's drop appears where the body fell, in the same tick.</summary>
     private void OnEnemyDied(Enemy enemy)
     {
-        _run?.CountKill($"enemy:{enemy.Row.Entry}:{enemy.SourceSeed}");
+        string body = _board is not null && enemy.SourceGuid != 0 ? $"spawn:{enemy.SourceGuid}" : $"enemy:{enemy.Row.Entry}:{enemy.SourceSeed}";
+        _run?.CountKill(body);
+        Vector3 fell = _coords?.ToWorld(enemy.SourceGuid != 0 ? enemy.SpawnPoint : enemy.GlobalPosition) ?? default; // where it stood guard, however far it chased
+        if (_board is not null) foreach (var won in _board.Killed(enemy.Row.Entry, body, fell.X, fell.Y)) { Reward(won.Id, enemy.GlobalPosition + Vector3.Up * .2f); ObjectiveDone(won); RequestCheckpoint(); }
         if (_pickups is null || _rig is null) return;
         foreach (string dropId in enemy.Row.Drops)
         {
@@ -703,7 +788,7 @@ public partial class FpsGame : Node3D
     {
         if (_body is null) return;
         _audio?.PlayerVoice("attack",_body.GlobalPosition);
-        if(e.Definition.FireSoundKitId==1148 && _ui?.Texture("gun-smoke") is {} smoke)_viewModel?.EmitGunSmoke(smoke);
+        if(e.Definition.Gun && _ui?.Texture("gun-smoke") is {} smoke)_viewModel?.EmitGunSmoke(smoke);
         foreach (Enemy enemy in _enemies)
             if (GodotObject.IsInstanceValid(enemy) && !enemy.Dead && enemy.GlobalPosition.DistanceTo(_body.GlobalPosition) <= 13f) enemy.Alert(); // ENEMY-08: sound wakes the room
     }
@@ -724,7 +809,7 @@ public partial class FpsGame : Node3D
         int entry = def.ItemEntry;
         if (def.Kind == PickupKind.Weapon && def.WeaponId is not null && _run is not null && _table?.Find(def.WeaponId) is { } w)
         {
-            entry = _run.DisplayFor(def.WeaponId);
+            entry = def.Upgrade ? def.ItemEntry : _run.DisplayFor(def.WeaponId);
             string assetId = $"models/vanilla/item/{w.Family}-{entry}";
             if (_items is not null && _items.Has(assetId))
             {
@@ -738,6 +823,7 @@ public partial class FpsGame : Node3D
         var pickup = new Pickup(def with { Label = label }, Collect, model, icon, quality, ceremony)
         {
             PlaqueFont = _ui?.Font("friz"),
+            Seeks = def.Upgrade ? () => _dead || _body is null ? null : _body.GlobalPosition + Vector3.Up * 1.1f : null,
             CanAppear = def.Kind switch
             {
                 PickupKind.Ammo => () => _rig?.Arsenal.UsesAmmo(def.Ammo) == true,
@@ -767,7 +853,7 @@ public partial class FpsGame : Node3D
         if (result.Consumed)
         {
             if (def.Kind is PickupKind.Weapon or PickupKind.Key && _stage != null) RequestCheckpoint();
-            Message(result.Message, HudMessages.Pickup);
+            Message(result.Message, def.Upgrade && _itemInfo.TryGetValue(def.ItemEntry, out var up) ? QualityColor(up.quality).Lerp(Colors.White, .45f) : HudMessages.Pickup);
             _audio?.PickupReaction(def.Kind==PickupKind.Weapon,def.Kind==PickupKind.Health && healthBefore<100);
             if (_secretPickups.TryGetValue(pickup, out string? secret)) DiscoverSecret(secret);
             GD.Print($"[fps] pickup: {result.Message}");
@@ -787,14 +873,24 @@ public partial class FpsGame : Node3D
     private void RefreshBossBar()
     {
         if(_body is null||_bossBar is null)return;
-        var local=_arenas.Where(a=>GodotObject.IsInstanceValid(a.boss)&&a.boss.Encounter is {Woke:true,Dead:false}
+        var awake=_arenas.Where(a=>GodotObject.IsInstanceValid(a.boss)&&a.boss.Encounter is {Woke:true,Dead:false}
             && a.boss.GlobalPosition.DistanceTo(_body.GlobalPosition)<=60)
-            .OrderBy(a=>a.boss.GlobalPosition.DistanceSquaredTo(_body.GlobalPosition)).FirstOrDefault();
-        if(local.boss is null){_bossBar.Hide();_displayedBoss=null;return;}
-        if(ReferenceEquals(_displayedBoss,local.boss)&&_bossBar.Visible)return;
-        _displayedBoss=local.boss;
-        _bossBar.Show(()=>(local.encounter.Name,local.boss.Health/local.encounter.Health,local.boss.Encounter!.Invulnerable,!local.boss.Dead));
+            .OrderBy(a=>a.boss.GlobalPosition.DistanceSquaredTo(_body.GlobalPosition)).ToArray();
+        if(awake.Length==0){HideBossBars();return;}
+        // DEC-093. Two champions keep the order they entered in, so the bars never swap while they circle.
+        if(awake.Length>1 && awake[0].encounter.Key==awake[1].encounter.Key)awake=awake.Take(2).OrderBy(a=>a.boss.Id).ToArray();
+        ShowBossBar(_bossBar,ref _displayedBoss,awake[0].encounter,awake[0].boss);
+        if(awake.Length>1 && awake[0].encounter.Key==awake[1].encounter.Key)ShowBossBar(_secondBar,ref _secondBoss,awake[1].encounter,awake[1].boss);
+        else {_secondBar?.Hide();_secondBoss=null;}
     }
+    private Enemy? _secondBoss;
+    private static void ShowBossBar(BossBar? bar,ref Enemy? shown,Encounter encounter,Enemy boss)
+    {
+        if(bar is null||ReferenceEquals(shown,boss)&&bar.Visible)return;
+        shown=boss;
+        bar.Show(()=>(encounter.Name,boss.Health/encounter.Health,boss.Encounter!.Invulnerable,!boss.Dead));
+    }
+    private void HideBossBars(){_bossBar?.Hide();_secondBar?.Hide();_displayedBoss=_secondBoss=null;}
 
     // ── frame ─────────────────────────────────────────────────────────────────
 
@@ -805,6 +901,8 @@ public partial class FpsGame : Node3D
         _vitals.Tick((float)delta);
         UpdateViewModel(delta);
         UpdateSoundscape(delta);
+        TickDressing((float)delta);
+        if (_zoneSky is not null) _zoneSky.Submerged = _body?.Submerged == true && _film is null;
         if(_frames%12==0)RefreshBossBar();
         if (_debug is not null && _debug.Visible && _body is not null && _region is not null && _frames % 10 == 0)
         {
@@ -823,15 +921,18 @@ public partial class FpsGame : Node3D
     /// pickups and the enemy resets are then consistent in the same tick, and no area sees a stale transform.</summary>
     public override void _PhysicsProcess(double delta)
     {
+        if (_filming) return;
         if (_stage is not null && !EpisodeFinished) EpisodeSeconds += (float)delta;
         if (_dead && Time.GetTicksMsec() / 1000.0 - _deadSince >= 2.0) RestoreCheckpoint();
         if (_stage is not null && _body is not null && _run is not null && !_dead)
         {
             foreach (Door door in _stage.Doors.Values) door.Approach(_body, key => _run.HasKey(key), delta);
             TickCampaign((float)delta);
+            TickChapter((float)delta);
             TakeCheckpoints();
             LockArenas();
             TickRing((float)delta);
+            TickTomb((float)delta);
             // MOVE-07. Recover from a fall below all source floors, even outside an MLIQ quad.
             if (_body.GlobalPosition.Y < -150) { DamagePlayer(1000, Vector3.Up); return; }
             _submerged = _liquids?.InLava(_body.GlobalPosition, _submerged) == true;
@@ -844,7 +945,7 @@ public partial class FpsGame : Node3D
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (e is not InputEventKey { Pressed: true, Echo: false } key) return;
+        if (e is not InputEventKey { Pressed: true, Echo: false } key || (_body is null && key.Keycode != Key.F12)) return;
         switch (key.Keycode)
         {
             case Key.E:
@@ -897,7 +998,7 @@ public partial class FpsGame : Node3D
             var rule = _episode!.Rooms.SelectMany(r => r.Switches).Single(s => s.Id == id);
             if (rule.Key != null && !_run!.HasKey(rule.Key))
             {
-                Message("Find a Shadowforge Torch on a Flame Keeper", HudMessages.Error);
+                Message(_board is null ? "Find a Shadowforge Torch on a Flame Keeper" : $"{button.DisplayName} needs {KeyName(rule.Key)}", HudMessages.Error);
                 return false;
             }
             if (_stage.ActivateSwitch(id))
@@ -935,7 +1036,11 @@ public partial class FpsGame : Node3D
     private string QaRoot(string name)
     {
         string root = Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "_work", name, DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"));
-        Directory.CreateDirectory(root);
+        // Two runs that start in the same second would write into one folder, and one of them hangs.
+        using var one = new System.Threading.Mutex(false, "fps-qa-root");
+        try { one.WaitOne(); } catch (System.Threading.AbandonedMutexException) { }
+        try { if (Directory.Exists(root)) root += "-" + System.Environment.ProcessId; Directory.CreateDirectory(root); }
+        finally { one.ReleaseMutex(); }
         return root;
     }
 
@@ -1003,6 +1108,7 @@ public partial class FpsGame : Node3D
     /// <summary>--bake-navmesh (DEC-036): bake the navmesh from the loaded world's colliders, write navmesh.res + navmesh.json beside world.json, quit.</summary>
     private void RunNavmeshBake()
     {
+        if (_zone is not null) { BakeZoneNav(); return; }
         if (_region is null || _worldPath is null) { GetTree().Quit(1); return; }
         string savePath = NavmeshBake.PathBeside(_worldPath);
         GD.Print($"[navmesh] baking from {_region.CollisionBodyCount} collision bodies…");
@@ -1028,7 +1134,9 @@ public partial class FpsGame : Node3D
         _spellVisuals?.Dispose();
         PackGltfCache.Clear();
         SpellMotion.ClearCache();
+        MagicBullet.ClearCache();
         Conjuration.ClearCache();
+        SpectralHound.ClearCache();
         FpsSpellAccent.ClearCache();
         // ENG-04. Finish pending RefCounted finalizers before Godot tears down
         // its C# bindings. A long run can leave thousands of transient effects.
@@ -1085,6 +1193,18 @@ public partial class FpsGame : Node3D
     /// <summary>--creature-qa=&lt;displayId&gt;: four copies of the display 4 yd ahead, each turned 0/90/180/270° about up after
     /// Basis.LookingAt(toward the body), left to right, so the model's own forward axis can be read off one capture
     /// (the variant that faces the camera). Screenshot, quit.</summary>
+    /// <summary>DEC-105. Stand, then the death half way and at rest: parts that swap by clip are swapped in the right one.</summary>
+    private async void FinishCreatureQa(string root, List<Node3D> models)
+    {
+        async Task Wait(double seconds) => await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
+        void Report(string at) => GD.Print($"[creature-qa] {_creatureQa} {at}: drawn {string.Join(" ", PackGltf.FindNodes<MeshInstance3D>(models[0]).Select(m => (m.Visible ? "" : "-") + m.Mesh.SurfaceGetMaterial(0)?.ResourceName.Split("__")[1].Split('_')[0]))}");
+        await Wait(1); Report("Stand"); SaveScreenshot(Path.Combine(root, $"creature-{_creatureQa}.png"));
+        foreach (Node3D model in models) CreatureVisual.Play(model, "Death", loop: false, restart: true);
+        await Wait(.6); Report("dying"); SaveScreenshot(Path.Combine(root, $"creature-{_creatureQa}-dying.png"));
+        await Wait(CreatureVisual.ClipLength(models[0], "Death") + .3); Report("dead"); SaveScreenshot(Path.Combine(root, $"creature-{_creatureQa}-dead.png"));
+        GetTree().Quit(0);
+    }
+
     private void StartCreatureQa()
     {
         if (_body is null || _creatures is null || !_creatures.Has(_creatureQa)) { GD.PrintErr($"[fps] creature {_creatureQa} not in the pack"); GetTree().Quit(1); return; }
@@ -1093,20 +1213,24 @@ public partial class FpsGame : Node3D
         Vector3 forward = (-_body.Camera.GlobalBasis.Z with { Y = 0f }).Normalized();
         Vector3 right = forward.Cross(Vector3.Up);
         float scale = _creatures.Scale(_creatureQa);
+        // Four of one creature, far enough apart that nobody's arm lies over a neighbour (DEC-105).
+        float gap = Mathf.Max(2.2f, PackGltf.FindNodes<MeshInstance3D>(_creatures.Instantiate(_creatureQa)).Select(m => m.GetAabb().Size.Z * scale * 1.1f).DefaultIfEmpty(2.2f).Max());
+        var models = new List<Node3D>();
         for (int k = 0; k < 4; k++)
         {
             Node3D model = _creatures.Instantiate(_creatureQa);
             AddChild(model);
-            Vector3 at = _body.GlobalPosition + forward * 5f + right * ((k - 1.5f) * 2.2f);
+            Vector3 at = _body.GlobalPosition + forward * Mathf.Max(5f, gap * 2.2f) + right * ((k - 1.5f) * gap);
             Vector3 toBody = (_body.GlobalPosition - at) with { Y = 0f };
             Basis look = Basis.LookingAt(toBody.Normalized(), Vector3.Up) * new Basis(Vector3.Up, Mathf.DegToRad(90f * k));
             model.GlobalTransform = new Transform3D(look.Scaled(Vector3.One * scale), at);
             VanillaWorldMaterials.Apply(model);
             CreatureVisual.Play(model, "Stand", loop: true);
+            models.Add(model);
         }
         GD.Print($"[fps] creature qa {_creatureQa}: variants left→right turn 0°, 90°, 180°, 270° after LookingAt(body); wowPath {_creatures.WowPath(_creatureQa)}");
         _body.AimAt(_body.GlobalPosition + forward * 5f + Vector3.Up * 0.9f);
-        var timer = GetTree().CreateTimer(1.0);
-        timer.Timeout += () => { SaveScreenshot(Path.Combine(root, $"creature-{_creatureQa}.png")); GetTree().Quit(0); };
+        if (_viewModel is not null) _viewModel.Visible = false;
+        FinishCreatureQa(root, models);
     }
 }

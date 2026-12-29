@@ -6,7 +6,7 @@
   "displayIds": [
     8692
   ],
-  "health": 900,
+  "health": 1700,
   "speedFactor": 0.44,
   "detectionRange": 0,
   "activateAfterEncounter": "anger",
@@ -79,7 +79,8 @@
       "id": "opening",
       "patterns": [
         "penance"
-      ]
+      ],
+      "cadenceMultiplier": 1.12
     },
     {
       "id": "reversal",
@@ -90,7 +91,7 @@
       "healthBelow": 0.57,
       "say": "Dodge the reckoning",
       "saySpellKit": 11974,
-      "cadenceMultiplier": 1.12
+      "cadenceMultiplier": 1.24
     }
   ],
   "deathDrops": [

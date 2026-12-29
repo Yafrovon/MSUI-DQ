@@ -1,0 +1,1072 @@
+{
+  "schemaVersion": 1,
+  "id": "deadmines",
+  "name": "The Deadmines",
+  "map": 36,
+  "startTrigger": 0,
+  "objectives": [
+    {
+      "id": "rhahkzor",
+      "kind": "Boss",
+      "text": "Kill Rhahk'Zor",
+      "encounter": "rhahkzor",
+      "at": [
+        -191.67,
+        -453.18,
+        54.57
+      ],
+      "after": []
+    },
+    {
+      "id": "sneed",
+      "kind": "Boss",
+      "text": "Break Sneed's Shredder",
+      "encounter": "sneed",
+      "at": [
+        -289.45,
+        -513.01,
+        49.68
+      ],
+      "after": [
+        "rhahkzor"
+      ]
+    },
+    {
+      "id": "gilnid",
+      "kind": "Boss",
+      "text": "Kill Gilnid in the foundry",
+      "encounter": "gilnid",
+      "at": [
+        -177.36,
+        -574.46,
+        19.31
+      ],
+      "after": [
+        "sneed"
+      ]
+    },
+    {
+      "id": "smite",
+      "kind": "Boss",
+      "text": "Kill Mr. Smite",
+      "encounter": "mr-smite",
+      "at": [
+        -22.85,
+        -797.28,
+        20.37
+      ],
+      "after": [
+        "gilnid"
+      ]
+    },
+    {
+      "id": "greenskin",
+      "kind": "Boss",
+      "text": "Kill Captain Greenskin",
+      "encounter": "captain-greenskin",
+      "at": [
+        -68.98,
+        -808.0,
+        40.75
+      ],
+      "after": [
+        "smite"
+      ]
+    },
+    {
+      "id": "vancleef",
+      "kind": "Boss",
+      "text": "Kill Edwin VanCleef",
+      "encounter": "edwin-vancleef",
+      "at": [
+        -87.37,
+        -819.89,
+        39.3
+      ],
+      "after": [
+        "greenskin"
+      ]
+    }
+  ],
+  "rewards": {
+    "rhahkzor": "axe:11816",
+    "sneed": "starter-blunderbuss:2100",
+    "gilnid": "fire-staff:11809",
+    "mr-smite": "crossbow:13040",
+    "captain-greenskin": "wand:13004",
+    "edwin-vancleef": "frost-staff:943"
+  },
+  "rooms": [
+    {
+      "id": "the-mine",
+      "name": "The Mine",
+      "waypoint": [
+        -14.57,
+        -385.48,
+        62.46
+      ],
+      "stream": true,
+      "spawns": [
+        {
+          "guid": 79127
+        },
+        {
+          "guid": 79128
+        },
+        {
+          "guid": 79129
+        },
+        {
+          "guid": 79130
+        },
+        {
+          "guid": 79131
+        },
+        {
+          "guid": 79133
+        },
+        {
+          "guid": 79134
+        },
+        {
+          "guid": 79135
+        },
+        {
+          "guid": 79136
+        },
+        {
+          "guid": 79137
+        },
+        {
+          "guid": 79138
+        },
+        {
+          "guid": 79139
+        },
+        {
+          "guid": 79140
+        },
+        {
+          "guid": 79142
+        },
+        {
+          "guid": 79143
+        },
+        {
+          "guid": 79144
+        },
+        {
+          "guid": 79145
+        },
+        {
+          "guid": 79146
+        },
+        {
+          "guid": 79147
+        },
+        {
+          "guid": 79148
+        },
+        {
+          "guid": 79149
+        },
+        {
+          "guid": 79151
+        },
+        {
+          "guid": 79152
+        },
+        {
+          "guid": 79155
+        },
+        {
+          "guid": 79188
+        },
+        {
+          "guid": 79189
+        }
+      ],
+      "checkpoint": true,
+      "pickups": [
+        {
+          "id": "shot-large",
+          "at": [
+            -32.74,
+            -374.03,
+            59.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rhahkzor",
+      "name": "Rhahk'Zor's Hall",
+      "waypoint": [
+        -191.67,
+        -453.18,
+        54.57
+      ],
+      "stream": true,
+      "spawns": [
+        {
+          "guid": 79154
+        },
+        {
+          "guid": 79156
+        },
+        {
+          "guid": 79157
+        },
+        {
+          "guid": 79158
+        },
+        {
+          "guid": 79159
+        },
+        {
+          "guid": 79160
+        },
+        {
+          "guid": 79161
+        },
+        {
+          "guid": 79162
+        },
+        {
+          "guid": 79163
+        },
+        {
+          "guid": 79164
+        },
+        {
+          "guid": 79165
+        },
+        {
+          "guid": 79167
+        },
+        {
+          "guid": 79169
+        },
+        {
+          "guid": 79170
+        },
+        {
+          "guid": 79171
+        },
+        {
+          "guid": 79172
+        },
+        {
+          "guid": 79173
+        },
+        {
+          "guid": 79174
+        },
+        {
+          "guid": 79177
+        },
+        {
+          "guid": 79373
+        },
+        {
+          "guid": 79374
+        }
+      ],
+      "encounter": "rhahkzor",
+      "encounterGuid": 79168,
+      "checkpoint": true,
+      "checkpointAt": [
+        -150.0,
+        -420.0,
+        56.0
+      ],
+      "doors": [
+        {
+          "guid": 30533,
+          "name": "Factory Door",
+          "opens": "defeat",
+          "encounter": "rhahkzor"
+        }
+      ]
+    },
+    {
+      "id": "the-timber-hall",
+      "name": "The Lumber Mill",
+      "waypoint": [
+        -289.45,
+        -513.01,
+        49.68
+      ],
+      "stream": true,
+      "spawns": [
+        {
+          "guid": 79175
+        },
+        {
+          "guid": 79176
+        },
+        {
+          "guid": 79178
+        },
+        {
+          "guid": 79179
+        },
+        {
+          "guid": 79180
+        },
+        {
+          "guid": 79181
+        },
+        {
+          "guid": 79182
+        },
+        {
+          "guid": 79184
+        },
+        {
+          "guid": 79187
+        },
+        {
+          "guid": 79192
+        },
+        {
+          "guid": 79193
+        },
+        {
+          "guid": 79207
+        },
+        {
+          "guid": 79219
+        },
+        {
+          "guid": 79220
+        },
+        {
+          "guid": 79221
+        },
+        {
+          "guid": 79222
+        },
+        {
+          "guid": 79224
+        },
+        {
+          "guid": 79225
+        },
+        {
+          "guid": 79226
+        },
+        {
+          "guid": 79227
+        },
+        {
+          "guid": 79229
+        },
+        {
+          "guid": 79231
+        },
+        {
+          "guid": 79232
+        },
+        {
+          "guid": 79233
+        },
+        {
+          "guid": 79234
+        },
+        {
+          "guid": 79235
+        },
+        {
+          "guid": 79236
+        },
+        {
+          "guid": 79238
+        },
+        {
+          "guid": 79239
+        },
+        {
+          "guid": 79246
+        },
+        {
+          "guid": 79283
+        },
+        {
+          "guid": 79284
+        },
+        {
+          "guid": 79285
+        }
+      ],
+      "encounter": "sneed",
+      "encounterGuid": 79223,
+      "checkpoint": true,
+      "checkpointAt": [
+        -248.0,
+        -482.0,
+        50.0
+      ],
+      "doors": [
+        {
+          "guid": 26183,
+          "name": "Heavy Door",
+          "opens": "approach"
+        },
+        {
+          "guid": 26185,
+          "name": "Mast Room Door",
+          "opens": "defeat",
+          "encounter": "sneed"
+        }
+      ],
+      "pickups": [
+        {
+          "id": "shot-large",
+          "at": [
+            -300.89,
+            -532.54,
+            49.82
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            -312.05,
+            -477.5,
+            50.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-foundry",
+      "name": "The Foundry",
+      "waypoint": [
+        -177.36,
+        -574.46,
+        19.31
+      ],
+      "stream": true,
+      "spawns": [
+        {
+          "guid": 79183
+        },
+        {
+          "guid": 79185
+        },
+        {
+          "guid": 79190
+        },
+        {
+          "guid": 79191
+        },
+        {
+          "guid": 79194
+        },
+        {
+          "guid": 79196
+        },
+        {
+          "guid": 79197
+        },
+        {
+          "guid": 79198
+        },
+        {
+          "guid": 79199
+        },
+        {
+          "guid": 79200
+        },
+        {
+          "guid": 79201
+        },
+        {
+          "guid": 79203
+        },
+        {
+          "guid": 79204
+        },
+        {
+          "guid": 79205
+        },
+        {
+          "guid": 79208
+        },
+        {
+          "guid": 79209
+        },
+        {
+          "guid": 79210
+        },
+        {
+          "guid": 79211
+        },
+        {
+          "guid": 79212
+        },
+        {
+          "guid": 79213
+        },
+        {
+          "guid": 79214
+        },
+        {
+          "guid": 79215
+        },
+        {
+          "guid": 79216
+        },
+        {
+          "guid": 79217
+        },
+        {
+          "guid": 79218
+        },
+        {
+          "guid": 79237
+        },
+        {
+          "guid": 79240
+        },
+        {
+          "guid": 79241
+        },
+        {
+          "guid": 79242
+        },
+        {
+          "guid": 79243
+        },
+        {
+          "guid": 79247
+        },
+        {
+          "guid": 79248
+        },
+        {
+          "guid": 79249
+        },
+        {
+          "guid": 79250
+        },
+        {
+          "guid": 79251
+        },
+        {
+          "guid": 79252
+        },
+        {
+          "guid": 79253
+        },
+        {
+          "guid": 79255
+        },
+        {
+          "guid": 79256
+        },
+        {
+          "guid": 79258
+        },
+        {
+          "guid": 79259
+        },
+        {
+          "guid": 79260
+        },
+        {
+          "guid": 84082
+        }
+      ],
+      "encounter": "gilnid",
+      "encounterGuid": 79206,
+      "checkpoint": true,
+      "checkpointAt": [
+        -236.0,
+        -580.0,
+        51.0
+      ],
+      "doors": [
+        {
+          "guid": 26184,
+          "name": "Heavy Door",
+          "opens": "approach"
+        },
+        {
+          "guid": 26182,
+          "name": "Foundry Door",
+          "opens": "defeat",
+          "encounter": "gilnid"
+        }
+      ],
+      "pickups": [
+        {
+          "id": "mana-large",
+          "at": [
+            -209.95,
+            -595.73,
+            21.38
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            -170.77,
+            -588.51,
+            19.73
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            -236.25,
+            -560.5,
+            19.71
+          ]
+        },
+        {
+          "id": "armor-bonus",
+          "at": [
+            -209.21,
+            -602.72,
+            19.71
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            -200.77,
+            -574.16,
+            21.38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cannon",
+      "name": "The Iron Clad Door",
+      "waypoint": [
+        -107.0,
+        -655.0,
+        7.5
+      ],
+      "stream": true,
+      "spawns": [
+        {
+          "guid": 79257
+        },
+        {
+          "guid": 79261
+        },
+        {
+          "guid": 79271
+        },
+        {
+          "guid": 79287
+        }
+      ],
+      "switches": [
+        {
+          "id": "cannon",
+          "sourceGuid": 26205,
+          "key": "defias-gunpowder"
+        }
+      ],
+      "doors": [
+        {
+          "guid": 30534,
+          "name": "Iron Clad Door",
+          "opens": "switch",
+          "switch": "cannon"
+        }
+      ],
+      "checkpoint": true,
+      "checkpointAt": [
+        -125.0,
+        -640.0,
+        14.0
+      ],
+      "pickups": [
+        {
+          "id": "key-gunpowder",
+          "at": [
+            -106.41,
+            -617.28,
+            13.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cove",
+      "name": "Ironclad Cove",
+      "waypoint": [
+        -22.85,
+        -797.28,
+        20.37
+      ],
+      "stream": true,
+      "spawns": [
+        {
+          "guid": 79262
+        },
+        {
+          "guid": 79286
+        },
+        {
+          "guid": 79289
+        },
+        {
+          "guid": 79290
+        },
+        {
+          "guid": 79292
+        },
+        {
+          "guid": 79293
+        },
+        {
+          "guid": 79297
+        },
+        {
+          "guid": 79298
+        },
+        {
+          "guid": 79299
+        },
+        {
+          "guid": 79300
+        },
+        {
+          "guid": 79301
+        },
+        {
+          "guid": 79302
+        },
+        {
+          "guid": 79303
+        },
+        {
+          "guid": 79304
+        },
+        {
+          "guid": 79305
+        },
+        {
+          "guid": 79306
+        },
+        {
+          "guid": 79311
+        },
+        {
+          "guid": 79312
+        },
+        {
+          "guid": 79313
+        },
+        {
+          "guid": 79314
+        },
+        {
+          "guid": 79316
+        },
+        {
+          "guid": 79320
+        },
+        {
+          "guid": 79322
+        },
+        {
+          "guid": 79323
+        },
+        {
+          "guid": 79324
+        },
+        {
+          "guid": 79325
+        },
+        {
+          "guid": 79330
+        },
+        {
+          "guid": 79338
+        },
+        {
+          "guid": 79340
+        },
+        {
+          "guid": 79341
+        },
+        {
+          "guid": 79343
+        },
+        {
+          "guid": 79345
+        },
+        {
+          "guid": 79346
+        },
+        {
+          "guid": 79347
+        },
+        {
+          "guid": 79348
+        },
+        {
+          "guid": 79349
+        },
+        {
+          "guid": 79351
+        },
+        {
+          "guid": 79352
+        },
+        {
+          "guid": 79353
+        },
+        {
+          "guid": 79354
+        },
+        {
+          "guid": 79355
+        }
+      ],
+      "encounter": "mr-smite",
+      "encounterGuid": 79337,
+      "checkpoint": true,
+      "checkpointAt": [
+        -62.0,
+        -760.0,
+        10.0
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            -103.57,
+            -723.36,
+            8.89
+          ]
+        },
+        {
+          "id": "health-small",
+          "at": [
+            -37.06,
+            -720.38,
+            8.76
+          ]
+        },
+        {
+          "id": "health-small",
+          "at": [
+            -89.33,
+            -682.57,
+            7.82
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            -43.76,
+            -733.65,
+            9.59
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            -121.3,
+            -810.21,
+            17.36
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            -141.93,
+            -770.3,
+            2.85
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            -77.74,
+            -788.6,
+            26.51
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            2.69,
+            -781.63,
+            10.17
+          ]
+        },
+        {
+          "id": "health-large",
+          "at": [
+            -123.42,
+            -706.0,
+            8.84
+          ]
+        },
+        {
+          "id": "shot-large",
+          "at": [
+            -63.09,
+            -797.01,
+            39.41
+          ]
+        },
+        {
+          "id": "arrows-large",
+          "at": [
+            -185.02,
+            -692.19,
+            9.22
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-deck",
+      "name": "The Juggernaut",
+      "waypoint": [
+        -68.98,
+        -808.0,
+        40.75
+      ],
+      "stream": true,
+      "spawns": [
+        {
+          "guid": 79307
+        },
+        {
+          "guid": 79308
+        },
+        {
+          "guid": 79309
+        },
+        {
+          "guid": 79310
+        },
+        {
+          "guid": 79315
+        },
+        {
+          "guid": 79317
+        },
+        {
+          "guid": 79319
+        },
+        {
+          "guid": 79321
+        },
+        {
+          "guid": 79326
+        },
+        {
+          "guid": 79327
+        },
+        {
+          "guid": 79328
+        },
+        {
+          "guid": 79329
+        },
+        {
+          "guid": 79334
+        },
+        {
+          "guid": 79335
+        }
+      ],
+      "encounter": "captain-greenskin",
+      "encounterGuid": 79333,
+      "checkpoint": true,
+      "checkpointAt": [
+        -60.0,
+        -780.0,
+        26.0
+      ],
+      "pickups": [
+        {
+          "id": "health-large",
+          "at": [
+            -71.5,
+            -806.0,
+            40.6
+          ]
+        },
+        {
+          "id": "mana-large",
+          "at": [
+            -66.5,
+            -810.0,
+            40.9
+          ]
+        },
+        {
+          "id": "armor-light",
+          "at": [
+            -69.5,
+            -811.0,
+            40.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-galley",
+      "name": "Cookie's Galley",
+      "waypoint": [
+        -67.58,
+        -853.75,
+        17.07
+      ],
+      "stream": true,
+      "offRoute": true,
+      "encounter": "cookie",
+      "encounterGuid": 79344,
+      "spawns": [
+        {
+          "guid": 79384
+        },
+        {
+          "guid": 79385
+        },
+        {
+          "guid": 79388
+        },
+        {
+          "guid": 79390
+        }
+      ]
+    },
+    {
+      "id": "the-cabin",
+      "name": "VanCleef's Cabin",
+      "waypoint": [
+        -87.37,
+        -819.89,
+        39.3
+      ],
+      "stream": true,
+      "encounter": "edwin-vancleef",
+      "encounterGuid": 79336,
+      "spawns": [
+        {
+          "guid": 79383,
+          "closet": "out-of-the-shadows"
+        },
+        {
+          "guid": 79368,
+          "closet": "out-of-the-shadows"
+        }
+      ]
+    }
+  ]
+}

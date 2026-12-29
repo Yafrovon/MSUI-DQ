@@ -6,7 +6,7 @@
   "displayIds": [
     8691
   ],
-  "health": 885,
+  "health": 2200,
   "speedFactor": 0.44,
   "detectionRange": 0,
   "activateAfterEncounter": "gloom",
@@ -83,7 +83,8 @@
       "id": "opening",
       "patterns": [
         "shards"
-      ]
+      ],
+      "cadenceMultiplier": 1.24
     },
     {
       "id": "reversal",
@@ -94,7 +95,7 @@
       "healthBelow": 0.57,
       "say": "Jump the ice",
       "saySpellKit": 8364,
-      "cadenceMultiplier": 1.12
+      "cadenceMultiplier": 1.36
     }
   ],
   "deathDrops": [

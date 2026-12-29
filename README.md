@@ -1,6 +1,6 @@
-# MSUI-DQ · Blackrock Depths
+# MSUI-DQ · Alliance campaign and Blackrock Depths
 
-My MangosSuperUI Quake/Doom project turns the full Blackrock Depths map into a single-player FPS. Start in the Detention Block, fight through 29 encounters and reach the Imperial Seat. The weapon is your class.
+MSUI-DQ is a single-player first-person shooter. Start the five-chapter Alliance campaign in Northshire and fight your way to Stormwind, or take on all 29 encounters in Blackrock Depths in a single run. The weapon is your class.
 
 > **Bring your own complete World of Warcraft 1.12.1 client files.** You need the original MPQ archives in the client's Data folder. This repository contains source and gameplay definitions. It includes no client, extracted assets or playable build.
 
@@ -31,14 +31,14 @@ if (!(Get-ChildItem -LiteralPath $ClientData -Filter *.MPQ -File)) { throw 'No M
 .\tools\compile-data.ps1 -ClientData $ClientData -Godot $env:GODOT_MONO
 ```
 
-3. Expect a Godot version containing **mono**, Microsoft.NETCore.App 9.x and a build receipt with **completed** set to **true**. The script builds the included compiler, tests the simulation, builds the game and generates the local world, packs and navigation mesh. The build can take several minutes. Wait for the navigation bake to finish.
+3. Check for **mono** in the Godot version and Microsoft.NETCore.App 9.x in the runtime list. The script builds the compiler and client, runs the simulation tests and generates the local packs and maps. The first build can take several minutes. Wait for navigation to finish for Blackrock Depths and all five campaign chapters.
 
 ```powershell
 if (!(Get-Content .\_work\compile-receipt.json -Raw | ConvertFrom-Json).completed) { throw 'Build incomplete' }
 .\play.cmd
 ```
 
-Choose **Enter Blackrock Depths**. Move with WASD, jump with Space, use switches with E and change weapons with the wheel or number keys. Try all three mouse buttons. Esc pauses. See the [campaign guide](docs/CAMPAIGN.md) for weapons and progression. For later launches, double-click `play.cmd`. Setup remembers Godot in the ignored `_work/godot-path.txt`. Set `GODOT_MONO` to override it if you move Godot.
+Choose **Begin: Alliance** for the campaign from Northshire to Stormwind, or **Blackrock Depths** for the dungeon alone. Move with WASD, jump with Space, use switches with E and change weapons with the wheel or number keys. Try all three mouse buttons. Esc pauses. See the [campaign guide](docs/CAMPAIGN.md) for weapons and progression. For later launches, double-click `play.cmd`. Setup remembers Godot in the ignored `_work/godot-path.txt`. Set `GODOT_MONO` to override it if you move Godot.
 
 ## Agent verification and recovery
 
@@ -57,7 +57,7 @@ Look for **[chamber-qa] PASS** and a fresh `_work/chamber-qa/<run>/source-placem
 
 - If restore fails, check NuGet connectivity, the .NET SDK and the presence of `vendor/SuperUI-ARPG/src` in this checkout. If Godot cannot load C#, check for the .NET edition and the adjacent GodotSharp directory.
 - If assets are missing, verify the complete 1.12.1 Data folder. Rerun the same command after interruption. Add `-Force` after changing archives.
-- If navigation fails, inspect `_work/navmesh-build.log` and `_work/navmesh-build.err`. Clear stale FPS_WORLD overrides when using the default output.
+- For navigation errors, inspect `_work/navmesh-build.log` and `_work/navmesh-build.err` for Blackrock Depths or the corresponding `navmesh-<chapter>` files for the campaign. Clear stale FPS_WORLD overrides when using the default output.
 - Keep `_work` local and preserve `_work/profiles`. Before committing run `python tools/check-source.py --staged`.
 
 See [build details](docs/BUILD.md), [verification notes](docs/VERIFICATION.md) and the [developer handoff](docs/HANDOFF.md).

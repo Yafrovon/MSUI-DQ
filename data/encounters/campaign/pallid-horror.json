@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "key": "pallid-horror",
+  "name": "Pallid Horror",
+  "primaryEntry": 16394,
+  "displayIds": [
+    14697
+  ],
+  "health": 2600,
+  "speedFactor": 0.72,
+  "detectionRange": 0,
+  "capsuleRadius": 1.0,
+  "capsuleHeight": 3.0,
+  "eyeHeight": 2.2,
+  "source": {
+    "script": "vmangos scourge_invasion.cpp (1.11 Scourge Invasion)",
+    "path": "data/vmangos (zone snapshot) creatures.json + scripts.json"
+  },
+  "melee": {
+    "archetype": "Burst",
+    "spellId": 28315,
+    "clip": "AttackUnarmed",
+    "tellSeconds": 0.65,
+    "damage": 26,
+    "range": 2.8,
+    "arcDegrees": 150,
+    "cadenceSeconds": 1.4
+  },
+  "patterns": [
+    {
+      "id": "damage-vs-guards",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 28315,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 1.0,
+        "damage": 20,
+        "range": 26,
+        "arcDegrees": 360,
+        "groundOnly": true,
+        "waveSpeed": 11,
+        "burstCount": 2,
+        "burstInterval": 0.95,
+        "accentColor": "#8dff6a",
+        "signature": "Rift"
+      },
+      "cadenceSeconds": 7,
+      "initialDelaySeconds": 2
+    },
+    {
+      "id": "flames",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 28314,
+        "clip": "SpellCastDirected",
+        "tellSeconds": 0.8,
+        "damage": 18,
+        "range": 60,
+        "projectileSpeed": 17,
+        "burstCount": 1,
+        "burstInterval": 0.3,
+        "leadFactor": 0,
+        "accent": "bolt",
+        "accentColor": "#7dff6a",
+        "accentRank": 1,
+        "signature": "Kiln"
+      },
+      "cadenceSeconds": 5.5,
+      "initialDelaySeconds": 3.5,
+      "fanCount": 7,
+      "fanDegrees": 70
+    },
+    {
+      "id": "graves",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 28315,
+        "clip": "AttackUnarmed",
+        "tellSeconds": 0.75,
+        "damage": 22,
+        "range": 60,
+        "arcDegrees": 360,
+        "burstCount": 6,
+        "burstInterval": 0.4,
+        "markSeconds": 0.95,
+        "markRadius": 2.7,
+        "leadFactor": 0.45,
+        "accentColor": "#9dff7a",
+        "signature": "Maw"
+      },
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 5
+    }
+  ],
+  "phases": [
+    {
+      "id": "opening",
+      "patterns": [
+        "flames"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "healthBelow": 0.66,
+      "patterns": [
+        "flames",
+        "damage-vs-guards"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1
+    },
+    {
+      "id": "phase-3",
+      "healthBelow": 0.33,
+      "patterns": [
+        "flames",
+        "damage-vs-guards",
+        "graves"
+      ],
+      "say": "becomes enraged!",
+      "cadenceMultiplier": 1.2
+    }
+  ],
+  "deathDrops": [
+    "health-large",
+    "mana-large"
+  ]
+}

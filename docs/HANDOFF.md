@@ -1,3 +1,84 @@
+## DEC-106 to DEC-109 · Start here
+
+The Alliance campaign from Northshire to Stormwind is playable from the title. Rules in FPS-LAW 11 and its amendments, chapters in SPEC 13, measurements in [VERIFICATION](VERIFICATION.md). Player acceptance is still open.
+
+**Where things are**
+
+- `data/campaign/alliance.json` names the chapters and their films. `tools/author-campaign.py` writes levels, bestiary, bosses and the Scourge's places; change it there and run it again.
+- `FpsGame.Zone.cs` loads a chapter's world. `FpsGame.Chapters.cs` runs objectives, saves and the road between chapters. `FpsGame.City.cs` dresses Stormwind. `FpsGame.Films.cs` and `Cinema/Film.cs` play the films. `World/ZoneSky.cs` is sky, light, storm and the view under water.
+- `Core/Campaign` holds chapters, objectives and the save. `Core/Navigation/NavGraph.cs` finds ways outdoors; `World/NavQuery.cs` picks it or, in Blackrock Depths, the engine.
+- Floors are baked per chapter with `--bake-navmesh --chapter=`. Doors are open in them, so the guide looks for a shut door on its way.
+- Fixtures: `--chapter-qa`, `--zone-qa`, `--film-qa`, `--swim-qa`, `--flow-qa`. BUILD lists the arguments.
+- `--presentation-qa` equips the wand by name and checks its mana cost and recovery (DEC-081, DEC-101).
+
+**Traps met on the way**
+
+- Jolt stops at 10,240 bodies by default and then nothing collides. `project.godot` raises it.
+- A tile asked for exactly on its line can come back 33 yards off. The tile compiler now refuses to go on when an origin is off the grid.
+- Film names live in data. They were missing once and the films silently did not play; a test and `--flow-qa` hold that now.
+- `--fixed-fps 60 --headless` makes a bot run faster than life. Frame times need a window and a quiet PC.
+- After changing `ZoneNav.cs`, bake every chapter's floor again; they are not rebuilt by themselves.
+- `--chapter-qa` and `--flow-qa` share one save in `_work/qa-profiles`. Do not run them together.
+
+**Open**
+
+1. Play it. Difficulty, crowd sizes and the length of a chapter are set by a bot that aims perfectly.
+2. The game needs a name. The title says AZEROTH FPS, the public repository MSUI-DQ.
+3. Horde side, and everything after Stormwind: [CAMPAIGN-PROPOSAL](CAMPAIGN-PROPOSAL.md).
+4. Three compiler fixes are worth offering to SuperUI-ARPG: far-away building shells, the tile line, and hidden creature parts (DEC-105). Not started. Its README in `vendor/` says which.
+5. Frame pacing outdoors: p99 8 to 14 ms against the 8 of ENG-03, single frames up to 63 ms. The crowd and first-seen effects are the likely places to look.
+6. Coming back with at least 50 health holds in the campaign only (DEC-108). Whether Blackrock Depths should do the same is Nico's.
+
+## DEC-103 to DEC-105 · The pass before that
+
+Nico's December 28 pass: a real title screen, and Roccor's extra arms. The [campaign proposal](CAMPAIGN-PROPOSAL.md) led to the five Alliance chapters above. Implemented and verified for fixtures. Receipts are in [VERIFICATION](VERIFICATION.md), the reasons in [DECISIONS](../DECISIONS.md).
+
+- `FpsGame.Title.cs` owns the order: title, `EnterWorld`, curtain, `LoadWorld`, play. Fixtures still load the world at once. `Hud/FpsShell.Title.cs` lays the title out; `Borrowed/ClassicGlueScene.cs` draws the scene.
+- `LoadStep` moves the loading bar from inside the blocking load. The 3D view is off until the end.
+- `Core/Movement/Crowd.cs` turns a patrol's step that would enter a wide body. Fights do not use it; DEC-104 says why. `Enemy.Girth` measures the drawn model.
+- `fps-ui` gained the login scene and theme, `fps-creature-parts` is new. The previous UI pack is in `_work/packs-before-dec103`. Rebuild both with the `ui` and `creatures` stages.
+- New flags: `--title-qa`, `--crowd-qa` (`--headless --fixed-fps 60` to measure). `--creature-qa=<id>` now also photographs the death. `--until=<encounter>` ends a bot run at one boss, `--no-room` switches DEC-104 off. Bot runs may now start together: they used to share a folder when they began in the same second, and hang.
+- A leg started with `--from-room=fineous-court` puts the bot among eight awake enemies and saves there, so it dies in a loop. That is the fixture, not the game.
+
+**Open**
+
+1. The game needs a name. The title says AZEROTH FPS, the public repository MSUI-DQ.
+2. SuperUI-ARPG's compiler has the same hidden-parts gap (DEC-105). Upstream PR, not started.
+3. The open points of the two passes below still stand.
+
+## DEC-099 to DEC-102 · The pass before that
+
+Nico's second December 27 pass: saves that wait for safety, later bosses that force a better weapon into the hand, a magic bullet for every gun, different looks and sounds for everything else, and spells with real depth. Implemented and verified for fixtures. Receipts are in [VERIFICATION](VERIFICATION.md), the reasons in [DECISIONS](../DECISIONS.md).
+
+- `CheckpointCalm.cs` decides when it is safe. `Arsenal.Upgrade` holds the ladder. `data/game/weapons.json` has the ten upgrades and every look, tint and sound.
+- `Weapons/MagicBullet.cs` and `shaders/bullet.gdshader` draw rounds, bursts and blade cuts. It is posed per frame and must stay out of physics interpolation, or each piece is stretched on its first frame.
+- `ConjurationMesh.cs` splits every spell piece into a solid and a glow surface. `relief.gdshader` lights the solid one. Both include `conjuration_motion.gdshaderinc`; change motion there.
+- A hit can be a headshot when `FireMode.Physical` says so. It no longer depends on the sound.
+- New weapon sounds need `fps-ui` rebuilt. The previous packs are in `_work/packs-before-dec100` and `_work/packs-before-dec101`.
+- New flags: `--upgrade-qa`, `--arsenal-qa`, `--relief-qa` (both with `--fixed-fps 60`), `--weapon-audio-qa --items`, `--performance-qa --spells`.
+
+**Open**
+
+1. **Should a save also wait for health?** See VERIFICATION. Suggested: do not replace a save while below 50 health. Restoring exact health stays as it is. Ask first.
+2. **A win is lost if the player dies before the room is calm.** It follows from the same rule. The alternative is a save beside enemies.
+3. **Disk.** On December 28 a Codex clean-up across all projects, approved by Nico, permanently deleted 235 older videos. **The three finished films in `_work/brd-film` and `_work/release/MSUI-DQ-Intro-10s.mp4` were among them.** It also deleted most screenshots older than a day, so 38 runs cited in VERIFICATION keep their results but not their pictures. On the same day this project's own clean-up moved 576 old screenshots to the Recycle Bin. About 6 GB of old packs, test checkouts and run logs are still there; delete none of it without Nico's word.
+
+## DEC-093 to DEC-098 · The pass before
+
+Nico's December 27 pass: the Ring as an event with two champions, Blackrock Depths' own unlock order, the Seven one at a time, Roccor and the Houndmaster, weapon sounds, the bow and the axe. Implemented and verified for fixtures. Receipts are in [VERIFICATION](VERIFICATION.md), the reasons in [DECISIONS](../DECISIONS.md).
+
+- `FpsGame.Unlocks.cs` stages the key, scenery, tomb and chest. `FpsGame.Ring.cs` runs the pair. `World/DoorNavigation.cs` gives each door the polygons beneath it, so a shut door is shut to the navmesh as well.
+- `Enemy.cs` holds lead, marks, lanes and the kennel. `SpectralHound.cs` and `EnemyMark.cs` draw them. The numbers live in `data/encounters/roccor.json` and `grebmar.json`.
+- `Borrowed/GameAudio.cs` trims each weapon clip to its onset and levels it. New weapon sounds need `fps-ui` rebuilt; new doors and scenery need `fps-gameobjects`. The previous packs are in `_work/packs-before-dec093`.
+- New flags: `--unlock-qa` photographs every station. `--weapon-audio-qa` records the live bus and needs a real audio device at normal speed. `--duel` with `--from-room` removes ordinary enemies so one boss can be measured. `--signature-qa` needs `--fixed-fps 30`. `--campaign-qa` needs a window.
+
+**Open**
+
+1. Later bosses gave supplies only. Answered and built: DEC-100.
+2. **Bald NPCs have no hair texture.** Gorosh, Ribbly and the Twilight Emissary carry a beard or topknot whose type 6 slot the compiler leaves empty and paints magenta. The client now shows it dark. The fix belongs in `VanillaCreaturePackCompiler` upstream: a bald style names no texture, so take one from a styled row of the same colour.
+3. A checkpoint could save beside an awake pack. Answered and built: DEC-099. The health half is open above.
+4. **The bot dies in the opening rooms** since DEC-089, with and without these changes: one death in the entrance hall in every run, usually one more in the cell corridor. Two seeds of five now clear everything. Either it learns to fall back, or those rooms are too hard. Nico decides which.
+
 ## DEC-092 - Standalone build
 
 Use the [single-checkout quickstart](../README.md) and [compiler provenance](../vendor/SuperUI-ARPG/README.md). Historical commands referring to sibling compilers are obsolete. DEC-091 bundles the four project tracks.

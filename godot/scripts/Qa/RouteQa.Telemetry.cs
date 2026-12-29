@@ -23,6 +23,7 @@ public partial class RouteQa
         void Measure(Node n){if(n is Viewport v){_measuredViewports.Add(v.GetViewportRid());RenderingServer.ViewportSetMeasureRenderTime(v.GetViewportRid(),true);}foreach(var child in n.GetChildren())Measure(child);}
         Measure(GetTree().Root);
         _telemetry=new StreamWriter(Path.Combine(_root,"combat.jsonl")){AutoFlush=true};
+        _telemetry.WriteLine(System.Text.Json.JsonSerializer.Serialize(new{kind="run",arguments=OS.GetCmdlineUserArgs()})); // a run that is cut off still says what it was
         _rig.Fired+=shot=>{
             string key=$"{shot.WeaponId}/{shot.Mode}/{(shot.Empty?"empty":"fired")}";
             _weaponShots[key]=_weaponShots.GetValueOrDefault(key)+1;

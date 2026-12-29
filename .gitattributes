@@ -1,0 +1,8 @@
+# Legacy source files use both Windows and Unix line endings.
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# PIPE-04. Preserve the exact bytes recorded by the snapshot exporters on Windows.
+data/vmangos/**/*.json text eol=lf
+
+# DEC-091. The source gate checks each approved recording by SHA-256.
+data/audio/*.mp3 binary

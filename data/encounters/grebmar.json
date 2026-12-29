@@ -33,6 +33,51 @@
   },
   "patterns": [
     {
+      "id": "loose-the-pack",
+      "attack": {
+        "archetype": "Bolt",
+        "spellId": 13730,
+        "clip": "Attack1H",
+        "tellSeconds": 1.1,
+        "damage": 20,
+        "range": 44,
+        "projectileSpeed": 15,
+        "laneSpacing": 3.6,
+        "projectileRadius": 0.75,
+        "groundHugging": true,
+        "groundOnly": true,
+        "burstCount": 2,
+        "burstInterval": 0.95,
+        "cueSoundKitId": 6699,
+        "accentColor": "#ff6a2a",
+        "signature": "Pack"
+      },
+      "fanCount": 5,
+      "cadenceSeconds": 8,
+      "initialDelaySeconds": 1.5
+    },
+    {
+      "id": "jaws-of-the-kennel",
+      "attack": {
+        "archetype": "Burst",
+        "spellId": 15615,
+        "clip": "Attack1H",
+        "tellSeconds": 0.75,
+        "damage": 20,
+        "range": 60,
+        "arcDegrees": 360,
+        "burstCount": 3,
+        "burstInterval": 0.6,
+        "markSeconds": 0.9,
+        "markRadius": 2.7,
+        "leadFactor": 0.5,
+        "accentColor": "#ffb35c",
+        "signature": "Maw"
+      },
+      "cadenceSeconds": 7.5,
+      "initialDelaySeconds": 4.5
+    },
+    {
       "id": "whirlwind",
       "attack": {
         "archetype": "Burst",
@@ -40,53 +85,36 @@
         "clip": "Attack1H",
         "tellSeconds": 1,
         "damage": 8,
-        "range": 4.5,
+        "range": 5,
         "arcDegrees": 360,
         "burstCount": 6,
         "burstInterval": 0.35,
         "spinSpeedFactor": 0.35,
-        "accent": "whirlwind",
-        "accentColor": "#ffd69a",
-        "signature": "Fangs"
+        "accentColor": "#ff9a4a",
+        "signature": "Lash"
       },
-      "cadenceSeconds": 11,
-      "initialDelaySeconds": 5
-    },
-    {
-      "id": "shout-volley",
-      "attack": {
-        "archetype": "Bolt",
-        "spellId": 13730,
-        "clip": "SpellCastOmni",
-        "tellSeconds": 0.9,
-        "damage": 18,
-        "range": 65,
-        "projectileSpeed": 16,
-        "accent": "bolt",
-        "accentColor": "#ffc178",
-        "signature": "Knives"
-      },
-      "fanCount": 3,
-      "fanDegrees": 18,
-      "cadenceSeconds": 5,
-      "initialDelaySeconds": 2
+      "cadenceSeconds": 12,
+      "initialDelaySeconds": 7
     },
     {
       "id": "shout",
       "attack": {
         "archetype": "Burst",
         "spellId": 13730,
-        "clip": "SpellCastOmni",
+        "clip": "Attack1H",
         "tellSeconds": 1,
-        "damage": 22,
+        "damage": 20,
         "range": 19,
         "arcDegrees": 360,
         "groundOnly": true,
         "waveSpeed": 10,
-        "accentColor": "#e09053",
-        "signature": "Vortex"
+        "accentColor": "#ff8a4a",
+        "signature": "Howl",
+        "burstCount": 2,
+        "burstInterval": 0.95,
+        "cueSoundKitId": 8464
       },
-      "cadenceSeconds": 10,
+      "cadenceSeconds": 11,
       "initialDelaySeconds": 2
     }
   ],
@@ -94,8 +122,9 @@
     {
       "id": "p1",
       "patterns": [
-        "whirlwind",
-        "shout-volley"
+        "loose-the-pack",
+        "jaws-of-the-kennel",
+        "whirlwind"
       ],
       "releasesCloset": "grebmar-hounds-1",
       "tellSeconds": 1
@@ -104,8 +133,9 @@
       "id": "p2",
       "healthBelow": 0.6,
       "patterns": [
+        "loose-the-pack",
+        "jaws-of-the-kennel",
         "whirlwind",
-        "shout-volley",
         "shout"
       ],
       "releasesCloset": "grebmar-hounds-2",
@@ -117,8 +147,9 @@
       "id": "p3",
       "healthBelow": 0.3,
       "patterns": [
+        "loose-the-pack",
+        "jaws-of-the-kennel",
         "whirlwind",
-        "shout-volley",
         "shout"
       ],
       "cadenceMultiplier": 1.4,
@@ -133,5 +164,6 @@
     "arrows-large",
     "shot-large"
   ],
-  "activateAfterEncounter": "roccor"
+  "activateAfterEncounter": "roccor",
+  "note": "DEC-095: his three source spells, dressed for a houndmaster. Demoralizing Shout looses two ranks of spectral DarkHounds and a double howl, Pummel springs jaws under the player, the Whirlwind swings his chains. The eight kennel hounds still release by phase."
 }

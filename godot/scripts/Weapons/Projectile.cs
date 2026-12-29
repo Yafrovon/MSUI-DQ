@@ -37,8 +37,21 @@ public partial class Projectile : Node3D
         LookAtFromPosition(start, start + direction, Vector3.Up);
     }
 
+    // DEC-101. The source fire trail fills the eye while the missile is still at the barrel. It lights up three yards out.
+    private Node3D? _trail;
+    private Vector3 _left;
+    public void HoldTrail(Node3D trail) { _trail = trail; _left = GlobalPosition; trail.Visible = false; trail.ProcessMode = ProcessModeEnum.Disabled; }
+
     public override void _PhysicsProcess(double delta)
     {
+        if (_trail is not null && GlobalPosition.DistanceSquaredTo(_left) > 9f)
+        {
+            _trail.ProcessMode = ProcessModeEnum.Inherit;
+            _trail.Visible = true;
+            foreach (var smoke in Arpg.Client.World.PackGltf.FindNodes<CpuParticles3D>(_trail)) if (smoke.ProcessMode != ProcessModeEnum.Disabled) smoke.Restart();
+            _trail.ResetPhysicsInterpolation();
+            _trail = null;
+        }
         _life += delta;
         if (_life > MaxLifeSeconds) { QueueFree(); return; }
         float dt = (float)delta;
@@ -48,7 +61,7 @@ public partial class Projectile : Node3D
         Vector3 to = from + _velocity * dt;
         var space = GetWorld3D().DirectSpaceState;
         var query = PhysicsRayQueryParameters3D.Create(from, to, WeaponRig.HitMask);
-        query.CollideWithAreas=Mode.FireSoundKitId is 1148 or 1146 && Archetype is ShotArchetype.Bolt or ShotArchetype.Pierce;
+        query.CollideWithAreas=Mode.Physical && Archetype is ShotArchetype.Bolt or ShotArchetype.Pierce or ShotArchetype.Rocket; // DEC-101: a gun's shell finds a head too
         if(query.CollideWithAreas)query.CollisionMask|=EnemyHeadArea.HeadLayer;
         query.HitFromInside = _life <= 0.05; // a muzzle inside an enemy's capsule still hits it (WEAP-06)
         var exclude = new Godot.Collections.Array<Rid>();

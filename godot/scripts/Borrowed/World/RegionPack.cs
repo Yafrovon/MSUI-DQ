@@ -175,6 +175,7 @@ public sealed class RegionPack
             return variant;
         }
 
+        if (mipmaps && Decoded.TryRemove(PathOf(assetId), out Image? ready)) { PngLoads++; using (ready) return ImageTexture.CreateFromImage(ready); }
         var image = new Image();
         Error error = image.LoadPngFromBuffer(ReadBytes(assetId));
         if (error != Error.Ok)
@@ -183,6 +184,22 @@ public sealed class RegionPack
         PngLoads++;
         return ImageTexture.CreateFromImage(image);
     }
+
+    /// <summary>FPS fork: pictures decoded on worker threads ahead of a zone load. An Image is plain memory; the texture is still made
+    /// on the caller's thread.</summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Image> Decoded = new();
+    public static void Decode(IEnumerable<RegionPack> packs)
+    {
+        var files = packs.SelectMany(p => p.Manifest.Assets.Where(a => a.Kind == "texture" && !a.Id.Contains("/alpha", StringComparison.Ordinal)).Select(a => p.PathOf(a.Id))).Distinct().ToArray();
+        Parallel.ForEach(files, new ParallelOptions { MaxDegreeOfParallelism = Math.Max(2, System.Environment.ProcessorCount / 2) }, file =>
+        {
+            var image = new Image();
+            if (image.LoadPngFromBuffer(File.ReadAllBytes(file)) != Error.Ok) { image.Dispose(); return; }
+            if (!image.HasMipmaps()) image.GenerateMipmaps();
+            Decoded[file] = image;
+        });
+    }
+    public static void DropDecoded() { foreach (var image in Decoded.Values) image.Dispose(); Decoded.Clear(); }
 
     /// <summary>Textures served from a compressed variant, for diagnostics.</summary>
     public int VariantHits { get; private set; }
@@ -225,8 +242,12 @@ public static class PackGltf
                         standard.Transparency=blend==0?BaseMaterial3D.TransparencyEnum.Disabled:blend==1?BaseMaterial3D.TransparencyEnum.AlphaScissor:BaseMaterial3D.TransparencyEnum.Alpha;
                         if(blend==1)standard.AlphaScissorThreshold=.5f;
                     }
+                    // A bald NPC with a beard or a topknot has no hair texture in the pack and the compiler paints the miss magenta.
+                    // Dark hair until the compiler binds one. Reported in docs/HANDOFF.md; the reader itself is upstream.
+                    if(material is StandardMaterial3D hair&&entry.TryGetProperty("name",out var missing)&&missing.GetString()?.StartsWith("unbound_missing__")==true)
+                    {hair.AlbedoColor=new Color(.055f,.045f,.04f);hair.Roughness=.9f;}
                     if(entry.TryGetProperty("name",out var name)&&name.GetString() is {} label&&label.StartsWith("unbound_transparent__")&&entry.TryGetProperty("extras",out var extras)&&extras.TryGetProperty("wowTextureIndex",out var slot))
-                    {material.ResourceName="mat_"+slot.GetInt32()+label[label.IndexOf("__",StringComparison.Ordinal)..];material.SetMeta("client_unbound",true);}
+                    {material.ResourceName="mat_"+slot.GetInt32()+label[label.IndexOf("__",StringComparison.Ordinal)..];material.SetMeta("client_unbound",true);if(material is StandardMaterial3D cape){cape.Transparency=BaseMaterial3D.TransparencyEnum.AlphaScissor;cape.AlphaScissorThreshold=.5f;}} // no cloak worn: the slot stays unseen, not opaque black.
                 }
             }
         }
@@ -253,7 +274,7 @@ public static class PackGltf
             {
                 if (meshInstance.Mesh.SurfaceGetMaterial(i) is not StandardMaterial3D material) continue;
                 if (!seen.Add(material.GetInstanceId())) continue;
-                if (Arpg.Core.M2MaterialRules.BlendMode(material.ResourceName,meshInstance.Mesh.ResourceName) is {} blend)
+                if (!material.HasMeta("client_unbound") && Arpg.Core.M2MaterialRules.BlendMode(material.ResourceName,meshInstance.Mesh.ResourceName) is {} blend)
                 {
                     // Same M2 equations as MSUIClient AttachedItemRenderer.ApplyBlendMode.
                     // glTF alphaMode cannot represent the additive shine pass on a blade.

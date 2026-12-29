@@ -82,7 +82,7 @@ public class ArsenalTests
         a.Select(2);
         Assert.Equal(0, Run(a, ArsenalInput.None, 1f));
         a.Tick(new(false, true, false), Tick.Seconds);
-        Assert.Equal(1, Run(a, ArsenalInput.None, .8f));
+        Assert.Equal(1, Run(a, ArsenalInput.None, 1.1f)); // the Houndmaster's Rifle takes .9 s to charge
     }
 
     [Fact]
@@ -97,11 +97,13 @@ public class ArsenalTests
             Assert.Equal(w.DisplayCandidates.Length, w.ItemProfiles.Length);
             Assert.Equal(w.ItemProfiles.Length, w.ItemProfiles.Select(p => p.Description).Distinct().Count());
             foreach (var p in w.ItemProfiles)
-                Assert.Equal(w.Modes[0], p.Modes[0]);
+                Assert.Equal(Budget(w.Modes[0]), Budget(p.Modes[0])); // DEC-101: items may look and sound different, never hit harder
         }
         Assert.Empty(selected.Validate());
         Assert.Single(Table.Find("starter-blunderbuss")!.ItemProfiles);
     }
+
+    private static FireMode Budget(FireMode m) => m with { FireSoundKitId = 0, LayerSoundKitId = 0, ImpactSoundKitId = 0, Look = ShotLook.None, Tint = null, IconSpellId = 0 };
 
     [Fact]
     public void RaiseIsShortAndFiringCancelsIt()
@@ -155,13 +157,13 @@ public class ArsenalTests
         Run(a, new ArsenalInput(false, true, false), 0.3f);
         var early = a.Tick(ArsenalInput.None, Tick.Seconds);
         Assert.Empty(early);
-        // Full hold and release: one Pierce shot costing 2.
+        // Full hold and release: one shell costing 2.
         int before = a.Ammo(AmmoKind.Shot);
-        Run(a, new ArsenalInput(false, true, false), 0.7f);
+        Run(a, new ArsenalInput(false, true, false), 1f);
         var released = a.Tick(ArsenalInput.None, Tick.Seconds);
         Assert.Single(released);
         Assert.Equal(ShotArchetype.Charge, released[0].Archetype);
-        Assert.Equal(ShotArchetype.Pierce, released[0].Definition.Releases);
+        Assert.Equal(ShotArchetype.Rocket, released[0].Definition.Releases);
         Assert.Equal(before - 2, a.Ammo(AmmoKind.Shot));
     }
 

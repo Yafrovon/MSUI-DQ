@@ -24,6 +24,8 @@ project/assembly_name="Fps.Client"
 3d/physics_engine="Jolt Physics"
 common/physics_ticks_per_second=60
 common/physics_interpolation=true
+; DEC-106: an open zone keeps every tree and rock solid; the default 10240 refused the player in Elwynn.
+jolt_physics_3d/limits/max_bodies=65536
 
 [rendering]
 

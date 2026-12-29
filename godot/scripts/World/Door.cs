@@ -96,6 +96,11 @@ public partial class Door : Node3D
     public bool Locked { get; set; }
     public bool Open { get; private set; }
     public bool Moving { get; private set; }
+    /// <summary>Half the doorway, from the source collision mesh (DEC-093).</summary>
+    public float HalfWidth => _halfModel * Scale.X; // placed doors carry the source size, 1.5 for the Lyceum.
+    private float _halfModel = 2.5f, _thickModel;
+    /// <summary>From the middle to either face. The Giant Doors are yards thick, so reach starts at the leaf and not at its core.</summary>
+    public float HalfDepth => _thickModel * Scale.X;
     public event Action<Door>? Opened;
     public event Action<Door, string>? LockedMessage;
 
@@ -113,7 +118,14 @@ public partial class Door : Node3D
         VanillaWorldMaterials.Apply(_model);
         _player = PackGltf.FindNodes<AnimationPlayer>(_model).FirstOrDefault();
         _body = new StaticBody3D { Name = "Collision", CollisionLayer = RegionScene.WorldLayer, CollisionMask = 0 };
-        if (_visuals.Collision(_displayId) is { } shape) _body.AddChild(new CollisionShape3D { Shape = shape });
+        if (_visuals.Collision(_displayId) is { } shape)
+        {
+            _body.AddChild(new CollisionShape3D { Shape = shape });
+            // The body turns a quarter below, so the model's Z runs across the doorway and its X through it.
+            Vector3[] faces = shape.GetFaces();
+            _halfModel = Math.Max(1f, faces.Max(p => Math.Abs(p.Z)));
+            _thickModel = faces.Max(p => Math.Abs(p.X));
+        }
         AddChild(_body);
         _body.RotateY(Mathf.Pi / 2f);
         _audio = new AudioStreamPlayer3D { Name = "Audio", UnitSize = 12f, MaxDistance = 60f };
@@ -121,7 +133,15 @@ public partial class Door : Node3D
         Rest(open: false);
     }
 
-    private static string Clip(int id) => $"Anim{id}";
+    // The compiler names these clips by id before DEC-092 and by word after it. A local pack may hold either.
+    private string Clip(int id)
+    {
+        string byId = $"Anim{id}";
+        if (_player?.HasAnimation(byId) == true) return byId;
+        return id switch { 146 => "Close", 147 => "Closed", 148 => "Open", 149 => "Opened", _ => byId };
+    }
+    /// <summary>The source swings the Giant Doors for sixteen seconds. The way is clear from the first, so the leaves may not lag that far behind.</summary>
+    private const double LongestMotion = 3;
 
     private bool Owns(int id) => _player?.HasAnimation(Clip(id)) == true;
 
@@ -164,8 +184,14 @@ public partial class Door : Node3D
         if (_player is not null)
         {
             int wanted = open ? 148 : 146, other = open ? 146 : 148;
-            if (Owns(wanted)) { _player.Play(Clip(wanted), customSpeed: 1f, fromEnd: false); seconds = _player.GetAnimation(Clip(wanted)).Length; }
-            else if (Owns(other)) { _player.PlayBackwards(Clip(other)); seconds = _player.GetAnimation(Clip(other)).Length; }
+            string? clip = Owns(wanted) ? Clip(wanted) : Owns(other) ? Clip(other) : null;
+            if (clip is not null)
+            {
+                double length = _player.GetAnimation(clip).Length;
+                seconds = Math.Min(length, LongestMotion);
+                float speed = (float)(length / Math.Max(.01, seconds));
+                _player.Play(clip, customSpeed: Owns(wanted) ? speed : -speed, fromEnd: !Owns(wanted));
+            }
         }
         if (_visuals.Sound(_displayId, open) is { } sound) { _audio.Stream = sound; _audio.Play(); }
         // The collider follows the state from the motion's start (CollisionFollowsState), so the player is never stuck in a closing door.
@@ -194,7 +220,11 @@ public partial class Door : Node3D
         _sinceMessage += delta;
         if (Open || Moving) return;
         Vector3 to = player.GlobalPosition - GlobalPosition;
-        if (new Vector2(to.X, to.Z).Length() > TriggerYards || MathF.Abs(to.Y) > 3f) return;
+        // Reach is measured from the doorway, not its middle: the Giant Doors are wide enough to walk up to one side.
+        Vector3 local = GlobalBasis.Orthonormalized().Inverse() * to;
+        local.X = Math.Max(0f, Math.Abs(local.X) - Math.Max(0f, HalfWidth - 1.5f));
+        local.Z = Math.Max(0f, Math.Abs(local.Z) - Math.Max(0f, HalfDepth - 1f));
+        if (new Vector2(local.X, local.Z).Length() > TriggerYards || MathF.Abs(to.Y) > 3f) return;
         if (Locked) return;
         if (RequiredKey is not null && !hasKey(RequiredKey))
         {
@@ -204,5 +234,5 @@ public partial class Door : Node3D
         OpenDoor();
     }
 
-    private static string KeyName(string keyId) => keyId switch { "prison-cell-key" => "Prison Cell Key", "shadowforge-key" => "Shadowforge Key", _ => keyId };
+    private static string KeyName(string keyId) => keyId switch { "prison-cell-key" => "Prison Cell Key", "shadowforge-key" => "Shadowforge Key", "shadowforge-torch" => "Shadowforge Torch", _ => keyId };
 }

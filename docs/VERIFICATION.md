@@ -1,3 +1,111 @@
+## Standalone campaign build (PIPE-01/02/03, DEC-092, DEC-106)
+
+On December 29, 2026, a Windows source ZIP built in an empty folder outside the working tree. It contained no Git metadata, sibling checkout, generated packs or profiles. The run used SDK 9.0.316, new NuGet package and HTTP caches, a separate Godot 4.6.3 .NET installation and 18 local player MPQs. All 17 stages in `compile-receipt.json` completed in 5 min 23 s. All 232 tests passed. The compiler and client built with zero warnings and errors.
+
+- Navigation saved successfully for Blackrock Depths and the five chapters. The world build produced 81 Azeroth tiles and 36 Deadmines tiles. Godot reported rounding to the navigation grid during baking.
+- Build `c358fb4f-3e76-479b-825d-f0e8a15dbca9`, seed 7, isolated fixtures at 1600 × 900. `--chamber-qa` matched all five source placements using the inspection camera. `--music-qa` passed with simulated 60 Hz frames and the four bundled tracks.
+- `--presentation-qa` passed with scripted input at 60 Hz. The supplied wand spent four mana and recovered. The fixture recorded 30 lava damage in 60 ticks and decoded 2,018 streams. The compiler reported unavailable optional sound kits and variants.
+
+The test directory and its receipts are disposable. This checks a fresh source build on one configured PC. Player acceptance and performance remain open.
+
+## DEC-106 to DEC-109 · The Alliance campaign, December 28 and 29
+
+Implemented and verified for fixtures. **Nico has not played it.** Local packs, isolated QA profiles. Directories are under `_work`. The bot aims perfectly, sees everything awake, never uses cover and never strafes for long; its deaths and times are no forecast for a person.
+
+| Check | Receipt | Result |
+| --- | --- | --- |
+| Core tests | `dotnet test` | 231/231. New: campaign, objectives, saves, content of all five chapters, films by name, swimming, the path graph. |
+| Northshire, bot | `chapter-qa/20261229-011834` | Won in 186 s, 188 kills, no deaths. |
+| Elwynn Forest, bot | `chapter-qa/20261229-011858` | Won in 420 s, 191 kills, 1 death (Hogger). |
+| Westfall, bot | `chapter-qa/20261229-011859` | Won in 384 s, 224 kills, no deaths. |
+| The Deadmines, bot | `chapter-qa/20261229-012923` | Won in 551 s, 173 kills, 2 deaths on the ship. Six earlier attempts that night failed, mostly by the bot falling off gangplanks; what they showed is in DEC-107 and DEC-108. |
+| Stormwind, bot | `chapter-qa/20261229-011853` | Won in 456 s, 161 kills, 2 deaths. Between 1 and 9 deaths over five wins. |
+| The road between chapters | `flow-qa/20261229-013237` | PASS, 23 checks at 1600 x 900 with real clicks and keys: Begin, calm save, Return to title, Continue at the same place with the same dead, chapter end, on to Elwynn, VanCleef's film and its skip, on to Stormwind, the Scourge film, Chapters. Kills and objectives were injected. Stills looked at. |
+| Films | `film-qa/20261228-232850`, `-233023` | Both played to the end; the camera comes back to the player. Every shot looked at. |
+| Water | `swim-qa/` | Out of Stormwind's canal in three places, the Deadmines cove in two, off Westfall's coast and an Elwynn lake. A tree behind one parapet blocks that spot; a step aside works. |
+| Ways outdoors | `--zone-qa --compare-nav` | 59 ways in each chapter against the engine's navigation: none missing, floors agree, lengths 1 to 5% shorter. |
+| Title | `title-qa/20261229-013420` | PASS, all 22 checks, with the campaign's buttons. |
+| Frame pacing | `chapter-qa/`, windowed, 1600 x 900, one at a time, another session at about 15% load, the bot's own rays included | About 30 s each. Median and p99: Elwynn 3.8 and 8.2 ms, the Deadmines 4.3 and 11.5, Westfall 5.3 and 13.5, Stormwind 5.9 and 13.5. Two to eight frames over 25 ms, worst 63. **ENG-03's 8 ms is not met outdoors.** Elwynn before DEC-107: p99 20 ms, 164 frames over 25 ms in a minute, worst 128. |
+| Blackrock Depths | `campaign-qa/20261229-013241`, `crowd-qa/20261229-013244` | PASS. 29 encounters, doors, keys, retry and patrols unchanged. |
+| Source gate | `check-source.py --all` | PASS. |
+
+Not verified: a person's difficulty and pace, sound by ear, a build on a fresh PC with the new outdoor stages (the script was parsed, its commands were run one by one), Northshire's frame pacing.
+
+## DEC-103 to DEC-105 · Title screen, wide bodies, hidden parts, December 28
+
+Implemented and verified for fixtures. Player acceptance is open. Local packs, isolated QA profiles. Directories are under `_work`. The PC was shared with other sessions, so load times are upper bounds and no frame time is claimed.
+
+| Check | Receipt | Scope |
+| --- | --- | --- |
+| Core tests | `dotnet test` | 196/196. New: seven on going round a wide body, leaving one, and passing an unreachable waypoint. |
+| Title | `title-qa/20261228-205032` | PASS, 22 checks at 1920 x 1080 with real clicks and keys: scene moves, theme plays, race, voice, options carried into the world, curtain, play, pause, Restart, Return to title. Also passed at 1280 x 720 (`20261228-193657`). Stills looked at. |
+| Load times | `title-qa/20261228-194212`, `-193657` | Title on screen 3.2 to 6.8 s after start. World behind the curtain 10 to 23 s, busy PC. |
+| Hidden parts | `creature-qa/creature-5781*.png`, `creature-5488*.png` | Roccor and a Fireguard Destroyer standing, dying and dead. Parts listed per moment in the log. Looked at. |
+| Roccor in his cave | `roccor-before-after.png` | Same spot, old build and new. Four arms, then two. |
+| Wide bodies, patrol | `crowd-qa/20261228-205049` | PASS. Hounds passed 0.68 yd from his centre; now 2.41, and they finish their route. |
+| Wide bodies, fights | `m4-qa/20261228-204032*` to `-204826*` | Tried, then left out. Rule on against off, same seed and speed: identical at Gerstahn and Fineous. After Angerforge the bot died 2 times with it and 4 without at five spread speeds, but more often with it near the usual speed. In the cavern 16 against 12 over five pairs, and that leg does not repeat exactly even with the rule off. Not proof either way. On the final build the Angerforge leg is the same with the rule on and off (`-205048*`). |
+| Every boss, in stretches | `m5-qa/20261228-205313`, `m6-qa/20261228-210021*`, `m4-qa/20261228-205313*`, `-210021`, `-210615`, `-210616` | All 29 beaten by the bot on the final movement code, in eight stretches run side by side. Preceding wins and weapons were injected for all but the first. Starts placed on top of Roccor, Bael'Gar, Incendius or Fineous end in a death loop and say nothing about the game. Hate's gate is marked wrong, as in every run since December 27. |
+| Whole episode in one go | `episode-qa/20261228-195626`, `-195629` | **Not finished today.** Both were cut off at 900 s on a full processor, before DEC-105. The last full clears are from December 27. Seed 11 died 12 times at Gerstahn, coming back with about 10 health each time: the open question about saving at low health. |
+| Menus after load | `presentation-qa/20261228-194233` | FAIL, and stale rather than broken: it expects a wand in slot 1 (DEC-081 put the shotgun there). Its lava check was stale too and is fixed: 30 damage in 60 ticks. |
+| Unlock order, death | `campaign-qa/20261228-194224`, `death-qa` | Exited 0. Not repeated after DEC-105. |
+| Source gate | `check-source.py --all` | PASS. |
+
+## DEC-099 to DEC-102 · Safe saves, forced upgrades, magic bullets, solid spells, December 27
+
+Implemented and verified for fixtures. Player acceptance is open. Local packs, isolated QA profiles, scripted application input. Directories are under `_work`. Final build 23e4e784-1e01-40c2-ad21-ef5babeca731. Rows marked † ran on 81e579f3-741e-409b-af83-235300658f7d, which differs in how the player's own missiles grow from the hand, how the bot resumes after a rewind, and one option of the timing fixture.
+
+| Check | Receipt | Scope |
+| --- | --- | --- |
+| Core tests | `dotnet test` | 189/189. New: calm rule, upgrade ladder against the BRD loot snapshot, every gun its own bullet, no upgrade feels like the old weapon, no upgrade hurts its owner more. |
+| Whole episode by the bot † | `episode-qa/20261227-195927`, `20261227-195935` | Seeds 11 and 99 from the entrance, all enemies. **43/43 rooms, 29 bosses and the tally** in 1420 s with 3 deaths and 1276 s with 4. The first complete runs since DEC-089. |
+| Whole episode, not cleared | `episode-qa/20261227-200800`, `20261227-200805`, `20261227-200802` | Seeds 7, 21 and 53 on build 6b7069a0. Seed 7 timed out at Fineous (28 deaths) and seed 21 at Roccor (21). Seed 53 lost to Fineous seven times, got past, and was at Moira after 1665 s and 15 deaths when it was stopped by hand. See below. |
+| Later legs | `episode-qa/20261227-195046`, `20261227-195049` | Seed 53 from Angerforge: 18/18 rooms, 2 deaths. Seed 7 from Dope'rel: 5/5 rooms, 1 death. Loadout injected. |
+| Boss lengths without ordinary enemies | `episode-qa/20261227-194049` | Seed 7, `--duel` from Fineous. The Seven take 3.6, 8.8, 6.7, 6.7, 4.1, 10.9 and 11.9 s; before the health change 3.1, under 1, 1.6, 2.1, 1.6, 2.6 and 8.8 s. |
+| Safe save and ten swaps | `upgrade-qa/20261227-201727` | PASS. Waits beside an awake hound, saves when it is dead, all ten swaps, rewind gives the old axe back, burning ground, 3 health per cut. |
+| Every item, every button | `arsenal-qa/20261227-201735`, `20261227-201737` | PASS. Damage per target recorded; the seeking round found 4 of 4. Stills looked at. |
+| Solid pieces | `relief-qa/20261227-201733` | PASS. Fifteen studies at 0, 45 and 90 degrees, looked at. |
+| Spell forms † | `signature-qa/20261227-200112` | 21/21 forms, `--fixed-fps 30`. |
+| Every boss's first attack † | `encounter-qa/20261227-200221` | Exited 0. |
+| Weapon sounds † | `weapon-audio-qa/20261227-200221`, `-200224`, `-200227`, `-200230`, `-200233` | PASS for every item, upgrade and layer with `--items`. Real audio device, measured on the bus and not judged by ear. |
+| Unlock graph, death | `campaign-qa/20261227-201730`, `death-qa` same minute | Exited 0. Kills injected. |
+| Stations, pursuit, early bosses, hand † | `unlock-qa/20261227-200106`, `pursuit-qa/20261227-200109`, `boss-upgrade-qa/20261227-195943`, `viewmodel-qa/20261227-195938` | PASS or exited 0. |
+| Frame time, old against new | `performance-qa/baseline-db3c0fe-201031`, `20261227-201120`, `baseline-db3c0fe-201210` | 2560 x 1440, taking turns on a busy PC. Last commit: median 10.7 and 10.2 ms, p99 18.9 and 19.6. This work: 10.6 and 19.5. |
+| Frame time with solid spells | `performance-qa/20261227-201543`, `20261227-201631` | Without 12.8 / 23.4 ms, with `--spells` 10.1 / 17.9 ms. The cost is below the noise. |
+
+**The 8 ms frame target was not met today, by the old build either.** Other programs held about half of the processor and graphics card. September's 7.1 ms stands as the last quiet measurement. Repeat it on a quiet PC.
+
+**A save can still be a weak one.** All three uncleared runs repeat a fight from a save taken in calm at 51 to 58 health in front of a boss. The bot plays nearly the same way each time, so it loses nearly the same way; one of the three broke out. A win is also lost if the player dies before the room is calm. At these restores at most two enemies were awake anywhere in the dungeon, so the calm rule held. Whether a save should also wait for health is Nico's decision.
+
+**Bosses are still short.** The bot aims perfectly and ends later bosses in 4 to 25 s. ENEMY-02 asks for 45 to 90 s. Nobody has timed a person.
+
+## DEC-093 to DEC-098 · Unlock cycle, spells and sounds, December 27
+
+Implemented and verified for fixtures. Player acceptance is open. Local packs, isolated QA profiles, scripted application input. Each directory is under `_work`. Final build 9a075776-2c18-4615-b0d7-30c6523adc16. Rows marked † ran on 34660525-3f04-41a0-8c2c-70613a414163, which differs only in how two unfilled texture slots are drawn.
+
+| Check | Receipt | Scope |
+| --- | --- | --- |
+| Core tests | `dotnet test` | 170/170. New: two different champions, both must fall, reset clears both, the unlock chain, lead and mark limits. |
+| Unlock graph | `campaign-qa/20261227-172244` | Seed 53. Only Gerstahn, Roccor, Grebmar and the Ring can be reached at the start. Every boss becomes reachable in order. The keyed doors refuse without the key. Chest, rewind and tally pass. Kills are injected. |
+| Stations | `unlock-qa/20261227-172243` | Seed 7, 1600 × 900. Captures looked at: two champion bars, one left, key at the Monument, Giant Doors shut from both sides and open, tomb shut, second of the Seven rising, Chest of The Seven. Kills and placement are injected, ordinary enemies removed. |
+| Boss chain by the bot † | `episode-qa/20261227-171215` | Seed 7, `--from-room=roccor-arena --duel`. 25 victories from Roccor to Doom'rel in order, no deaths, ordinary enemies removed. The leg stops at the Lyceum because its torches drop from the Flame Keepers it removed. |
+| Doom'rel to the tally by the bot | `episode-qa/20261227-172603` | Seed 7, `--from-room=doom-court`, all enemies present. Lyceum torch and braziers, Magmus, Moira, Dagran and the tally in 185 s, no deaths. |
+| Whole episode by the bot † | `episode-qa/20261227-171207` | Seed 7, from the entrance. Not a full clear. 11 victories in one run, Gerstahn to Doomgrip, including the Ring, the key at the Monument and the keyed doors. Seven deaths, all before the Ring. Stopped at 890 s of game time to make room for the final build. A repeat on the final build looped in the hound kennel, see below. |
+| Spell forms † | `signature-qa/20261227-171345` | Seed 7, `--fixed-fps 30`. All 21 forms present. Pack, Maw, Lash and Howl looked at in `20261227-164031`. |
+| Every boss's first attack | `encounter-qa/20261227-172403` | Seed 7. Exited 0. |
+| Early bosses | `boss-upgrade-qa/20261227-170812` | Build ff092121-a32c-4ecc-908f-7a564deae134, before the door clip change. PASS. |
+| Weapon sounds | `weapon-audio-qa/20261227-164818` | Build 114a1fc2-2302-4c9f-acc7-ac9dcffa69ff, before the melee and door changes. Real audio device. 20/20 fire modes audible within 63 ms of the shot. Measured on the bus, not judged by ear. |
+| Switches, death, pursuit † | `interactions-qa/20261227-171222`, `death-qa/20261227-171214`, `pursuit-qa/20261227-171347` | Seed 7. All exited 0. |
+| Creature backs and hair | `creature-qa/creature-8760.png`, `-8762`, `-8681` | Before and after compared. No black slab, no magenta. |
+| Bow and axe † | `viewmodel-qa/20261227-171347` | Captures looked at: string on the archer's side, axe from right to left in eight held moments per mode. |
+
+**Fairness of the changed fights.** With no other enemies near, the bot beat Roccor in both distinct duels without dying: 11.9 s for 79 damage and 11.5 s for 30 (`episode-qa/20261227-165943`, `20261227-170211`). Grebmar cost 0, 84 and 26 over 13 to 15 s. The Ring pair, met with three boss weapons, fell in about 12 s at 1450 health each and in 14.7 s at 1700, for 0 to 26 damage. The bot circles and never reads a tell, so this bounds the fights and does not grade them. In the full run, with the room's crowd awake as well, Roccor took one death and Grebmar two; December's clears also lost to Grebmar up to twice.
+
+**The bot does not clear the opening rooms cleanly.** On the unchanged commit db3c0fe, seed 7, it needed 55.2 s and 56 damage for the entrance hall, against 21.8 s in the last full clear. DEC-089 made ordinary enemies engage on sight and came after that clear. No continuous entrance-to-tally run exists since. The three bot rows above overlap and together cover the whole route.
+
+**A checkpoint can trap the player.** `episode-qa/20261227-172243`: the bot reached the kennel checkpoint with 26 health while hounds were already awake. Death restores exact health by DEC-087, so it died about every nine seconds from then on and never got out. This rule is Nico's and was left alone.
+
+**Not covered.** Frame pacing with ten hounds running, listening quality, and whether the new fights feel right.
+
 ## DEC-088 · Signature forms, December 18
 
 Reviewed the local Workshop Signatures-27 and Tomes-FE8 sequences. In the FPS project, `_work/signature-qa/20261218-161650/Blackrock-Depths.mp4` contains the gameplay renderer's output at 1280 × 720. The 17 chapters cover all forms in the authored campaign. Highlights include Gerstahn's eclipse, Stilgiss's orrery and ice crown, Angerforge's axe, Grebmar's jaws, Roccor's fire and Moira's wings. The telegraph time, release and last frame of each clip are recorded in the adjacent JSON. All 1,595 frames decoded.

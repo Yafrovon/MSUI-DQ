@@ -117,6 +117,12 @@ public sealed class Encounter
             if (p.Attack.SpellId <= 0 && !(PrimaryEntry == 9476 && p.Attack.Shot is Weapons.ShotArchetype.Burst or Weapons.ShotArchetype.Charge)) problems.Add($"pattern {p.Id}: needs the boss's real spell (ENC-01)");
             if (p.CadenceSeconds <= 0f) problems.Add($"pattern {p.Id}: cadence");
             if (p.Attack.IsProjectile && (p.Attack.ProjectileSpeed <= 0f || p.Attack.ProjectileSpeed > 40f)) problems.Add($"pattern {p.Id}: projectile speed must be 1–40 yd/s (ENEMY-03)");
+            // DEC-094/095. A mark must be escapable from its centre at the unboosted run (ENEMY-03), and a rank needs a gap a player fits.
+            if (p.Attack.IsMark && (p.Attack.Shot != Weapons.ShotArchetype.Burst || p.Attack.MarkRadius <= 0f || p.Attack.MarkSeconds < 0.4f || p.Attack.MarkRadius + .45f >= 9f * p.Attack.MarkSeconds))
+                problems.Add($"pattern {p.Id}: a mark is a Burst with a radius, a 0.4 s warning and time to leave it");
+            if (p.Attack.LeadFactor is < 0f or > 1f) problems.Add($"pattern {p.Id}: lead must be 0–1");
+            if (p.Attack.LaneSpacing > 0f && (!p.Attack.IsProjectile || p.Attack.LaneSpacing < 2f * (p.Attack.ProjectileRadius + .45f)))
+                problems.Add($"pattern {p.Id}: lanes leave no gap for the player");
             if(p.Attack.AfterDash is {} blast)
             {
                 if(p.Attack.Shot!=Weapons.ShotArchetype.Charge || p.Attack.DashSpeedFactor<=0 || p.Attack.DashSeconds<=0)problems.Add($"pattern {p.Id}: afterDash needs a moving Charge");
