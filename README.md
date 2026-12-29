@@ -61,3 +61,7 @@ Look for **[chamber-qa] PASS** and a fresh `_work/chamber-qa/<run>/source-placem
 - Keep `_work` local and preserve `_work/profiles`. Before committing run `python tools/check-source.py --staged`.
 
 See [build details](docs/BUILD.md), [verification notes](docs/VERIFICATION.md) and the [developer handoff](docs/HANDOFF.md).
+
+## License
+
+MSUI-DQ source code is licensed under the [GNU General Public License v2.0](LICENSE). See the [third-party notices](vendor/SuperUI-ARPG/THIRD_PARTY_NOTICES.md) for the included compiler libraries. Players supply their own client files.
