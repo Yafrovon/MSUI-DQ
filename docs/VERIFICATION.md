@@ -6,7 +6,11 @@ On December 29, 2026, a Windows source ZIP built in an empty folder outside the 
 - Build `c358fb4f-3e76-479b-825d-f0e8a15dbca9`, seed 7, isolated fixtures at 1600 × 900. `--chamber-qa` matched all five source placements using the inspection camera. `--music-qa` passed with simulated 60 Hz frames and the four bundled tracks.
 - `--presentation-qa` passed with scripted input at 60 Hz. The supplied wand spent four mana and recovered. The fixture recorded 30 lava damage in 60 ticks and decoded 2,018 streams. The compiler reported unavailable optional sound kits and variants.
 
-The test directory and its receipts are disposable. This checks a fresh source build on one configured PC. Player acceptance and performance remain open.
+A second run from an independent Windows Git clone reproduced the six pack manifests and three world indexes byte for byte. All 78 snapshot files matched their provenance hashes and row counts. The Release solution built cleanly and passed all 232 tests. The campaign flow check (build `9ea61e2a-0fab-4907-a262-a4798ca63ce4`, seed 7) passed 23 checks using an isolated save, scripted clicks and keys, and injected kills and objectives. The Deadmines logged a missing attachment for the Defias Watchman's sheathed dagger. Display 184 has no attachment 32. The dagger is skipped.
+
+The title check exposed two unparented logo controls when Options was opened and refreshed. After the HUD-08 fix, build `a1c4363b-702d-42bf-9f77-f21d5e05b2e6` passed all 22 title checks at 1600 × 900 with scripted input, seed 7 and an isolated profile. The verbose shutdown log reported no leaks. Opening-room, presentation and music checks passed again.
+
+These tests used disposable directories on one configured PC. Player acceptance and performance remain open.
 
 ## DEC-106 to DEC-109 · The Alliance campaign, December 28 and 29
 

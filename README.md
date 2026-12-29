@@ -1,14 +1,15 @@
-# MSUI-DQ · Alliance campaign and Blackrock Depths
+# MSUI-DQ
 
-MSUI-DQ is a single-player first-person shooter. Start the five-chapter Alliance campaign in Northshire and fight your way to Stormwind, or take on all 29 encounters in Blackrock Depths in a single run. The weapon is your class.
+MSUI-DQ is a single-player first-person shooter for Windows. Fight through five Alliance chapters from Northshire to Stormwind or face all 29 encounters in Blackrock Depths in one run. Built with Godot and C#. Requires your own WoW 1.12.1 MPQ archives.
 
-> **Bring your own complete World of Warcraft 1.12.1 client files.** You need the original MPQ archives in the client's Data folder. This repository contains source and gameplay definitions. It includes no client, extracted assets or playable build.
+**The weapon is your class.** Switch between nine weapon slots, from a shotgun and a bow to elemental staves and a great axe. Each weapon has its own attacks. Boss victories can replace a weapon with a stronger one in the same slot.
 
-## Soundtrack
+- **Begin: Alliance** takes you through Northshire, Elwynn Forest, Westfall and the Deadmines before you defend Stormwind. The campaign saves between sessions. Choose **Continue** to pick up where you left off.
+- **Blackrock Depths** starts in the Detention Block and ends at the Imperial Seat. Checkpoints last until you restart or close the game.
 
-The clone includes **Frag Pulse**, **Cellblock Overdrive**, **Piston Choir** and **Crown of Cinders**. The game loads them from `data/audio`. Adjust Action music in Options. In-game client sounds still require your own MPQs.
+## Build and play on Windows
 
-## Quickstart for players and AI agents
+Use the original `Data` folder from your complete **World of Warcraft 1.12.1** installation. Setup reads the archives locally and writes the generated files under `_work/`. The repository includes the compiler and gameplay data. You can build and play without a server, database or other checkout.
 
 Use Windows, PowerShell, the .NET 9 SDK and [Godot 4.6.3 .NET for Windows x86_64](https://godotengine.org/download/archive/4.6.3-stable/). Extract the entire Godot archive. Keep the console executable together with GodotSharp. Allow NuGet access for the first restore. Git is optional if you download the ZIP.
 
@@ -19,7 +20,7 @@ git clone https://github.com/Yafrovon/MSUI-DQ.git
 Set-Location MSUI-DQ
 ```
 
-2. From the MSUI-DQ root, set the two paths when prompted. Paste full paths without surrounding quotes. Point to the directory containing the MPQs directly and to the Godot executable ending in _console.exe. Keep the client outside the repository.
+2. From the MSUI-DQ root, set the two paths when prompted. Paste full paths without surrounding quotes. Point to the directory containing the MPQs directly and to the Godot executable ending in `_console.exe`. Keep the client outside the repository.
 
 ```powershell
 $ClientData = Read-Host '1.12.1 Data directory'
@@ -38,11 +39,19 @@ if (!(Get-Content .\_work\compile-receipt.json -Raw | ConvertFrom-Json).complete
 .\play.cmd
 ```
 
-Choose **Begin: Alliance** for the campaign from Northshire to Stormwind, or **Blackrock Depths** for the dungeon alone. Move with WASD, jump with Space, use switches with E and change weapons with the wheel or number keys. Try all three mouse buttons. Esc pauses. See the [campaign guide](docs/CAMPAIGN.md) for weapons and progression. For later launches, double-click `play.cmd`. Setup remembers Godot in the ignored `_work/godot-path.txt`. Set `GODOT_MONO` to override it if you move Godot.
+For later launches, double-click `play.cmd`. Setup remembers Godot in the ignored `_work/godot-path.txt`. Set `GODOT_MONO` to override it if you move Godot.
+
+## Controls
+
+Move with **WASD**, jump with **Space**, use switches with **E** and select weapons with **1–9** or the mouse wheel. The three mouse buttons fire the attacks shown at the bottom of the screen. **Esc** pauses and **F9** restores the latest checkpoint. See the [campaign guide](docs/CAMPAIGN.md) for weapons, upgrades and routes.
+
+## Soundtrack
+
+The game includes **Frag Pulse**, **Cellblock Overdrive**, **Piston Choir** and **Crown of Cinders** in `data/audio`. Adjust **Action music** in Options. In-game client sounds come from your MPQs.
 
 ## Agent verification and recovery
 
-[Standalone verification](docs/VERIFICATION.md#dec-092--standalone-archive-verification) covers the compiler, tests, first room and soundtrack.
+[Standalone verification](docs/VERIFICATION.md) covers the compiler, tests, campaign maps, opening room and soundtrack.
 
 For an unattended setup, assign the two path variables directly using the player's supplied locations. If either input is missing, report exactly what is missing. Never download client files, request credentials in chat or run the database exporter. Use the included snapshot. Read [AGENTS.md](AGENTS.md) before editing code.
 
